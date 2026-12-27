@@ -1,0 +1,26 @@
+const revision="2218658e91362ce5", files=["EBGaramond-LICENSE.txt","EBGaramond08-Regular.woff","NOTICES.txt","assets/index-BBseJr3c.js","assets/index-Dyo439gh.css","icon-192.png","icon-512.png","index.html","manifest.webmanifest","portrait.webp","sunrise.png","text/0.gz","text/1.gz","text/10.gz","text/11.gz","text/12.gz","text/13.gz","text/14.gz","text/15.gz","text/16.gz","text/17.gz","text/18.gz","text/2.gz","text/3.gz","text/4.gz","text/5.gz","text/6.gz","text/7.gz","text/8.gz","text/9.gz","valley.webp"]
+const scope = self.registration.scope
+const prefix = 'versevale:'+scope+':'
+const name = prefix+revision
+const urls = new Set(files.map(path=>new URL(path,scope).href))
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(name).then(cache=>cache.addAll(
+    [...urls].map(url=>new Request(url,{cache:'reload'}))
+  )))
+})
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const own=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name)
+    await Promise.all(own.map(k=>caches.delete(k)))
+    await self.clients.claim()
+  })())
+})
+self.addEventListener('fetch',event=>{
+  if(event.request.method!=='GET')return
+  const url=new URL(event.request.url)
+  url.hash=''
+  if(event.request.mode==='navigate')url.search=''
+  const key=url.href===scope?new URL('index.html',scope).href:url.href
+  if(!urls.has(key))return
+  event.respondWith(caches.open(name).then(async cache=>(await cache.match(key))||fetch(event.request)))
+})
