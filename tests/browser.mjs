@@ -3,8 +3,11 @@ import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
 
-const server=await preview({preview:{host:'127.0.0.1',port:4173,strictPort:false}})
-const url=server.resolvedUrls.local[0]
+// Use fresh contexts so the released app cannot inherit the preview's cache.
+const published=process.argv.includes('--published')
+const server=published ? null : await preview({preview:{host:'127.0.0.1',port:4173,strictPort:false}})
+const url=published ? 'https://tbols2721.github.io/versevale/' : server.resolvedUrls.local[0]
+console.log('Testing',url)
 let browser
 try{
   await mkdir('test-results',{recursive:true})
@@ -14,12 +17,12 @@ try{
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  page.setDefaultTimeout(10000)
+  page.setDefaultTimeout(published ? 30000 : 10000)
   const button=(name,scope=page)=>scope.getByRole('button',{name,exact:typeof name==='string'})
   const click=async(name,scope)=>button(name,scope).click()
   const sheet=page.getByRole('dialog')
   const close=()=>click('Close',sheet)
-  const shot=async name=>page.screenshot({path:'test-results/'+name+'.png',animations:'disabled'})
+  const shot=async name=>page.screenshot({path:'test-results/'+(published?'published-':'')+name+'.png',animations:'disabled'})
   const heading=page.getByRole('heading',{level:1})
   await page.goto(url)
   await button('Psalm 22:2').waitFor()
@@ -75,8 +78,7 @@ try{
   await click('Latin')
   await sheet.getByText(/Credo in Deum/).waitFor()
   await close()
-  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
-  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null)
+  await page.waitForFunction(()=>navigator.serviceWorker?.controller!=null)
   await context.setOffline(true)
   await page.reload()
   await button('2 Maccabees 12:46').waitFor()
@@ -101,9 +103,15 @@ try{
     assert.ok(await heading.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
     if(width===390)await shot('phone')
   }
+  await click('Search Scripture')
+  await sheet.getByRole('searchbox').fill('Genesis 5:32')
+  await sheet.getByText(/No separate verse/).waitFor()
+  await click(/Genesis 5:32/,sheet)
+  await button('Genesis 5:32').waitFor()
+  assert.ok((await heading.textContent()).trim().length > 0)
   assert.deepEqual(errors,[])
   console.log('Reader, study guide, map, Rosary, persistence, PNG and offline checks passed.')
 } finally {
   await browser?.close()
-  server.httpServer.close()
+  server?.httpServer.close()
 }
