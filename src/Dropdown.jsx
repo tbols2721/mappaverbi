@@ -10,7 +10,7 @@ export function Dropdown({label,items,value,change,style}){
   const [expanded,expand]=useState(false), [q,query]=useState('')
   const selected=items.find(x=>x.value===value)
   const visible=items.filter(x=>normalize([x.label,x.group,x.keywords,x.value].join(' ')).includes(normalize(q)))
-  const search=items.length>7
+  const search=items.length>=7
   function close(){
     expand(false);query('')
     trigger.current?.focus({preventScroll:true})
