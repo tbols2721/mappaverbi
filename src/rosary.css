@@ -66,3 +66,16 @@
   .prayer-panel .choices[aria-label=Mysteries]{grid-template-columns:1fr 1fr;grid-auto-flow:row}
   .jewel-base>span{max-width:96px}
 }
+/* Keep the current words in view above the finger instructions on narrow screens. */
+@media(max-width:800px){
+  .prayer-panel .step{display:flex;flex-direction:column}
+  .step>.overline,.step>h3{order:-2}
+  .step>.quote{order:-1}
+  .prayer-panel .step .quote{margin-bottom:4px}
+  .prayer-panel .step .rosary-intro{margin:10px 0}
+  .prayer-panel .step .beads{margin-bottom:4px}
+  .prayer-panel:has(.step){padding-top:10px}
+  .prayer-panel .bar:first-child{margin-bottom:9px}
+  .prayer-panel progress{margin-bottom:12px}
+  .prayer-panel .pin{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+}

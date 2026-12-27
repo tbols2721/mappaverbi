@@ -57,7 +57,7 @@ export function Guidance({at,i,latin,words}){
   function listen(){
     if(on)return stop()
     const synth=window.speechSynthesis, lang=latin?'la':'en'
-    if(!synth||!window.SpeechSynthesisUtterance){message('This browser cannot read aloud. The full text is below.');return}
+    if(!synth||!window.SpeechSynthesisUtterance){message('This browser cannot read aloud. You can still read the text here.');return}
     const voices=synth.getVoices()
     const installed=voices.find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===lang)
     if(!installed&&(voices.length||latin)){message('Install a local '+(latin?'Latin':'English')+' voice to hear this step.');return}
@@ -65,7 +65,7 @@ export function Guidance({at,i,latin,words}){
     if(installed)u.voice=installed
     u.lang=installed?.lang||'en-US';u.rate=.85
     u.onend=()=>{if(voice.current===u){voice.current=null;playing(false)}}
-    u.onerror=()=>{if(voice.current===u){message('Could not play this voice. The full text is below.');playing(false);voice.current=null}}
+    u.onerror=()=>{if(voice.current===u){message('Could not play this voice. You can still read the text here.');playing(false);voice.current=null}}
     message('');voice.current=u;playing(true);synth.speak(u)
   }
   return <div className="rosary-intro"><div>

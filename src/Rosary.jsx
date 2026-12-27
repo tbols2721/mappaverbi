@@ -36,7 +36,7 @@ export function Rosary({resume=false}) {
   const language=<Choice label="Prayer language" options={{en:'English',la:'Latin'}} value={s.prayerLatin?'la':'en'} change={v=>update({prayerLatin:v==='la'})}/>
   const main=at?.decade?mysteries[active.set][at.decade-1]:null
   const count=at?.decade?10:3
-  const current=menu?(preview??(at&&active.set===set?rosaryGuide(at,i)[0]:0)):at?rosaryGuide(at,i)[0]:0
+  const current=menu?(preview??(at&&active?.set===set?rosaryGuide(at,i)[0]:0)):at?rosaryGuide(at,i)[0]:0
   const title=menu?'Holy Rosary':at?active.set+' mysteries':'Rosary complete'
   return <Sheet title={title} wide>
     <div className={'chapel'+(expanded?' expanded':'')}>
@@ -69,7 +69,7 @@ export function Rosary({resume=false}) {
           <button className="primary" onClick={()=>{show(true);update({rosary:null})}}><Check/>Finish</button></div>:<>
           <div className="bar"><button className="link" onClick={()=>{setPreview(null);show(true)}}>All mysteries</button><small>Step {i+1} of {steps.length}</small></div>
           <progress value={i+1} max={steps.length} aria-label="Rosary progress"/>
-          <div aria-live="polite">
+          <div className="step" aria-live="polite">
             <span className="overline">{main?'Decade '+at.decade+' · '+main[0]:i<7?'Opening prayers':'Closing prayers'}</span>
             <h3>{at.key==='meditation'?'Contemplate the mystery':prayers[at.key][0]}{at.bead?' · '+at.bead+' of '+count:''}</h3>
             <Guidance key={i+'-'+s.prayerLatin} at={at} i={i} latin={s.prayerLatin}
