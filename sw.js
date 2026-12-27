@@ -1,4 +1,4 @@
-const revision="2218658e91362ce5", files=["EBGaramond-LICENSE.txt","EBGaramond08-Regular.woff","NOTICES.txt","assets/index-BBseJr3c.js","assets/index-Dyo439gh.css","icon-192.png","icon-512.png","index.html","manifest.webmanifest","portrait.webp","sunrise.png","text/0.gz","text/1.gz","text/10.gz","text/11.gz","text/12.gz","text/13.gz","text/14.gz","text/15.gz","text/16.gz","text/17.gz","text/18.gz","text/2.gz","text/3.gz","text/4.gz","text/5.gz","text/6.gz","text/7.gz","text/8.gz","text/9.gz","valley.webp"]
+const revision="31ce50b106e5251b", files=["EBGaramond-LICENSE.txt","EBGaramond08-Regular.woff","NOTICES.txt","assets/index-CGrHCvK6.js","assets/index-Dyo439gh.css","icon-192.png","icon-512.png","index.html","manifest.webmanifest","portrait.webp","sunrise.png","text/0.gz","text/1.gz","text/10.gz","text/11.gz","text/12.gz","text/13.gz","text/14.gz","text/15.gz","text/16.gz","text/17.gz","text/18.gz","text/2.gz","text/3.gz","text/4.gz","text/5.gz","text/6.gz","text/7.gz","text/8.gz","text/9.gz","valley.webp"]
 const scope = self.registration.scope
 const prefix = 'versevale:'+scope+':'
 const name = prefix+revision
