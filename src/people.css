@@ -1,0 +1,62 @@
+/* A seventh destination needs space between the wordmark and the tools. */
+@media(min-width:941px) and (aspect-ratio > 1/1){
+  .reader header{padding-inline:2.25vw}
+  .reader nav{position:static;transform:none;gap:.2vw}
+  .reader nav button{gap:.42vw;font-size:clamp(15px,1.38vw,26px);padding:.55em .54em .62em}
+  .reader nav svg{width:clamp(18px,1.72vw,32px)}
+  .reader .utilities{gap:.7vw}
+}
+@media(max-width:490px){
+  .reader nav{padding-inline:1px}
+  .reader nav button{padding-inline:0;min-width:0;font-size:clamp(9px,2.64vw,12px);letter-spacing:-.018em}
+  .reader nav button:nth-child(3){flex:1.23}
+}
+.person{overflow-wrap:anywhere}
+.person-tools,.who,.people-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.who{width:min(500px,78%)}
+.person-tools select,.mini-map select,.people-map select{font-weight:570;background:var(--paper);color:var(--ink);border-color:var(--line)}
+.person-tools select{font-size:17px}
+.person>.choices{margin:14px 0 24px;flex-wrap:nowrap}
+.person>.choices button{flex:1}
+.people-columns,.reading-list,.passages,.people-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start}
+.person .person-name,.person-title h3{font-size:clamp(32px,4vw,46px);margin:6px 0;letter-spacing:-.032em}
+.person .subtitle{font:400 23px/1.2 var(--serif);color:var(--accent);margin-bottom:10px}
+.person .row{padding-block:12px}
+.person .person-title{border-bottom:1px solid var(--line);margin:0 0 20px;padding-bottom:10px}
+.person .overline{line-height:1.45}
+.people-foot{border-top:1px solid var(--line);padding-top:13px;margin-top:22px}
+.records,.mini-map{background:var(--wash);padding:20px;border-radius:17px}
+.mini-map .chart{aspect-ratio:1.65}
+.mini-map .place-detail{padding:12px 0 0}
+.place-detail .overline{margin-top:13px}
+.place-detail p,.records p,.reading-list p{font-size:15px}
+.place-detail .actions{margin-block:9px}
+.people-map{grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:22px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 6px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:10px;height:10px;background:var(--accent)}
+.legend i.Scripture{border-radius:50%}
+.legend i.Tradition{transform:rotate(45deg)}
+.person .source{font-size:15px}
+.records section{padding-top:18px;margin-top:16px;border-top:1px solid var(--line)}
+.records h4{margin-top:0}
+.records .pill{background:var(--paper)}
+.reading-list h3{margin-bottom:15px}
+.reading-list section>div+div{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.passages{gap:12px;align-items:stretch}
+.passage{display:block;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;font:400 21px/1.36 var(--bodytype)}
+.passage:hover{background:var(--wash)}
+.passage .overline{font-family:system-ui,sans-serif;display:flex;align-items:center;gap:8px;text-transform:none;font-size:14px;letter-spacing:.01em;margin-bottom:10px}
+@media(max-width:760px){
+  .people-columns,.reading-list,.passages,.people-map{grid-template-columns:minmax(0,1fr);gap:20px}
+  .records,.mini-map{padding:14px}
+  .person>.choices{margin:12px 0 18px;gap:1px}
+  .person>.choices button{flex:1 0 auto;font-size:clamp(11px,3.3vw,15px);padding-inline:3px}
+  .who{flex:1;width:0;min-width:0;gap:2px}
+  .person-tools .icon{width:34px}
+  .person-tools select{font-size:16px;padding-inline:7px}
+  .copy-profile{padding:10px;flex:none}
+  .copy-profile span{display:none}
+  .person .person-name{font-size:34px}
+  .mini-map .chart{aspect-ratio:1.35}
+}

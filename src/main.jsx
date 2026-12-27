@@ -9,10 +9,12 @@ import { journalPanels } from './Journal.jsx'
 import { studyPanels } from './Study.jsx'
 import { Rosary } from './Rosary.jsx'
 import { Atlas } from './Atlas.jsx'
+import { Apostles } from './Apostles.jsx'
+import { profileHash, profilePath, profiles } from './people/index.js'
 import './style.css'
 import './sheets.css'
 
-const panels={...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas}
+const panels={...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
@@ -26,7 +28,7 @@ function loadState(db) {
 
 function App({db}) {
   const [s,set] = useState(()=>({...loadState(db),...fromHash(db)}))
-  const [stack,setStack]=useState([])
+  const [stack,setStack]=useState(()=>[profileHash(location.hash)].filter(Boolean))
   const [toast,tell]=useState('')
   const [speaking,playing]=useState(false)
   const speech=useRef(null)
@@ -37,6 +39,9 @@ function App({db}) {
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
   const back=()=>setStack(old=>old.slice(0,-1))
   const dismiss=()=>setStack([])
+  const amend=patch=>setStack(old=>[...old.slice(0,-1),{...old.at(-1),...patch}])
+  const profile=stack.findLast(item=>item.name==='apostles')
+  const address=profile?profilePath(profile):'#'+id+'/'+lang
   const stop=useCallback(()=>{
     if (speech.current) {
       speech.current=null
@@ -66,9 +71,10 @@ function App({db}) {
     catch { update({temporary:true}) }
   },[s,update])
   useEffect(()=>{
-    const hash='#'+id+'/'+lang
-    if (location.hash!==hash) history.replaceState(null,'',hash)
-    document.title=row.ref+' · '+lang.toUpperCase()+' | Versevale'
+    if (location.hash!==address) history.replaceState(null,'',address)
+    document.title=profile?profiles.get(profile.person||'peter').name+' · Apostles and witnesses | Versevale':row.ref+' · '+lang.toUpperCase()+' | Versevale'
+  },[address,row,lang,profile])
+  useEffect(()=>{
     const timer=setTimeout(()=>{
       const today=dateKey()
       update(prev=>({
@@ -79,7 +85,13 @@ function App({db}) {
     return ()=>clearTimeout(timer)
   },[id,lang,row,update])
   useEffect(()=>{
-    const follow=()=>{const link=fromHash(db);if(link)go(db.get(link.id),link.lang)}
+    const follow=()=>{
+      const person=profileHash(location.hash)
+      if(person){stop();setStack([person]);return}
+      const link=fromHash(db)
+      if(link)go(db.get(link.id),link.lang)
+      else setStack([])
+    }
     window.addEventListener('hashchange',follow)
     window.addEventListener('pagehide',stop)
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('pagehide',stop)}
@@ -134,7 +146,7 @@ function App({db}) {
     }
     speak(at)
   }
-  const app={s,db,row,lang,open,stack,panel,dismiss,back,go,update,tell,listen,speaking}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking}
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face}>
       <Reader/>

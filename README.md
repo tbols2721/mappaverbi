@@ -2,6 +2,18 @@
 
 [Open Versevale](https://tbols2721.github.io/versevale/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
 
+## Apostles and witnesses
+
+Select **Apostles** and choose a person from the dropdown. The 22 profiles cover the original Twelve, Matthias, Paul, Barnabas and seven women in the Gospels and Acts. See [Matthew 10](https://bible.usccb.org/bible/matthew/10), [Acts 1](https://bible.usccb.org/bible/acts/1), [Acts 14](https://bible.usccb.org/bible/acts/14) and [Benedict XVI on women at the service of the Gospel](https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070214.html).
+
+- Open [Peter](https://tbols2721.github.io/versevale/#apostles/peter) and compare his Gospel story with the testimony of early Christian writers under **History**.
+- On [Mary’s map](https://tbols2721.github.io/versevale/#apostles/mary/map), choose Ephesus. The pin represents the council of 431. Map symbols distinguish Scripture, later tradition and historical context. A place associated with a person does not establish a travel route.
+- Read [Mary Magdalene’s Gospel passages](https://tbols2721.github.io/versevale/#apostles/magdalene/scripture) alongside [Mary of Bethany’s](https://tbols2721.github.io/versevale/#apostles/bethany/scripture). See the [2021 decree](https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/02/02/210202c.html) on the Bethany siblings.
+- Open [Paul’s sources](https://tbols2721.github.io/versevale/#apostles/paul/sources) for Church teaching, historical texts, books and scholarship. Entries indicate what a source can help you investigate. External books and papers may require library access.
+- Use **Copy link** to share a person and section. Reading notes and bookmarks stay private to the browser profile.
+
+Profiles, maps and Bible text are included in the offline library. External references require a connection. Map locations are approximate. For geographic research, consult [Pleiades](https://pleiades.stoa.org/) and [OpenBible](https://www.openbible.info/geo/).
+
 ## Start with St. Leo the Great
 
 1. Open **History → St. Leo and the Tome**. Select **I. How do you test a teaching?**
@@ -17,7 +29,7 @@ The letter and notes use [Charles Lett Feltoe’s 1895 translation](https://gith
 - Press `/` to search for words or a reference such as `2 Maccabees 12:46`. Use the arrow keys or swipe to change verses. Select **Compare** to see a second edition.
 - Open **Rosary** to pray in English or Latin. Choose from all 20 mysteries and resume at your last step. See the [USCCB prayer order](https://www.usccb.org/how-to-pray-the-rosary) and [Rosarium Virginis Mariae](https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html).
 - Search **Saints** by place or name. Dates are customary Roman observances. Local calendars can differ.
-- In **Atlas**, select a place on the map or in the list. Five layers connect places to Scripture, saints and events. Coastlines are modern, routes are schematic and the map omits political boundaries.
+- In **Atlas**, select a place on the map or in the list. Nine layers connect places to Scripture, saints and events. Coastlines are modern, routes are schematic and the map omits political boundaries.
 
 ## Editions and sources
 

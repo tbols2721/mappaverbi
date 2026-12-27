@@ -5,15 +5,16 @@ import { places, layers } from './places.js'
 import { events, saints } from './tradition.js'
 import coast from './coast.json'
 import links from './links.json'
+import { people } from './people/index.js'
 
 function mapFrame(names, w, h) {
   const xs=names.map(n=>places[n][0]), ys=names.map(n=>places[n][1])
   const left=Math.min(...xs),right=Math.max(...xs),top=Math.max(...ys),bottom=Math.min(...ys)
   const mid=(top+bottom)/2, ratio=Math.cos(mid*Math.PI/180)
-  return {x:(left+right)/2,y:mid,ratio,unit:Math.min((w-85)/((right-left)*ratio),(h-94)/(top-bottom))}
+  return {x:(left+right)/2,y:mid,ratio,unit:Math.max(1,Math.min((w-88)/(Math.max(.025,right-left)*ratio),(h-112)/Math.max(.02,top-bottom)))}
 }
 
-function Chart({names,active,select,route}) {
+export function Chart({names,active,select,route,kinds}) {
   const ref=useRef(), drag=useRef(null)
   const [size,resize]=useState([600,400]),[zoom,scale]=useState(1),[move,pan]=useState([0,0])
   const [w,h]=size, {x,y,unit,ratio}=mapFrame(names,w,h)
@@ -54,12 +55,26 @@ function Chart({names,active,select,route}) {
       ctx.fillStyle=colors[j];ctx.fill('evenodd')
       ctx.strokeStyle='#869e8a';ctx.lineWidth=.85;ctx.stroke()
     })
+    // Approximate distances at the center latitude of this local projection.
+    const maxKm=(Math.min(w*.25,95)*111.2)/sy
+    const power=10**Math.floor(Math.log10(maxKm))
+    const km=[5,2,1].find(m=>m*power<=maxKm)*power
+    const bar=km*sy/111.2
+    ctx.fillStyle='#fff9eadb'
+    ctx.fillRect(7,h-39,Math.max(bar+13,63),32)
+    ctx.fillStyle='#143e36'
+    ctx.font='600 11px system-ui'
+    ctx.fillText(km>=1?Math.round(km)+' km':Math.round(km*1000)+' m',13,h-23)
+    ctx.fillRect(13,h-17,bar,2)
+    ctx.fillRect(13,h-21,2,6)
+    ctx.fillRect(11+bar,h-21,2,6)
     if(route){
       ctx.beginPath()
       points.forEach(([u,v],i)=>i?ctx.lineTo(u,v):ctx.moveTo(u,v))
       ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.strokeStyle='#79442c';ctx.stroke();ctx.setLineDash([])
     }
     const occupied=points.map(([u,v])=>[u-8,v-8,u+8,v+8])
+    occupied.push([0,h-42,112,h],[w-136,h-56,w,h])
     const order=names.map((_,i)=>i).sort((a,b)=>Number(names[b]===active)-Number(names[a]===active))
     for (const i of order) {
       const name=names[i], [u,v]=points[i], chosen=name===active
@@ -76,10 +91,16 @@ function Chart({names,active,select,route}) {
     }
     order.reverse().forEach(i=>{
       const chosen=names[i]===active
-      ctx.beginPath();ctx.arc(...points[i],chosen?7.5:5.6,0,Math.PI*2)
+      const [u,v]=points[i], kind=kinds?.[i],radius=chosen?8:6
+      ctx.beginPath()
+      if(kind==='Context')ctx.rect(u-radius,v-radius,2*radius,2*radius)
+      else if(kind==='Tradition'){
+        ctx.moveTo(u,v-radius-2);ctx.lineTo(u+radius+2,v)
+        ctx.lineTo(u,v+radius+2);ctx.lineTo(u-radius-2,v);ctx.closePath()
+      }else ctx.arc(u,v,radius,0,Math.PI*2)
       ctx.fillStyle=chosen?'#a3441f':'#204f45';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fffaf0';ctx.stroke()
     })
-  },[size,active,zoom,move,names])
+  },[size,active,zoom,move,names,kinds])
   function down(e) {
     const canvas=ref.current
     canvas.setPointerCapture(e.pointerId)
@@ -131,6 +152,13 @@ export function Atlas({place,layer}) {
         <div aria-live="polite"><span className="overline">{lat.toFixed(2)}° N · {lng.toFixed(2)}° E</span>
           <h3>{active}</h3><p>{info}</p></div>
         {ref&&<Refs ids={[ref]}/>}
+        {people.some(p=>p.places.some(([name])=>name===active))&&<details>
+          <summary>Apostles and witnesses here</summary>
+          {people.map(p=>{
+            const pin=p.places.find(([name])=>name===active)
+            return pin&&<Row key={p.id} title={p.name} sub={pin[1]} onClick={()=>open('apostles',{person:p.id,view:'map',place:active})}/>
+          })}
+        </details>}
         {saints.filter(x=>x.place===active).map(x=><Row title={x.name} key={x.key} onClick={()=>open('saint',{person:x.key})}/>)}
         {events.map((x,i)=>x.place===active&&<Row key={i} title={x.title} sub={x.date} onClick={()=>open('event',{index:i})}/>)}
       </section>
@@ -138,7 +166,7 @@ export function Atlas({place,layer}) {
     <small>Approximate city or island locations on modern coastlines. Political borders and exact ancient roads are omitted. For nearby sites, use the place list and zoom in.</small>
     <div className="sources">
       {key==='voyage'&&<><Source href={links.paulsea}>Acts 27</Source><Source href={links.voyage}>Acts 28</Source></>}
-      <Source href={links.atlas}>Pleiades · Ancient places</Source><Source href="https://www.naturalearthdata.com/">Natural Earth · Land and lakes</Source>
+      <Source href="https://www.openbible.info/geo/">Biblical geography</Source><Source href={links.atlas}>Pleiades · Ancient places</Source><Source href="https://www.naturalearthdata.com/">Natural Earth · Land and lakes</Source>
       <Source href={links.empire}>Roman history maps</Source>
     </div>
   </Sheet>

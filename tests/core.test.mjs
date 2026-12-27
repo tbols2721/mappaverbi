@@ -109,3 +109,41 @@ test('every numbered search result opens in a named edition that contains it',()
   assert.equal(editionFor(db.lookup('2 Maccabees 12:46'),'kjv'),'drc')
   assert.notEqual(editionFor(db.lookup('Genesis 5:32'),'drc'),'drc')
 })
+
+import { profiles, people, groups, views, profileHash, profilePath, contextFor } from '../src/people/index.js'
+test('the Twelve, the wider mission and the women of the Gospels and Acts are distinct',()=>{
+  assert.deepEqual(groups.map(([,items])=>items.length),[12,3,7])
+  assert.equal(profiles.size,22)
+  assert.deepEqual(groups[0][1].map(p=>p.id),['peter','andrew','james','john','philip','bartholomew','matthew','thomas','james-alphaeus','jude','simon','judas'])
+  for (const id of ['mary','magdalene','bethany','martha','joanna','salome','lydia','paul','matthias','barnabas'])assert.ok(profiles.has(id))
+  for (const {id:person} of people) for (const view of Object.keys(views)){
+    assert.deepEqual(profileHash(profilePath({person,view})),{name:'apostles',person,view})
+  }
+  assert.equal(profileHash('#apostles/not-a-profile'),null)
+  assert.equal(profileHash('#John.1.1/drc'),null)
+  assert.equal(profileHash('#apostles/mary/not-a-tab').view,'life')
+})
+
+test('each biography links Scripture, historical records, books and scholarship to mapped evidence',()=>{
+  for(const p of people){
+    assert.ok(p.title&&p.aliases&&p.bio&&p.context&&p.tradition,p.name)
+    assert.ok(p.refs.length>=5&&new Set(p.refs).size===p.refs.length,p.name)
+    assert.ok(p.places.length>=2&&new Set(p.places.map(x=>x[0])).size===p.places.length,p.name)
+    for(const [name,type,description,id] of p.places){
+      assert.ok(places[name]?.slice(0,2).every(Number.isFinite),name)
+      assert.ok(Object.values(layers).some(l=>l[1].includes(name)),name)
+      assert.ok(['Scripture','Context','Tradition'].includes(type)&&description,p.name)
+      assert.equal(Boolean(id),type==='Scripture',p.name+' '+name)
+    }
+    const records=contextFor(p.id)
+    assert.equal(records.length,2)
+    for(const id of [...p.refs,...p.places.map(m=>m[3]).filter(Boolean),...records.map(r=>r.ref)]){
+      assert.ok(db.get(id)?.drc&&db.get(id)?.vul,p.name+' '+id)
+    }
+    for(const kind of ['Church','Document','Book','Paper'])assert.ok(p.sources.some(s=>s[0]===kind),p.name+' '+kind)
+    for(const [kind,title,url,note] of p.sources){
+      assert.ok(['Church','Document','Book','Paper'].includes(kind)&&title&&note,p.name)
+      assert.equal(new URL(url).protocol,'https:',p.name)
+    }
+  }
+})

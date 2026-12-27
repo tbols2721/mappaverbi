@@ -5,6 +5,7 @@ import { saints,events,lessons } from './tradition.js'
 import { suggested } from './prayers.js'
 import { dateKey } from './storage.js'
 import links from './links.json'
+import { saintProfiles } from './people/index.js'
 import tome from './tome.json'
 
 const studyTopics=[
@@ -43,6 +44,7 @@ function Saint({person}){
   return <Sheet title={x.name}>
     <span className="overline">{formatDay(x.day)} · {x.place}</span><h3>{x.era}</h3>
     <p>{x.bio}</p>
+    {saintProfiles[person]&&<Row icon={Map} title="Explore this witness" sub="Life, historical setting, map and sources" onClick={()=>open('apostles',{person:saintProfiles[person]})}/>}
     {person==='leo'&&<Row icon={ScrollText} title="Read the Tome" sub="Full text, commentary and translator’s notes" onClick={()=>open('tome')}/>}
     <h3>Read and reflect</h3><p>{x.question}</p><Refs ids={x.refs}/>
     <div className="actions"><button className="pill" onClick={()=>open('atlas',{place:x.place})}><Map/>{x.place}</button>
@@ -56,6 +58,7 @@ function Timeline(){
   const [filter,choose]=useState('all')
   return <Sheet title="Rome and the early Church">
     <Row icon={ScrollText} title="St. Leo and the Tome" sub="Letter 28 · 13 June 449 · Six guided sections" onClick={()=>open('tome')}/>
+    <Row icon={BookOpen} title="Apostles and witnesses" sub="Meet the people of the Gospels and Acts" onClick={()=>open('apostles')}/>
     <Row icon={Map} title="Explore the historical atlas" sub="The Holy Land, Paul’s voyage, councils and Leo’s world" onClick={()=>open('atlas')}/>
     <h3>Timeline</h3>
     <Choice label="Time period" value={filter} change={choose} options={{all:'All events',councils:'First four councils',leo:'Age of Leo'}}/>
