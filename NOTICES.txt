@@ -216,3 +216,28 @@ Philip Schaff and Henry Wace, eds., Nicene and Post-Nicene Fathers,
 Second Series, volume XII (1895). Public domain. CCEL text transcription.
 Sections and notes extracted, spacing normalized.
 https://github.com/kyle-mirich/church-fathers-schaff-set/blob/7297825d520102f640c86b5798282e7570456c68/ccel_fathers_complete/downloads/NPNF2_12/NPNF2_12.txt
+
+Bible study and apostolic history
+Cross-reference data by OpenBible.info, licensed under Creative Commons Attribution 4.0.
+https://www.openbible.info/labs/cross-references/
+https://creativecommons.org/licenses/by/4.0/
+Snapshot dated 2016-02-01, Git blob fbc9881188f0ff1980f7e76c0ff837eee81a08ab
+https://github.com/neuu-org/bible-crossrefs-dataset/tree/main/data/00_raw/openbible
+Versevale filters the table to positive votes and up to seven distinct starting verses
+per reference, resolves available Bible rows and adjusts Psalm numbers on display.
+Shared-word results are computed separately from the bundled text.
+
+The pontificate sequence, names and years follow the Holy See. Early dates are estimates.
+https://www.vatican.va/content/vatican/en/holy-father.html
+Traditional chapter commentary links follow the book order and chapter names used at
+https://haydockcommentary.com/
+Passage ranges for the Tractates of Augustine use the New Advent index with corrections
+from the individual texts. Numbering varies between editions.
+https://www.newadvent.org/fathers/1701.htm
+The Church and Bible study guides are independent editorial summaries. Primary texts,
+Church teaching, historical studies and claims of later tradition are linked in each entry.
+No ecclesiastical approval is claimed.
+
+Three.js r180 © 2010–2025 Three.js authors · MIT · see THREE-LICENSE.txt
+https://github.com/mrdoob/three.js/tree/r180/build
+The two minified ES modules in src/vendor are unmodified release files.
