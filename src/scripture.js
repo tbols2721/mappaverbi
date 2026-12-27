@@ -30,6 +30,9 @@ export function buildIndex(data) {
         const n = n0 + 1, id = [book.code,c,n].join('.')
         const row = { id, b, c, n, ci, ref:label + ':' + n, i:rows.length, drc, vul, cpdv, kjv, web }
         // Correct known errors in the DRC export. Textual witnesses are in NOTICES.txt.
+        if(id==='Josh.19.7')row.drc=drc?.replace(/^And Remmon/,'Ain and Remmon')
+        if(id==='Sir.4.3')row.drc=drc?.replace('defer not to gibe','defer not to give')
+        if(id==='Sir.20.3')row.drc=drc?.replace('executeth of the unwise','executeth unjust judgment')
         if(id==='1Kgs.17.11')row.drc='And when she was going to fetch it, he called after her, saying: Bring me also, I beseech thee, a morsel of bread in thy hand.'
         if(id==='Esth.13.12')row.drc=drc?.replace('pride and or any','pride and contempt, or any')
         if(id==='Prov.30.19')row.drc='The way of an eagle in the air, the way of a serpent upon a rock, the way of a ship in the midst of the sea, and the way of a man in youth.'
@@ -38,6 +41,12 @@ export function buildIndex(data) {
         if(id==='Wis.18.21')row.drc=drc?.replace('haste to pry','haste to pray')
         if(id==='Dan.3.47')row.drc=drc?.replace('nine and forth cubits','nine and forty cubits')
         if(id==='Dan.13.6')row.drc=drc?.replace('all that hand any','all that had any')
+        if(id==='Sir.15.20')row.drc=drc?.replace('knoweth al the','knoweth all the')
+        if(id==='Ezek.45.19')row.drc=drc?.replace('oil the posts','on the posts')
+        if(id==='Ezek.48.4')row.drc=drc?.replace('side of the one','side of the sea, one')
+        if(id==='2Macc.3.38')row.drc=drc?.replace('king dom','kingdom')
+        if(id==='2Macc.4.4')row.drc=drc?.replace('Celesyia','Celesyria')
+        if(id==='2Macc.6.30')row.drc=drc?.replace('when be was','when he was')
         if(id==='Acts.2.21')row.drc=drc?.replace('it shalt come','it shall come')
         if(id==='Acts.2.29')row.drc=drc?.replace('present say','present day')
         rows.push(row)
@@ -67,12 +76,21 @@ export function buildIndex(data) {
     return books[b]?.chapters[+match[2]-1]?.rows[+(match[3] ?? 1)-1]
   }
   function parallel(row, from, to) {
+    // The Vulgate separates the shield and spear in Sirach and combines
+    // both final refrains of Psalm 135. Neither is a heading at the start.
+    if(from!==to&&catholic(from)&&catholic(to)){
+      if(row.id.startsWith('Sir.29.')){
+        if(from==='vul'&&row.n>=17)return byId.get('Sir.29.'+(row.n-1))
+        if(to==='vul'&&row.n>=17)return byId.get('Sir.29.'+(row.n+1))
+      }
+      if(row.id==='Ps.135.27'&&to==='vul')return byId.get('Ps.135.26')
+    }
     if (row.id.startsWith('Ps.') && catholic(from) !== catholic(to)) {
       const [c,n] = psalmNumber(row.c, row.n, catholic(from))
       const a = chapters[row.ci].rows.filter(v => v[from])
       const target = books[row.b].chapters[c-1].rows.filter(v => v[to])
       // Headings sometimes occupy a numbered verse. Treat as a reading aid.
-      const offset = [9,113,114,115,146,147].includes(catholic(from) ? row.c : c)
+      const offset = [9,113,114,115,135,146,147].includes(catholic(from) ? row.c : c)
         ? 0 : target.length - a.length
       return target[Math.min(target.length-1, Math.max(0, n-1+offset))]
     }

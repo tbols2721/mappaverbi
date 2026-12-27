@@ -9,7 +9,7 @@ export function inPage(db,hash){
     const [from,to]=/^\d+-\d+$/.test(span||'')?span.split('-').map(Number):[]
     const v=db.get(verse)
     const bounds=from>0&&from<=v.n&&v.n<=to&&from<to&&db.chapters[v.ci].rows[to-1]?.[edition]?{from,to}:{}
-    return {name:'study',verse,edition,...bounds,view:['links','texts','reading','setting','context'].includes(view)?view:'guide'}
+    return {name:'study',verse,edition,...bounds,view:['links','fathers','texts','reading','setting','context'].includes(view)?view:'guide'}
   }
   if(section==='learn'){
     const p=courseById.get(verse)

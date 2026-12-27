@@ -30,7 +30,7 @@ export function passage(db,row,edition,from,to){
   return {all,lines,label,range:!!range}
 }
 export function coordinates(db,row,edition){
-  const traditional=catholic(edition)?row:db.parallel(row,edition,'drc')
+  const traditional=edition==='vul'&&row.id.startsWith('Sir.29.')?db.parallel(row,edition,'drc'):catholic(edition)?row:db.parallel(row,edition,'drc')
   const modern=catholic(edition)?db.parallel(row,edition,'kjv'):row
   const code=db.books[row.b].code
   return {code,traditional,modern}
@@ -49,6 +49,7 @@ function volume(path){
   if(!cache.has(path))cache.set(path,decode(path).catch(e=>{cache.delete(path);throw e}))
   return cache.get(path)
 }
+export const loadWitnesses=()=>volume('patristic')
 export async function loadVolume(code){
   const [heads,hist,ling]=await Promise.allSettled([
     volume('challoner-0'),volume('haydock-'+haydockIndex[code]),

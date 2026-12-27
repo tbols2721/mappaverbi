@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import {db,library,coverage} from '../scripts/coverage.mjs'
 import {guides} from '../src/verseGuides.js'
 import {units} from '../src/series.js'
-import {guideFor} from '../src/exegesis.js'
 import {chapters,chapterGuide} from '../src/chapterStudy.js'
 import {coordinates,notesAt,nearestNotes,parseSpan,passage} from '../src/verseStudy.js'
 import {versions} from '../src/scripture.js'
@@ -32,11 +31,12 @@ test('all five editions have a usable study for every selectable verse',()=>{
   for(const edition of Object.keys(versions)){
     const count=coverage(edition)
     assert.equal(count.chapter,0,edition)
-    assert.equal(count.any+count.nearby,count.verses)
+    assert.equal(count.nearby,0,edition)
+    assert.equal(count.any,count.verses,edition)
     for(const row of db.rows)if(row[edition]){
       const point=coordinates(db,row,edition)
       const notes=notesAt(library[row.b],point)
-      if(edition==='drc'&&row.b>=46)assert.ok(guides[row.id]||notes.challoner.length||notes.haydock.length||notes.phrases.length,row.id)
+      assert.ok(guides[point.traditional?.id]||notes.challoner.length||notes.haydock.length||notes.phrases.length,row.id)
       assert.ok(notes.summary?.length,row.id+' '+edition)
       assert.ok(passage(db,row,edition).lines.includes(row),row.id)
       if(notes.haydock.length||notes.challoner.length)assert.ok(point.traditional)
@@ -70,7 +70,7 @@ test('the Catholic commentary and translation excerpts have valid anchors and re
   assert.equal(coverage('drc').challoner,1765)
 })
 test('editorial guides give a reason for the second text and credit their source',()=>{
-  assert.ok(Object.keys(guides).length>=887)
+  assert.ok(Object.keys(guides).length>=4639)
   for(const [id,note] of Object.entries(guides)){
     const [explain,ref,reason,label,url]=note
     assert.ok(note.length===5&&explain.length>40&&reason.length>=15&&label.length>0,id)
@@ -100,25 +100,33 @@ test('number changes do not attach the wrong verse to a study',()=>{
   assert.match(db.get('Acts.2.29').drc,/present day/)
 })
 test('nearby notes are identified by the verse they actually explain',()=>{
-  const v=db.rows.find(row=>{
-    const n=notesAt(library[row.b],coordinates(db,row,'drc'))
-    return row.drc&&!guides[row.id]&&!n.phrases.length&&!n.challoner.length&&!n.haydock.length
-  })
-  if(!v)return
+  const v=db.get('1Macc.1.5')
   const near=nearestNotes(db,library[v.b],coordinates(db,v,'drc'))
-  assert.notEqual(near.row,v)
-  assert.equal(near.row.ci,v.ci)
+  assert.equal(near.row.id,'1Macc.1.4')
   assert.ok(near.notes.haydock.length||near.notes.challoner.length||near.notes.phrases.length)
 })
 
-test('every unannotated Douay–Rheims verse belongs to an explained passage',()=>{
+test('all passage units refer to existing chapters',()=>{
   for(const [book,first,last,title,text,id] of units){
     assert.ok(title&&text.length>60&&first<=last&&db.get(id)?.drc,id)
     for(let chapter=first;chapter<=last;chapter++)assert.ok(db.get(book+'.'+chapter+'.1')?.drc,book+' '+chapter)
   }
-  for(const row of db.rows)if(row.drc&&!guides[row.id]){
-    const notes=notesAt(library[row.b],coordinates(db,row,'drc'))
-    if(!notes.haydock.length&&!notes.challoner.length&&!notes.phrases.length)
-      assert.ok(chapterGuide(row)||guideFor(row),row.id)
-  }
+})
+
+test('split verses point to the same passage across the editions',()=>{
+  for(const [modern,traditional] of [
+   ['Exod.40.14','Exod.40.13'],['Exod.40.15','Exod.40.13'],['Josh.21.37','Josh.21.36'],['Josh.21.38','Josh.21.37'],
+   ['Josh.21.39','Josh.21.37'],['Josh.21.45','Josh.21.43'],['1Chr.11.47','1Chr.11.46'],['Acts.14.7','Acts.14.6'],
+   ['Acts.19.41','Acts.19.40'],['Ps.136.15','Ps.135.15'],['Ps.136.26','Ps.135.26']
+  ])for(const edition of ['kjv','web'])assert.equal(coordinates(db,db.get(modern),edition).traditional.id,traditional)
+  for(let i=17;i<=35;i++)assert.equal(coordinates(db,db.get('Sir.29.'+i),'vul').traditional.n,i-1)
+  assert.equal(db.parallel(db.get('Sir.29.34'),'drc','vul').n,35)
+  assert.equal(db.parallel(db.get('Ps.135.27'),'drc','vul').n,26)
+})
+test('verified transcript repairs are present in the Douay reader',()=>{
+ for(const [key,phrase] of Object.entries({
+ 'Josh.19.7':'Ain and Remmon','Sir.4.3':'defer not to give','Sir.20.3':'executeth unjust judgment',
+ 'Sir.15.20':'knoweth all','Ezek.45.19':'and on the posts of the gate','Ezek.48.4':'side of the sea, one',
+ '2Macc.3.38':'traitor to thy kingdom','2Macc.4.4':'Celesyria','2Macc.6.30':'when he was now'
+ }))assert.ok(db.get(key).drc.includes(phrase),key)
 })

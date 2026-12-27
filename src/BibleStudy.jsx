@@ -1,3 +1,5 @@
+import { ChurchLink, Reception } from './Reception.jsx'
+import { receptionFor } from './reception.js'
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { BookOpen,ChevronLeft,ChevronRight,Landmark,ScrollText } from 'lucide-react'
 import { mapFor } from './bibleMaps.js'
@@ -18,7 +20,7 @@ import links from './links.json'
 
 const ccc='https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html'
 const archive='https://www.newadvent.org/fathers/'
-const options={guide:'Verse guide',context:'Context',setting:'History',reading:'Interpretation',links:'Cross-references',texts:'Commentaries'}
+const options={guide:'Verse guide',context:'Context',setting:'History',reading:'Interpretation',links:'Cross-references',texts:'Commentaries',fathers:'Early Church'}
 let table
 function getTable(){
   return table??=fetch(file).then(r=>{
@@ -62,6 +64,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
   const point=coordinates(db,v,version),{traditional,modern}=point
   const span=passage(db,v,version,from,to)
   const entry=guides[traditional?.id]
+  const study=receptionFor(traditional||v)
   const detail=notesAt(volume,point)
   const chapter=chapterGuide(traditional), map=mapFor(traditional||v)
   function chapterBackground(){
@@ -80,7 +83,8 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
     amend({verse:x.id,edition:version,view:tab,from:keep?from:undefined,to:keep?to:undefined})
   }
   const context={v,version,passage:span,choose}
-  const numberNote=traditional&&modern&&traditional!==modern?
+  const numberNote=version==='vul'&&traditional&&traditional!==v?
+    <small className="number-note">The Vulgate divides this saying differently. The study follows {traditional.ref} in Douay–Rheims.</small>:traditional&&modern&&traditional!==modern?
     <small className="number-note">Compare {traditional.ref} in Douay–Rheims with {modern.ref} in KJV. Numbering and verse boundaries vary by edition.</small>:null
   const note=traditional&&guideFor(traditional)
   const related=note&&entryByID.get(note[8])
@@ -166,6 +170,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
       {selected==='guide'&&<div className="guide-columns">
         <div className="study-flow">
           {explanation()}
+          <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>
           {note&&<section><span className="overline">Passage · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
             <h3>{note[3]}</h3><p>{note[4]}</p><p>{note[5]}</p>
@@ -183,6 +188,9 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
           {linked&&traditional?.vul&&version!=='vul'&&<section><span className="overline">Clementine Vulgate</span><p className="quote" lang="la">{traditional.vul}</p></section>}
         </aside>
       </div>}
+      {selected==='fathers'&&<Reception study={study} point={point} entry={entry} setting={setting} bookSource={source} verse={v} version={version} choose={choose}>
+        <Patristic v={traditional} modern={modern}/>
+      </Reception>}
       {selected==='context'&&<div className="guide-columns">
         <InContext {...context} full/>
         <aside className="study-flow">
@@ -193,6 +201,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
       </div>}
       {selected==='setting'&&<div className="people-columns">
         <section><h3>Historical setting · {book.name}</h3><p>{setting}</p>
+          <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>
           {chapterBackground()}{summary()}
           {detail.introduction&&<section><h4>Chapter context · {db.chapters[modern.ci].label}</h4><p>{detail.introduction}</p><LanguageSource/></section>}

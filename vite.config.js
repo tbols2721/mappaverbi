@@ -1,6 +1,23 @@
+import {readFileSync} from 'node:fs'
+import {gzipSync} from 'node:zlib'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  plugins: [{
+    name:'patristic-index',
+    buildStart(){
+      this.addWatchFile('data/patristic.json')
+    },
+    configureServer(server){
+      server.middlewares.use('/study/patristic.gz',(_req,res)=>{
+        res.setHeader('Content-Type','application/gzip')
+        res.end(gzipSync(readFileSync('data/patristic.json')))
+      })
+    },
+    generateBundle(){
+      this.emitFile({type:'asset',fileName:'study/patristic.gz',source:gzipSync(readFileSync('data/patristic.json'),{level:9})})
+    }
+  }],
   base: './',
   esbuild: { jsx: 'automatic' },
   build: {
@@ -8,6 +25,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.match(/\/gaps\w+\.js$/)) return 'guides-'+id.split('/').at(-1).slice(4,-3)
           if (id.match(/(pontiffs|fathers|Popes|secondCentury|councils|popeList|church)\.(js|json)$/)) return 'church'
           if (id.match(/(bookNotes|exegesis|haydock|verseOT|verseGospel|verseSermon|versePaschal|verseCatholic|verseActs|verseJohn|verseOther|verseOrigins|versePoetry|verseProphets|readingProphets|readingKings|readingUnits|exileContext|maccabeesContext|wisdomContext)\.(js|json)$/)) return 'study'
           if (id.match(/(verseDiaspora|verseLaw|verseWisdomNew|verseJudith|verseExile|verseDaniel|verseElijah|guidedStudies)\.js$/)) return 'guides'

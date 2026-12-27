@@ -1,3 +1,13 @@
+import gapsKings from './gapsKings.js'
+import gapsProphets from './gapsProphets.js'
+import gapsSecondChronicles from './gapsSecondChronicles.js'
+import splits from './verseSplits.js'
+import gapsTorah from './gapsTorah.js'
+import gapsJoshua from './gapsJoshua.js'
+import gapsChronicles from './gapsChronicles.js'
+import gapsSirach from './gapsSirach.js'
+import gapsMaccabees from './gapsMaccabees.js'
+import gapsSecondMaccabees from './gapsSecondMaccabees.js'
 import elijah from './verseElijah.js'
 import daniel from './verseDaniel.js'
 import judith from './verseJudith.js'
@@ -17,4 +27,5 @@ import old from './verseOT.js'
 import catholicGuides from './verseCatholic.js'
 import sermon from './verseSermon.js'
 import paschal from './versePaschal.js'
-export const guides={...elijah,...daniel,...exile,...judith,...diaspora,...wisdomNew,...law,...origins,...poetry,...prophets,...john,...acts,...other,...dedication,...old,...gospel,...catholicGuides,...sermon,...paschal}
+export const additions={...gapsKings,...gapsProphets,...gapsSecondChronicles,...gapsTorah,...gapsJoshua,...gapsChronicles,...gapsSirach,...gapsMaccabees,...gapsSecondMaccabees}
+export const guides={...additions,...splits,...elijah,...daniel,...exile,...judith,...diaspora,...wisdomNew,...law,...origins,...poetry,...prophets,...john,...acts,...other,...dedication,...old,...gospel,...catholicGuides,...sermon,...paschal}

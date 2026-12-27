@@ -302,3 +302,36 @@ https://www.openbible.info/geo/modern/md561de/babylon
 https://www.openbible.info/geo/modern/mfbdf61/yibna
 https://www.openbible.info/geo/modern/mc853b5/ein-karim
 https://whc.unesco.org/en/list/1446/
+
+Additional Douay–Rheims transcription repairs
+
+Joshua 19:7, Sirach 4:3, 15:20, 20:3, Ezekiel 45:19, 48:4 and
+2 Maccabees 3:38, 4:4 and 6:30 follow the text in these chapters.
+https://drbo.org/chapter/06019.htm
+https://drbo.org/chapter/26004.htm
+https://drbo.org/chapter/26015.htm
+https://drbo.org/chapter/26020.htm
+https://drbo.org/chapter/31045.htm
+https://drbo.org/chapter/31048.htm
+https://drbo.org/chapter/46003.htm
+https://drbo.org/chapter/46004.htm
+https://drbo.org/chapter/46006.htm
+
+Early Christian writings and councils
+
+The source index contains bibliographic metadata and Scripture locations
+from the Christian Classics Ethereal Library (CCEL) editions of Ante-Nicene
+Fathers (volumes 1–9) and Nicene and Post-Nicene Fathers (both series,
+volumes 1–14). The historical collections include works of uncertain or
+disputed authorship. The links preserve the archive section identifiers.
+https://ccel.org/fathers
+https://github.com/kyle-mirich/church-fathers-schaff-set/tree/7297825d520102f640c86b5798282e7570456c68/ccel_fathers_complete/downloads
+
+The original reading guides use the Scripture texts in the reader and
+point to the relevant chapter or historical document. Sources include
+New Advent, CCEL, the Holy See and the USCCB. The selection and explanations
+are editorial. No institution has reviewed or endorsed them.
+https://www.newadvent.org/fathers/
+https://www.newadvent.org/fathers/3816.htm
+https://www.vatican.va/
+https://bible.usccb.org/bible
