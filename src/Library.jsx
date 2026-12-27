@@ -1,7 +1,7 @@
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, CalendarDays, Search, ScrollText, ChevronLeft, ChevronRight, LibraryBig, Bookmark, Check, ArrowLeft, Languages, Cross, BookMarked } from 'lucide-react'
 import { Sheet, useApp, Source, Row, Refs, Choice, Toggle } from './ui.jsx'
-import { versions, catholic, other, differences } from './scripture.js'
+import { versions, catholic, other, differences, editionFor } from './scripture.js'
 
 const canon='https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iv_the_canon_of_scripture.html'
 const readings='https://bible.usccb.org/daily-bible-reading'
@@ -40,7 +40,7 @@ function Picker() {
   const {db,row,go,lang,open}=useApp()
   const [book,pick]=useState(null), [chapter,setChapter]=useState(null), [q,query]=useState('')
   const hit=db.lookup(q)
-  const edition=v=>v[lang]?lang:'drc'
+  const edition=v=>editionFor(v,lang)
   return <Sheet title={chapter?'Choose a verse':book?'Choose a chapter':'Choose a passage'}>
     {!book?<><input type="search" data-focus value={q} aria-label="Book or reference" placeholder="Book or reference, e.g. John 1:14" onChange={e=>query(e.target.value)}
       onKeyDown={e=>{if(e.key==='Enter'&&hit)go(hit,edition(hit))}}/>
@@ -77,7 +77,7 @@ function SearchPanel({initial='',exact=false}) {
   const found=useMemo(()=>ref?[ref]:db.search(phrase,version,filter,whole),[db,ref,phrase,version,filter,whole])
   return <Sheet title="Search Scripture">
     <input type="search" data-focus placeholder="John 3:16 or a phrase" aria-label="Search text or reference" value={q} onChange={e=>{query(e.target.value);more(35)}}
-      onKeyDown={e=>{if(e.key==='Enter'&&ref&&phrase===q.trim())go(ref,ref[version]?version:'drc')}}/>
+      onKeyDown={e=>{if(e.key==='Enter'&&ref&&phrase===q.trim())go(ref,editionFor(ref,version))}}/>
     <div className="actions">
       <select aria-label="Search edition" style={{flex:1}} value={version} onChange={e=>choose(e.target.value)}>
         {Object.keys(versions).map(k=><option key={k} value={k}>{k.toUpperCase()}</option>)}</select>
@@ -88,8 +88,9 @@ function SearchPanel({initial='',exact=false}) {
     <Toggle checked={whole} change={setWhole}>Match whole words</Toggle>
     {phrase?<><small role="status">{found.length.toLocaleString()} {ref?'reference':found.length===1?'result':'results'}</small>
       {!found.length&&<p className="small">Try a shorter phrase or a different edition. Check the book and verse numbers.</p>}
+      {ref&&!ref[version]&&<p className="small">No separate verse at this number in {version.toUpperCase()}. Showing {versions[editionFor(ref,version)]}. Verse divisions can differ.</p>}
       {found.slice(0,n).map(v=>{
-        const target=v[version]?version:'drc'
+        const target=editionFor(v,version)
         return <Row key={v.id} title={v.ref+' · '+target.toUpperCase()} sub={v[target]} onClick={()=>go(v,target)}/>
       })}
       {found.length>n&&<button className="link" onClick={()=>more(n+35)}>Show more</button>}</>:

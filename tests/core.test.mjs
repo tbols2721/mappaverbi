@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { buildIndex, differences, parts, versions, catholic, other } from '../src/scripture.js'
+import { buildIndex, editionFor, differences, parts, versions, catholic, other } from '../src/scripture.js'
 import { prayers, mysteries, sequence, suggested } from '../src/prayers.js'
 import { saints, events, lessons } from '../src/tradition.js'
 import { places, layers } from '../src/places.js'
@@ -98,4 +98,14 @@ test('backups round-trip and reject invalid data',()=>{
   for(const override of [{lang:'constructor'},{schema:2},{completed:[-1]},{saved:[{id:'Tob.1.1',lang:'kjv'}]},{notes:{strange:'test'}}]) {
     assert.throws(()=>restore(JSON.stringify({...data,...override}),db))
   }
+})
+
+test('every numbered search result opens in a named edition that contains it',()=>{
+  for (const v of db.rows) for (const lang of Object.keys(versions)){
+    const chosen=editionFor(v,lang)
+    assert.ok(v[chosen])
+    if(v[lang]) assert.equal(chosen,lang)
+  }
+  assert.equal(editionFor(db.lookup('2 Maccabees 12:46'),'kjv'),'drc')
+  assert.notEqual(editionFor(db.lookup('Genesis 5:32'),'drc'),'drc')
 })

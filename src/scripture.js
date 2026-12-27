@@ -3,6 +3,10 @@ export const versions = {
   kjv:'King James Version', web:'World English Bible'
 }
 export const catholic = lang => ['drc','vul','cpdv'].includes(lang)
+// A reference may be split into more verses in a different edition.
+export function editionFor(row, preferred) {
+  return row[preferred] ? preferred : Object.keys(versions).find(k => row[k])
+}
 export const initialId = 'Ps.22.2'
 export const parts = 19
 export const other = lang => lang === 'drc' ? 'vul' : 'drc'
