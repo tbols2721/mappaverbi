@@ -3,6 +3,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import { loadBible, versions } from './scripture.js'
 import { defaults, key, restore, dateKey } from './storage.js'
 import { AppContext } from './ui.jsx'
+import { Paths } from './Paths.jsx'
 import { Reader } from './Reader.jsx'
 import { libraryPanels } from './Library.jsx'
 import { journalPanels } from './Journal.jsx'
@@ -18,8 +19,9 @@ import './sheets.css'
 import './additions.css'
 import './rosary.css'
 import './study.css'
+import './paths.css'
 
-const panels={...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={paths:Paths,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
@@ -77,7 +79,7 @@ function App({db}) {
   },[s,update])
   useEffect(()=>{
     if (location.hash!==address) history.replaceState(null,'',address)
-    const title={church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
+    const title={learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
     document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Versevale'
   },[address,row,lang])
   useEffect(()=>{

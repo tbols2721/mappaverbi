@@ -29,7 +29,15 @@ export function buildIndex(data) {
       for (const [n0, [drc, vul, cpdv, kjv, web]] of lines.entries()) {
         const n = n0 + 1, id = [book.code,c,n].join('.')
         const row = { id, b, c, n, ci, ref:label + ':' + n, i:rows.length, drc, vul, cpdv, kjv, web }
-        // Two typographical errors in the ASCII transcription. Compare drbo.org/chapter/51002.htm.
+        // Correct known errors in the DRC export. Textual witnesses are in NOTICES.txt.
+        if(id==='1Kgs.17.11')row.drc='And when she was going to fetch it, he called after her, saying: Bring me also, I beseech thee, a morsel of bread in thy hand.'
+        if(id==='Esth.13.12')row.drc=drc?.replace('pride and or any','pride and contempt, or any')
+        if(id==='Prov.30.19')row.drc='The way of an eagle in the air, the way of a serpent upon a rock, the way of a ship in the midst of the sea, and the way of a man in youth.'
+        if(id==='Bar.6.7')row.drc='For their tongue that is polished by the craftsman, and themselves laid over with gold and silver, are false things, and they cannot speak.'
+        if(id==='Wis.11.23')row.drc=drc?.replace('upon tho earth','upon the earth')
+        if(id==='Wis.18.21')row.drc=drc?.replace('haste to pry','haste to pray')
+        if(id==='Dan.3.47')row.drc=drc?.replace('nine and forth cubits','nine and forty cubits')
+        if(id==='Dan.13.6')row.drc=drc?.replace('all that hand any','all that had any')
         if(id==='Acts.2.21')row.drc=drc?.replace('it shalt come','it shall come')
         if(id==='Acts.2.29')row.drc=drc?.replace('present say','present day')
         rows.push(row)

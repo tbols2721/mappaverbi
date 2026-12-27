@@ -1,3 +1,4 @@
+import { parallelsFor } from './parallel.js'
 import { parseSpan } from './verseStudy.js'
 import { Dropdown } from './Dropdown.jsx'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -13,6 +14,7 @@ function Bible() {
   const {open,row,lang,db}=useApp()
   return <Sheet title="Sacred Scripture">
     <Row icon={BookMarked} title="Study this verse" sub={row.ref+' · History, Catholic interpretation and cross-references'} onClick={()=>open('study',{verse:row.id,edition:lang})}/>
+    <Row icon={BookMarked} title="Guided studies" sub="Follow a question through Scripture, maps and Church history" onClick={()=>open('paths')}/>
     <Row icon={BookOpen} title={row.ref} sub={'Open '+db.chapters[row.ci].label+' · '+lang.toUpperCase()} onClick={()=>open('chapter')}/>
     <Row icon={LibraryBig} title="Choose a passage" sub="Browse books, chapters and verses" onClick={()=>open('picker')}/>
     <Row icon={Languages} title="Bible editions" sub={versions[lang]} onClick={()=>open('version')}/>
@@ -123,16 +125,39 @@ function Version() {
     <div className="sources"><Source href="https://www.usccb.org/offices/new-american-bible/approved-translations-bible">USCCB editions</Source><Source href="./NOTICES.txt">Text credits</Source></div>
   </Sheet>
 }
-function Compare({start,edition}) {
+function AllReadings({row,lang,diff,highlight}){
+  const {db,open,go}=useApp()
+  const readings=parallelsFor(db,row,lang,diff)
+  const base=readings.find(r=>r.base)
+  const missing=readings.filter(r=>!r.verse?.[r.lang])
+  return <section className="all-readings">
+    {base?.verse&&<Toggle checked={diff} change={highlight}>Highlight English differences from {base.lang.toUpperCase()}</Toggle>}
+    {readings.filter(r=>r.verse?.[r.lang]).map(({lang:k,verse:v,tokens})=>
+      <article key={k} data-version={k}>
+        <div><span className="overline">{k.toUpperCase()} · {v.ref}</span>
+          <h4>{versions[k]}</h4>
+          <p className="quote" lang={k==='vul'?'la':'en'}>{tokens?tokens.map((t,i)=>t.changed?<mark key={i}>{t.text}</mark>:t.text):v[k]}</p>
+        </div>
+        <div className="actions">
+          <button className="pill" aria-label={'Study '+v.ref+' · '+k.toUpperCase()} onClick={()=>open('study',{verse:v.id,edition:k})}>Study</button>
+          <button className="link" onClick={()=>go(v,k)}>Read in {k.toUpperCase()}</button>
+        </div>
+      </article>)}
+    {missing.length>0&&<p className="small">No separate parallel here in {missing.map(r=>r.lang.toUpperCase()).join(' or ')}. Canon and verse divisions vary by edition.</p>}
+    <p className="small">Numbers follow each edition. Check the chapter when verses divide differently. Highlights compare individual English words, ignoring punctuation.</p>
+  </section>
+}
+function Compare({start,edition,all=false}) {
   const {db,row:current,lang:chosen,go,open}=useApp()
   const row=start?db.get(start):current,lang=edition||chosen
-  const [target,choose]=useState(other(lang)), [offset,shift]=useState(null)
+  const [target,choose]=useState(all?'all':other(lang)), [offset,shift]=useState(null)
   const [diff,highlight]=useState(false)
-  const right=offset||db.parallel(row,lang,target)
+  const right=target==='all'?null:offset||db.parallel(row,lang,target)
   const texts=right&&diff?differences(row[lang],right[target]):null
   return <Sheet title="Compare editions" wide>
-    <Choice label="Compare with" value={target} options={Object.fromEntries(Object.keys(versions).filter(k=>k!==lang).map(k=>[k,k.toUpperCase()]))}
+    <Choice label="Compare with" value={target} options={{...Object.fromEntries(Object.keys(versions).filter(k=>k!==lang).map(k=>[k,k.toUpperCase()])),all:'All editions'}}
       change={k=>{choose(k);shift(null)}}/>
+    {target==='all'?<AllReadings row={row} lang={lang} diff={diff} highlight={highlight}/>:<>
     <div className="split">{[row,right].map((v,i)=>{
       const k=i?target:lang
       return <section key={k}><small>{versions[k]}</small>
@@ -144,7 +169,7 @@ function Compare({start,edition}) {
         <p className="alert">This edition has no separate text at this reference. Check its book list and surrounding verses.</p>}
       </section>})}</div>
     {right&&lang!=='vul'&&target!=='vul'&&<Toggle checked={diff} change={highlight}>Highlight wording differences</Toggle>}
-    <small>References follow each edition. Numbering and verse divisions vary. Use the arrows to adjust the second passage.</small>
+    <small>References follow each edition. Numbering and verse divisions vary. Use the arrows to adjust the second passage.</small></>}
     <div className="actions"><button className="link" onClick={()=>open('canon')}>How numbering works</button></div>
   </Sheet>
 }
@@ -163,9 +188,10 @@ function Chapter({start,edition}) {
     const id=requestAnimationFrame(()=>focus.current?.scrollIntoView({block:'center'}))
     return ()=>cancelAnimationFrame(id)
   },[ci])
+  const lines=chapter.rows.filter(v=>v[k])
   return <Sheet title={chapter.label+' · '+k.toUpperCase()}>
-    <button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:chapter.rows.find(r=>r[k])).id,edition:k})}><BookMarked/>Study this chapter</button>
-    {chapter.rows.filter(v=>v[k]).map((v,i)=>{
+    <button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:lines[0]).id,edition:k,from:lines[0].n,to:lines.at(-1).n})}><BookMarked/>Study this chapter</button>
+    {lines.map((v,i)=>{
       const current=v===selected
       return <div className="chapter-verse" key={v.id}><button ref={current||(!i&&ci!==selected.ci)?focus:null} key={v.id} lang={k==='vul'?'la':'en'} className={'line '+(current?'current':'')} style={{fontSize:23*s.size}} onClick={()=>go(v,k)}><sup>{v.n}</sup>{v[k]}</button>
         <button className="icon study-line" aria-label={'Study '+v.ref} title="Study verse" onClick={()=>open('study',{verse:v.id,edition:k})}><BookMarked size={17}/><span>Study</span></button></div>

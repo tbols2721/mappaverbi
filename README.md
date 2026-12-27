@@ -2,6 +2,21 @@
 
 [Open Versevale](https://tbols2721.github.io/versevale/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
 
+## Guided studies
+
+Choose **Bible → Guided studies** or use the question below a related verse. The [study directory](https://tbols2721.github.io/versevale/#learn) contains 42 readings across eight questions. Search by place, passage or topic. Each reading includes the Douay–Rheims text, an explanation, sources and a map. Select a pin or place name, then open a related reading. Some pins represent a later interpretation, council or regional setting. They do not imply a personal journey.
+
+- [Why were some birds unclean?](https://tbols2721.github.io/versevale/#learn/food/1) Follow Deuteronomy 14 through Mark and Acts.
+- [Why does the shepherd set a table?](https://tbols2721.github.io/versevale/#learn/shepherd/1) Read the psalm with Ezekiel, John and Augustine.
+- [Why does Jesus give Peter keys?](https://tbols2721.github.io/versevale/#learn/peter/1) Start with a royal steward in Isaiah.
+- [What does Jesus mean by “my body”?](https://tbols2721.github.io/versevale/#learn/eucharist/1) Connect the bread of life with the supper and the Church in Corinth.
+- [Why call Mary the Mother of God?](https://tbols2721.github.io/versevale/#learn/mary/1) Follow the question to the Council of Ephesus.
+- [How can Jesus weep and raise Lazarus?](https://tbols2721.github.io/versevale/#learn/leo/1) Read the argument in section IV of Leo’s Tome.
+- [Why pray for the dead?](https://tbols2721.github.io/versevale/#learn/departed/1) Distinguish an explicit teaching in 2 Maccabees from a possible parallel in 2 Timothy.
+- [What does water have to do with new life?](https://tbols2721.github.io/versevale/#learn/baptism/1) Read about cleansing, baptism and resurrection.
+
+Each study ends with a question and feedback. The browser saves the current reading and completion status, and includes both in backups. **Copy link** shares the reading without personal notes or progress. Sources are in [the study data](src/guidedStudies.js).
+
 ## Study a passage
 
 Tap the text of a verse or select **Study** in the reader, a chapter or search results. To study a range, search for `John 3:14–21`. Select any verse number to move through that passage. The address preserves your place, edition and study section.
@@ -13,11 +28,15 @@ Tap the text of a verse or select **Study** in the reader, a chapter or search r
 5. Under **Cross-references**, look for explained parallels, citations from Haydock and ranked [OpenBible references](https://www.openbible.info/labs/cross-references/). Shared wording is labeled separately. OpenBible follows a 66-book index. A range in that index opens at its first verse.
 6. Use **Commentaries** to distinguish historical Catholic notes from editorial explanations and translation aids. Follow external links for the [USCCB notes](https://bible.usccb.org/bible), [Haydock](https://haydockcommentary.com/) and selected Fathers, including [Augustine’s 124 tractates on John](https://www.newadvent.org/fathers/1701.htm).
 
+**Compare → All editions** displays every available parallel for a verse. Highlight differences between English texts. A missing chapter or verse stays unfilled. Use the two-edition view to adjust the alignment manually. **Study this chapter** keeps the current verse selected and gives you every verse number in the chapter.
+
+**History** has 13 interactive maps for selected books and passages. Try [the Jordan crossing](https://tbols2721.github.io/versevale/#study/Deut.14.12/drc/setting/11-20), [the two Caesareas](https://tbols2721.github.io/versevale/#study/Matt.16.18/drc/setting) or [the churches of Roman Asia](https://tbols2721.github.io/versevale/#study/Rev.2.1/drc/setting).
+
 ### What the study library covers
 
-The library includes historical introductions for all 73 Catholic books, 1,334 chapter summaries, 147 additional chapter guides, 102 guides to groups of chapters or recurring lists, 27 extended passage studies and 887 verse guides with an explained companion passage. The 72 entries on the repeated offerings in Numbers 7 use a common structure.
+The library includes historical introductions for all 73 Catholic books, 1,334 chapter summaries, 147 additional chapter guides, 102 guides to groups of chapters or recurring lists, 27 extended passage studies and 1,825 verse guides with an explained companion passage. The 72 entries on the repeated offerings in Numbers 7 use a common structure.
 
-In the Douay–Rheims, 32,155 of 35,808 verses have an editorial guide, historical annotation or language note for that verse or its range. This includes every New Testament verse. The remaining 3,653 Old Testament verses have a guide to the wider passage. They also show the surrounding text, another translation when available and a nearby note labeled with its actual reference. Depth varies. Some notes explain a single word. The historical authors express their own opinions. For each edition, run `node scripts/coverage.mjs` to count the overlapping sources and distinguish direct coverage from nearby notes.
+In the Douay–Rheims, 33,001 of 35,808 verses have an editorial guide, historical annotation or language note for that verse or its range. This includes every New Testament verse and every verse of Deuteronomy, Tobit, Judith, Esther, Job, Wisdom, Baruch and Daniel. The remaining 2,807 Old Testament verses have a guide to the wider passage. They also show the surrounding text, another translation when available and a nearby note labeled with its actual reference. Depth varies. Some notes explain a single word. The historical authors express their own opinions. For each edition, run `node scripts/coverage.mjs` to count the overlapping sources and distinguish direct coverage from nearby notes.
 
 - Historical sources include the [Challoner revision](https://www.gutenberg.org/ebooks/8300) and the [1883 Haydock edition](https://github.com/cmahte/ENG-B-Haydock1883-pd-PSFM/tree/0332c84aedf35638a0d87b0185cc01eb14a65492). The latter supplies 18,813 linked references.
 - Translation notes use separate data files in `public/study/language-*.gz`. Source material © 2026 by unfoldingWord. The original work by unfoldingWord is available from https://www.unfoldingword.org/utn. Versevale selects, abridges, reformats, indexes and compresses observations and phrase glosses from a [pinned transcription](https://github.com/ding0t/en_tn/tree/b37199ee5efa8aff74cffd0f1994c44865b6a217). The adapted files retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
@@ -63,7 +82,7 @@ The letter and notes use [Charles Lett Feltoe’s 1895 translation](https://gith
 - Press `/` to search for words or a reference such as `2 Maccabees 12:46`. Use the arrow keys or swipe to change verses. Select **Compare** to see a second edition.
 - Open **Rosary** to pray in English or Latin. Choose from all 20 mysteries and resume at your last step. See the [USCCB prayer order](https://www.usccb.org/how-to-pray-the-rosary) and [Rosarium Virginis Mariae](https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html).
 - Search **Saints** by place or name. Dates are customary Roman observances. Local calendars can differ.
-- In **Atlas**, select a place on the map or in the list. Nine layers connect places to Scripture, saints and events. Coastlines are modern, routes are schematic and the map omits political boundaries.
+- In **Atlas**, select a place on the map or in the list. Twelve layers connect places to Scripture, saints and events. Coastlines are modern, routes are schematic and the map omits political boundaries.
 
 ## Editions and sources
 

@@ -1,3 +1,10 @@
+import elijah from './verseElijah.js'
+import daniel from './verseDaniel.js'
+import judith from './verseJudith.js'
+import exile from './verseExile.js'
+import diaspora from './verseDiaspora.js'
+import wisdomNew from './verseWisdomNew.js'
+import law from './verseLaw.js'
 import origins from './verseOrigins.js'
 import poetry from './versePoetry.js'
 import prophets from './verseProphets.js'
@@ -10,4 +17,4 @@ import old from './verseOT.js'
 import catholicGuides from './verseCatholic.js'
 import sermon from './verseSermon.js'
 import paschal from './versePaschal.js'
-export const guides={...origins,...poetry,...prophets,...john,...acts,...other,...dedication,...old,...gospel,...catholicGuides,...sermon,...paschal}
+export const guides={...elijah,...daniel,...exile,...judith,...diaspora,...wisdomNew,...law,...origins,...poetry,...prophets,...john,...acts,...other,...dedication,...old,...gospel,...catholicGuides,...sermon,...paschal}

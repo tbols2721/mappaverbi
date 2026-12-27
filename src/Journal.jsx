@@ -31,7 +31,8 @@ function Journal(){
   const notes=Object.entries(s.notes).map(([id,v])=>({id,...v})).sort((a,b)=>b.at-a.at)
   const list=(tab==='notes'?notes:s[tab]).filter(x=>[db.get(x.id).ref,x.text,db.get(x.id)[x.lang]].join(' ').toLowerCase().includes(q.toLowerCase()))
   return <Sheet title="Journal">
-    <div className="actions"><button className="pill" onClick={()=>open('plans')}><CalendarDays/>Reading plans</button>
+    <div className="actions"><button className="pill" onClick={()=>open('paths')}><BookMarked/>Guided studies</button>
+      <button className="pill" onClick={()=>open('plans')}><CalendarDays/>Reading plans</button>
       <button className="pill" disabled={!s.saved.length} onClick={()=>open('practice')}><Brain/>Practice</button>
       <button className="pill" onClick={()=>open('settings')}><Download/>Backup</button></div>
     <Choice label="Journal sections" value={tab} change={v=>{mode(v);type('')}} options={{saved:'Saved ('+s.saved.length+')',notes:'Notes ('+notes.length+')',history:'Recent'}}/>

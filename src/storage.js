@@ -1,10 +1,11 @@
+import { courseById } from './guidedStudies.js'
 import { initialId, versions } from './scripture.js'
 
 export const key = 'versevale:1'
 export const defaults = {
   schema:1, id:initialId, lang:'drc', theme:'valley', size:1, face:'serif',
   saved:[], notes:{}, history:[], completed:[], days:[], rosary:null,
-  rosaryStone:'lapis', prayerLatin:false, fatima:true, rate:1, continuous:false, practice:{}, studies:{}
+  rosaryStone:'lapis', prayerLatin:false, fatima:true, rate:1, continuous:false, practice:{}, studies:{}, paths:{}
 }
 export const dateKey = (day = new Date()) => [day.getFullYear(),day.getMonth()+1,day.getDate()]
   .map(part => String(part).padStart(2,'0')).join('-')
@@ -48,7 +49,14 @@ export function restore(raw, db) {
       Number.isInteger(s.rosary.step) && s.rosary.step>=0 && s.rosary.step<85) {
     result.rosary = {set:s.rosary.set,step:s.rosary.step}
   }
-  return {...result,notes,practice,studies}
+  const paths={}
+  for(const [id,state] of Object.entries(s.paths||{})){
+    const path=courseById.get(id)
+    if(!path)continue
+    if(!Number.isInteger(state?.step)||state.step<0||state.step>path.steps.length||typeof state.done!=='boolean')fail()
+    paths[id]={step:state.step,done:state.done}
+  }
+  return {...result,notes,practice,studies,paths}
 }
 
 export function download(filename, blob) {

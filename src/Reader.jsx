@@ -1,5 +1,6 @@
 import { useRef, useLayoutEffect } from 'react'
 import { Church, BookMarked, UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
+import { RelatedPaths } from './Paths.jsx'
 import { useApp } from './ui.jsx'
 
 const navigation=[
@@ -85,6 +86,7 @@ export function Reader() {
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{row[lang]}</h1>
       <Actions/>
     </main>
+    <RelatedPaths compact verse={db.parallel(row,lang,'drc')}/>
     <footer className="pager">
       <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>
       <button onClick={()=>open('chapter')}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>} Read chapter</button>

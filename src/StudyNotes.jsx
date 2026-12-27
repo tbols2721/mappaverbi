@@ -1,3 +1,4 @@
+import { Chart } from './Atlas.jsx'
 import { useState } from 'react'
 import { BookOpen, ChevronRight, Search } from 'lucide-react'
 import { useApp, Source, Row } from './ui.jsx'
@@ -103,5 +104,26 @@ export function InContext({v,version,passage,choose,full=false}){
       {!full&&<button className="link" onClick={()=>choose(v,'context')}>See the passage in full</button>}
       <button className="pill" onClick={()=>open('chapter',{start:v.id,edition:version})}><BookOpen/>{'Read '+chapter.label}</button>
     </div>
+  </section>
+}
+
+export function HistoricalMap({map}){
+  const {open,db}=useApp()
+  const [name,choose]=useState(map.pins[0][0])
+  const names=map.pins.map(p=>p[0])
+  const [,ref,note]=map.pins.find(p=>p[0]===name)
+  return <section className="history-map">
+    <span className="overline">Biblical geography</span>
+    <h4>{map.title}</h4>
+    <Chart names={names} select={choose} active={name}/>
+    <div className="place-options" role="group" aria-label="Bible map places">
+      {names.map(n=><button key={n} aria-pressed={name===n} onClick={()=>choose(n)}>{n}</button>)}
+    </div>
+    <div aria-live="polite">
+      <p>{note}</p>
+      <button className="link" onClick={()=>open('study',{verse:ref,edition:'drc'})}>Study {db.get(ref).ref}<ChevronRight size={14}/></button>
+    </div>
+    <button className="link" onClick={()=>open('atlas',{place:name})}>Open in atlas<ChevronRight size={14}/></button>
+    <small className="small">Approximate locations of related passages. A pin can show a region or a traditional site.</small>
   </section>
 }

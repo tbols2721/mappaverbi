@@ -63,6 +63,7 @@ function Timeline(){
   const {open}=useApp()
   const [filter,choose]=useState('all')
   return <Sheet title="Rome and the early Church">
+    <Row icon={Map} title="Guided studies" sub="Trace Scripture through the ancient world and the early councils" onClick={()=>open('paths')}/>
     <Row icon={Church} title="Popes from St. Peter" sub="Succession, primary texts and the Roman world" onClick={()=>open('church')}/>
     <Row icon={BookOpen} title="Early Church Fathers" sub="Writings, controversies and Scripture" onClick={()=>open('church',{group:'fathers'})}/>
     <Row icon={Landmark} title="The first seven councils" sub="Nicaea I to Nicaea II · 325–787" onClick={()=>open('church',{group:'councils'})}/>
@@ -158,6 +159,7 @@ function Lesson({index}){
 function Topics(){
   const {open}=useApp()
   return <Sheet title="Catholic study paths"><p>Choose a topic. Read each passage in its chapter, then consult the indicated paragraphs of the Catechism.</p>
+    <Row icon={Map} title="Guided studies" sub="Study one question through a sequence of passages and maps" onClick={()=>open('paths')}/>
     {studyTopics.map(([name,ccc,body,ids])=><details key={name}><summary>{name}</summary><p>{body}</p>
       <Refs ids={ids}/><Source href={links.ccc}>Catechism §§{ccc}</Source></details>)}
     <div className="actions"><button className="pill" onClick={()=>open('tome')}>Study the Incarnation with Leo</button></div>

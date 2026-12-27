@@ -272,3 +272,33 @@ indexes and compresses the excerpts. These separate adapted data files are
 also licensed under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
 No endorsement by unfoldingWord is implied. The excerpts follow modern
 66-book numbering and are distinct from Catholic commentary and Church teaching.
+
+Reading corrections and guided studies
+
+The DRC export misplaced three verses. The reader restores the matching
+Challoner readings for 1 Kings 17:11, Proverbs 30:19 and Baruch 6:7.
+These are distinct from 1 Kings 17:19, Proverbs 30:29 and Baruch 6:37.
+We checked the historical text above against the following chapters.
+https://drbo.org/chapter/11017.htm
+https://drbo.org/chapter/22030.htm
+https://drbo.org/chapter/30006.htm
+The study heading for 1 Kings 17 corrects a typo in “widow’s son.”
+Other corrections at Esther 13:12, Wisdom 11:23 and 18:21, Daniel 3:47 and
+Daniel 13:6 follow the public-domain Douay–Rheims text in these chapters.
+https://drbo.org/chapter/19013.htm
+https://drbo.org/drl/chapter/25011.htm
+https://drbo.org/chapter/25018.htm
+https://drbo.org/chapter/32003.htm
+https://www.drbo.org/chapter/32013.htm
+
+The guided studies use original explanations and link to their sources at
+each reading. The maps pair selected biblical references with approximate
+locations. Site checks include the OpenBible geographic index, UNESCO and
+the biblical passages named in each reading. A historic site, modern city
+or traditional identification can stand for a wider region.
+https://www.openbible.info/geo/
+https://www.openbible.info/geo/ancient/aca767b
+https://www.openbible.info/geo/modern/md561de/babylon
+https://www.openbible.info/geo/modern/mfbdf61/yibna
+https://www.openbible.info/geo/modern/mc853b5/ein-karim
+https://whc.unesco.org/en/list/1446/

@@ -1,4 +1,12 @@
 export const places={
+  'Plains of Moab':[35.67,31.84,'Region east of the lower Jordan opposite Jericho. Deuteronomy presents Moses teaching here before the crossing. The marker is regional.','Deut.1.5'],
+  'Mount Nebo':[35.75,31.767,'Traditional ridge east of the Dead Sea from which Moses looks across the Jordan.','Deut.34.1'],
+  'Jordan River':[35.546,31.837,'The lower Jordan, near the traditional baptismal site of Al-Maghtas. Mark names the river. The precise site is uncertain.','Mark.1.9'],
+  'Joppa':[34.753,32.054,'Ancient port of Joppa, now Jaffa. Here Peter receives the visitors from Cornelius in Caesarea.','Acts.10.23'],
+  'Jamnia':[34.746,31.866,'Also called Yavne. The narrative identifies this town with the cult objects found on the fallen.','2Macc.12.40'],
+  'Judean hill country':[35.159,31.764,'A regional marker at Ein Karem, traditionally associated with the Visitation. Luke leaves the town unnamed.','Luke.1.39'],
+  'Babylon':[44.422,32.543,'The capital of the empire that deported people from Judah. The exiles lived in several places in Babylonia.','2Kgs.25.11'],
+  'Nineveh':[43.153,36.359,'Assyrian city near modern Mosul. Tobit puts a family of exiles in this city, called Ninive in the Douay text.','Tob.1.11'],
   'Smyrna':[27.14,38.42,'Modern İzmir. Polycarp served the church here.','Rev.2.8'],
   'Caesarea in Cappadocia':[35.49,38.72,'Modern Kayseri. Basil served here in the fourth century. Distinct from Caesarea on the Mediterranean coast.'],
   'Nyssa':[33.98,38.96,'Approximate area in Cappadocia associated with Gregory of Nyssa. The precise site is debated.'],
@@ -53,6 +61,9 @@ export const places={
   'Monte Cassino':[13.81,41.49,'Benedict’s monastic foundation in the hills above Cassino.']
 }
 export const layers={
+  jordan:['Jordan valley',['Plains of Moab','Mount Nebo','Jericho','Jordan River','Jerusalem','Judean hill country'],'The crossing and the baptismal tradition belong to different periods. The markers identify a region, a traditional site or a nearby town.'],
+  exile:['Exile',['Jerusalem','Nineveh','Babylon','Alexandria'],'Two imperial deportations and a later Greek-speaking Jewish community. These points belong to different centuries.'],
+  coast:['Coastal towns',['Jamnia','Joppa','Caesarea','Jerusalem'],'From the Judean hills to the Mediterranean. Joppa and Caesarea are linked by Peter’s visit to Cornelius.'],
   gospel:['Holy Land',['Nazareth','Bethlehem','Jerusalem','Capernaum','Jericho','Caesarea'],'First century · Selected settings in the Gospels and Acts.'],
   disciples:['Galilee',['Nazareth','Sepphoris','Cana','Galilee','Magdala','Sea of Galilee','Capernaum','Bethsaida','Caesarea Philippi'],'The ministry of Jesus · The positions of Cana and Bethsaida are approximate.'],
   city:['Jerusalem',['Jerusalem','Gethsemane','Mount of Olives','Bethany'],'Jerusalem and the eastern ridge · This close view shows relative locations.'],

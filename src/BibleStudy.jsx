@@ -1,5 +1,8 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { BookOpen,ChevronLeft,ChevronRight,Landmark,ScrollText } from 'lucide-react'
+import { mapFor } from './bibleMaps.js'
+import { HistoricalMap } from './StudyNotes.jsx'
+import { RelatedPaths } from './Paths.jsx'
 import { useApp, Sheet, Choice, Refs, Row, Source } from './ui.jsx'
 import bookNotes from './bookNotes.js'
 import haydock from './haydock.json'
@@ -60,7 +63,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
   const span=passage(db,v,version,from,to)
   const entry=guides[traditional?.id]
   const detail=notesAt(volume,point)
-  const chapter=chapterGuide(traditional)
+  const chapter=chapterGuide(traditional), map=mapFor(traditional||v)
   function chapterBackground(){
     if(!chapter)return null
     return <section className="chapter-guide">
@@ -84,7 +87,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
   const {sources,words}=parallels(data,db,v,version)
   const selected=Object.hasOwn(options,view)?view:'setting'
   const hay=traditional?'https://haydockcommentary.com/'+haydock[v.b]+'-'+traditional.c:'https://haydockcommentary.com/'
-  const shift=direction=>choose(db.step(v,version,direction),view)
+  const shift=direction=>{const next=db.step(v,version,direction);if(next)choose(next,view)}
   const chapters=(source.endsWith('/0')&&source.includes('usccb.org/bible/')&&!['Esth','Dan','Joel','Mal','Bar','Tob','Sir','Jdt','1Macc','2Macc','Wis','Song','1Chr','2Chr','1Sam','2Sam','1Kgs','2Kgs','Ezra','Neh'].includes(book.code))
   function commentary(){
     return <>
@@ -163,6 +166,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
       {selected==='guide'&&<div className="guide-columns">
         <div className="study-flow">
           {explanation()}
+          <RelatedPaths verse={traditional}/>
           {note&&<section><span className="overline">Passage · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
             <h3>{note[3]}</h3><p>{note[4]}</p><p>{note[5]}</p>
             <button className="link" onClick={()=>choose(v,'reading')}>Explore the interpretation</button></section>}
@@ -189,13 +193,15 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
       </div>}
       {selected==='setting'&&<div className="people-columns">
         <section><h3>Historical setting · {book.name}</h3><p>{setting}</p>
+          <RelatedPaths verse={traditional}/>
           {chapterBackground()}{summary()}
           {detail.introduction&&<section><h4>Chapter context · {db.chapters[modern.ci].label}</h4><p>{detail.introduction}</p><LanguageSource/></section>}
           {note&&<><h4>{note[3]}</h4><p>{note[4]}</p></>}
           <Source href={source}>USCCB · Book context</Source></section>
         <aside className="records"><h3>Catholic reading</h3><p>{note?note[5]:reading}</p>
           <button className="link" onClick={()=>amend({view:'reading'})}>Explore the interpretation</button>
-          <Refs ids={(note?note[6]:topics).slice(0,3)}/></aside>
+          <Refs ids={(note?note[6]:topics).slice(0,3)}/>
+          {map&&<HistoricalMap map={map}/>}</aside>
       </div>}
       {selected==='reading'&&<>
         <div className="guide-columns"><div className="study-flow">{explanation()}
@@ -241,7 +247,8 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         {Object.entries(catalog).map(([group,items])=>items.filter(x=>x.refs?.includes(traditional?.id)).map(x=>
           <Row key={x.id} title={x.name} icon={ScrollText} sub={x.dates} onClick={()=>open('church',{group,subject:x.id})}/>))}
         {people.filter(x=>x.refs.includes(traditional?.id)).map(x=><Row key={x.id} title={x.name} sub={x.title} onClick={()=>open('apostles',{person:x.id})}/>)}
-        <Row icon={BookOpen} title="Catholic study paths" sub="Study the sacraments, Mary, the Church and other topics with the Catechism" onClick={()=>open('topics')}/>
+        <Row icon={BookOpen} title="Guided studies" sub="Explore Scripture with maps, historical notes and review questions" onClick={()=>open('paths')}/>
+        <Row icon={BookOpen} title="Catholic study paths"  sub="Study the sacraments, Mary, the Church and other topics with the Catechism" onClick={()=>open('topics')}/>
         <div className="sources"><Source href={archive}>Church Fathers · Works by author</Source><Source href={ccc}>Catechism · Interpreting Scripture</Source></div>
       </>}
       </div>
