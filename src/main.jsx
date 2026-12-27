@@ -17,6 +17,7 @@ import './style.css'
 import './sheets.css'
 import './additions.css'
 import './rosary.css'
+import './study.css'
 
 const panels={...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
@@ -54,7 +55,8 @@ function App({db}) {
   },[])
   const open=useCallback((name,args={})=>{
     stop()
-    setStack(prev=>[...prev,{name,...args}])
+    const panel=name==='passage'?{name:'study',verse:args.id,edition:'drc',linked:true}:{name,...args}
+    setStack(prev=>[...prev,panel])
   },[stop])
   const go=useCallback((target,edition=lang)=>{
     if (!target?.[edition]) return

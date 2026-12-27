@@ -4,12 +4,23 @@
 
 ## Study a passage
 
-Select **Study** below any verse or use the study icon beside a verse in a chapter. [Matthew 16:18](https://tbols2721.github.io/versevale/#study/Matt.16.18/drc/reading) connects Peter’s confession to Isaiah, the Catechism, his papal profile and a homily by John Chrysostom.
+Tap the text of a verse or select **Study** in the reader, a chapter or search results. To study a range, search for `John 3:14–21`. Select any verse number to move through that passage. The address preserves your place, edition and study section.
 
-- **History** provides context for all 73 books. There are also 27 passage studies covering groups of verses.
-- **Interpretation** distinguishes original study notes from linked teaching. Read [Catechism §§109–119](https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html) on Scripture’s historical setting and spiritual senses.
-- **Cross-references** combines curated thematic links, ranked [OpenBible references](https://www.openbible.info/labs/cross-references/) where available and separately marked shared-word suggestions. The OpenBible table follows 66-book numbering. It does not include the deuterocanonical books. Check the surrounding chapter where verse boundaries differ.
-- **Commentaries** links to [Haydock](https://haydockcommentary.com/), USCCB book introductions and notes, and relevant patristic readings. These include the [124 tractates of Augustine on John](https://www.newadvent.org/fathers/1701.htm). External texts require an internet connection.
+1. Start with the **Verse guide** for [John 3:16](https://tbols2721.github.io/versevale/#study/John.3.16/drc/guide/14-21). Read the explanation, then see why Romans 8:32 belongs beside it.
+2. Open **Context** for [Genesis 4:4](https://tbols2721.github.io/versevale/#study/Gen.4.4/drc/context/1-16). Read the surrounding lines and compare a second translation. Select any line to study it.
+3. Open **History** for [2 Maccabees 12:46](https://tbols2721.github.io/versevale/#study/2Macc.12.46/drc/setting/38-46). Read what happened after the battle before interpreting Judas’s action.
+4. Open **Interpretation** for [Matthew 16:18](https://tbols2721.github.io/versevale/#study/Matt.16.18/drc/reading). Follow the links to Isaiah, the Catechism, Peter and John Chrysostom. See [Catechism §§109–119](https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html) for the principles of Catholic interpretation.
+5. Under **Cross-references**, look for explained parallels, citations from Haydock and ranked [OpenBible references](https://www.openbible.info/labs/cross-references/). Shared wording is labeled separately. OpenBible follows a 66-book index. A range in that index opens at its first verse.
+6. Use **Commentaries** to distinguish historical Catholic notes from editorial explanations and translation aids. Follow external links for the [USCCB notes](https://bible.usccb.org/bible), [Haydock](https://haydockcommentary.com/) and selected Fathers, including [Augustine’s 124 tractates on John](https://www.newadvent.org/fathers/1701.htm).
+
+### What the study library covers
+
+The library includes historical introductions for all 73 Catholic books, 1,334 chapter summaries, 147 additional chapter guides, 102 guides to groups of chapters or recurring lists, 27 extended passage studies and 887 verse guides with an explained companion passage. The 72 entries on the repeated offerings in Numbers 7 use a common structure.
+
+In the Douay–Rheims, 32,155 of 35,808 verses have an editorial guide, historical annotation or language note for that verse or its range. This includes every New Testament verse. The remaining 3,653 Old Testament verses have a guide to the wider passage. They also show the surrounding text, another translation when available and a nearby note labeled with its actual reference. Depth varies. Some notes explain a single word. The historical authors express their own opinions. For each edition, run `node scripts/coverage.mjs` to count the overlapping sources and distinguish direct coverage from nearby notes.
+
+- Historical sources include the [Challoner revision](https://www.gutenberg.org/ebooks/8300) and the [1883 Haydock edition](https://github.com/cmahte/ENG-B-Haydock1883-pd-PSFM/tree/0332c84aedf35638a0d87b0185cc01eb14a65492). The latter supplies 18,813 linked references.
+- Translation notes use separate data files in `public/study/language-*.gz`. Source material © 2026 by unfoldingWord. The original work by unfoldingWord is available from https://www.unfoldingword.org/utn. Versevale selects, abridges, reformats, indexes and compresses observations and phrase glosses from a [pinned transcription](https://github.com/ding0t/en_tn/tree/b37199ee5efa8aff74cffd0f1994c44865b6a217). The adapted files retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
 
 ## Church history
 
@@ -97,10 +108,13 @@ The browser test starts its own preview server and saves screenshots in `test-re
 
 ## Rebuild the data (optional)
 
-Use Python 3 with the standard library. Run the scripts from the project root. Both replace generated assets.
+Use Python 3 with the standard library and Node.js. Run these scripts from the project root. They replace generated assets.
 
 - For Scripture, put `DRC.csv`, `VulgClementine.csv` and `CPDV.csv` from [Scrollmapper](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/csv) in an input directory. Copy the [Midvash](https://github.com/midvash/bible-data/tree/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en) folders `versions/en/kjv/books` and `versions/en/web/books` under the same directory, preserving those paths. Run `python3 scripts/pack.py /path/to/input` to write the 19 compressed files in `public/text/`. The script fills three gaps in the Challoner export documented in the credits.
 - For the atlas, save [Natural Earth’s 1:50m land data](https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson) as `land.geojson` in the input directory. To retain the existing lake outlines, run `node -p 'JSON.stringify(require("./src/coast.json")[1].map(ring => [ring]))' > /path/to/input/water.json`. Run `python3 scripts/coast.py /path/to/input` to regenerate `src/coast.json`.
 
 
 To rebuild the cross-reference table, download the [OpenBible TSV snapshot](https://github.com/neuu-org/bible-crossrefs-dataset/tree/main/data/00_raw/openbible) with Git blob ID `fbc9881188f0ff1980f7e76c0ff837eee81a08ab`. Run `node scripts/references.mjs /path/to/cross_references.txt` after generating the Bible files. This regenerates `src/cross.bin`. Source data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICES](public/NOTICES.txt) for the transformations.
+
+
+To rebuild study notes, first generate the Bible files. Use the revisions in [NOTICES](public/NOTICES.txt). Run `python3 scripts/challoner.py /path/to/8300.txt` with the ASCII text, `node scripts/haydock.mjs` and `python3 scripts/language.py`. The last two scripts can also read local source directories supplied as arguments. Run `node scripts/coverage.mjs` and `npm test` to verify the result.

@@ -1,0 +1,63 @@
+.verse{cursor:pointer}
+.study-steps{margin:-6px 0 12px}
+.choose-reference{font-size:17px;font-weight:610;line-height:1.3;color:var(--accent);border-bottom:1px dotted var(--accent);min-height:38px}
+.choose-reference svg{transform:rotate(90deg)}
+.choose-reference[aria-expanded=true] svg{transform:rotate(-90deg)}
+.study-steps .icon{border:1px solid var(--line)}
+.study-actions{margin:12px 0}
+.study-actions button{min-height:36px;padding:8px 14px}
+.number-note{display:block;margin-top:8px}
+.study-jump{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;margin:12px 0 18px}
+.study-jump small{grid-column:1/-1}
+.range-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin;margin-bottom:12px;padding:3px}
+.range-rail strong{white-space:nowrap;font-size:15px;margin-right:6px}
+.range-rail .number{flex:none;min-width:40px;min-height:39px}
+.range-rail [aria-current]{background:var(--accent);color:var(--paper)}
+.guide-columns{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:start;gap:32px;margin:20px 0 0}
+.bible-study .notes-body{font-size:16px;overflow-wrap:anywhere}
+.notes-body small{font-size:14px}
+.notes-body .overline{line-height:1.4}
+.notes-body .overline+h3,.notes-body .overline+h4{margin-top:6px}
+.notes-body .source{display:inline;overflow-wrap:anywhere}
+.notes-body .source svg{vertical-align:middle;margin:0 2px 2px 4px}
+.study-flow>*+*{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.study-flow>section>p{margin-bottom:10px}
+.verse-meaning>p{font-size:17px}
+.notes-body .companion{border:1px solid var(--line);border-left:3px solid var(--gold);padding:18px;border-radius:0 14px 14px 0;margin-bottom:18px;background:var(--wash)}
+.companion .row{border:0;padding:8px 0}
+.companion .row small{font:400 20px/1.3 var(--bodytype);color:var(--ink)}
+.companion .row:hover{color:var(--gold)}
+.historical>section+section,.translation-notes>div+div{margin-top:14px}
+.historical .historic-extract p{margin-bottom:6px}
+.historic-extract .link{margin:2px 0 5px}
+.original{display:block;margin:6px 0 9px;font:400 22px/1.42 Georgia,serif;color:var(--accent)}
+.study-credit{display:block;margin-top:8px}
+.study-credit,.study-credit .source{font-size:12px}
+.context-lines{background:var(--wash);padding:19px;border-radius:16px;min-width:0}
+.context-lines .pill{background:var(--paper)}
+.context-line{display:grid;grid-template-columns:30px minmax(0,1fr);text-align:left;align-items:start;font:400 20px/1.36 var(--bodytype);padding:10px 8px;gap:5px;border-radius:10px;width:100%}
+.context-line span:first-child{font:600 12px/1.6 system-ui;color:var(--gold);padding-top:3px}
+.context-line:hover,.context-line[aria-current]{background:var(--paper)}
+.context-line[aria-current]{box-shadow:inset 3px 0 var(--accent);color:var(--accent)}
+.context-lines .long-lines{max-height:52dvh;overflow:auto;scrollbar-width:thin}
+.chapter-verse .study-line{height:48px;width:45px;flex-direction:column;gap:1px;font-size:11px}
+.search-study{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.search-study .link{flex-direction:column;gap:2px}
+@media (max-width:850px){
+ .guide-columns{grid-template-columns:minmax(0,1fr);gap:20px}
+ .bible-study .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bible-study .choices button{padding:6px;font-size:13px}
+ .bible-study .notes-body{font-size:15px}
+ .verse-meaning>p{font-size:16px}
+ .study-actions{gap:6px}
+ .study-actions button{font-size:13px;padding:7px 9px}
+ .study-steps .choose-reference{font-size:15px}
+ .study-steps{flex-wrap:nowrap}
+ .context-lines{padding:15px}
+}
+@media (max-width:460px){
+ .bible-study .choices{grid-template-columns:1fr 1.17fr 1.05fr}
+ .bible-study .choices button{min-width:0;padding:6px 1px;font-size:clamp(11px,3.22vw,13px);overflow-wrap:anywhere}
+ .bible-study .study-verse{font-size:22px;padding:9px 14px}
+ .bible-study .bar.study-steps{gap:4px}
+}

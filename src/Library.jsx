@@ -1,3 +1,4 @@
+import { parseSpan } from './verseStudy.js'
 import { Dropdown } from './Dropdown.jsx'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, CalendarDays, Search, ScrollText, ChevronLeft, ChevronRight, LibraryBig, Bookmark, Check, ArrowLeft, Languages, Cross, BookMarked } from 'lucide-react'
@@ -38,15 +39,23 @@ function Canon() {
     <div className="sources"><Source href={canon}>Catechism §§120–130</Source><Source href={intro}>USCCB · Psalms</Source><Source href="https://www.usccb.org/offices/new-american-bible/do-translations-matter">Translations and canon</Source></div>
   </Sheet>
 }
+function PassageHit({span}){
+  const {open}=useApp()
+  return <Row icon={BookMarked} title={'Study '+span.label+' · '+span.edition.toUpperCase()}
+      sub={span.first[span.edition]} onClick={()=>openSpan(open,span)}/>
+}
+function openSpan(open,span){
+  open('study',{verse:span.first.id,edition:span.edition,from:span.first.n,to:span.last.n})
+}
 function Picker() {
   const {db,row,go,lang,open}=useApp()
   const [book,pick]=useState(null), [chapter,setChapter]=useState(null), [q,query]=useState('')
-  const hit=db.lookup(q)
+  const hit=db.lookup(q),span=parseSpan(db,q,lang)
   const edition=v=>editionFor(v,lang)
   return <Sheet title={chapter?'Choose a verse':book?'Choose a chapter':'Choose a passage'}>
     {!book?<><input type="search" data-focus value={q} aria-label="Book or reference" placeholder="Book or reference, e.g. John 1:14" onChange={e=>query(e.target.value)}
-      onKeyDown={e=>{if(e.key==='Enter'&&hit)go(hit,edition(hit))}}/>
-      {hit?<Row icon={BookOpen} title={hit.ref+' · '+edition(hit).toUpperCase()} sub={hit[edition(hit)]} onClick={()=>go(hit,edition(hit))}/>:
+      onKeyDown={e=>{if(e.key==='Enter'&&span)openSpan(open,span);else if(e.key==='Enter'&&hit)go(hit,edition(hit))}}/>
+      {span?<PassageHit span={span}/>:hit?<Row icon={BookOpen} title={hit.ref+' · '+edition(hit).toUpperCase()} sub={hit[edition(hit)]} onClick={()=>go(hit,edition(hit))}/>:
       <>
         <div className="bar"><button className="link" onClick={()=>{pick(db.books[row.b]);setChapter(db.chapters[row.ci])}}>Jump within {db.chapters[row.ci].label}</button><button className="link" onClick={()=>open('version')}>{lang.toUpperCase()}</button></div>
         {!catholic(lang)&&<small>Books outside this edition open in Douay–Rheims.</small>}
@@ -71,15 +80,15 @@ function Picker() {
 }
 
 function SearchPanel({initial='',exact=false}) {
-  const {db,lang,go}=useApp()
+  const {db,lang,go,open}=useApp()
   const [q,query]=useState(initial),[filter,scope]=useState('all'),[n,more]=useState(35)
   const [whole,setWhole]=useState(exact),[version,choose]=useState(lang)
   const phrase=useDeferredValue(q.trim())
-  const ref=db.lookup(phrase)
-  const found=useMemo(()=>ref?[ref]:db.search(phrase,version,filter,whole),[db,ref,phrase,version,filter,whole])
+  const ref=db.lookup(phrase),span=parseSpan(db,phrase,version)
+  const found=useMemo(()=>ref?[ref]:parseSpan(db,phrase,version)?[]:db.search(phrase,version,filter,whole),[db,ref,phrase,version,filter,whole])
   return <Sheet title="Search Scripture">
-    <input type="search" data-focus placeholder="John 3:16 or a phrase" aria-label="Search text or reference" value={q} onChange={e=>{query(e.target.value);more(35)}}
-      onKeyDown={e=>{if(e.key==='Enter'&&ref&&phrase===q.trim())go(ref,editionFor(ref,version))}}/>
+    <input type="search" data-focus placeholder="John 3:16, John 3:14–21 or a phrase" aria-label="Search text or reference" value={q} onChange={e=>{query(e.target.value);more(35)}}
+      onKeyDown={e=>{if(e.key==='Enter'&&phrase===q.trim()){if(span)openSpan(open,span);else if(ref)go(ref,editionFor(ref,version))}}}/>
     <div className="actions">
       <Dropdown label="Search edition" value={version} style={{flex:1}} change={v=>{choose(v);scope('all');more(35)}} items={Object.keys(versions).map(k=>({value:k,label:k.toUpperCase()}))}/>
       <Dropdown label="Limit search" value={filter} style={{flex:2}} change={v=>{scope(v);more(35)}} items={[
@@ -87,12 +96,13 @@ function SearchPanel({initial='',exact=false}) {
         ...db.books.filter(b=>b.chapters[0].rows[0][version]).map(b=>({value:b.code,label:b.name}))]}/>
     </div>
     <Toggle checked={whole} change={setWhole}>Match whole words</Toggle>
-    {phrase?<><small role="status">{found.length.toLocaleString()} {ref?'reference':found.length===1?'result':'results'}</small>
+    {span?<PassageHit span={span}/>:phrase?<><small role="status">{found.length.toLocaleString()} {ref?'reference':found.length===1?'result':'results'}</small>
       {!found.length&&<p className="small">Try a shorter phrase or a different edition. Check the book and verse numbers.</p>}
       {ref&&!ref[version]&&<p className="small">No separate verse at this number in {version.toUpperCase()}. Showing {versions[editionFor(ref,version)]}. Verse divisions can differ.</p>}
       {found.slice(0,n).map(v=>{
         const target=editionFor(v,version)
-        return <Row key={v.id} title={v.ref+' · '+target.toUpperCase()} sub={v[target]} onClick={()=>go(v,target)}/>
+        return <div className="search-study" key={v.id}><Row title={v.ref+' · '+target.toUpperCase()} sub={v[target]} onClick={()=>go(v,target)}/>
+          <button className="link" aria-label={'Study '+v.ref} onClick={()=>open('study',{verse:v.id,edition:target})}><BookMarked size={16}/>Study</button></div>
       })}
       {found.length>n&&<button className="link" onClick={()=>more(n+35)}>Show more</button>}</>:
     <><h3>Try a passage</h3><Refs ids={['John.1.14','Luke.1.28','Matt.16.18','2Macc.12.46']}/><p className="small">Search is local. For Latin, “caelum” also finds “cælum”.</p></>}
@@ -113,8 +123,9 @@ function Version() {
     <div className="sources"><Source href="https://www.usccb.org/offices/new-american-bible/approved-translations-bible">USCCB editions</Source><Source href="./NOTICES.txt">Text credits</Source></div>
   </Sheet>
 }
-function Compare() {
-  const {db,row,lang,go,open}=useApp()
+function Compare({start,edition}) {
+  const {db,row:current,lang:chosen,go,open}=useApp()
+  const row=start?db.get(start):current,lang=edition||chosen
   const [target,choose]=useState(other(lang)), [offset,shift]=useState(null)
   const [diff,highlight]=useState(false)
   const right=offset||db.parallel(row,lang,target)
@@ -126,6 +137,7 @@ function Compare() {
       const k=i?target:lang
       return <section key={k}><small>{versions[k]}</small>
         {v?<><h3>{v.ref}</h3><p className="quote" lang={k==='vul'?'la':'en'}>{texts?texts[i].map((t,j)=>t.changed?<mark key={j}>{t.text}</mark>:t.text):v[k]}</p>
+        <button className="link" onClick={()=>open('study',{verse:v.id,edition:k})}>Study {v.ref} · {k.toUpperCase()}</button>
         {i===1&&<div className="actions">
           {[-1,1].map(d=><button className="pill" key={d} aria-label={d<0?'Earlier parallel':'Later parallel'} disabled={!db.step(v,k,d)} onClick={()=>shift(db.step(v,k,d))}>{d<0?<ChevronLeft/>:<ChevronRight/>}</button>)}
           <button className="primary" onClick={()=>go(v,k)}>Read in {k.toUpperCase()}</button></div>}</>:
@@ -134,17 +146,6 @@ function Compare() {
     {right&&lang!=='vul'&&target!=='vul'&&<Toggle checked={diff} change={highlight}>Highlight wording differences</Toggle>}
     <small>References follow each edition. Numbering and verse divisions vary. Use the arrows to adjust the second passage.</small>
     <div className="actions"><button className="link" onClick={()=>open('canon')}>How numbering works</button></div>
-  </Sheet>
-}
-function Passage({id}) {
-  const {db,go,open}=useApp()
-  const v=db.get(id)
-  return <Sheet title={v.ref}><span className="overline">Douay–Rheims</span><p className="quote">{v.drc}</p>
-    {v.vul&&<><span className="overline">Clementine Vulgate</span><p className="quote" lang="la">{v.vul}</p></>}
-    <div className="actions"><button className="pill" onClick={()=>open('study',{verse:id,edition:'drc'})}>Study verse</button>
-      <button className="primary" onClick={()=>go(v,'drc')}>Read verse</button>
-      <button className="pill" onClick={()=>open('chapter',{start:id,edition:'drc'})}>Read chapter</button>
-      <button className="pill" onClick={()=>open('note',{start:id,edition:'drc'})}>Note</button></div>
   </Sheet>
 }
 function Chapter({start,edition}) {
@@ -167,7 +168,7 @@ function Chapter({start,edition}) {
     {chapter.rows.filter(v=>v[k]).map((v,i)=>{
       const current=v===selected
       return <div className="chapter-verse" key={v.id}><button ref={current||(!i&&ci!==selected.ci)?focus:null} key={v.id} lang={k==='vul'?'la':'en'} className={'line '+(current?'current':'')} style={{fontSize:23*s.size}} onClick={()=>go(v,k)}><sup>{v.n}</sup>{v[k]}</button>
-        <button className="icon" aria-label={'Study '+v.ref} title="Study verse" onClick={()=>open('study',{verse:v.id,edition:k})}><BookMarked size={18}/></button></div>
+        <button className="icon study-line" aria-label={'Study '+v.ref} title="Study verse" onClick={()=>open('study',{verse:v.id,edition:k})}><BookMarked size={17}/><span>Study</span></button></div>
     })}
     <div className="bar pin"><button className="icon" aria-label="Previous chapter" disabled={nearby(-1)==null} onClick={()=>jump(nearby(-1))}><ChevronLeft/></button>
     <button className={done?'pill':'primary'} onClick={()=>update({completed:done?s.completed.filter(i=>i!==ci):[...s.completed,ci]})}>
@@ -175,4 +176,4 @@ function Chapter({start,edition}) {
     <button className="icon" aria-label="Next chapter" disabled={nearby(1)==null} onClick={()=>jump(nearby(1))}><ChevronRight/></button></div>
   </Sheet>
 }
-export const libraryPanels={bible:Bible,picker:Picker,search:SearchPanel,version:Version,compare:Compare,chapter:Chapter,passage:Passage,canon:Canon}
+export const libraryPanels={bible:Bible,picker:Picker,search:SearchPanel,version:Version,compare:Compare,chapter:Chapter,canon:Canon}

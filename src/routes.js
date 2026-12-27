@@ -3,9 +3,12 @@ import { profileHash, profilePath } from './people/index.js'
 import { churchHash, churchPath } from './church.js'
 
 export function inPage(db,hash){
-  const [section,verse,edition,view]=hash.slice(1).split('/')
+  const [section,verse,edition,view,span]=hash.slice(1).split('/')
   if(section==='study'&&Object.hasOwn(versions,edition)&&db.get(verse)?.[edition]){
-    return {name:'study',verse,edition,view:['links','texts','reading'].includes(view)?view:'setting'}
+    const [from,to]=/^\d+-\d+$/.test(span||'')?span.split('-').map(Number):[]
+    const v=db.get(verse)
+    const bounds=from>0&&from<=v.n&&v.n<=to&&from<to&&db.chapters[v.ci].rows[to-1]?.[edition]?{from,to}:{}
+    return {name:'study',verse,edition,...bounds,view:['links','texts','reading','setting','context'].includes(view)?view:'guide'}
   }
   if(section==='rosary')return {name:'rosary'}
   if(section==='bible')return {name:'bible'}
@@ -15,7 +18,7 @@ export function addressFor(stack,id,lang){
   const p=stack.findLast(item=>['apostles','church','study','rosary'].includes(item.name))
   if(p?.name==='apostles')return profilePath(p)
   if(p?.name==='church')return churchPath(p)
-  if(p?.name==='study')return '#study/'+(p.verse||id)+'/'+(p.edition||lang)+(p.view&&p.view!=='setting'?'/'+p.view:'')
+  if(p?.name==='study')return '#study/'+(p.verse||id)+'/'+(p.edition||lang)+(p.view&&p.view!=='guide'||p.from?'/'+(p.view||'guide'):'')+(p.from?'/'+p.from+'-'+p.to:'')
   if(p?.name==='rosary')return '#rosary'
   return '#'+id+'/'+lang
 }

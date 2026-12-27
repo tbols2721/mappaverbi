@@ -1,3 +1,4 @@
+import { mappedID } from './numbering.js'
 export const versions = {
   drc:'Douay–Rheims · Challoner', vul:'Clementine Vulgate', cpdv:'Catholic Public Domain Version',
   kjv:'King James Version', web:'World English Bible'
@@ -28,6 +29,9 @@ export function buildIndex(data) {
       for (const [n0, [drc, vul, cpdv, kjv, web]] of lines.entries()) {
         const n = n0 + 1, id = [book.code,c,n].join('.')
         const row = { id, b, c, n, ci, ref:label + ':' + n, i:rows.length, drc, vul, cpdv, kjv, web }
+        // Two typographical errors in the ASCII transcription. Compare drbo.org/chapter/51002.htm.
+        if(id==='Acts.2.21')row.drc=drc?.replace('it shalt come','it shall come')
+        if(id==='Acts.2.29')row.drc=drc?.replace('present say','present day')
         rows.push(row)
         chapter.rows.push(row)
         byId.set(id,row)
@@ -63,6 +67,10 @@ export function buildIndex(data) {
       const offset = [9,113,114,115,146,147].includes(catholic(from) ? row.c : c)
         ? 0 : target.length - a.length
       return target[Math.min(target.length-1, Math.max(0, n-1+offset))]
+    }
+    if(catholic(from)!==catholic(to)){
+      const alias=mappedID(row.id,catholic(from))
+      if(alias!==row.id)return byId.get(alias)?.[to]?byId.get(alias):undefined
     }
     if (row[to]) return row
     if (row.id.startsWith('Rom.16.') && row.n >= 25) return byId.get('Rom.14.' + (row.n-1))

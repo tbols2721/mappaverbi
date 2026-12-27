@@ -55,7 +55,7 @@ export function Reader() {
         size=Math.max(min,size-1)
         el.style.setProperty('--fit',size+'px')
       }
-      el.tabIndex=el.scrollHeight>el.clientHeight+2?0:-1
+      el.tabIndex=0
       el.scrollTop=0
     }
     resize()
@@ -81,7 +81,8 @@ export function Reader() {
         <span/>
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
-      <h1 ref={verse} className="verse" lang={lang==='vul'?'la':'en'} aria-live="polite">{row[lang]}</h1>
+      <h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
+        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{row[lang]}</h1>
       <Actions/>
     </main>
     <footer className="pager">

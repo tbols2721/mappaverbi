@@ -1,0 +1,13 @@
+import origins from './verseOrigins.js'
+import poetry from './versePoetry.js'
+import prophets from './verseProphets.js'
+import acts from './verseActs.js'
+import john from './verseJohn.js'
+import other from './verseOther.js'
+import {dedication} from './series.js'
+import gospel from './verseGospel.js'
+import old from './verseOT.js'
+import catholicGuides from './verseCatholic.js'
+import sermon from './verseSermon.js'
+import paschal from './versePaschal.js'
+export const guides={...origins,...poetry,...prophets,...john,...acts,...other,...dedication,...old,...gospel,...catholicGuides,...sermon,...paschal}
