@@ -1,0 +1,37 @@
+export const places={
+  'Nazareth':[35.30,32.70,'Galilee · The Annunciation and the home of the Holy Family.','Luke.1.26'],
+  'Bethlehem':[35.21,31.70,'Judaea · The Nativity. Centuries later Jerome settled here to study and translate Scripture.','Luke.2.4'],
+  'Jerusalem':[35.23,31.78,'Judaea · The Passion, the empty tomb and Pentecost place this city at the center of the Gospel and Acts.','Acts.2.5'],
+  'Capernaum':[35.57,32.88,'Galilee · John places the bread of life discourse in the synagogue here.','John.6.60'],
+  'Jericho':[35.45,31.87,'Jordan valley · Luke tells of Zacchaeus climbing a tree to see Jesus pass.','Luke.19.1'],
+  'Caesarea':[34.89,32.50,'Roman port on the coast of Judaea. Paul appears before Festus and appeals to Caesar.','Acts.25.11'],
+  'Sidon':[35.37,33.56,'Phoenician port · The centurion lets Paul visit friends here.','Acts.27.3'],
+  'Myra':[29.98,36.26,'Lycia · Here Paul transfers to an Alexandrian ship. The USCCB text calls this port Myra. The Douay–Rheims text here reads Lystra in Lycia.','Acts.27.5'],
+  'Fair Havens':[24.81,34.93,'Crete · At this harbor Paul warns against continuing the voyage.','Acts.27.8'],
+  'Malta':[14.42,35.90,'After shipwreck the islanders welcome Paul and the other survivors. The marker indicates the island, not a proven wreck site.','Acts.28.1'],
+  'Syracuse':[15.29,37.06,'Sicily · The travelers spend three days here.','Acts.28.12'],
+  'Rhegium':[15.65,38.11,'Southern Italy · A change of wind allows the ship to continue north.','Acts.28.13'],
+  'Puteoli':[14.12,40.82,'Bay of Naples · Christians invite Paul and his companions to stay a week.','Acts.28.14'],
+  'Rome':[12.49,41.89,'The city of Peter and Paul’s martyrdom in Christian tradition. Leo writes to Flavian from here in 449.','Acts.28.16'],
+  'Antioch':[36.16,36.20,'Antioch on the Orontes · A center for early missions and the episcopal city of Ignatius.','Acts.11.26'],
+  'Ephesus':[27.34,37.94,'Roman Asia · Paul teaches here. The gatherings in 431 and 449 had very different receptions.','Acts.19.1'],
+  'Nicaea':[29.72,40.43,'Modern İznik · The first ecumenical council took place here in 325.'],
+  'Constantinople':[28.98,41.01,'Modern Istanbul · The imperial court was on the European shore of the Bosporus. Flavian presided over the hearing of Eutyches here.'],
+  'Chalcedon':[29.03,40.99,'Modern Kadıköy · The council of 451 met across the Bosporus from the imperial capital.'],
+  'Alexandria':[29.91,31.20,'Egypt · The city of Athanasius and Cyril. A major center of early Christian interpretation.','Acts.18.24'],
+  'Carthage':[10.32,36.85,'Roman Africa · Perpetua and Felicity were martyred here in 203.'],
+  'Hippo':[7.75,36.88,'Hippo Regius, near modern Annaba · Augustine served this North African community as bishop.'],
+  'Milan':[9.19,45.46,'Mediolanum · An imperial residence and the city where Ambrose baptized Augustine.'],
+  'Lyon':[4.83,45.76,'Lugdunum in Gaul · Irenaeus links churches in the West with memories of Asia Minor.'],
+  'Ostia':[12.29,41.76,'Rome’s ancient port · Augustine describes his last days with his mother Monica here.'],
+  'Ravenna':[12.20,44.42,'Imperial seat in fifth-century Italy. Western imperial rule ends here by the usual dating.'],
+  'Mantua':[10.79,45.16,'Northern Italy · The region traditionally associated with the Roman delegation to Attila. This pin marks the city.'],
+  'Monte Cassino':[13.81,41.49,'Benedict’s monastic foundation in the hills above Cassino.']
+}
+export const layers={
+  gospel:['Holy Land',['Nazareth','Bethlehem','Jerusalem','Capernaum','Jericho','Caesarea'],'First century · Selected settings in the Gospels and Acts.'],
+  voyage:['Paul’s voyage',['Caesarea','Sidon','Myra','Fair Havens','Malta','Syracuse','Rhegium','Puteoli','Rome'],'Acts 27–28 · Selected stops in narrative order. Dashes connect stops schematically.'],
+  fathers:['Early Church',['Jerusalem','Rome','Antioch','Ephesus','Lyon','Carthage','Hippo','Milan','Alexandria','Bethlehem','Constantinople','Ostia','Monte Cassino'],'First to sixth centuries · Communities and teachers.'],
+  councils:['Councils',['Nicaea','Constantinople','Ephesus','Chalcedon'],'325–451 · The first four ecumenical councils in order.'],
+  leo:['Leo’s world',['Rome','Constantinople','Ephesus','Chalcedon','Alexandria','Ravenna','Mantua'],'440–461 · The two courts, the bishops and the case of Eutyches.']
+}
