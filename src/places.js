@@ -1,4 +1,7 @@
 export const places={
+  'Smyrna':[27.14,38.42,'Modern İzmir. Polycarp served the church here.','Rev.2.8'],
+  'Caesarea in Cappadocia':[35.49,38.72,'Modern Kayseri. Basil served here in the fourth century. Distinct from Caesarea on the Mediterranean coast.'],
+  'Nyssa':[33.98,38.96,'Approximate area in Cappadocia associated with Gregory of Nyssa. The precise site is debated.'],
   'Galilee':[35.39,32.84,'Regional marker for Lower Galilee. Herod Antipas governed the region during the public ministry of Jesus.','Luke.3.1'],
   'Sea of Galilee':[35.59,32.83,'The lake also called the Sea of Tiberias. The pin represents the lake as a whole.','John.6.1'],
   'Magdala':[35.52,32.825,'A settlement on the western shore of the lake, commonly associated with Mary Magdalene.'],
@@ -56,7 +59,7 @@ export const layers={
   mission:['Missions',['Antioch','Damascus','Tarsus','Salamis','Lystra','Hierapolis','Thyatira','Philippi','Corinth','Ephesus','Rome'],'Apostolic communities around the Mediterranean. The pins cover more than one mission.'],
   memory:['Traditions',['Patras','Hierapolis','Edessa','Trier'],'Later traditions · A shrine or a story about relics does not document a person’s travels.'],
   voyage:['Paul’s voyage',['Caesarea','Sidon','Myra','Fair Havens','Malta','Syracuse','Rhegium','Puteoli','Rome'],'Acts 27–28 · Selected stops in narrative order. Dashes connect stops schematically.'],
-  fathers:['Early Church',['Jerusalem','Rome','Antioch','Ephesus','Lyon','Carthage','Hippo','Milan','Alexandria','Bethlehem','Constantinople','Ostia','Monte Cassino'],'First to sixth centuries · Communities and teachers.'],
-  councils:['Councils',['Nicaea','Constantinople','Ephesus','Chalcedon'],'325–451 · The first four ecumenical councils in order.'],
+  fathers:['Early Church',['Jerusalem','Rome','Antioch','Ephesus','Lyon','Carthage','Hippo','Milan','Alexandria','Bethlehem','Constantinople','Ostia','Monte Cassino','Smyrna','Edessa','Damascus','Caesarea in Cappadocia','Nyssa'],'First to eighth centuries · Communities and teachers.'],
+  councils:['Councils',['Nicaea','Constantinople','Ephesus','Chalcedon'],'325–787 · Four cities hosted the first seven ecumenical councils.'],
   leo:['Leo’s world',['Rome','Constantinople','Ephesus','Chalcedon','Alexandria','Ravenna','Mantua'],'440–461 · The two courts, the bishops and the case of Eutyches.']
 }

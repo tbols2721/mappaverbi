@@ -1,0 +1,68 @@
+.scroll:has(>.chapel){padding:0;overflow:hidden}
+.chapel{display:grid;grid-template-columns:46% 54%;height:min(76dvh,745px)}
+.prayer-panel{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-width:0;padding:26px var(--dialog-pad) 16px}
+.prayer-panel .overline+h3{margin:7px 0 10px;font-size:clamp(31px,3.1vw,43px)}
+.prayer-panel .start{color:var(--muted);font-size:16px;line-height:1.5}
+.prayer-panel .begin{width:100%;min-height:52px;font-size:16px}
+.prayer-panel .pin{bottom:-16px;margin:22px 0 -16px;z-index:1}
+.prayer-panel .pin .primary{min-width:40%}
+.prayer-panel progress{height:5px;margin:-4px 0 22px}
+.prayer-panel .preview-bead{margin-top:10px}
+.prayer-panel .finished{display:grid;place-items:center;align-content:center;height:100%;text-align:center}
+.prayer-panel .finished>svg{width:52px;height:52px;color:var(--gold)}
+.prayer-panel .row{padding-block:11px}
+.prayer-panel .how-to{margin:14px 0 22px}
+.prayer-panel .choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prayer-panel .choices button{padding-inline:4px}
+.jewel{position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;overflow:hidden;color:#ffeccd;--ink:#fbe6ba;--gold:#ffd377;--accent:#bbd3d6;--paper:#13353a;--muted:#bbcec3;background:radial-gradient(ellipse at 30% 22%,#2d5657a1,transparent 51%),radial-gradient(ellipse at 61% 66%,#124144,#0d2c31 53%,#041419 96%)}
+.jewel:before,.jewel:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.jewel:before{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' width='250' height='250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23grain)' d='M0 0h250v250H0z'/%3E%3C/svg%3E");opacity:.195;mix-blend-mode:soft-light}
+.jewel:after{background:radial-gradient(1.5px 1.5px at 18% 40%,#ffe5ae8f,transparent),radial-gradient(1.5px 1.5px at 74% 34%,#e6f5ed85,transparent),radial-gradient(1.4px 1.4px at 64% 72%,#e0b9746e,transparent);background-size:107px 143px,131px 119px,91px 71px}
+.jewel-top,.jewel-base,.camera-tools,.finishes{display:flex;align-items:center}
+.jewel-top,.jewel-base{justify-content:space-between;padding:11px 16px 0 22px;font-size:13px;gap:6px}
+.jewel-base{padding-block:0 12px;font-size:13px}
+.jewel-base>span{margin-right:auto;color:#e5dfc8}
+.stone-name{display:flex;align-items:center;gap:10px;font:400 23px/1.05 var(--serif);letter-spacing:-.01em}
+.stone-name:before{content:"";height:7px;width:7px;transform:rotate(45deg);background:#ffdc91;box-shadow:0 0 10px #ffcd6a}
+.jewel button{width:41px;height:41px;border-radius:50%}
+.jewel button svg{width:19px}
+.jewel button:hover{background:#ffffff22}
+.jewel :focus-visible{outline-color:#ffd998;outline-offset:-1px}
+.jewel-base>button,.camera-tools{background:#02131842;border:1px solid #d5ecf23a}
+.camera-tools{border-radius:25px}
+.jewel .finishes button{width:38px}
+.finishes button span{width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 32% 29%,#fff 0,transparent 18%),radial-gradient(ellipse at 69% 79%,#fff3,transparent 31%),radial-gradient(ellipse at 36% 30%,var(--colour) 24%,color-mix(in srgb,var(--colour) 64%,black) 62%,#091015 95%);box-shadow:0 2px 6px #0008}
+.finishes button[aria-pressed=true] span{outline-offset:4px;outline:1.5px solid #ffdb9c}
+.model-stage{position:relative;min-width:0;min-height:0;container-type:size}
+.model-stage canvas,.model-stage>.bead-map{position:absolute;inset:0;width:100%;height:100%}
+.model-stage canvas{cursor:grab;touch-action:none}
+.model-stage>.bead-map{pointer-events:none}
+.engraving{position:absolute;left:48%;top:31%;transform:translate(-50%,-50%);width:min(48cqw,34cqh);color:#ecc477;opacity:.36;pointer-events:none;transition:opacity .24s}
+.jewel:not([data-mode=ready]) .engraving,.model-stage:has(canvas:not([data-zoom="1.00"])) .engraving{opacity:0}
+.chapel.expanded{display:block}
+.chapel.expanded .jewel{height:100%}
+@container (aspect-ratio>1.08){.engraving{left:30%;top:43%;width:45cqh}}
+@media(min-width:801px) and (max-width:960px){
+  .prayer-panel{padding-inline:19px}
+  .jewel-base{font-size:12px;padding-inline:13px}
+  .prayer-panel .choices button{font-size:13px}
+}
+@media(max-width:800px){
+  .scroll:has(>.chapel){overflow:auto}
+  .chapel{display:block;height:auto}
+  .prayer-panel{overflow:visible;padding:19px var(--dialog-pad) max(16px,env(safe-area-inset-bottom))}
+  .prayer-panel .pin{bottom:0;margin-bottom:0}
+  .prayer-panel .overline+h3{font-size:31px}
+  .prayer-panel .start{font-size:15px}
+  .prayer-panel .choices button{font-size:13px}
+  .jewel{height:clamp(262px,38dvh,355px)}
+  .jewel-top,.jewel-base{padding:2px 11px 1px 16px;gap:5px}
+  .jewel-base{padding-block:2px 7px;font-size:12px}
+  .stone-name{font-size:20px}
+  .jewel button{width:38px;height:38px}
+  .chapel.expanded .jewel{height:78dvh}
+}
+@media(max-width:390px){
+  .prayer-panel .choices[aria-label=Mysteries]{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+  .jewel-base>span{max-width:96px}
+}

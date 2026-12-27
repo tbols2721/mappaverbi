@@ -1,3 +1,4 @@
+import { Dropdown } from './Dropdown.jsx'
 import { useRef, useState, useLayoutEffect } from 'react'
 import { Plus, Minus, LocateFixed, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Sheet, useApp, Choice, Row, Refs, Source } from './ui.jsx'
@@ -146,7 +147,7 @@ export function Atlas({place,layer}) {
       <section>
         <div className="mapselect">
           <button className="icon" aria-label="Previous place" disabled={index===0} onClick={()=>select(names[index-1])}><ChevronLeft/></button>
-          <select aria-label="Place" value={active} onChange={e=>select(e.target.value)}>{names.map(n=><option key={n}>{n}</option>)}</select>
+          <Dropdown label="Place" value={active} change={select} items={names.map(n=>({value:n,label:n}))}/>
           <button className="icon" aria-label="Next place" disabled={index===names.length-1} onClick={()=>select(names[index+1])}><ChevronRight/></button>
         </div>
         <div aria-live="polite"><span className="overline">{lat.toFixed(2)}° N · {lng.toFixed(2)}° E</span>

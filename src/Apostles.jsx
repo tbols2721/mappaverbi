@@ -1,3 +1,4 @@
+import { Dropdown } from './Dropdown.jsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Link2, MapPin, Map as MapIcon, LibraryBig } from 'lucide-react'
 import { Sheet, useApp, Choice, Source, Refs, Row } from './ui.jsx'
@@ -37,9 +38,7 @@ function PeopleMap({entry,place,compact=false}){
     <div className="place-detail">
       <div className="mapselect">
         <button className="icon" aria-label="Previous place" disabled={i===0} onClick={()=>select(names[i-1])}><ChevronLeft/></button>
-        <select aria-label="Profile place" value={name} onChange={e=>select(e.target.value)}>
-          {names.map(n=><option key={n}>{n}</option>)}
-        </select>
+        <Dropdown label="Profile place" value={name} change={select} items={names.map(n=>({value:n,label:n}))}/>
         <button className="icon" aria-label="Next place" disabled={i===names.length-1} onClick={()=>select(names[i+1])}><ChevronRight/></button>
       </div>
       <div aria-live="polite">
@@ -129,11 +128,8 @@ export function Apostles({person='peter',view='life',place}){
       <div className="person-tools">
         <div className="who">
           <button className="icon" aria-label="Previous person" disabled={index===0} onClick={()=>choose(people[index-1].id)}><ChevronLeft/></button>
-          <select aria-label="Choose a person" value={entry.id} onChange={e=>choose(e.target.value)}>
-            {groups.map(([label,items])=><optgroup key={label} label={label}>
-              {items.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
-            </optgroup>)}
-          </select>
+          <Dropdown label="Choose a person" value={entry.id} change={choose}
+            items={groups.flatMap(([group,items])=>items.map(p=>({value:p.id,label:p.name,keywords:p.aliases,group})))}/>
           <button className="icon" aria-label="Next person" disabled={index===people.length-1} onClick={()=>choose(people[index+1].id)}><ChevronRight/></button>
         </div>
         <button className="pill copy-profile" aria-label="Copy profile link" onClick={share}><Link2/><span>{copy==='Copied'?'Copied':'Copy link'}</span></button>

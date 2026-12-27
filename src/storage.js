@@ -4,7 +4,7 @@ export const key = 'versevale:1'
 export const defaults = {
   schema:1, id:initialId, lang:'drc', theme:'valley', size:1, face:'serif',
   saved:[], notes:{}, history:[], completed:[], days:[], rosary:null,
-  prayerLatin:false, fatima:true, rate:1, continuous:false, practice:{}, studies:{}
+  rosaryStone:'lapis', prayerLatin:false, fatima:true, rate:1, continuous:false, practice:{}, studies:{}
 }
 export const dateKey = (day = new Date()) => [day.getFullYear(),day.getMonth()+1,day.getDate()]
   .map(part => String(part).padStart(2,'0')).join('-')
@@ -17,7 +17,7 @@ export function restore(raw, db) {
   if (s?.schema !== 1 || !item(s.id,s.lang)) fail()
   const result = {...defaults, id:s.id, lang:s.lang}
   for (const [k,choices] of Object.entries({
-    theme:['paper','night','valley'], size:[.85,1,1.2,1.45], face:['serif','sans'],
+    rosaryStone:['lapis','pearl','garnet'], theme:['paper','night','valley'], size:[.85,1,1.2,1.45], face:['serif','sans'],
     continuous:[true,false], rate:[.75,1,1.25], fatima:[true,false], prayerLatin:[true,false]
   })) if (choices.includes(s[k])) result[k] = s[k]
   for (const k of ['saved','history']) {

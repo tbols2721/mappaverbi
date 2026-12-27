@@ -1,3 +1,4 @@
+import { Dropdown } from './Dropdown.jsx'
 import { useState,useRef,useLayoutEffect } from 'react'
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Cross, Map, ScrollText, Landmark, BookMarked, BookOpen, Church, NotebookPen } from 'lucide-react'
 import { Sheet,useApp,Row,Refs,Source,Choice } from './ui.jsx'
@@ -29,7 +30,8 @@ function SaintList(){
   const found=saints.filter(x=>[x.name,x.era,x.place,x.bio].join(' ').toLowerCase().includes(q))
   if(sort==='dates')found.sort((a,b)=>a.day.localeCompare(b.day))
   return <Sheet title="Saints of the Church">
-    <input type="search" placeholder="Find a saint, city or century" aria-label="Find a saint" value={filter} onChange={e=>change(e.target.value)}/>
+    <Dropdown label="Choose a saint" value="" change={person=>open('saint',{person})} items={saints.map(p=>({value:p.key,label:p.name,keywords:p.place}))}/>
+    <input type="search" style={{marginTop:12}} placeholder="Find a saint, city or century" aria-label="Find a saint" value={filter} onChange={e=>change(e.target.value)}/>
     <Choice label="Order" value={sort} change={order} options={{library:'Profiles',dates:'Calendar order'}}/>
     <p className="small">Selected saints and customary Roman dates. Local calendars and higher celebrations can change the observance.</p>
     {!found.length&&<p>No matching profile. Try a city such as Milan.</p>}
@@ -44,6 +46,10 @@ function Saint({person}){
   return <Sheet title={x.name}>
     <span className="overline">{formatDay(x.day)} · {x.place}</span><h3>{x.era}</h3>
     <p>{x.bio}</p>
+    {['leo','peter','ign','iren','atha','ambrose','aug','chry','jerome','cyril'].includes(person)&&<Row icon={Church} title="Writings and Church history" onClick={()=>open('church',{
+      group:['leo','peter'].includes(person)?'popes':'fathers',
+      subject:({ign:'ignatius',iren:'irenaeus',atha:'athanasius',aug:'augustine',chry:'chrysostom',cyril:'cyril-alexandria'})[person]||person
+    })}/>}
     {saintProfiles[person]&&<Row icon={Map} title="Explore this witness" sub="Life, historical setting, map and sources" onClick={()=>open('apostles',{person:saintProfiles[person]})}/>}
     {person==='leo'&&<Row icon={ScrollText} title="Read the Tome" sub="Full text, commentary and translator’s notes" onClick={()=>open('tome')}/>}
     <h3>Read and reflect</h3><p>{x.question}</p><Refs ids={x.refs}/>
@@ -57,6 +63,9 @@ function Timeline(){
   const {open}=useApp()
   const [filter,choose]=useState('all')
   return <Sheet title="Rome and the early Church">
+    <Row icon={Church} title="Popes from St. Peter" sub="Succession, primary texts and the Roman world" onClick={()=>open('church')}/>
+    <Row icon={BookOpen} title="Early Church Fathers" sub="Writings, controversies and Scripture" onClick={()=>open('church',{group:'fathers'})}/>
+    <Row icon={Landmark} title="The first seven councils" sub="Nicaea I to Nicaea II · 325–787" onClick={()=>open('church',{group:'councils'})}/>
     <Row icon={ScrollText} title="St. Leo and the Tome" sub="Letter 28 · 13 June 449 · Six guided sections" onClick={()=>open('tome')}/>
     <Row icon={BookOpen} title="Apostles and witnesses" sub="Meet the people of the Gospels and Acts" onClick={()=>open('apostles')}/>
     <Row icon={Map} title="Explore the historical atlas" sub="The Holy Land, Paul’s voyage, councils and Leo’s world" onClick={()=>open('atlas')}/>
@@ -177,8 +186,7 @@ function Plans(){
   const i=day??current
   const lang=catholicEdition(s.lang)
   return <Sheet title="Reading plans">
-    <select aria-label="Reading plan" value={index} onChange={e=>{choose(+e.target.value);pick(null)}}>
-      {plans.map(([name],j)=><option key={j} value={j}>{name}</option>)}</select>
+    <Dropdown label="Reading plan" value={index} change={n=>{choose(n);pick(null)}} items={plans.map(([name],value)=>({value,label:name}))}/>
     <p className="small">{chs.filter(x=>done.has(x.ci)).length} of {chs.length} chapters read · {lang.toUpperCase()}</p>
     <progress aria-label="Plan completion" max={chs.length} value={chs.filter(x=>done.has(x.ci)).length}/>
     <div className="bar"><button className="icon" aria-label="Previous day" disabled={!i} onClick={()=>pick(i-1)}><ChevronLeft/></button>

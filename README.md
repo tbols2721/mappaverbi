@@ -2,6 +2,29 @@
 
 [Open Versevale](https://tbols2721.github.io/versevale/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
 
+## Study a passage
+
+Select **Study** below any verse or use the study icon beside a verse in a chapter. [Matthew 16:18](https://tbols2721.github.io/versevale/#study/Matt.16.18/drc/reading) connects Peter’s confession to Isaiah, the Catechism, his papal profile and a homily by John Chrysostom.
+
+- **History** provides context for all 73 books. There are also 27 passage studies covering groups of verses.
+- **Interpretation** distinguishes original study notes from linked teaching. Read [Catechism §§109–119](https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html) on Scripture’s historical setting and spiritual senses.
+- **Cross-references** combines curated thematic links, ranked [OpenBible references](https://www.openbible.info/labs/cross-references/) where available and separately marked shared-word suggestions. The OpenBible table follows 66-book numbering. It does not include the deuterocanonical books. Check the surrounding chapter where verse boundaries differ.
+- **Commentaries** links to [Haydock](https://haydockcommentary.com/), USCCB book introductions and notes, and relevant patristic readings. These include the [124 tractates of Augustine on John](https://www.newadvent.org/fathers/1701.htm). External texts require an internet connection.
+
+## Church history
+
+Open **Church** for [St. Peter](https://tbols2721.github.io/versevale/#church/popes/peter), [early Fathers and writers](https://tbols2721.github.io/versevale/#church/fathers/ignatius) and [the first seven ecumenical councils](https://tbols2721.github.io/versevale/#church/councils/nicaea). Open the dropdown and type a name, place, date or controversy. Select a result by tapping, clicking or using arrow keys and Enter. Escape closes a list.
+
+The directory follows the [Holy See’s list of 267 pontificates](https://www.vatican.va/content/vatican/en/holy-father.html). It counts repeated terms separately. The first 95 have study profiles, from Peter through Adrian I. Later entries provide dates and archive links. Dates for many early bishops are approximate. Profiles distinguish works attributed to the person, accounts by others and later traditions. A link to a related council can indicate influence on a later debate. It does not imply attendance.
+
+## Learn to pray
+
+In the [Rosary](https://tbols2721.github.io/versevale/#rosary), expand **How to pray the Rosary** for the order and prayer texts. Select **Begin** to start at the crucifix. Follow the gold ring. Drag to turn the 3D model, tap a bead to reach its prayer, and use **Next** for each prayer in order. Select the medal to reach the closing prayers. Use **Resume** to continue a saved Rosary. The three finishes are lapis, ivory pearl and garnet.
+
+Pinch, scroll or use the zoom buttons for a closer view. With the model focused, press the arrow keys to rotate, + or − to zoom and Home to reset. Use the expand icon for a larger view. Devices without WebGL 2 get a highlighted two-dimensional diagram and the same guided steps. The [Three.js r180](https://github.com/mrdoob/three.js/tree/r180/build) renderer loads when you open the Rosary and is cached with the app for offline use. See [its license](public/THREE-LICENSE.txt).
+
+Use **Hear the prayer** with a supported speech voice. Latin voices may require installation. See the [USCCB guide](https://www.usccb.org/how-to-pray-the-rosary).
+
 ## Apostles and witnesses
 
 Select **Apostles** and choose a person from the dropdown. The 22 profiles cover the original Twelve, Matthias, Paul, Barnabas and seven women in the Gospels and Acts. See [Matthew 10](https://bible.usccb.org/bible/matthew/10), [Acts 1](https://bible.usccb.org/bible/acts/1), [Acts 14](https://bible.usccb.org/bible/acts/14) and [Benedict XVI on women at the service of the Gospel](https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070214.html).
@@ -78,3 +101,6 @@ Use Python 3 with the standard library. Run the scripts from the project root. B
 
 - For Scripture, put `DRC.csv`, `VulgClementine.csv` and `CPDV.csv` from [Scrollmapper](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/csv) in an input directory. Copy the [Midvash](https://github.com/midvash/bible-data/tree/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en) folders `versions/en/kjv/books` and `versions/en/web/books` under the same directory, preserving those paths. Run `python3 scripts/pack.py /path/to/input` to write the 19 compressed files in `public/text/`. The script fills three gaps in the Challoner export documented in the credits.
 - For the atlas, save [Natural Earth’s 1:50m land data](https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson) as `land.geojson` in the input directory. To retain the existing lake outlines, run `node -p 'JSON.stringify(require("./src/coast.json")[1].map(ring => [ring]))' > /path/to/input/water.json`. Run `python3 scripts/coast.py /path/to/input` to regenerate `src/coast.json`.
+
+
+To rebuild the cross-reference table, download the [OpenBible TSV snapshot](https://github.com/neuu-org/bible-crossrefs-dataset/tree/main/data/00_raw/openbible) with Git blob ID `fbc9881188f0ff1980f7e76c0ff837eee81a08ab`. Run `node scripts/references.mjs /path/to/cross_references.txt` after generating the Bible files. This regenerates `src/cross.bin`. Source data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICES](public/NOTICES.txt) for the transformations.

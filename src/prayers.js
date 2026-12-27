@@ -69,3 +69,18 @@ export function sequence(fatima) {
   items.push({key:'queen'},{key:'collect'},{key:'cross'})
   return items
 }
+
+// Positions 1–5 run from the crucifix to the medal. 6–59 form the loop.
+export function rosaryGuide(at,i){
+  const {key,decade,bead}=at
+  const start=5+11*(decade-1)
+  if(key==='cross')return [0,(i?'Finish':'Begin')+' with the Sign of the Cross. With your right hand touch your forehead, chest, left shoulder and right shoulder as you name the Father, Son and Holy Spirit. This is the Latin Catholic custom.']
+  if(key==='creed')return [0,'Hold the crucifix and say the entire Apostles’ Creed. Then move to the first large bead.']
+  if(key==='meditation')return [start,'Announce the mystery by name. Read the verse below and pause in silence. Picture this event in the life of Jesus or Mary. Keep it in mind as you pray the next ten Hail Marys.']
+  if(key==='father')return [decade?start:1,decade?(decade===1?'Hold the large bead just before the center medal. ':'Hold the large bead between the two groups of ten. ')+'Pray one Our Father. Then move to the first small bead of this decade.':'Hold the first large bead above the crucifix. Say the Our Father once.']
+  if(key==='hail')return decade?[start+bead,'On small bead '+bead+' of 10, pray one Hail Mary. '+(bead<10?'Move forward one bead when you finish.':'Stay at the end of this group for the Glory Be.')]:[1+bead,'On the '+['first','second','third'][bead-1]+' small bead, pray one Hail Mary. You can ask for an increase in '+['faith','hope','charity'][bead-1]+'.']
+  if(key==='glory')return [decade?start+10:4,decade?'Pause after the tenth small bead. Give praise to the Trinity with one Glory Be.':'After the three small beads, say one Glory Be in the space before the next large bead.']
+  if(key==='fatima')return [start+10,'This prayer is optional. Say it once after the Glory Be, or select Next to continue.']
+  if(key==='queen')return [60,'You have completed five decades. Return to the center medal. Pray the Hail, Holy Queen and the short exchange that follows. When alone, say both parts.']
+  return [60,'Stay at the medal and say this closing prayer. Then finish with the Sign of the Cross.']
+}

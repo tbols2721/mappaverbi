@@ -1,10 +1,10 @@
 import { useRef, useLayoutEffect } from 'react'
-import { UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
+import { Church, BookMarked, UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
 import { useApp } from './ui.jsx'
 
 const navigation=[
   ['Bible',BookOpen,'bible'],['Rosary',Cross,'rosary'],['Apostles',UsersRound,'apostles'],['Saints',Sunset,'saints'],
-  ['History',Landmark,'history'],['Atlas',MapIcon,'atlas'],['Journal',Notebook,'journal']
+  ['Church',Church,'church'],['History',Landmark,'history'],['Atlas',MapIcon,'atlas'],['Journal',Notebook,'journal']
 ]
 function Header() {
   const {open,stack}=useApp()
@@ -31,6 +31,7 @@ function Actions() {
     tell(saved?'Removed from saved verses':'Saved in Journal')
   }
   const items=[
+    ['Study',BookMarked,()=>open('study',{verse:row.id,edition:lang})],
     [speaking?'Stop':'Listen',speaking?Square:Volume2,()=>listen(),speaking],
     [saved?'Saved':'Save',Bookmark,save,saved],
     [hasNote?'Edit note':'Note',Pencil,()=>open('note'),hasNote],
