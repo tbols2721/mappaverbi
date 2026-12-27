@@ -21,7 +21,10 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Select the runner's Chrome installation
+        run: |
+          google-chrome --version
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: npm run test:browser
       - name: Check the published release
         if: github.repository == 'tbols2721/versevale'

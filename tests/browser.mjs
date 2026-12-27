@@ -11,7 +11,7 @@ console.log('Testing',url)
 let browser
 try{
   await mkdir('test-results',{recursive:true})
-  browser=await chromium.launch()
+  browser=await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {})
   const context=await browser.newContext({viewport:{width:1586,height:992}})
   const page=await context.newPage()
   const errors=[]
