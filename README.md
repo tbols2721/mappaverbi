@@ -259,3 +259,5 @@ See [Read, Study, Deep study and Research](docs/reading-modes.md) for the mobile
 - [Read mode chapter and source notes](docs/read-annotations.md)
 
 - [Original paper texture and existing artwork provenance](docs/artwork-provenance.md)
+
+- [Compare edition order](docs/compare-edition-order.md)

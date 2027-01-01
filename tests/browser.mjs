@@ -20,6 +20,7 @@ import { checkDictionary } from './dictionary-browser.mjs'
 import {checkPerspectivesShell,checkComparativeExpansion} from './perspectives-shell-browser.mjs'
 import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
+import {checkCompareOrder} from './compare-order-browser.mjs'
 import { checkDictionaryInline,checkMaccabeanDiplomacy } from './dictionary-inline-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
@@ -523,6 +524,7 @@ try{
   await checkChurchReader(browser,url)
   await checkPrivacySupport(browser,url)
   await checkDictionary(browser,url)
+  await checkCompareOrder(browser,url)
   await checkParchment(browser,url)
   await checkReadAnnotations(browser,url)
   await checkDictionaryInline(browser,url)
