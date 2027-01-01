@@ -7,10 +7,7 @@ import {download} from './storage.js'
 import {addResearchPane,initialResearch,paneTypes,readResearch,reference,removeResearchPane,resizeResearchPair,updateResearchPane,writeResearch} from './researchLayout.js'
 import './research.css'
 
-// Export literal user note text. Indented Markdown blocks cannot load remote
-// images or interpret HTML supplied in a note; citations remain explicit links.
-const markdownText=value=>String(value).replace(/[\u0000-\u001f\u007f]/g,' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/[\`*_{}\[\]()#+.!|~-]/g,m=>'\\'+m)
-const literalNote=value=>String(value).replace(/\r\n?|\u2028|\u2029/g,'\n').split('\n').map(line=>'    '+line).join('\n')
+import {citationUrl,literalNote,sourceCitation} from './researchExport.js'
 function actualRef(db,pane,anchor){
  const ref=pane.follow?anchor:pane.anchor||anchor
  const edition=pane.edition||ref.edition
@@ -120,8 +117,8 @@ export default function ResearchDesk({anchor,navigate}){
    const lines=['# Mappa Verbi research notes','','Passage: '+active.ref+' ('+versions[anchor.edition]+')','', '## Open pane references']
    for(const pane of layout.panes){const {ref,approx}=actualRef(db,pane,anchor);if(ref)lines.push('- '+paneTypes[pane.type]+': '+db.get(ref.id).ref+' ('+ref.edition.toUpperCase()+')'+(approx?' — suggested parallel':'')+(pane.follow?' — following':' — pinned'))}
    const refs=new Map()
-   for(const a of paneRoot.current?.querySelectorAll('a.source[href]')||[]){if(!a.getClientRects().length)continue;try{const url=new URL(a.href);if(url.protocol==='https:'&&refs.size<150)refs.set(url.href,a.textContent.trim().slice(0,240))}catch{}}
-   lines.push('','## Visible source citations',...Array.from(refs,([url,title])=>'- '+markdownText(title)+': <'+url.replace(/[<>]/g,ch=>encodeURIComponent(ch))+'>'),'','## Personal note','',literalNote(s.notes[anchor.id]?.text||'No personal note for this passage.'),'','Source links are not a comprehensive bibliography. Suggested parallels are not verified alignments.')
+   for(const a of paneRoot.current?.querySelectorAll('a.source[href]')||[]){if(!a.getClientRects().length)continue;const url=citationUrl(a.href);if(url&&refs.size<150)refs.set(url,a.textContent.trim().slice(0,240))}
+   lines.push('','## Visible source citations',...Array.from(refs,([url,title])=>sourceCitation(title,url)).filter(Boolean),'','## Personal note','',literalNote(s.notes[anchor.id]?.text||'No personal note for this passage.'),'','Source links are not a comprehensive bibliography. Suggested parallels are not verified alignments.')
    try{await download('mappaverbi-research-'+active.id+'.md',new Blob([lines.join('\n')+'\n'],{type:'text/markdown;charset=utf-8'}));tell('Research notes exported.')}catch{tell('Could not export research notes.')}
  }
  return <main className="research-desk" aria-label="Research workspace">
