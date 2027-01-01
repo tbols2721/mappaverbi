@@ -3,6 +3,8 @@ import { useEffect, useLayoutEffect, useState, useRef, useCallback, lazy, Suspen
 import { loadBible, versions } from './scripture.js'
 import { defaults, key, restore, dateKey } from './storage.js'
 import { nativePlatform, handleAndroidBack } from './mobile.js'
+import { nativeSpeech } from './nativeSpeech.js'
+import { createNativeReadingQueue } from './nativeReadingQueue.js'
 import { AppContext } from './ui.jsx'
 import { capturePanelView,restorePanelView,amendOriginPanel } from './panelView.js'
 import { Paths } from './Paths.jsx'
@@ -77,6 +79,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   },[isNative,nativeStore])
   const [speaking,playing]=useState(false)
   const speech=useRef(null)
+  const nativeQueue=useRef(null)
   const [speechTarget,setSpeechTarget]=useState(null)
   const {id,lang}=presentation||s
   const row=db.get(id)
@@ -87,6 +90,13 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const Panel=isResearch&&panel?._researchRoot?null:panels[panel?.name]
 
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
+  if(isNative&&!nativeQueue.current){
+    nativeQueue.current=createNativeReadingQueue(nativeSpeech,{
+      onState:target=>{setSpeechTarget(target);playing(!!target)},
+      onError:language=>tell('Local '+(language==='la'?'Latin':'English')+' speech is unavailable. Check installed voices.'),
+      onAdvance:(next,edition)=>{setPresentation(null);update({id:next.id,lang:edition})}
+    })
+  }
   const readerDismiss=useRef(null)
   const closeReaderPopover=()=>readerDismiss.current?.()===true
   const back=()=>{if(closeReaderPopover())return;if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
@@ -105,7 +115,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     if(next==='research'&&!researchAvailable)return
     const sequence=++owner.sequence
     owner.pending=true
-    if(speech.current)stop()
+    if(speech.current||nativeQueue.current?.active())stop()
     const current=stack.findLast(item=>item.name==='study')
     const chapter=panel?.name==='chapter'?panel:null
     const chapterStart=chapter&&(db.get(chapter.start)||row)
@@ -157,6 +167,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   },[mode,researchRoot,stack,id,lang,panelId])
 
   const stop=useCallback(()=>{
+    nativeQueue.current?.stop()
     if (speech.current) {
       speech.current=null
       window.speechSynthesis?.cancel()
@@ -164,6 +175,12 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     playing(false)
     setSpeechTarget(null)
   },[])
+  useEffect(()=>{
+    if(!isNative)return
+    const visibility=()=>{if(document.visibilityState==='hidden')stop()}
+    document.addEventListener('visibilitychange',visibility)
+    return ()=>{document.removeEventListener('visibilitychange',visibility);stop()}
+  },[isNative,stop])
   const open=useCallback((name,args={})=>{
     stop()
     const panel=name==='passage'?{name:'study',verse:args.id,edition:'drc',linked:true}:{name,...args}
@@ -257,6 +274,19 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   useEffect(()=>handleAndroidBack(()=>({...nativeBackState.current,atRoot:nativeBackState.current.atRoot&&!readerDismiss.current})),[])
   function listen(at=row,{scope='reader'}={}) {
     const explicit=scope==='verse'||scope==='chapter'
+    if(isNative){
+      const controller=nativeQueue.current
+      if(!controller||!at[lang])return tell('Speech is unavailable on this device.')
+      const target=controller.active()
+      if(target&&(!explicit||target.scope===scope&&target.edition===lang&&(scope==='chapter'?target.ci===at.ci:target.id===at.id)))return stop()
+      const queue=scope==='chapter'?db.chapters[at.ci].rows.filter(v=>v[lang]):[at]
+      const first=queue[0]
+      if(!first)return
+      let index=0
+      controller.start({scope,edition:lang,language:lang==='vul'?'la':'en',first,
+        next:current=>scope==='chapter'?queue[++index]:scope==='reader'&&s.continuous?db.step(current,lang,1):null})
+      return
+    }
     if(speech.current){
       if(!explicit||speechTarget?.scope===scope&&speechTarget.edition===lang&&(scope==='chapter'?speechTarget.ci===at.ci:speechTarget.id===at.id))return stop()
       stop()

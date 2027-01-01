@@ -37,6 +37,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Test local speech policy and lifecycle
+        run: |
+          set -euo pipefail
+          javac -d "$RUNNER_TEMP/local-speech-test" android/app/src/main/java/io/github/tbols2721/mappaverbi/LocalSpeechPolicy.java android/app/src/main/java/io/github/tbols2721/mappaverbi/LocalSpeechLifecycle.java tests/native-speech/LocalSpeechPolicyTest.java
+          java -cp "$RUNNER_TEMP/local-speech-test" io.github.tbols2721.mappaverbi.LocalSpeechPolicyTest
       - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm audit --audit-level=high --registry=https://registry.npmjs.org
@@ -100,6 +105,8 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -version
+          xcrun swiftc ios/App/App/LocalSpeechLifecycle.swift tests/native-speech/LocalSpeechLifecycleTest.swift -o "$RUNNER_TEMP/local-speech-test"
+          "$RUNNER_TEMP/local-speech-test"
           xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/mappaverbi-build" CODE_SIGNING_ALLOWED=NO build
           app="$RUNNER_TEMP/mappaverbi-build/Build/Products/Debug-iphonesimulator/App.app"
           test -f "$app/public/text/0.bin"
