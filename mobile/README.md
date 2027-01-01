@@ -48,6 +48,22 @@ uses the canonical public Pages URL (`/mappaverbi/`), not the internal WebView U
 Back closes the current sheet, or minimizes the reader at its root. Speech
 availability and voices depend on the device WebView and OS.
 
+## Signed Android release builds
+
+The installable Android builds are published under
+[GitHub Releases](https://github.com/tbols2721/mappaverbi/releases), with a
+stable [latest APK link](https://github.com/tbols2721/mappaverbi/releases/latest/download/MappaVerbi.apk)
+after the first successful signed release. The release uses a dedicated
+MappaVerbi signing identity; only the public certificate fingerprint is
+recorded in the repository. The pipeline verifies the exact checked main
+source, Android package and increasing version, offline permissions and
+bundled source marker, sole signer, checksum and release manifest. Each
+checked update has an immutable version; the highest code is latest. Old
+debug APKs cannot update to the new signing lineage. Export your journal backup before
+changing it; local Study Along completion and interface preferences are not in
+schema-1 backups and may be lost when switching signers. See [release policy](../release/README.md). No iPhone install
+package is published by this Android release workflow.
+
 ## Build an isolated debug version
 
 - Node.js 22+ and the committed npm lockfile; Capacitor core/CLI/Android/iOS
@@ -75,7 +91,7 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator \
 Native generated web copies and local SDK paths are ignored. Do not commit
 build products, app signing keys, provisioning profiles, user data or caches.
 The workflow builds a debug-signed test APK and an unsigned iOS Simulator
-application artifact. They are not store-ready packages. CI checks Android
+application artifact. These particular CI test artifacts are not store-ready packages; signed Android releases are a separate workflow. CI checks Android
 cold startup with airplane mode, no Internet permission, scripture search,
 chapter, canvas map, Android Back, native clipboard, and retained journal state
 after force-stop. iOS CI verifies an unsigned simulator build and bundled
