@@ -1,7 +1,8 @@
 {
-  "name":"Versevale · Catholic Bible",
-  "short_name":"Versevale",
+  "name":"Mappa Verbi · Catholic Bible",
+  "short_name":"Mappa Verbi",
   "description":"A Catholic companion for Scripture, prayer and the early Church.",
+  "id":"./",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",

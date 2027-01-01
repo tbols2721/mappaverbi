@@ -1,4 +1,4 @@
-Versevale · Catholic study edition
+Mappa Verbi · Catholic study edition (formerly Versevale)
 
 Douay–Rheims (Challoner revision), Latin Clementine Vulgate and Catholic Public Domain Version
 are provided as public-domain Scripture for study. The CPDV by Ronald L. Conte Jr.
@@ -223,7 +223,7 @@ https://www.openbible.info/labs/cross-references/
 https://creativecommons.org/licenses/by/4.0/
 Snapshot dated 2016-02-01, Git blob fbc9881188f0ff1980f7e76c0ff837eee81a08ab
 https://github.com/neuu-org/bible-crossrefs-dataset/tree/main/data/00_raw/openbible
-Versevale filters the table to positive votes and up to seven distinct starting verses
+Mappa Verbi filters the table to positive votes and up to seven distinct starting verses
 per reference, resolves available Bible rows and adjusts Psalm numbers on display.
 Shared-word results are computed separately from the bundled text.
 
@@ -246,7 +246,7 @@ Verse study library
 
 Douay–Rheims, Challoner revision (1749–1752). Public domain historical text.
 Dennis McCarthy and Tad Book transcribed multiple editions. David Widger prepared
-the electronic text. Versevale extracts and indexes chapter headings and notes.
+the electronic text. Mappa Verbi extracts and indexes chapter headings and notes.
 https://www.gutenberg.org/ebooks/8300
 https://github.com/GITenberg/The-Bible-Douay-Rheims-Complete--13-The-Challoner-Revision_8300
 8300.txt · Git blob a37484e666923e5b47e3d1098c967e45a73519f0
@@ -257,7 +257,7 @@ Acts 2:21 and 2:29 were corrected against https://drbo.org/chapter/51002.htm
 George Leo Haydock and other contributors, Catholic Bible commentary,
 expanded American edition of 1883. Public domain historical text.
 https://github.com/cmahte/ENG-B-Haydock1883-pd-PSFM/tree/0332c84aedf35638a0d87b0185cc01eb14a65492
-Versevale selects excerpts from this transcription, removes markup, normalizes
+Mappa Verbi selects excerpts from this transcription, removes markup, normalizes
 spacing and indexes references. It omits some uncertain alignments and dates.
 Historical commentators express opinions and sometimes use polemical language.
 See the sources in the study panel for current teaching and scholarship.
@@ -266,7 +266,7 @@ Adapted translation notes in study/language-*.gz
 Source material © 2026 by unfoldingWord. Creative Commons Attribution-ShareAlike 4.0.
 The original work by unfoldingWord is available from https://www.unfoldingword.org/utn.
 https://github.com/ding0t/en_tn/tree/b37199ee5efa8aff74cffd0f1994c44865b6a217
-Versevale selects and abridges linguistic and cultural observations, extracts
+Mappa Verbi selects and abridges linguistic and cultural observations, extracts
 some alternate renderings, removes translation instructions and markup, and
 indexes and compresses the excerpts. These separate adapted data files are
 also licensed under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
