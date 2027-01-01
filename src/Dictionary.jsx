@@ -48,6 +48,7 @@ function Detail({entry,service,onList,preview}){
     <span className="overline">{entry.kind==='person'?'Person':'Place'} · {entry.sourceType}</span>
     <h3>{entry.title}</h3>
     <p>{entry.description}</p>
+    {entry.id==='person-step-d069d5144b4de0fe7fcb0dd1'&&<button className="pill" onClick={()=>open('atlas',{layer:'john-baptist',studyEdition:edition})}><MapPin size={17}/>John the Baptist atlas</button>}
     {!!entry.anchor&&<p className="small">Identity anchor: {entry.anchor}</p>}
     {!!entry.aliases.length&&<p className="small">Name forms: {entry.aliases.join(', ')}</p>}
     <EntryMap key={entry.id} entry={entry}/>

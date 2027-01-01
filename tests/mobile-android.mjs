@@ -404,7 +404,35 @@ async function run(){
     assert.match(new URL(page.url()).hash,/#study\/Gen\.33\.18\/web/)
     assert.deepEqual(externalRequests,[],'Dictionary navigation must use bundled content only')
   })
-  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, settled multi-season progress after force-stop, and offline dictionary person/place identity passed.')
+  await stage('John the Baptist atlas offline, unlocated evidence and exact edition Back',45000,async()=>{
+    for(let n=0;n<5 && await page.getByRole('dialog').count();n++){
+      await shell('input keyevent 4')
+      await new Promise(resolve=>setTimeout(resolve,150))
+    }
+    await btn('Atlas').click()
+    const atlas=page.getByRole('dialog',{name:'Historical atlas',exact:true})
+    await atlas.getByRole('combobox',{name:'Map collection'}).selectOption('john-baptist')
+    const filter=atlas.getByRole('combobox',{name:'John atlas evidence'}),event=atlas.getByRole('combobox',{name:'John atlas event'}),edition=atlas.getByRole('combobox',{name:'John atlas edition'})
+    await event.selectOption('aenon-witness')
+    const map=atlas.locator('.atlas-map')
+    assert.equal(await map.getAttribute('data-baptist-marker-count'),'0')
+    await atlas.getByText(/No verified mapped location.*General geography only/).waitFor()
+    await filter.selectOption('external');await event.selectOption('josephus-john')
+    assert.equal(await map.getAttribute('data-baptist-marker-count'),'1')
+    await atlas.getByText('Sources and map credits',{exact:true}).click()
+    const source=atlas.getByRole('link',{name:/Josephus · Jewish Antiquities 18.5.2/}).first()
+    await source.waitFor();assert.equal(await source.getAttribute('href'),'https://lexundria.com/j_aj/18.116-18.119/wst')
+    assert.equal(await source.getAttribute('target'),'_blank');assert.match(await source.getAttribute('rel'),/noopener/)
+    await filter.selectOption('named');await edition.selectOption('kjv');await event.selectOption('death')
+    const verse=atlas.getByRole('group',{name:'Select verse'}).getByRole('button',{name:/^Luke 9:7/})
+    await verse.click();await btn('Study selected verse',atlas).click()
+    await page.getByRole('dialog',{name:'Luke 9:7',exact:true}).waitFor()
+    assert.match(new URL(page.url()).hash,/#study\/Luke\.9\.7\/kjv/)
+    await shell('input keyevent 4')
+    await atlas.waitFor();assert.equal(await edition.inputValue(),'kjv');assert.equal(await event.inputValue(),'death');assert.equal(await verse.getAttribute('aria-pressed'),'true')
+    assert.deepEqual(externalRequests,[],'No external requests from John atlas')
+  })
+  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, settled multi-season progress after force-stop, offline dictionary person/place identity, and John the Baptist Atlas exact edition and unlocated evidence passed.')
 }
 
 let failed=false

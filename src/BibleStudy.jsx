@@ -1,3 +1,4 @@
+import BaptistStudyEntry from './BaptistStudyEntry.jsx'
 import RomanContextEntry from './RomanContextEntry.jsx'
 import { ChurchLink, Reception } from './Reception.jsx'
 import { receptionFor } from './reception.js'
@@ -252,6 +253,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
       </StudyDisclosure></>}
       {group==='setting'&&<div className="people-columns">
         <section><h3>Historical setting · {book.name}</h3><p>{setting}</p>
+          <BaptistStudyEntry verse={v.id} edition={version}/>
           <RomanContextEntry verse={v.id} edition={version} from={from} to={to} depth={embedded?'research':mode==='deep'?'deep':'study'}/>
           <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>

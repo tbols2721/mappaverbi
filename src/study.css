@@ -106,3 +106,5 @@
 .thread-related p{margin:5px 0}
 .patristic-index{margin-top:14px}
 .reception [tabindex="-1"]{scroll-margin-block-start:14px}
+
+@media(pointer:coarse) and (max-height:600px){.bible-study .choices[aria-label="Bible study section"] button{min-height:44px}}
