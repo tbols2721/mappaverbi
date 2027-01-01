@@ -46,12 +46,13 @@ const waters=[
  ['Aegean Sea',[25.4,37.2],1],['Adriatic Sea',[16,42.6],1],['Gulf of Suez',[33.05,28.65],2],
  ['Gulf of Aqaba',[34.62,28.9],2],['Sea of Galilee',[35.59,32.83],4],['Dead Sea',[35.48,31.49],4],
 ]
-export function Chart({names,active,select,route,kinds,desk=false,regional=false,uncertainty=true,places,extent,details=true,contextLabels=[],initialView=null,onViewChange}) {
+export function Chart({names,active,select,route,kinds,desk=false,regional=false,uncertainty=true,places,extent,details=true,contextLabels=[],initialView=null,onViewChange,displayLabels,markerColors,roadLayers,selectedRoadId,onRoadSelect,roadCoverage}) {
   const previousActive=useRef(active),ref=useRef(null),gesture=useRef(null),pointers=useRef(new Map()),raf=useRef(0),pending=useRef(null)
   const [size,resize]=useState([600,400]),[viewport,setViewport]=useState(initialView),[data,setData]=useState(null),[failed,setFailed]=useState(false),[localTerrain,setLocalTerrain]=useState([]),[localFailed,setLocalFailed]=useState(false)
   const [w,h]=size
   const coords=names.map(n=>places[n]).filter(Boolean)
-  const frame=mapFrame(coords.length?coords:[[32,31]],w,h,regional,extent)
+  const baseFrame=mapFrame(coords.length?coords:[[32,31]],w,h,regional,extent)
+  const frame=roadCoverage?{...baseFrame,unit:Math.max(1,Math.min((w-28)/((roadCoverage[2]-roadCoverage[0])*baseFrame.ratio),(h-38)/(roadCoverage[3]-roadCoverage[1])))}:baseFrame
   const view=viewport||{zoom:1,x:frame.x,y:frame.y}
   const {project,visible,sy,sx}=projection(frame,view,w,h)
   const level=sy>105?10:50
@@ -143,6 +144,24 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
       pixels()
       ctx.restore()
     }
+    // Optional evidence overlay: exact source vectors in the same projection
+    // as terrain and places. All clipping and certainty are dataset metadata.
+    if(roadLayers){
+      ctx.save()
+      for(const layer of roadLayers)for(const row of layer.rows){
+        if(!intersects(row.box,visible))continue
+        const historical=layer.kind==='historical',chosen=historical&&row.id===selectedRoadId
+        ctx.globalAlpha=layer.opacity*(historical&&row.chronology==='undated'&&!chosen ? .65 : 1)
+        ctx.lineWidth=chosen?3.8:historical?1.9:row.rank<=3?2.1:1.2
+        ctx.strokeStyle=chosen?'#612613':historical?(row.chronology==='other-dated'?'#65528d':'#a04623'):'#17617b'
+        ctx.setLineDash(historical&&row.certainty==='Conjectured'?[7,4]:historical&&row.certainty==='Hypothetical'?[2,5]:[])
+        ctx.beginPath()
+        for(const line of row.lines){ctx.moveTo(...project(line[0]));for(let n=1;n<line.length;n++)ctx.lineTo(...project(line[n]))}
+        ctx.stroke()
+      }
+      if(roadCoverage){ctx.globalAlpha=.85;ctx.lineWidth=1.4;ctx.strokeStyle='#3e4d50';ctx.setLineDash([6,6]);const [a,b]=project([roadCoverage[0],roadCoverage[3]]),[c,d]=project([roadCoverage[2],roadCoverage[1]]);ctx.strokeRect(a,b,c-a,d-b)}
+      ctx.restore()
+    }
     const occupied=points.map(([u,v])=>[u-9,v-9,u+9,v+9])
     occupied.push([0,h-52,118,h],[w-175,h-58,w,h],[w-48,0,w,56])
     function label(text,u,v,{chosen=false,kind='place',leader=false}={}){
@@ -165,7 +184,7 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     }
     const order=names.map((_,i)=>i).sort((a,b)=>Number(names[b]===active)-Number(names[a]===active))
     // Selected location and high-priority place names always go first.
-    for(const i of order)label(names[i],...points[i],{chosen:names[i]===active,leader:true})
+    for(const i of order){const name=displayLabels&&Object.hasOwn(displayLabels,names[i])?displayLabels[names[i]]:names[i];if(name)label(name,...points[i],{chosen:names[i]===active,leader:true})}
     if(details){
       const labeledWater=new Set()
       if(data)for(const [name,rank,locations] of data[0].waterLabels||[]){
@@ -188,7 +207,7 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
       if(kind==='Context')ctx.rect(u-radius,v-radius,2*radius,2*radius)
       else if(kind==='Tradition'){ctx.moveTo(u,v-radius-2);ctx.lineTo(u+radius+2,v);ctx.lineTo(u,v+radius+2);ctx.lineTo(u-radius-2,v);ctx.closePath()}
       else ctx.arc(u,v,radius,0,Math.PI*2)
-      ctx.fillStyle=chosen?'#b25230':'#285748';ctx.fill();ctx.strokeStyle='#fffaf0';ctx.lineWidth=2;ctx.stroke()
+      ctx.fillStyle=markerColors?.[names[i]]||(chosen?'#b25230':'#285748');ctx.fill();ctx.strokeStyle='#fffaf0';ctx.lineWidth=2;ctx.stroke()
       if(route){ctx.font='bold 10px system-ui';ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText(String(i+1),u,v+3.5);ctx.textAlign='start'}
     })
     const {km,pixels:bar}=distanceScale(w,sy)
@@ -198,7 +217,7 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     // Local projection is north-up; directional decoration is not a compass sensor.
     ctx.fillStyle='#234e43';ctx.textAlign='center';ctx.font='bold 12px system-ui';ctx.fillText('N',w-22,14)
     ctx.beginPath();ctx.moveTo(w-22,19);ctx.lineTo(w-29,36);ctx.lineTo(w-22,32);ctx.lineTo(w-15,36);ctx.closePath();ctx.fill();ctx.textAlign='start'
-  },[size,viewport,active,names,kinds,route,desk,regional,uncertainty,data,details,contextLabels,extent,localTerrain,localKey])
+  },[size,viewport,active,names,kinds,route,desk,regional,uncertainty,data,details,contextLabels,extent,localTerrain,localKey,roadLayers,selectedRoadId,roadCoverage,displayLabels,markerColors])
   function local(e){const rect=ref.current.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top]}
   function info(){
     const values=[...pointers.current.values()]
@@ -226,6 +245,18 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     if(!cancel&&g&&!g.moved){
       const distances=points.map(([u,v])=>Math.hypot(x-u,y-v)),d=Math.min(...distances)
       if(d<23)select(names[distances.indexOf(d)])
+      else if(onRoadSelect&&roadLayers){
+        let best=10,selected=null
+        for(const layer of roadLayers)if(layer.kind==='historical')for(const row of layer.rows){
+          if(!intersects(row.box,visible))continue
+          for(const line of row.lines)for(let i=1;i<line.length;i++){
+            const [ax,ay]=project(line[i-1]),[bx,by]=project(line[i]),dx=bx-ax,dy=by-ay
+            const f=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1),0,1),dist=Math.hypot(x-ax-f*dx,y-ay-f*dy)
+            if(dist<best){best=dist;selected=row.id}
+          }
+        }
+        if(selected!==null)onRoadSelect(selected)
+      }
     }
     gesture.current=null
   }
@@ -239,7 +270,7 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     if(arrows[e.key]){e.preventDefault();update(panBy(frame,current(),...arrows[e.key]))}
     else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')reset();else zoomBy(e.key==='-'?.5:2)}
   }
-  return <div className="chart" data-map-detail={data?.[0].scale===level?'ready':failed?'coarse':'loading'} data-map-level={data?.[0].scale} data-local-relief-count={localTerrain.length} data-local-detail={localNeeded.length?(localFailed?'unavailable':localTerrain.length===localNeeded.length?'ready':'loading'):'not-needed'} data-map-zoom={view.zoom.toFixed(3)} data-map-center={view.x.toFixed(4)+','+view.y.toFixed(4)}>
+  return <div className="chart" data-map-detail={data?.[0].scale===level?'ready':failed?'coarse':'loading'} data-map-level={data?.[0].scale} data-local-relief-count={localTerrain.length} data-local-detail={localNeeded.length?(localFailed?'unavailable':localTerrain.length===localNeeded.length?'ready':'loading'):'not-needed'} data-map-zoom={view.zoom.toFixed(3)} data-map-center={view.x.toFixed(4)+','+view.y.toFixed(4)} data-road-modern={roadLayers?.find(l=>l.kind==='modern')?.rows.length??undefined} data-road-historical={roadLayers?.find(l=>l.kind==='historical')?.rows.length??undefined}>
     <canvas ref={ref} aria-label="Map of selected places. Choose any place using the list." role="img" tabIndex={0} aria-description="Arrow keys pan; plus and minus zoom; Home fits the map."
       onKeyDown={keyboard} onPointerDown={down} onPointerMove={move} onPointerUp={e=>up(e)} onPointerCancel={e=>up(e,true)}/>
     {(failed||localFailed)&&<small className="map-fallback" role="status">{failed?'Detailed map unavailable; showing coarse geography.':'Local terrain unavailable; showing regional geography.'}</small>}

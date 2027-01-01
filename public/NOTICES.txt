@@ -407,3 +407,50 @@ https://wellcomecollection.org/works/vqz9gyx6
 See precise source and rights record, no blanket grant for other site content:
 https://github.com/tbols2721/mappaverbi/tree/main/documents/historical
 https://github.com/tbols2721/mappaverbi/tree/main/documents/jewish-historical
+
+Road atlas regional pilot (data licenses, not the source-code license)
+---------------------------------------------------------------------
+Itiner-e: the digital atlas of ancient roads (2024), © Tom Brughmans,
+Pau de Soto, Adam Pažout, and Peter Bjerregaard Vahlstrup; CC BY 4.0:
+https://www.itiner-e.org/about
+https://creativecommons.org/licenses/by/4.0/
+Live NDJSON export https://itiner-e.org/route-segments/download retrieved
+2027-01-01 (sha256 01da9b3094bc00f57ffcfa9ae1ddecb94c23b3dd9e38119d48c611ae07ad290a).
+445 selected terrestrial records in the Levant regional rectangle are
+adapted by geographic clipping, retaining source IDs, authors, bibliography,
+geometry certainty and dates. Four records without a bibliography and
+non-terrestrial routes were omitted. See individual record attribution
+in the app and the dataset paper https://doi.org/10.1038/s41597-025-06140-z.
+The geometry and chronology are not evidence of a particular biblical route.
+
+Natural Earth public-domain road and populated-place vectors, tagged v5.0.0:
+https://www.naturalearthdata.com/about/terms-of-use/
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
+399 generalized modern road records clipped to the same rectangle, 24
+selected modern place points; not live navigation data. The same modern
+physical geography and existing SRTM relief are used in both layers.
+
+Additional Pleiades ancient place/location metadata CC BY 3.0:
+https://pleiades.stoa.org/help/using-pleiades-data
+https://creativecommons.org/licenses/by/3.0/
+Exact published Pleiades snapshot commit b6a6790f71c45e4a4ef60fce296c506f28f458bf
+https://github.com/isawnyu/pleiades.datasets/tree/b6a6790f71c45e4a4ef60fce296c506f28f458bf/data/json
+Six location points independently matched to the linked Itiner-e export:
+Pella 678326 (E.M. Meyers, J.P. Brown, Johan Åhlfeldt);
+Scythopolis 678378 (E.M. Meyers, J.P. Brown);
+Sepphoris 678387 (E.M. Meyers, J.P. Brown, Johan Åhlfeldt);
+Tiberias 678431 (E.M. Meyers, J.P. Brown, Johan Åhlfeldt);
+Gaza 687902 (B. Isaac);
+Hebron 687915 (B. Isaac, Carolin Johansson, Rune Rattenborg).
+The app credits the nine reused, previously documented Pleiades locations
+and the six additional location records individually. Full source titles,
+date ranges if present, source IDs, creator names and location IDs retained.
+The displayed ancient and modern place records are separate geographic
+references, not automatic equivalences or precise event sites.
+
+Combined clipped data asset sha256
+cefaaacc0022ff1ad9ee10a810f42ff16ac6e6e8217ecb92d69b2fdd65f3e85c.
+Complete input hashes, transformations and coverage limits are in
+docs/road-atlas-pilot.md and scripts/extract-road-atlas.py in the source
+repository: https://github.com/tbols2721/mappaverbi

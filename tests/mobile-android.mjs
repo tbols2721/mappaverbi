@@ -192,7 +192,20 @@ async function run(){
     await sheet.getByRole('img',{name:/Map of selected places/}).waitFor()
     await sheet.locator('[data-map-detail="ready"][data-map-level="50"]').waitFor()
     assert.equal(await sheet.locator('.atlas-map .chart').getAttribute('data-local-relief-count'),'0')
-    await btn('Zoom in',sheet).click()
+    // Measure the *actual* WebView environment and Capacitor CSS values.
+    // Older Android WebViews may already be inset natively and report zero.
+    const safe=await sheet.evaluate(el=>{
+      const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px)'
+      document.body.append(probe);const native=getComputedStyle(probe),root=getComputedStyle(document.documentElement)
+      const inset=['top','right','bottom','left'].map(edge=>Math.max(parseFloat(native.getPropertyValue('padding-'+edge))||0,parseFloat(root.getPropertyValue('--safe-area-inset-'+edge))||0));probe.remove()
+      const close=el.querySelector('.sheet-head .icon:last-child'),cr=close.getBoundingClientRect(),title=el.querySelector('.sheet-head h2').getBoundingClientRect(),scrollEl=el.querySelector('.scroll'),scroll=scrollEl.getBoundingClientRect(),scrollStyle=getComputedStyle(scrollEl)
+      return {inset,viewport:[innerWidth,innerHeight],close:[cr.left,cr.top,cr.right,cr.bottom,cr.width,cr.height],title:[title.left,title.top],scroll:[scroll.left+(parseFloat(scrollStyle.paddingLeft)||0),scroll.right-(parseFloat(scrollStyle.paddingRight)||0),scroll.bottom],hit:close.contains(document.elementFromPoint(cr.x+cr.width/2,cr.y+cr.height/2))}
+    })
+    const [t,r,b,l]=safe.inset
+    assert.ok(safe.hit&&safe.close[1]>=t-1&&safe.title[1]>=t-1&&safe.close[3]<=safe.viewport[1]-b+1&&safe.close[2]<=safe.viewport[0]-r+1&&safe.title[0]>=l-1&&safe.scroll[0]>=l-1&&safe.scroll[1]<=safe.viewport[0]-r+1&&safe.scroll[2]<=safe.viewport[1]-b+1&&safe.close[4]>=48&&safe.close[5]>=48,JSON.stringify(safe))
+    console.log('[android] Atlas actual system insets '+JSON.stringify(safe.inset))
+    const zoomIn=btn('Zoom in',sheet);await zoomIn.scrollIntoViewIfNeeded();const zr=await zoomIn.boundingBox();assert.ok(zr&&zr.width>=48&&zr.height>=48)
+    await zoomIn.click()
     await shell('input keyevent 4')
     await sheet.waitFor({state:'hidden'})
   })

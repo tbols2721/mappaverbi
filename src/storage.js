@@ -1,6 +1,7 @@
 import { nativePlatform, shareNativeFile } from './mobile.js'
 import { courseById } from './guidedStudies.js'
 import { initialId, versions } from './scripture.js'
+import {validBookPositions} from './bookReading.js'
 
 export const key = 'versevale:1'
 export const defaults = {
@@ -57,7 +58,9 @@ export function restore(raw, db) {
     if(!Number.isInteger(state?.step)||state.step<0||state.step>path.steps.length||typeof state.done!=='boolean')fail()
     paths[id]={step:state.step,done:state.done}
   }
-  return {...result,notes,practice,studies,paths}
+  const bookPositions=validBookPositions(db,s.bookPositions)
+  if(!bookPositions)fail()
+  return {...result,notes,practice,studies,paths,...(s.bookPositions===undefined?{}:{bookPositions})}
 }
 
 export async function download(filename, blob) {

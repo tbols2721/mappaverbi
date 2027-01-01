@@ -33,9 +33,10 @@ import './parchment.css'
 const MeaningPanel=lazy(()=>import('./MeaningPanel.jsx'))
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
 const HistoricalArchive=lazy(()=>import('./HistoricalArchive.jsx'))
+const BookReader=lazy(()=>import('./BookReader.jsx'))
 
 
-const panels={meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={bookReader:BookReader,meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
@@ -171,6 +172,13 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     if(previous){const state=capturePanelView(document);if(state)views.current.set(previous._viewId,state)}
     setStack(prev=>[...prev,panelId(panel)])
   },[stop,stack,panelId])
+  const rememberBookVerse=useCallback((target,edition)=>{
+    if(!target?.[edition]||!Object.hasOwn(versions,edition)||db.get(target.id)!==target)return
+    const code=db.books[target.b]?.code
+    if(!code)return
+    setPresentation(null)
+    update(prev=>({id:target.id,lang:edition,bookPositions:{...prev.bookPositions,[code+'/'+edition]:target.id}}))
+  },[db,update])
   const go=useCallback((target,edition=lang)=>{
     if (!target?.[edition]) return
     stop()
@@ -192,7 +200,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   },[s,update])
   useEffect(()=>{
     if (location.hash!==address) history.replaceState(null,'',address)
-    const title={learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
+    const title={book:'Book reading',learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
     document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Mappa Verbi'
   },[address,row,lang])
   useEffect(()=>{
@@ -287,7 +295,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     }
     speak(queue[0])
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,rememberBookVerse,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss}
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}
