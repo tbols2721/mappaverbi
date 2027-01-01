@@ -69,6 +69,37 @@ async function run(){
   let page=await open('cold launch','Psalm 22:2')
   const btn=(name,scope=page)=>scope.getByRole('button',{name,exact:typeof name==='string'})
   const sheet=page.getByRole('dialog')
+  // Failure diagnostics are bounded and refer only to this disposable
+  // emulator's synthetic fixture. Never print the note text or journal data.
+  async function panelDiagnostic(label){
+    try{
+      const state=await Promise.race([
+        page.evaluate(()=>{
+          let noteSaved=false,bookmarkSaved=false
+          try{
+            const saved=JSON.parse(localStorage.getItem('versevale:1')||'{}')
+            noteSaved=saved.notes?.['Ps.22.2']?.text==='Synthetic offline mobile note'
+            bookmarkSaved=Array.isArray(saved.saved)&&saved.saved.some(row=>row.id==='Ps.22.2')
+          }catch{}
+          return {
+            hash:location.hash.slice(0,160),
+            mode:document.querySelector('.app')?.dataset.mode,
+            interface:document.querySelector('.app')?.dataset.interface,
+            dialogs:[...document.querySelectorAll('dialog[open]')].slice(0,4).map(el=>({
+              title:el.querySelector('#title')?.textContent?.slice(0,80)||'',
+              visible:el.getBoundingClientRect().width>0
+            })),
+            activeTag:document.activeElement?.tagName,
+            viewportHeight:window.innerHeight,
+            visualViewportHeight:window.visualViewport?.height,
+            noteSaved,bookmarkSaved
+          }
+        }),
+        new Promise((_,reject)=>{const timer=setTimeout(()=>reject(new Error('diagnostic timeout')),2000);timer.unref()})
+      ])
+      console.error('[android] synthetic panel diagnostic '+label+': '+JSON.stringify(state))
+    }catch{console.error('[android] synthetic panel diagnostic unavailable: '+label)}
+  }
   await stage('settings and native Back',40000,async()=>{
     await btn('Settings').click()
     await sheet.getByText('The library is built into this app and available offline.',{exact:true}).waitFor()
@@ -76,17 +107,30 @@ async function run(){
     await sheet.waitFor({state:'hidden'})
   })
   await stage('synthetic journal note, verse search and chapter',45000,async()=>{
-    await btn('Save').click()
-    await btn('Note').click()
-    await sheet.getByRole('textbox').fill('Synthetic offline mobile note')
-    await btn('Save note',sheet).click()
-    await btn('Search Scripture').click()
+    try{
+      await btn('Save').click()
+      await btn('Note').click()
+      const note=sheet.getByRole('textbox')
+      await note.fill('Synthetic offline mobile note')
+      assert.equal(await note.inputValue(),'Synthetic offline mobile note')
+      await btn('Save note',sheet).click()
+      // Require the actual state update and modal dismissal before interacting
+      // with the reader. If either fails, do not click through the dialog.
+      await page.waitForFunction(()=>{
+        const saved=JSON.parse(localStorage.getItem('versevale:1')||'{}')
+        return saved.notes?.['Ps.22.2']?.text==='Synthetic offline mobile note'&&
+          Array.isArray(saved.saved)&&saved.saved.some(row=>row.id==='Ps.22.2')
+      })
+      await sheet.waitFor({state:'hidden'})
+      await btn('Search Scripture').click()
+    }catch(error){await panelDiagnostic('note save and reader readiness');throw error}
     await sheet.getByRole('searchbox').fill('2 Maccabees 12:46')
     await btn(/^2 Maccabees 12:46/,sheet).click()
     await btn('2 Maccabees 12:46').waitFor()
     await btn('Read chapter').click()
     await btn('Mark chapter read',sheet).waitFor()
     await btn('Close',sheet).click()
+    await sheet.waitFor({state:'hidden'})
   })
   await stage('Classic offline Atlas canvas and native Back',40000,async()=>{
     await btn('Atlas').click()
@@ -104,22 +148,29 @@ async function run(){
     await btn(label,appearance.getByRole('group',{name:'Interface'})).click()
     await page.waitForFunction(mode=>document.querySelector('.app')?.dataset.interface===mode,value,{timeout:10000})
     await btn('Close',appearance).click()
+    await appearance.waitFor({state:'hidden'})
   })
   await interfaceMode('Emerald','emerald')
   await stage('Emerald Atlas Exodus Connections and two native Backs',45000,async()=>{
-    await btn('Atlas').click()
-    await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
-    const map=sheet.locator('.atlas-map canvas')
-    await map.waitFor({state:'visible'})
-    const canvas=await map.boundingBox()
-    assert.ok(canvas&&canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
-    await btn('Exodus 14 · Crossing',sheet).click()
-    await btn('Connections',sheet).click()
-    await page.getByRole('dialog',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
-    await shell('input keyevent 4')
-    await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
-    await shell('input keyevent 4')
-    await sheet.waitFor({state:'hidden'})
+    try{
+      // Repeat the same two rapid native Back transitions after reopening a
+      // nested Atlas route; no sleeps, retries, or clicks through the modal.
+      for(let i=0;i<2;i++){
+        await btn('Atlas').click()
+        await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
+        const map=sheet.locator('.atlas-map canvas')
+        await map.waitFor({state:'visible'})
+        const canvas=await map.boundingBox()
+        assert.ok(canvas&&canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
+        await btn('Exodus 14 · Crossing',sheet).click()
+        await btn('Connections',sheet).click()
+        await page.getByRole('dialog',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
+        await shell('input keyevent 4')
+        await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
+        await shell('input keyevent 4')
+        await sheet.waitFor({state:'hidden'})
+      }
+    }catch(error){await panelDiagnostic('Emerald nested native Back');throw error}
   })
   await interfaceMode('Crimson','crimson')
   await interfaceMode('Classic','classic')

@@ -4,7 +4,7 @@ import { loadBible, versions } from './scripture.js'
 import { defaults, key, restore, dateKey } from './storage.js'
 import { nativePlatform, handleAndroidBack } from './mobile.js'
 import { AppContext } from './ui.jsx'
-import { capturePanelView,restorePanelView } from './panelView.js'
+import { capturePanelView,restorePanelView,amendOriginPanel } from './panelView.js'
 import { Paths } from './Paths.jsx'
 import { Reader,ReaderHeader } from './Reader.jsx'
 import { libraryPanels } from './Library.jsx'
@@ -90,7 +90,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     const saved=views.current.get(panel._viewId)
     if(saved){restorePanelView(document,saved);views.current.delete(panel._viewId)}
   },[panel?._viewId])
-  const amend=patch=>setStack(old=>[...old.slice(0,-1),{...old.at(-1),...patch}])
+  const amend=patch=>setStack(old=>amendOriginPanel(old,panel?._viewId,patch))
   const address=addressFor(stack,id,lang)
   function setReadingMode(value){
     const next=validReadingMode(value)
@@ -231,7 +231,11 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     window.addEventListener('keydown',keydown)
     return ()=>window.removeEventListener('keydown',keydown)
   },[db,panel,row,lang,open,go,stop,mode])
-  useEffect(()=>handleAndroidBack(back,!panel),[panel])
+  // Keep the native bridge listener alive through panel amendments and
+  // nested Back transitions; read only the latest committed panel state.
+  const nativeBackState=useRef({back,atRoot:!panel})
+  useLayoutEffect(()=>{nativeBackState.current={back,atRoot:!panel}})
+  useEffect(()=>handleAndroidBack(()=>nativeBackState.current),[])
   function listen(at=row) {
     if (speaking) return stop()
     if (!window.speechSynthesis) return tell('Speech is unavailable in this browser.')

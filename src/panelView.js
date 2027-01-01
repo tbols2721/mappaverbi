@@ -30,3 +30,11 @@ export function restorePanelView(doc,state){
   if(scroll)scroll.scrollTop=state.scroll
   if(state.windowScroll!==null&&state.windowScroll!==undefined)doc.defaultView?.scrollTo({top:state.windowScroll,behavior:'instant'})
 }
+
+// A delayed callback from a dismissed or covered panel cannot amend the
+// active panel or resurrect a phantom entry on an empty stack.
+export function amendOriginPanel(stack,originId,patch){
+  const active=stack.at(-1)
+  if(!Number.isSafeInteger(originId)||active?._viewId!==originId)return stack
+  return [...stack.slice(0,-1),{...active,...patch,_viewId:originId}]
+}
