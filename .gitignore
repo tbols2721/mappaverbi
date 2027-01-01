@@ -13,3 +13,4 @@ test-results/
 *.p12
 *.mobileprovision
 google-services.json
+mobile-dist/

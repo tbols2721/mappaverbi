@@ -2,6 +2,7 @@
 import { Capacitor } from '@capacitor/core'
 export const nativePlatform = () => Capacitor.isNativePlatform()
 const publicBase = 'https://tbols2721.github.io/versevale/'
+export const compressedAsset = (path,native=nativePlatform()) => path+(native?'.bin':'.gz')
 export function addressForShare(href,hash,isNative) {
   return (isNative ? publicBase : href.split('#')[0]) + hash
 }

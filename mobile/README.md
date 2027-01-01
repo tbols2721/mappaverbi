@@ -10,7 +10,7 @@ and public deep links are unchanged.
 The app packages the same built React/Vite reader, scripture files, study
 guides, map data, fonts, images and attribution notices in each native bundle.
 The Capacitor WebView serves the bundle from its internal localhost origin:
-no remote production URL, no remote navigation allowlist, no account, no
+Native compressed assets use .bin filenames (the original gzip bytes) to avoid Android AAPT stripping .gz extensions; the web build keeps .gz names. Native service worker code is removed from the copied bundle. No remote production URL, no remote navigation allowlist, no account, no
 analytics, no background sensor or location permissions, and no native HTTP plugin.
 Android's application manifest omits the Internet permission, disallows cleartext
 traffic and disables Android application backup. Release builds do not enable

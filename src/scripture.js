@@ -1,3 +1,4 @@
+import { compressedAsset } from './mobile.js'
 import { mappedID } from './numbering.js'
 export const versions = {
   drc:'Douay–Rheims · Challoner', vul:'Clementine Vulgate', cpdv:'Catholic Public Domain Version',
@@ -124,7 +125,7 @@ export function buildIndex(data) {
 
 export async function loadBible() {
   const chunks = await Promise.all(Array.from({length:parts}, async (_,i) => {
-    const response = await fetch('./text/' + i + '.gz')
+    const response = await fetch(compressedAsset('./text/' + i))
     if (!response.ok) throw new Error('Scripture unavailable')
     const bytes = new Uint8Array(await response.arrayBuffer())
     // Some servers automatically decode .gz resources.

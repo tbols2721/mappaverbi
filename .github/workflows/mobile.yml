@@ -63,7 +63,9 @@ jobs:
           "$aapt" dump permissions "$apk" > "$RUNNER_TEMP/apk-permissions"
           cat "$RUNNER_TEMP/apk-permissions"
           if grep -q 'android.permission.INTERNET' "$RUNNER_TEMP/apk-permissions"; then exit 1; fi
-          unzip -l "$apk" | grep -F 'assets/public/text/0.gz'
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/apk-entries"
+          grep -Fx 'assets/public/text/0.bin' "$RUNNER_TEMP/apk-entries"
+          grep -Fx 'assets/public/study/patristic.bin' "$RUNNER_TEMP/apk-entries"
       - name: Enable KVM on hosted ephemeral runner
         run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
@@ -99,7 +101,8 @@ jobs:
           xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/mappaverbi-build" CODE_SIGNING_ALLOWED=NO build
           app="$RUNNER_TEMP/mappaverbi-build/Build/Products/Debug-iphonesimulator/App.app"
-          test -f "$app/public/text/0.gz"
+          test -f "$app/public/text/0.bin"
+          test -f "$app/public/study/patristic.bin"
           test -f "$app/PrivacyInfo.xcprivacy"
           /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist" | grep -Fx io.github.tbols2721.mappaverbi
           ditto -c -k --keepParent "$app" "$RUNNER_TEMP/mappaverbi-iphone-simulator.zip"
