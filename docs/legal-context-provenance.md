@@ -1,0 +1,9 @@
+# Selected legal context: source method
+
+The 12 cards in `src/legalContextData.js` link selected biblical passages to 22 dated source records. These are historical context, not current legal rulings or a reconstruction of a single ancient legal system. The records distinguish Torah provisions, New Testament narratives and religious instruction, Second Temple legal-text artifacts, later rabbinic compilations, Roman legal manuals and documentary evidence from specific provinces.
+
+The Mishnah is a later compilation around 200 CE; its attributions and debates do not establish a uniform first-century rule. Qumran manuscripts are evidence of legal and interpretive discourse, not proof of what every Jewish community practiced. Josephus's late first-century account is distinct from the Torah and the Gospel narratives. The Roman Egyptian loan and receipt concern particular transactions; the Babatha land declaration concerns Arabia in 127 CE. Gaius (around 160–162 CE) and Justinian (533 CE) are distinctly dated legal witnesses, not first-century court records.
+
+Each external source is a link-only record with source type, named edition or collection, check date and a precise card locator. The summaries are original. No modern translation, image, paper or database record has been copied into the module. The published 11Q13 edition is linked, not reproduced. Biblical text uses the app's existing offline corpus and no new translation.
+
+The tests validate stable IDs, source links and locators, explicit date/limit statements, and 28 passage ranges containing 545 selected edition verse values. Matthew 17 and Numbers 30 require edition-specific numbering. The resolver does not substitute a default edition when the selected passage is unavailable. Contract tests confirm coverage and selection; they do not establish historical truth or exhaustive legal authority.
