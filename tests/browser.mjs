@@ -50,7 +50,11 @@ try{
   await click('Cross-references',sheet)
   await sheet.getByText('Cross-references for Psalm 22:2').waitFor()
   await click('Commentaries',sheet)
-  await sheet.getByText(/Augustine · Exposition on Psalm 23/).waitFor()
+  // Both the primary commentary and guided-study citation can refer to the same work.
+  // The guided-study citation is present in both preview and published builds.
+  const augustineSource=sheet.getByRole('link',{name:'Augustine · Exposition on Psalm 23',exact:true})
+  await augustineSource.waitFor()
+  assert.equal(await augustineSource.getAttribute('href'),'https://www.newadvent.org/fathers/1801023.htm')
   await close()
   await heading.click()
   await sheet.getByText('What this verse means',{exact:true}).waitFor()
