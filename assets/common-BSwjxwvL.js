@@ -1,0 +1,1 @@
+import"./index-BAfGpiRy.js";const s=(r,o,e,a,i,t)=>({id:r,author:o,title:e,tradition:a,edition:i,url:t,rights:"Link and original editorial paraphrase only; no source text or media reproduced."}),c=(r,o,e,a,i="direct-commentary")=>({sourceId:r,locator:o,body:e,limit:a,relation:i});export{c as r,s};
