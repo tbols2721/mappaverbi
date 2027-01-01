@@ -14,7 +14,7 @@ import { checkHistoricalArchive } from './historical-archive-browser.mjs'
 import { checkChurchReader } from './church-reader-browser.mjs'
 import { checkPrivacySupport } from './privacy-support-browser.mjs'
 import { checkDictionary } from './dictionary-browser.mjs'
-import {checkPerspectivesShell} from './perspectives-shell-browser.mjs'
+import {checkPerspectivesShell,checkComparativeExpansion} from './perspectives-shell-browser.mjs'
 import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
 import { checkDictionaryInline } from './dictionary-inline-browser.mjs'
@@ -521,6 +521,7 @@ try{
   await checkRomanContext(browser,url)
   await checkBaptistAtlas(browser,url)
   if(!published)await checkPerspectivesShell(browser,url)
+  await checkComparativeExpansion(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')
