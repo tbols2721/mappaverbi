@@ -1,12 +1,12 @@
 import { createRoot } from 'react-dom/client'
-import { useEffect, useLayoutEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useLayoutEffect, useState, useRef, useCallback, lazy, Suspense } from 'react'
 import { loadBible, versions } from './scripture.js'
 import { defaults, key, restore, dateKey } from './storage.js'
 import { nativePlatform, handleAndroidBack } from './mobile.js'
 import { AppContext } from './ui.jsx'
 import { capturePanelView,restorePanelView } from './panelView.js'
 import { Paths } from './Paths.jsx'
-import { Reader } from './Reader.jsx'
+import { Reader,ReaderHeader } from './Reader.jsx'
 import { libraryPanels } from './Library.jsx'
 import { journalPanels } from './Journal.jsx'
 import { studyPanels } from './Study.jsx'
@@ -26,6 +26,10 @@ import './study.css'
 import './paths.css'
 import './interface.css'
 import { readInterface, writeInterface, validInterface, getNativeInterfaceStore } from './interface.js'
+import {readReadingMode,writeReadingMode,validReadingMode,effectiveReadingMode,getNativeReadingModeStore} from './readingMode.js'
+import './reading-mode.css'
+const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
+
 
 const panels={paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
@@ -39,13 +43,20 @@ function loadState(db) {
   } catch { return {...defaults, temporary:true} }
 }
 
-function App({db,nativeStore,initialInterface,isNative}) {
+function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNative}) {
   const [s,set] = useState(()=>({...loadState(db),...fromHash(db)}))
   const [interfaceMode,chooseInterface]=useState(initialInterface)
+  const [readingMode,chooseMode]=useState(initialMode)
+  const [wide,setWide]=useState(()=>matchMedia('(min-width:1100px)').matches)
+  const mode=effectiveReadingMode(readingMode,wide,isNative)
+  const researchAvailable=wide&&!isNative
+  const [presentation,setPresentation]=useState(null)
+  useEffect(()=>{const media=matchMedia('(min-width:1100px)');const changed=()=>setWide(media.matches);media.addEventListener('change',changed);return ()=>media.removeEventListener('change',changed)},[])
+
   const viewSequence=useRef(0)
   const views=useRef(new Map())
   const panelId=useCallback(panel=>({...panel,_viewId:++viewSequence.current}),[])
-  const [stack,setStack]=useState(()=>{const initial=inPage(db,location.hash);return initial?[panelId(initial)]:[]})
+  const [stack,setStack]=useState(()=>{const initial=inPage(db,location.hash);if(initial)return [panelId(initialMode==='research'&&initial.name==='study'?{...initial,_researchRoot:true}:initial)];return initialMode==='study'&&!location.hash?[panelId({name:'study',verse:s.id,edition:s.lang})]:[]})
   const [toast,tell]=useState('')
   const setInterfaceMode=useCallback(value=>{
     const mode=validInterface(value)
@@ -60,13 +71,17 @@ function App({db,nativeStore,initialInterface,isNative}) {
   },[isNative,nativeStore])
   const [speaking,playing]=useState(false)
   const speech=useRef(null)
-  const {id,lang}=s
+  const {id,lang}=presentation||s
   const row=db.get(id)
+
   const panel=stack.at(-1)
-  const Panel=panels[panel?.name]
+  const researchRoot=stack.find(item=>item._researchRoot&&item.name==='study')
+  const isResearch=mode==='research'
+  const Panel=isResearch&&panel?._researchRoot?null:panels[panel?.name]
+
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
   const back=()=>{if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
-  const dismiss=()=>{views.current.clear();setStack([])}
+  const dismiss=()=>{if(panel?.name==='study'&&mode==='study'&&readingMode==='study'){setReadingMode('read');return}views.current.clear();setStack([])}
   useLayoutEffect(()=>{
     if(!panel)return
     const saved=views.current.get(panel._viewId)
@@ -74,6 +89,45 @@ function App({db,nativeStore,initialInterface,isNative}) {
   },[panel?._viewId])
   const amend=patch=>setStack(old=>[...old.slice(0,-1),{...old.at(-1),...patch}])
   const address=addressFor(stack,id,lang)
+  function setReadingMode(value){
+    const next=validReadingMode(value)
+    if(next==='research'&&!researchAvailable)return
+    const current=stack.findLast(item=>item.name==='study')
+    const verse=current?.verse||id,edition=current?.edition||lang
+    function apply(){
+      chooseMode(next)
+      if(next==='read'){
+        if(db.get(verse)?.[edition])setPresentation({id:verse,lang:edition})
+        views.current.clear();setStack([])
+      }else if(next==='research'){
+        if(current){views.current.clear();setStack([panelId({...current,_researchRoot:true})])}
+        else setStack([panelId({name:'study',verse,edition,_researchRoot:true})])
+      }else{
+        views.current.clear()
+        setStack([panelId({name:'study',verse,edition,view:current?.view||'guide',from:current?.from,to:current?.to})])
+      }
+    }
+    if(!isNative){writeReadingMode(next);apply()}
+    else if(nativeModeStore)nativeModeStore.save(next).then(ok=>ok?apply():tell('Could not save reading mode. Try again.'))
+    else tell('Could not save reading mode. Try again.')
+  }
+  function navigateResearch(next){
+    if(!db.get(next.id)?.[next.edition])return
+    setStack(old=>{
+      const at=old.findIndex(item=>item._researchRoot&&item.name==='study')
+      const row=db.get(next.id),validSpan=Number.isSafeInteger(next.from)&&Number.isSafeInteger(next.to)&&next.from>0&&next.to>next.from&&row.n>=next.from&&row.n<=next.to&&db.chapters[row.ci].rows.slice(next.from-1,next.to).length===next.to-next.from+1&&db.chapters[row.ci].rows.slice(next.from-1,next.to).every(v=>v[next.edition]);const root={name:'study',verse:next.id,edition:next.edition,view:'guide',from:validSpan?next.from:undefined,to:validSpan?next.to:undefined,_researchRoot:true}
+      return at<0?[panelId(root)]:old.map((item,i)=>i===at?{...item,...root}:item)
+    })
+  }
+  useEffect(()=>{
+    // A stored Research mode can reopen the exact last verse without rewriting
+    // the reading/journal state, and a narrow viewport presents the Study shell.
+    if(mode==='research'&&!researchRoot){
+      const current=stack.findLast(item=>item.name==='study')
+      setStack(old=>current?old.map(item=>item===current?{...item,_researchRoot:true}:item):[panelId({name:'study',verse:id,edition:lang,_researchRoot:true}),...old])
+    }
+  },[mode,researchRoot,stack,id,lang,panelId])
+
   const stop=useCallback(()=>{
     if (speech.current) {
       speech.current=null
@@ -92,7 +146,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
   const go=useCallback((target,edition=lang)=>{
     if (!target?.[edition]) return
     stop()
-    views.current.clear();setStack([])
+    views.current.clear();setStack([]);setPresentation(null)
     update({id:target.id,lang:edition})
   },[lang,stop,update])
 
@@ -112,6 +166,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
     document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Mappa Verbi'
   },[address,row,lang])
   useEffect(()=>{
+    if(presentation)return
     const timer=setTimeout(()=>{
       const today=dateKey()
       update(prev=>({
@@ -120,11 +175,11 @@ function App({db,nativeStore,initialInterface,isNative}) {
       }))
     },1600)
     return ()=>clearTimeout(timer)
-  },[id,lang,row,update])
+  },[id,lang,row,update,presentation])
   useEffect(()=>{
     const follow=()=>{
       const person=inPage(db,location.hash)
-      if(person){stop();views.current.clear();setStack([panelId(person)]);return}
+      if(person){stop();views.current.clear();setStack([panelId(mode==='research'&&person.name==='study'?{...person,_researchRoot:true}:person)]);return}
       const link=fromHash(db)
       if(link)go(db.get(link.id),link.lang)
       else {views.current.clear();setStack([])}
@@ -132,12 +187,13 @@ function App({db,nativeStore,initialInterface,isNative}) {
     window.addEventListener('hashchange',follow)
     window.addEventListener('pagehide',stop)
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('pagehide',stop)}
-  },[db,go,stop,panelId])
+  },[db,go,stop,panelId,mode])
   useEffect(()=>{
-    const inlineStudy=panel?.name==='study'&&interfaceMode!=='classic'
+    const inlineStudy=false
+    if(mode==='research')return
     if (panel&&!inlineStudy) return
     function keydown(e) {
-      if(interfaceMode!=='classic'&&(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open('search');return}
+      if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open('search');return}
       if (e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return
       if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]'))return
       if (e.key==='/') {e.preventDefault();open('search')}
@@ -151,7 +207,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
     }
     window.addEventListener('keydown',keydown)
     return ()=>window.removeEventListener('keydown',keydown)
-  },[db,panel,row,lang,open,go,stop,interfaceMode])
+  },[db,panel,row,lang,open,go,stop,mode])
   useEffect(()=>handleAndroidBack(back,!panel),[panel])
   function listen(at=row) {
     if (speaking) return stop()
@@ -175,7 +231,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
         if (speech.current!==utterance) return
         const next=s.continuous && db.step(current,lang,1)
         if (!next) {speech.current=null;playing(false);return}
-        update({id:next.id})
+        setPresentation(null);update({id:next.id,lang})
         speak(next)
       }
       utterance.onerror=()=>{
@@ -188,10 +244,10 @@ function App({db,nativeStore,initialInterface,isNative}) {
     }
     speak(at)
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable}
   return <AppContext.Provider value={app}>
-    <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode}>
-      <Reader/>
+    <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode}>
+      {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}
       {Panel && <Panel key={panel._viewId} {...panel}/>}
       {(toast||s.temporary) && <div role="status" className="toast">{toast||'Temporary session · Export before leaving'}</div>}
     </div>
@@ -200,9 +256,10 @@ function App({db,nativeStore,initialInterface,isNative}) {
 
 const root=createRoot(document.getElementById('root'))
 const isNative=nativePlatform()
-Promise.all([loadBible(),isNative?getNativeInterfaceStore().catch(()=>null):null]).then(async ([db,nativeStore])=>{
+Promise.all([loadBible(),isNative?getNativeInterfaceStore().catch(()=>null):null,isNative?getNativeReadingModeStore().catch(()=>null):null]).then(async ([db,nativeStore,nativeModeStore])=>{
   const initialInterface=nativeStore?await nativeStore.read():readInterface()
-  root.render(<App db={db} nativeStore={nativeStore} initialInterface={initialInterface} isNative={isNative}/>)
+  const initialMode=nativeModeStore?await nativeModeStore.read():readReadingMode()
+  root.render(<App db={db} nativeStore={nativeStore} nativeModeStore={nativeModeStore} initialInterface={initialInterface} initialMode={initialMode} isNative={isNative}/>)
   if (import.meta.env.PROD && !nativePlatform() && 'serviceWorker' in navigator) {
     const versionAtLoad=navigator.serviceWorker.controller
     navigator.serviceWorker.addEventListener('controllerchange',()=>{

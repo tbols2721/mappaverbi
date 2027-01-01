@@ -246,3 +246,7 @@ To rebuild study notes, first generate the Bible files. Use the revisions in [NO
 ## CI security checks
 
 Pull requests and pushes run a checksum-verified, redacted Gitleaks scan of the tracked snapshot (not Git history), and CodeQL with a fail-closed high-severity/error gate. Third-party Actions are pinned to commit SHAs. The full npm lock is audited for high/critical advisories. Pull requests test local build and browser flows; the already-published public site check runs only on main.
+
+### Reading modes
+
+See [Read, Study and Research](docs/reading-modes.md) for the mobile and desktop work areas, local preferences, and research-note export.

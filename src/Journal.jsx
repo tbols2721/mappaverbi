@@ -83,8 +83,9 @@ function Practice(){
   </Sheet>
 }
 function Appearance() {
-  const {s,update,row,lang}=useApp()
+  const {s,update,row,lang,interfaceMode,setInterfaceMode}=useApp()
   return <Sheet title="Reading appearance">
+    <h3>Appearance palette</h3><Choice label="Interface" value={interfaceMode} change={setInterfaceMode} options={interfaces}/>
     <h3>Background</h3><Choice label="Background" value={s.theme} change={theme=>update({theme})} options={{valley:'Valley',paper:'Paper',night:'Night'}}/>
     <h3>Typeface</h3><Choice label="Typeface" value={s.face} change={face=>update({face})} options={{serif:'Garamond',sans:'Sans serif'}}/>
     <h3>Text size</h3><Choice label="Size" value={s.size} change={v=>update({size:+v})} options={{'0.85':'Small','1':'Regular','1.2':'Large','1.45':'Extra large'}}/>
@@ -117,7 +118,7 @@ function SettingsPanel(){
   return <Sheet title="Settings">
     <Row icon={CalendarDays} title="Today and reading plans" onClick={()=>open('today')}/>
     <Row icon={Settings} title="Reading appearance" onClick={()=>open('appearance')}/>
-    <h3>Interface</h3>
+    <h3>Appearance palette</h3>
     <Choice label="Interface" value={interfaceMode} change={setInterfaceMode} options={interfaces}/>
     <h3>Listen</h3>
     <Choice label="Speech rate" options={{'0.75':'0.75×','1':'1×','1.25':'1.25×'}} value={s.rate} change={v=>update({rate:+v})}/>

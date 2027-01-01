@@ -5,6 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
+import {checkReadingModes} from './reading-modes-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
 import { checkCleanFlow } from './clean-flow-browser.mjs'
 import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
@@ -424,6 +425,7 @@ try{
     await phone.screenshot({path:'test-results/'+(published?'published-':'')+'church-phone.png'})
   }
   await button('Close',mobile).tap()
+  if(!await button('Apostles',phone).isVisible())await phone.getByRole('navigation',{name:'Main'}).getByText('More',{exact:true}).tap()
   await button('Apostles',phone).tap()
   await button('Choose a person',mobile).tap()
   await mobile.locator('[data-id="andrew"]').tap()
@@ -471,6 +473,7 @@ try{
   assert.equal(await button('Go to verse 12',mobile).getAttribute('aria-current'),'true')
   await button('Close',mobile).tap()
   console.log('Guided reading, full chapter selection and multi-edition comparison on mobile passed.')
+  if(!await button('Rosary',phone).isVisible())await phone.getByRole('navigation',{name:'Main'}).getByText('More',{exact:true}).tap()
   await button('Rosary',phone).tap()
   await button(/Begin .* mysteries/,mobile).tap()
   await button('Next',mobile).tap()
@@ -496,6 +499,7 @@ try{
   console.log('3D Rosary selection, zoom, rotation, offline reload and no-WebGL guide passed.')
   await checkBrandCompatibility(browser,url)
   await checkInterfaces(browser,url)
+  if(!published)await checkReadingModes(browser,url)
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)
   await checkHistoricalEvidence(browser,url)

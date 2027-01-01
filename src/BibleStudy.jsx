@@ -51,9 +51,9 @@ function StudyDisclosure({id,title,initialOpen=false,children}){
     if(event.currentTarget.open!==expanded)amend({studyDisclosures:{...panel?.studyDisclosures,[id]:event.currentTarget.open}})
   }}><summary>{title}</summary>{expanded&&children}</details>
 }
-export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapPlace}){
-  const {db,row,lang,open,amend,go,interfaceMode,panel}=useApp()
-  const workspace=interfaceMode!=='classic'
+export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapPlace,embedded=false}){
+  const {db,row,lang,open,amend,go,interfaceMode,panel,mode}=useApp()
+  const workspace=false // Study is a single focused panel, regardless of theme.
   const [compareChoice,showCompare]=useState(null)
   const compareOpen=compareChoice??interfaceMode==='crimson'
   const v=db.get(verse)||row, version=edition||lang
@@ -100,7 +100,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
   const numberNote=version==='vul'&&traditional&&traditional!==v?
     <small className="number-note">The Vulgate divides this saying differently. The study follows {traditional.ref} in Douay–Rheims.</small>:traditional&&modern&&traditional!==modern?
     <small className="number-note">Compare {traditional.ref} in Douay–Rheims with {modern.ref} in KJV. Numbering and verse boundaries vary by edition.</small>:null
-  const connection=workspace&&workspaceConnection(db,traditional,interfaceMode)
+  const connection=(embedded||workspace)&&workspaceConnection(db,traditional,embedded?'crimson':'emerald')
   const note=traditional&&guideFor(traditional)
   const related=note&&entryByID.get(note[8])
   const {sources,words}=parallels(data,db,v,version)
@@ -160,25 +160,23 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
     </section>
   }
   useEffect(()=>{
-    if(!workspace)return
+    if(embedded||mode!=='study')return
     function keys(e){
       if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable=true]'))return
-      if(document.querySelector('dialog[open]'))return
+      if(!top.current?.closest('dialog[open]'))return
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}
       if(e.key.toLowerCase()==='v'){e.preventDefault();choose(v,'guide')}
-      if(e.key.toLowerCase()==='e'){e.preventDefault();top.current?.querySelector('.workspace-editions [aria-pressed=true]')?.focus()}
+      if(e.key.toLowerCase()==='e'){e.preventDefault();top.current?.querySelector('.choose-reference')?.focus()}
     }
     window.addEventListener('keydown',keys)
     return ()=>window.removeEventListener('keydown',keys)
-  },[workspace,v,version,view,from,to])
+  },[embedded,mode,v,version,view,from,to])
   function changeEdition(k){
     if(k===version)return
     const parallel=db.parallel(v,version,k)
     if(parallel?.[k])amend({verse:parallel.id,edition:k,view:selected,from:undefined,to:undefined})
   }
-  return <Sheet title={linked?v.ref:'Bible study'} wide workspace={workspace} interfaceControl>
-    <div ref={top} className={'bible-study'+(workspace?' study-workspace':'')}>
-      {workspace&&interfaceMode==='crimson'&&<ReferenceRail v={v} version={version} selected={group} choose={choose} connection={connection}/>}
+  const body=<div ref={top} className={'bible-study'+(workspace?' study-workspace':'')}>
       <div className="study-main">
       <div className="bar study-steps">
         <button className="icon" aria-label="Study previous verse" disabled={!db.step(v,version,-1)} onClick={()=>shift(-1)}><ChevronLeft/></button>
@@ -203,8 +201,8 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <button className="pill" onClick={()=>open('note',{start:v.id,edition:version})}>Note</button>
       </div>
       <div className="flow-context-actions"><RelatedStudy verse={v.id} edition={version}/><StudyMapLink verse={v.id} edition={version}/></div>
-      {interfaceMode!=='crimson'&&<Choice label="Bible study section" options={options} value={group} change={view=>amend({view,verse:v.id,edition:version})}/>}
-      {workspace&&interfaceMode==='crimson'&&compareOpen&&<ComparedPassage connection={connection}/>}
+      <Choice label="Bible study section" options={options} value={group} change={view=>amend({view,verse:v.id,edition:version})}/>
+      {workspace&&compareOpen&&<ComparedPassage connection={connection}/>}
       {volume?.failed&&<small role="alert">Some annotations could not load. Reconnect and reopen this study.</small>}
       <div key={v.id+'-'+group} className="notes-body">
       {group==='guide'&&<><div className="guide-columns">
@@ -261,6 +259,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
       </div>}
       {group==='links'&&<>
         {entry&&<Comparison entry={entry}/>}
+        {embedded&&connection?.reverse&&<section><span className="overline">Editorial reciprocal reference · Douay–Rheims</span><ConnectionPanel v={v} connection={connection} mode="crimson" onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>{compareOpen&&<ComparedPassage connection={connection}/>}</section>}
         {!!hayRefs.length&&<section><h3>References in Haydock</h3><p className="small">The historical commentary cites these passages in the Douay–Rheims numbering.</p>
           {hayRefs.map(id=><Row key={id} title={db.get(id).ref} sub={db.get(id).drc} icon={BookOpen}
             onClick={()=>open('study',{verse:id,edition:'drc'})}/>)}</section>}
@@ -294,12 +293,12 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <Patristic v={traditional} modern={modern}/>
       </Reception></StudyDisclosure></>}
       </div>
-      {workspace&&interfaceMode==='emerald'&&<footer className="workspace-keys" aria-label="Keyboard shortcuts">
+      {workspace&&<footer className="workspace-keys" aria-label="Keyboard shortcuts">
         <span><kbd>←</kbd> <kbd>→</kbd> Change verse</span><span><kbd>E</kbd> Change edition</span>
         <span><kbd>V</kbd> Verse guide</span><span><kbd>/</kbd> Search</span><span><kbd>Ctrl/Cmd K</kbd> Search</span>
       </footer>}
       </div>
-      {workspace&&<ConnectionPanel v={v} connection={connection} mode={interfaceMode} onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>}
+      {workspace&&<ConnectionPanel v={v} connection={connection} mode="study" onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>}
     </div>
-  </Sheet>
+  return embedded?body:<Sheet title={linked?v.ref:'Bible study'} wide workspace={workspace} interfaceControl>{body}</Sheet>
 }

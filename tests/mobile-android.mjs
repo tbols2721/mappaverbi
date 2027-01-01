@@ -46,14 +46,14 @@ async function run(){
     await shell('cmd connectivity airplane-mode enable')
     assert.equal((await shell('settings get global airplane_mode_on')).trim(),'1')
   })
-  async function open(label,reference){
+  async function open(label,reference,expectedMode='read'){
     const launch=await shell('am start -W -n '+id+'/.MainActivity')
     assert.doesNotMatch(launch,/Error:|Exception:/i)
     const webview=await stage(label+' WebView discovery',65000,()=>device.webView({pkg:id},{timeout:60000}))
     const page=await stage(label+' connect CDP page',30000,()=>webview.page())
     page.setDefaultTimeout(30000)
     await stage(label+' reader ready and native boundary',35000,async()=>{
-      await page.getByRole('button',{name:reference,exact:true}).waitFor()
+      if(expectedMode==='study'){await page.getByRole('dialog',{name:'Bible study'}).locator('.choose-reference').filter({hasText:reference}).waitFor()}else await page.getByRole('button',{name:reference,exact:true}).waitFor()
       assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
       // Inspect plugin registration only. Do not attempt a live HTTP request.
       assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
@@ -96,8 +96,11 @@ async function run(){
   })
   // Verify new reader/atlas interfaces in the installed offline WebView.
   const interfaceMode=(label,value)=>stage('native mode acknowledged: '+label,20000,async()=>{
-    await btn(label,page.getByRole('banner')).click()
+    await btn('Reading appearance',page.getByRole('banner')).click()
+    const appearance=page.getByRole('dialog',{name:'Reading appearance'})
+    await btn(label,appearance.getByRole('group',{name:'Interface'})).click()
     await page.waitForFunction(mode=>document.querySelector('.app')?.dataset.interface===mode,value,{timeout:10000})
+    await btn('Close',appearance).click()
   })
   await interfaceMode('Emerald','emerald')
   await stage('Emerald Atlas Exodus Connections and two native Backs',45000,async()=>{
@@ -109,7 +112,7 @@ async function run(){
     assert.ok(canvas&&canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
     await btn('Exodus 14 · Crossing',sheet).click()
     await btn('Connections',sheet).click()
-    await page.getByRole('region',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
+    await page.getByRole('dialog',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
     await shell('input keyevent 4')
     await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
     await shell('input keyevent 4')
@@ -129,15 +132,27 @@ async function run(){
   const priorPid=(await shell('pidof '+id)).trim()
   assert.match(priorPid,/^\d+(?:\s+\d+)*$/)
   await interfaceMode('Crimson','crimson')
-  // No arbitrary delay: force-stop immediately after the acknowledged value.
+  await stage('native Study mode acknowledged independently of Crimson',20000,async()=>{
+    const modes=page.getByRole('banner').getByRole('group',{name:'Reading mode'})
+    assert.equal(await modes.getByRole('button').count(),2)
+    await btn('Study',modes).click()
+    await page.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='study',null,{timeout:10000})
+    await page.getByRole('dialog',{name:'Bible study'}).waitFor()
+  })
+  // No arbitrary delay: force-stop immediately after the acknowledged mode.
   await shell('am force-stop '+id)
   assert.equal((await shell('pidof '+id)).trim(),'','app process did not stop')
-  page=await open('force-stop relaunch','2 Maccabees 12:46')
+  page=await open('force-stop relaunch','2 Maccabees 12:46','study')
   const relaunchedPid=(await shell('pidof '+id)).trim()
   assert.match(relaunchedPid,/^\d+(?:\s+\d+)*$/)
   assert.notEqual(relaunchedPid,priorPid,'app process was not relaunched')
   await stage('confirmed persisted Crimson after force-stop',15000,async()=>{
     assert.equal(await page.locator('.app').getAttribute('data-interface'),'crimson')
+    assert.equal(await page.locator('.app').getAttribute('data-mode'),'study')
+    const study=page.getByRole('dialog',{name:'Bible study'})
+    await btn('Read',study.getByRole('group',{name:'Reading mode'})).click()
+    await page.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='read',null,{timeout:10000})
+    await btn('2 Maccabees 12:46',page).waitFor()
   })
   await interfaceMode('Classic','classic')
   await stage('legacy synthetic journal and bookmark after force-stop',35000,async()=>{

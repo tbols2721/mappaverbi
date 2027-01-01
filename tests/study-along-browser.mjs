@@ -198,7 +198,10 @@ export async function checkStudyAlong(browser,url){
     await seasonPicker.selectOption('1')
     await mobileEpisode.selectOption('1')
     for(const mode of ['Emerald','Crimson','Classic']){
-      await along.getByRole('group',{name:'Interface'}).getByRole('button',{name:mode,exact:true}).tap()
+      await along.getByRole('button',{name:'Reading appearance',exact:true}).tap()
+      const appearance=modal('Reading appearance')
+      await appearance.getByRole('group',{name:'Interface'}).getByRole('button',{name:mode,exact:true}).tap()
+      await appearance.getByRole('button',{name:'Back',exact:true}).tap()
       assert.equal(await page.locator('.app').getAttribute('data-interface'),mode.toLowerCase())
       assert.ok(await along.locator('.scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
     }

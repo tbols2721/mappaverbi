@@ -73,14 +73,16 @@ try{
     if(name==='desktop-small'||name==='landscape'){
       await click('Close',sheet)
       const theme=name==='desktop-small'?'Emerald':'Crimson'
-      await click(theme,page.getByRole('banner'))
+      await click('Reading appearance',page.getByRole('banner'))
+      await click(theme,page.getByRole('dialog',{name:'Reading appearance'}))
+      await click('Close',page.getByRole('dialog',{name:'Reading appearance'}))
       await click('Atlas')
       await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
       const themedChart=await chart.boundingBox()
       assert.ok(themedChart.width>=200&&themedChart.height>=300,JSON.stringify(themedChart))
       await click('Exodus 14 · Crossing',sheet)
       await click('Connections',sheet)
-      const workspace=page.getByRole('region',{name:'Bible study'})
+      const workspace=page.getByRole('dialog',{name:'Bible study'})
       await workspace.getByText(/Cross-references for Exodus 14:21/).waitFor()
       await click('Back',workspace)
       await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
