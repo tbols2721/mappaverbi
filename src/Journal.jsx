@@ -1,3 +1,4 @@
+import { nativePlatform, shareAddress, copyText, canShare, shareText } from './mobile.js'
 import { useState, useEffect, useRef } from 'react'
 import { Bookmark, Check, Download, Share, Copy, BookMarked, CalendarDays, PenLine, RotateCcw, Settings, ScrollText, Brain } from 'lucide-react'
 import { useApp, Sheet, Row, Source, Choice, Toggle } from './ui.jsx'
@@ -91,9 +92,9 @@ function Appearance() {
 }
 function SettingsPanel(){
   const {s,db,update,open}=useApp()
-  const [pending,prepare]=useState(null),[msg,status]=useState(''),[offline,ready]=useState(false)
+  const [pending,prepare]=useState(null),[msg,status]=useState(''),[offline,ready]=useState(nativePlatform)
   useEffect(()=>{
-    if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>ready(!!reg.active))
+    if(!nativePlatform() && 'serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>ready(!!reg.active))
   },[])
   async function read(e){
     const file=e.target.files?.[0]
@@ -105,9 +106,10 @@ function SettingsPanel(){
       prepare(restore(await file.text(),db))
     } catch {status('Unable to open this backup. Check the file and try again.')}
   }
-  function backup(){
+  async function backup(){
     const {temporary,...data}=s
-    download('versevale-'+dateKey()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}))
+    try {await download('versevale-'+dateKey()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}))}
+    catch {status('Could not export the backup. Try again.')}
   }
   return <Sheet title="Settings">
     <Row icon={CalendarDays} title="Today and reading plans" onClick={()=>open('today')}/>
@@ -117,7 +119,7 @@ function SettingsPanel(){
     <Toggle checked={s.continuous} change={continuous=>update({continuous})}>Continue to the next verse</Toggle>
     <small>Listen uses the browser’s speech service. A compatible voice must be installed. Latin support varies by device.</small>
     <h3>Offline reading</h3>
-    <p className="small">{offline?'The offline library is ready.':'Offline library not yet confirmed. Stay connected for the first visit.'} Use your browser’s Install or Add to Home Screen option where available.</p>
+    <p className="small">{nativePlatform()?'The library is built into this app and available offline.':(offline?'The offline library is ready.':'Offline library not yet confirmed. Stay connected for the first visit.')+' Use your browser’s Install or Add to Home Screen option where available.'}</p>
     <h3>Your data</h3>
     <p className="small">Versevale stores notes, prayer position, reading history and settings on this device. These records and backups are unencrypted. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
     <div className="actions"><button className="primary" onClick={backup}><Download/>Export backup</button>
@@ -139,7 +141,7 @@ function SharePanel(){
   const [msg,status]=useState(''),[shape,choose]=useState('square'),[ready,mark]=useState(false)
   const ref=row.ref+' · '+lang.toUpperCase()
   const message=row[lang]+' — '+ref
-  const url=location.href.split('#')[0]+'#'+row.id+'/'+lang
+  const url=shareAddress('#'+row.id+'/'+lang)
   useEffect(()=>{
     let stale=false
     mark(false)
@@ -172,20 +174,20 @@ function SharePanel(){
     return ()=>{stale=true}
   },[row,lang,ref,shape])
   async function copy(data){
-    try{await navigator.clipboard.writeText(data);status('Copied.')}
+    try{await copyText(data);status('Copied.')}
     catch{status('Select and copy the text below.')}
   }
   return <Sheet title="Share a verse">
     <Choice label="Image shape" options={{square:'Square',story:'Story'}} value={shape} change={choose}/>
     <canvas className="poster" ref={canvas} aria-label={message}/>
     <div className="actions">
-      <button className="primary" disabled={!ready} onClick={()=>canvas.current.toBlob(blob=>{
-        if(blob)download('versevale-'+row.id+'.png',blob)
+      <button className="primary" disabled={!ready} onClick={()=>canvas.current.toBlob(async blob=>{
+        if(blob) {try {await download('versevale-'+row.id+'.png',blob)}catch{status('Image could not be exported.')}}
         else status('Image could not be created.')
       })}><Download/>Save PNG</button>
       <button className="pill" onClick={()=>copy(message)}><Copy/>Copy verse</button>
       <button className="pill" onClick={()=>copy(url)}>Copy link</button>
-      {navigator.share&&<button className="pill" onClick={async()=>{try{await navigator.share({title:ref,text:message,url})}catch(e){if(e.name!=='AbortError')status('Share unavailable. Use Copy link.')}}}><Share/>Share</button>}
+      {canShare()&&<button className="pill" onClick={async()=>{try{await shareText({title:ref,text:message,url})}catch(e){if(e.name!=='AbortError')status('Share unavailable. Use Copy link.')}}}><Share/>Share</button>}
     </div>
     <p className="small" role="status">{msg}</p>{msg.startsWith('Select')&&<textarea readOnly value={message+'\n'+url}/>}
   </Sheet>

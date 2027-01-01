@@ -6,3 +6,12 @@ Read README.md and source attribution in the study data before making changes.
 - Treat Scripture, doctrinal interpretation, historical geography and quotations as distinct evidence. Cite the stated edition and source; preserve data provenance and applicable licenses. Do not present conjectural locations as established journeys.
 - Use `npm ci --ignore-scripts --no-fund --no-audit`, `npm test`, `npm run build` and `npm run test:browser`. Run browser verification with local synthetic data. Check reader, study navigation, backup/restore and offline behavior when touched.
 - Keep npm audit, secret scanning and CodeQL gates; do not publish, replace existing releases, or alter deployment settings without approval. Do not commit user notes, credentials or build output.
+
+- MappaVerbi native companion: keep Android/iOS shells on the same bundled offline
+  web source, with the exact pinned Capacitor dependencies and package ID
+  `io.github.tbols2721.mappaverbi`. Preserve the existing web brand and public
+  links until separately approved. See `mobile/README.md`. Do not add a remote
+  WebView server, network/analytics plugins, broad file access, or requested
+  device permissions without review. Run native tests only on an isolated
+  emulator/simulator, never on a user's phone. Do not sign or publish to stores
+  without authorization.
