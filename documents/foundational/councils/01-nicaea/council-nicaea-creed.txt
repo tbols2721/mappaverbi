@@ -1,0 +1,21 @@
+Creed of Nicaea (325)
+Collection: Nicaea I (325)
+Document ID: council-nicaea-creed
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: p. 3
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Complete selected historical translation body (not complete proceedings or apparatus).
+Editorial context: The 325 formula and its concluding anathemas, as transmitted in later sources. It is not the expanded creed associated with 381.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n44/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Text [text]
+Printed locator: p. 3; vii.iii-p7
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n44/mode/1up
+
+We believe in one God, the Father Almighty, maker of all things visible and invisible; and in one Lord Jesus Christ, the Son of God, the only-begotten of his Father, of the substance of the Father, God of God, Light of Light, very God of very God, begotten (γεννηθέντα), not made, being of one substance (ὁμοούσιον, consubstantialem) with the Father. By whom all things were made, both which be in heaven and in earth. Who for us men and for our salvation came down [from heaven] and was incarnate and was made man. He suffered and the third day he rose again, and ascended into heaven. And he shall come again to judge both the quick and the dead. And [we believe] in the Holy Ghost. And whosoever shall say that there was a time when the Son of God was not (ἤν ποτε ὅτε οὐκ ἦν), or that before he was begotten he was not, or that he was made of things that were not, or that he is of a different substance or essence [from the Father] or that he is a creature, or subject to change or conversion—all that so say, the Catholic and Apostolic Church anathematizes them.

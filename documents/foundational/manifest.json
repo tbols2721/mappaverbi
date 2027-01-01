@@ -1,0 +1,3462 @@
+{
+  "schemaVersion": 1,
+  "source": "src/churchDocuments.js",
+  "sourceSha256": "48c62ccc794fa3439ac7eb95bb9081c35b6c09ed05b2cd72e0ac81d8f5478dac",
+  "documentCount": 32,
+  "sectionCount": 321,
+  "editions": {
+    "npnf2-xiv-1900": {
+      "title": "Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils",
+      "year": 1900,
+      "editor": "Henry R. Percival (editor; various translators)",
+      "rights": "Public domain (1900 edition)",
+      "sourceUrl": "https://archive.org/details/sevenecumenicalc00perc/page/n44/mode/1up",
+      "transcriptionUrl": "https://www.ccel.org/ccel/schaff/npnf214.xml",
+      "transcriptionSha256": "4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4"
+    },
+    "anf-i-1887": {
+      "title": "Ante-Nicene Fathers, Volume I: The Apostolic Fathers",
+      "year": 1887,
+      "editor": "Alexander Roberts and James Donaldson, editors; A. Cleveland Coxe, American edition",
+      "rights": "Public domain (1887 printing; copyright 1885)",
+      "sourceUrl": "https://archive.org/details/antenicenefathers01robe/page/n66/mode/1up",
+      "transcriptionUrl": "https://www.ccel.org/ccel/schaff/anf01.xml",
+      "transcriptionSha256": "8012ea0e35b497d2fbd783f9d4fd7b3a27d98c6dc66fd427b50d7312e6dd45af"
+    }
+  },
+  "documents": [
+    {
+      "id": "council-nicaea-creed",
+      "ownerId": "nicaea",
+      "collection": "Nicaea I (325)",
+      "path": "councils/01-nicaea/council-nicaea-creed.txt",
+      "title": "Creed of Nicaea (325)",
+      "category": "creed",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "p. 3",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n44/mode/1up",
+      "notes": "The 325 formula and its concluding anathemas, as transmitted in later sources. It is not the expanded creed associated with 381.",
+      "bytes": 2296,
+      "sha256": "ed1d14f3b380e2c67370dbb14b85483141d951d73ad53094f090c0f09c375101",
+      "sections": [
+        {
+          "id": "text",
+          "title": "Text",
+          "locator": "p. 3; vii.iii-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n44/mode/1up",
+          "byteStart": 1187,
+          "byteEnd": 2295,
+          "sha256": "e47837ca6106dc9c69cb164636067a64c1cd8969cdb5943e04db32c553662bf2"
+        }
+      ]
+    },
+    {
+      "id": "council-nicaea-canons",
+      "ownerId": "nicaea",
+      "collection": "Nicaea I (325)",
+      "path": "councils/01-nicaea/council-nicaea-canons.txt",
+      "title": "Twenty canons of Nicaea",
+      "category": "canons",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 8–42",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n49/mode/1up",
+      "notes": "The received twenty canons, not later collections attributed to this council. No complete minutes of Nicaea survive.",
+      "bytes": 15936,
+      "sha256": "11ce2ec72167066d5a10d070bf345631f00c062f4aa468a569ac13d2e5ee63f7",
+      "sections": [
+        {
+          "id": "canon-01",
+          "title": "Canon I",
+          "locator": "p. 8; vii.vi.i-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n49/mode/1up",
+          "byteStart": 1192,
+          "byteEnd": 1825,
+          "sha256": "a9de3f27c3e2d2a1e5e04b493b68c817e2bcd9b16d971db27dfd11685926ccc5"
+        },
+        {
+          "id": "canon-02",
+          "title": "Canon II",
+          "locator": "p. 10; vii.vi.iii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n51/mode/1up",
+          "byteStart": 1970,
+          "byteEnd": 2983,
+          "sha256": "b4144f5ba28b2f47030eb2c562567b75e74f56227ba83d2484179448fed1fb73"
+        },
+        {
+          "id": "canon-03",
+          "title": "Canon III",
+          "locator": "p. 11; vii.vi.iv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n52/mode/1up",
+          "byteStart": 3128,
+          "byteEnd": 3370,
+          "sha256": "b9fde213671b78e4c52f8fd46af85d916c974e77487e672d7c9785e547bbacfe"
+        },
+        {
+          "id": "canon-04",
+          "title": "Canon IV",
+          "locator": "p. 11; vii.vi.v-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n52/mode/1up",
+          "byteStart": 3513,
+          "byteEnd": 3955,
+          "sha256": "aa92418004d9dc1ebec4719b1feee049052d44c29f74eea975fe05087eeab859"
+        },
+        {
+          "id": "canon-05",
+          "title": "Canon V",
+          "locator": "p. 13; vii.vi.vi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n54/mode/1up",
+          "byteStart": 4098,
+          "byteEnd": 5160,
+          "sha256": "15d7b5dc7f6c1d3b072341c8633c0d6830edbab28d156aaf6850140d61e86f34"
+        },
+        {
+          "id": "canon-06",
+          "title": "Canon VI",
+          "locator": "p. 15; vii.vi.viii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n56/mode/1up",
+          "byteStart": 5306,
+          "byteEnd": 5988,
+          "sha256": "fcb214a2d5aafef8e18c0802bb58acd9819c93485c42f59e9fd9469998f8a80e"
+        },
+        {
+          "id": "canon-07",
+          "title": "Canon VII",
+          "locator": "p. 17; vii.vi.x-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n58/mode/1up",
+          "byteStart": 6132,
+          "byteEnd": 6326,
+          "sha256": "1c72f99982a8f5a01f16413c3fa4edda243c341d9e121ce2aac1753594e1755f"
+        },
+        {
+          "id": "canon-08",
+          "title": "Canon VIII",
+          "locator": "pp. 19–20; vii.vi.xii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n60/mode/1up",
+          "byteStart": 6479,
+          "byteEnd": 7882,
+          "sha256": "6803e3dce6d6ea1496e3b82e37e0adb6d1dba0a64a4b0232e9c137a3d2b6586f"
+        },
+        {
+          "id": "canon-09",
+          "title": "Canon IX",
+          "locator": "p. 23; vii.vi.xiv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n64/mode/1up",
+          "byteStart": 8027,
+          "byteEnd": 8341,
+          "sha256": "0679cd02cbde3ec534485611e536e4ebce3f4b67e89aa9197c8b0d1f4f33c856"
+        },
+        {
+          "id": "canon-10",
+          "title": "Canon X",
+          "locator": "p. 24; vii.vi.xv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n65/mode/1up",
+          "byteStart": 8484,
+          "byteEnd": 8704,
+          "sha256": "df8b3cdcab2f09af2b2e6a3a28cd7cdbad1d57b31f38052abc3a9973cb37da96"
+        },
+        {
+          "id": "canon-11",
+          "title": "Canon XI",
+          "locator": "p. 24; vii.vi.xvi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n65/mode/1up",
+          "byteStart": 8849,
+          "byteEnd": 9345,
+          "sha256": "6ca7360ae2c86d1eb0cac97f3828f30d6c3888c9778ddd1b1f7a94d82392f1bf"
+        },
+        {
+          "id": "canon-12",
+          "title": "Canon XII",
+          "locator": "p. 27; vii.vi.xviii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n68/mode/1up",
+          "byteStart": 9493,
+          "byteEnd": 10430,
+          "sha256": "dfe6d70da84e27e9421ce0d40dc05a1d37f82a747f39e367fe7569a7583ad58f"
+        },
+        {
+          "id": "canon-13",
+          "title": "Canon XIII",
+          "locator": "p. 29; vii.vi.xix-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n70/mode/1up",
+          "byteStart": 10577,
+          "byteEnd": 11098,
+          "sha256": "68b5ef95552ed0fb5e20fee3a65392181052dc719890fc2ff7c0d4b2928b1780"
+        },
+        {
+          "id": "canon-14",
+          "title": "Canon XIV",
+          "locator": "p. 31; vii.vi.xxi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n72/mode/1up",
+          "byteStart": 11244,
+          "byteEnd": 11416,
+          "sha256": "34fcac1d610247f06355864433546dc332debc7827fd40c7e09870f5b9fea955"
+        },
+        {
+          "id": "canon-15",
+          "title": "Canon XV",
+          "locator": "p. 32; vii.vi.xxii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n73/mode/1up",
+          "byteStart": 11562,
+          "byteEnd": 12056,
+          "sha256": "c8c2a01fd083f46bf53471c285bbb25fe00c97c96ec029f86301000e0cca05bc"
+        },
+        {
+          "id": "canon-16",
+          "title": "Canon XVI",
+          "locator": "p. 35; vii.vi.xxiv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n76/mode/1up",
+          "byteStart": 12203,
+          "byteEnd": 12856,
+          "sha256": "71a4ced20b6805ff792a1f591a1606d78abd1f0772f54887bff076963ec207a2"
+        },
+        {
+          "id": "canon-17",
+          "title": "Canon XVII",
+          "locator": "p. 36; vii.vi.xxv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n77/mode/1up",
+          "byteStart": 13003,
+          "byteEnd": 13601,
+          "sha256": "7cfe5ef0f81bb015c71faf94e0df6270e098b16dd251a31254c9b053f4228faa"
+        },
+        {
+          "id": "canon-18",
+          "title": "Canon XVIII",
+          "locator": "p. 38; vii.vi.xxvii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n79/mode/1up",
+          "byteStart": 13751,
+          "byteEnd": 14658,
+          "sha256": "133bc62ab3254a2b6cd319a60d23c8c4dedb4a1c07538a17e2b9d270f4358448"
+        },
+        {
+          "id": "canon-19",
+          "title": "Canon XIX",
+          "locator": "p. 40; vii.vi.xxviii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n81/mode/1up",
+          "byteStart": 14807,
+          "byteEnd": 15526,
+          "sha256": "f5c7d2410f7cd3d7126fe57dfb6a131f1d94a5e0dcc23cc6f237a4668dde7810"
+        },
+        {
+          "id": "canon-20",
+          "title": "Canon XX",
+          "locator": "p. 42; vii.vi.xxx-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n83/mode/1up",
+          "byteStart": 15671,
+          "byteEnd": 15935,
+          "sha256": "c15b67a70f64c1a911a6d89bfee4e941ffd70934b9ac9b53b76b78f81f762eec"
+        }
+      ]
+    },
+    {
+      "id": "council-nicaea-synodal-letter",
+      "ownerId": "nicaea",
+      "collection": "Nicaea I (325)",
+      "path": "councils/01-nicaea/council-nicaea-synodal-letter.txt",
+      "title": "Synodal letter to Alexandria",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 53–54",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n94/mode/1up",
+      "notes": "The council’s report to the churches of Alexandria, Egypt, Libya and Pentapolis; preserved in later ecclesiastical histories, not complete council minutes.",
+      "bytes": 7997,
+      "sha256": "7e0d9af8ca3ea4e911251ae0bf8482ceb107ec60f3464aa043ce5667c7c95bef",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 53; vii.ix-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n94/mode/1up",
+          "byteStart": 1254,
+          "byteEnd": 1542,
+          "sha256": "643e217d9fbd4e761a354a74ce53818ff5f3e69ec0ee572db703689d25d8bd60"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 53; vii.ix-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n94/mode/1up",
+          "byteStart": 1690,
+          "byteEnd": 2187,
+          "sha256": "aa95c4af0b4718bf8ea189e8e20dd2df6d6e0e9c5276a413ead97da40abfaecf"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 53; vii.ix-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n94/mode/1up",
+          "byteStart": 2335,
+          "byteEnd": 3484,
+          "sha256": "57469853db06168a82d2a87ae7c74632cb6ab134a6a7596f58eccfa62949a974"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "pp. 53–54; vii.ix-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n94/mode/1up",
+          "byteStart": 3638,
+          "byteEnd": 6116,
+          "sha256": "20234feacffb6d257f34aa9d25056927ae13b1b2a7aa4d1b5196aeb3bff4f6b4"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 54; vii.ix-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n95/mode/1up",
+          "byteStart": 6264,
+          "byteEnd": 6637,
+          "sha256": "9cfb30e9d08c8f41ca398c5c340f4f4f4c663ae2527f4311aa8424d9b207e258"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "p. 54; vii.ix-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n95/mode/1up",
+          "byteStart": 6785,
+          "byteEnd": 7197,
+          "sha256": "05bee33b9765335404bd53a6db8d599e9b29c9732775fdb2f2f45a3478b48276"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "p. 54; vii.ix-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n95/mode/1up",
+          "byteStart": 7345,
+          "byteEnd": 7996,
+          "sha256": "a68f8c028b567e5e5c4283162cc3bc10b5cc7d79e69d97268e00f6655da9a1a2"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-creed",
+      "ownerId": "constantinople",
+      "collection": "Constantinople I (381)",
+      "path": "councils/02-constantinople/council-constantinople-creed.txt",
+      "title": "Creed associated with Constantinople (381)",
+      "category": "creed",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "p. 163",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n204/mode/1up",
+      "notes": "The form attributed to the 150 fathers in the Acts of Chalcedon; the exact origin and original status of this formula are debated. No later Filioque insertion.",
+      "bytes": 2470,
+      "sha256": "f9bb98bcefc0926ef2e91e8c41a003759e910c5c1dd2a9a79d0faa9a3bdd4622",
+      "sections": [
+        {
+          "id": "text",
+          "title": "Text",
+          "locator": "p. 163; ix.iii-p6, ix.iii-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n204/mode/1up",
+          "byteStart": 1271,
+          "byteEnd": 2469,
+          "sha256": "091e057f4d01e575a22ae9f8cae91f1be1ccfe41b55e6d596bee27d1abf876ad"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-canons",
+      "ownerId": "constantinople",
+      "collection": "Constantinople I (381)",
+      "path": "councils/02-constantinople/council-constantinople-canons.txt",
+      "title": "Canons I–IV of Constantinople",
+      "category": "canons",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 172–179",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n213/mode/1up",
+      "notes": "Four canons commonly attributed to the 381 council.",
+      "bytes": 3475,
+      "sha256": "96d282bbc0afe7b14a969e483dfa8bc7d21d4373f5c2d6c59e0f50af2b9361a7",
+      "sections": [
+        {
+          "id": "canon-01",
+          "title": "Canon I",
+          "locator": "p. 172; ix.viii.i-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n213/mode/1up",
+          "byteStart": 1159,
+          "byteEnd": 1566,
+          "sha256": "29c78cd64aa9f1757f3b71bcaa2f1d4cedd3525e3baccc0d3f3a83a45d31f45f"
+        },
+        {
+          "id": "canon-02",
+          "title": "Canon II",
+          "locator": "pp. 176–177; ix.viii.iii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n217/mode/1up",
+          "byteStart": 1721,
+          "byteEnd": 2719,
+          "sha256": "56f216c2c2b9e259ec0e770dd8373c0a991243d933ef89b3a51560b21b178291"
+        },
+        {
+          "id": "canon-03",
+          "title": "Canon III",
+          "locator": "p. 178; ix.viii.iv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n219/mode/1up",
+          "byteStart": 2867,
+          "byteEnd": 3004,
+          "sha256": "e599bc65ba47013177e80e8ccf4a4e246528aa9bf4bada670d27e5664ebf9ad7"
+        },
+        {
+          "id": "canon-04",
+          "title": "Canon IV",
+          "locator": "p. 179; ix.viii.v-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n220/mode/1up",
+          "byteStart": 3150,
+          "byteEnd": 3474,
+          "sha256": "8cfa0d72b526720649ec7bd20440af6be956ecb81d25d5afcf6b664393daa4f6"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-later-canons",
+      "ownerId": "constantinople",
+      "collection": "Constantinople I (381)",
+      "path": "councils/02-constantinople/council-constantinople-later-canons.txt",
+      "title": "Later transmitted canons V–VII",
+      "category": "canons",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 181–185",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n222/mode/1up",
+      "notes": "Later attributions differ: V–VI are often associated with the synod of 382, and VII with later reception practice. Not confidently original to 381.",
+      "bytes": 6514,
+      "sha256": "002bfbd6e59f5c703a90d220b99c8e921dd0665d2f4209447312824e78811993",
+      "sections": [
+        {
+          "id": "canon-05",
+          "title": "Canon V",
+          "locator": "p. 181; ix.viii.vi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n222/mode/1up",
+          "byteStart": 1265,
+          "byteEnd": 1436,
+          "sha256": "322b645079520093cb26b0c8cccc82c089c227508cb2f8fa606f807fc795d41a"
+        },
+        {
+          "id": "canon-06",
+          "title": "Canon VI",
+          "locator": "p. 183; ix.viii.vii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n224/mode/1up",
+          "byteStart": 1584,
+          "byteEnd": 4999,
+          "sha256": "d7b51dc135a067905ae3a7b8442e08a73bf2641147456a6887860e7926083c30"
+        },
+        {
+          "id": "canon-07",
+          "title": "Canon VII",
+          "locator": "p. 185; ix.viii.ix-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n226/mode/1up",
+          "byteStart": 5147,
+          "byteEnd": 6513,
+          "sha256": "be1fe9516dce40c01dd0773d6f7f9d0fb823d6aca2ad61e18c1bff63899cc67a"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-letter-theodosius",
+      "ownerId": "constantinople",
+      "collection": "Constantinople I (381)",
+      "path": "councils/02-constantinople/council-constantinople-letter-theodosius.txt",
+      "title": "Letter to Emperor Theodosius",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "p. 170",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n211/mode/1up",
+      "notes": "The synod’s letter asking imperial confirmation of its decrees. The canons appear separately.",
+      "bytes": 2718,
+      "sha256": "5a792087b6d349ae6a5baa83fd6d15d731dc4d862c1a93b789ed0831c09e9a06",
+      "sections": [
+        {
+          "id": "text",
+          "title": "Text",
+          "locator": "p. 170; ix.vi-p3, ix.vi-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n211/mode/1up",
+          "byteStart": 1203,
+          "byteEnd": 2717,
+          "sha256": "6517d46801da26cebeb0f293dec123094914cee38f44749feef7f3c39fa2df89"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-letter-382",
+      "ownerId": "constantinople",
+      "collection": "Constantinople I (381)",
+      "path": "councils/02-constantinople/council-constantinople-letter-382.txt",
+      "title": "Synodical letter of 382",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 188–190",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n229/mode/1up",
+      "notes": "A subsequent synod at Constantinople, not a letter issued by the 381 council itself; preserved by Theodoret.",
+      "bytes": 11044,
+      "sha256": "8103d06ecc30e63cbf7e0a1439db2d5d4c57cd9f3055e522358a59d0ceaca96b",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 188; ix.ix-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n229/mode/1up",
+          "byteStart": 1216,
+          "byteEnd": 1542,
+          "sha256": "6a79bae9cc5db176980a52e4693f50e5c0b870e3b9a4dfe83dcae7196889f934"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "pp. 188–189; ix.ix-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n229/mode/1up",
+          "byteStart": 1698,
+          "byteEnd": 6088,
+          "sha256": "71ee218e95e5ff8c7358350fb847c8161f2a1123185126dea9e200f1dcbbffab"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 189; ix.ix-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n230/mode/1up",
+          "byteStart": 6237,
+          "byteEnd": 7912,
+          "sha256": "855eaa9a7a16bf6a03b00b96ccd7dbb835a1a94bb28a1a008db3244f14102717"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "p. 189; ix.ix-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n230/mode/1up",
+          "byteStart": 8061,
+          "byteEnd": 8536,
+          "sha256": "60bb9bbe712aca46f8e708b932d7b089e694a5df674e3d6da982d88687814171"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "pp. 189–190; ix.ix-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n230/mode/1up",
+          "byteStart": 8692,
+          "byteEnd": 11043,
+          "sha256": "aff8f937530acb25ef3d627d3e60fc3d10e4995c6a750318ddd179ddf9b39246"
+        }
+      ]
+    },
+    {
+      "id": "council-ephesus-cyril-second-letter",
+      "ownerId": "ephesus",
+      "collection": "Ephesus (431)",
+      "path": "councils/03-ephesus/council-ephesus-cyril-second-letter.txt",
+      "title": "Cyril’s second letter to Nestorius",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 197–198",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n238/mode/1up",
+      "notes": "Cyril’s letter read and approved as consistent with Nicaea; it is not itself a council-authored text.",
+      "bytes": 8854,
+      "sha256": "f62adb3cbbb30a4b739c569d01cacb78216c70e870571e322931477cbede9fbe",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 197; x.v-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n238/mode/1up",
+          "byteStart": 1215,
+          "byteEnd": 1317,
+          "sha256": "524130273a4f924c3858689e505680b40cbe1dc6275b39917142d1d354afae4d"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 197; x.v-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n238/mode/1up",
+          "byteStart": 1464,
+          "byteEnd": 2556,
+          "sha256": "ea9d5c73f1ea0d35a1569b7f9b688be1fe8202d1c148f1b8469ba9f5a16ff566"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 197; x.v-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n238/mode/1up",
+          "byteStart": 2703,
+          "byteEnd": 3521,
+          "sha256": "a054209bc2afbc730e1b5c3d1426a47c11a4bd0c040ef212d9d1ed24180149f6"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "pp. 197–198; x.v-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n238/mode/1up",
+          "byteStart": 3675,
+          "byteEnd": 8853,
+          "sha256": "392315ce81a4ffdfcbf03ad4910663eb17144f42ea33d13373898b7e531fb383"
+        }
+      ]
+    },
+    {
+      "id": "council-ephesus-cyril-third-letter",
+      "ownerId": "ephesus",
+      "collection": "Ephesus (431)",
+      "path": "councils/03-ephesus/council-ephesus-cyril-third-letter.txt",
+      "title": "Cyril and the Alexandrian synod: third letter to Nestorius",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 201–205",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n242/mode/1up",
+      "notes": "A letter of the Alexandrian synod, not a decree authored by the Council of Ephesus. Its twelve anathematisms follow separately.",
+      "bytes": 22284,
+      "sha256": "1c0c12f5a980655bd2d3b56a8d943d91920df5f4a78fc11058029380e37973ed",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 201; x.viii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n242/mode/1up",
+          "byteStart": 1263,
+          "byteEnd": 1418,
+          "sha256": "4f0d066db55c9f2ea1a43d318910320d158d54c60dfce48ac241649c4113a792"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 201; x.viii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n242/mode/1up",
+          "byteStart": 1568,
+          "byteEnd": 2987,
+          "sha256": "6e8e7e3b71b409b080baa4155261ca28c79d0210600cf73a8bc59b266e41e6b1"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 201; x.viii-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n242/mode/1up",
+          "byteStart": 3137,
+          "byteEnd": 4624,
+          "sha256": "4ddb32251cd2b0643df0e3c3d6e61021f62ba51c3c65d82a9549690a44b2d8e2"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "pp. 201–202; x.viii-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n242/mode/1up",
+          "byteStart": 4781,
+          "byteEnd": 5741,
+          "sha256": "7e6ce1bfdd117091991d9204faffb4ef1cba774421d1b7d1e968cb850132a848"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 202; x.viii-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n243/mode/1up",
+          "byteStart": 5891,
+          "byteEnd": 6855,
+          "sha256": "717a5a49a8efee6e800bc2e81d9356c398494832ba4671aa6645bf0605ea7928"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "p. 202; x.viii-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n243/mode/1up",
+          "byteStart": 7005,
+          "byteEnd": 8370,
+          "sha256": "71674bd2135dcaf84a911ca2355fd6c4fa1371ea89af83029b261feddfa93ad7"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "p. 202; x.viii-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n243/mode/1up",
+          "byteStart": 8520,
+          "byteEnd": 9236,
+          "sha256": "19852d1dcb339eb180cac89d40c51b7ee09ef3c7c7055773d163139238ac7843"
+        },
+        {
+          "id": "paragraph-08",
+          "title": "Paragraph 8",
+          "locator": "pp. 202–203; x.viii-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n243/mode/1up",
+          "byteStart": 9394,
+          "byteEnd": 10046,
+          "sha256": "dfcd09d9317943aca45ef7fcfcd45833260ff01f401bd7cd150ab5ba43d962da"
+        },
+        {
+          "id": "paragraph-09",
+          "title": "Paragraph 9",
+          "locator": "p. 203; x.viii-p12",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n244/mode/1up",
+          "byteStart": 10197,
+          "byteEnd": 11939,
+          "sha256": "2888338c0eb23a6e61a2b7f398a9ea607687cc4bd410b35e186f0b8d9d3e41ce"
+        },
+        {
+          "id": "paragraph-10",
+          "title": "Paragraph 10",
+          "locator": "p. 203; x.viii-p14",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n244/mode/1up",
+          "byteStart": 12091,
+          "byteEnd": 12751,
+          "sha256": "9026d448b75311e60358b224bda70a29410eddf4057564ed15c8ef56e2cc4ac5"
+        },
+        {
+          "id": "paragraph-11",
+          "title": "Paragraph 11",
+          "locator": "p. 203; x.viii-p15",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n244/mode/1up",
+          "byteStart": 12903,
+          "byteEnd": 14086,
+          "sha256": "de4a0bc05fae673abd9b06e24ce34d2372ededc4f4a412d10f4e47777d19d464"
+        },
+        {
+          "id": "paragraph-12",
+          "title": "Paragraph 12",
+          "locator": "pp. 203–204; x.viii-p16",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n244/mode/1up",
+          "byteStart": 14245,
+          "byteEnd": 15869,
+          "sha256": "24e9ff5d1484f01bb4deffb661f130af4af2b7dc88559325a3e6e9d0f2cdc6cc"
+        },
+        {
+          "id": "paragraph-13",
+          "title": "Paragraph 13",
+          "locator": "pp. 204–205; x.viii-p17",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n245/mode/1up",
+          "byteStart": 16028,
+          "byteEnd": 20226,
+          "sha256": "0ff33a5f8c8cf68a4f5b70b8bc0777ac67514712a952919a461dffbd08c5f84e"
+        },
+        {
+          "id": "paragraph-14",
+          "title": "Paragraph 14",
+          "locator": "p. 205; x.viii-p18",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n246/mode/1up",
+          "byteStart": 20378,
+          "byteEnd": 20605,
+          "sha256": "d2ec042370e9d933bad558bb8bd48579321e25448f123e7d46868607669ed3d2"
+        },
+        {
+          "id": "paragraph-15",
+          "title": "Paragraph 15",
+          "locator": "p. 205; x.viii-p19",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n246/mode/1up",
+          "byteStart": 20757,
+          "byteEnd": 21957,
+          "sha256": "e96a3c35860af231dfae7c95c551a4f1b85608330d64df609a0ab2152f4b4af9"
+        },
+        {
+          "id": "paragraph-16",
+          "title": "Paragraph 16",
+          "locator": "p. 205; x.viii-p21",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n246/mode/1up",
+          "byteStart": 22109,
+          "byteEnd": 22283,
+          "sha256": "d4de6dac286d55fbda0c3d2bfadf9c12c067b7a1d9176823af14e517729d9545"
+        }
+      ]
+    },
+    {
+      "id": "council-ephesus-cyril-anathematisms",
+      "ownerId": "ephesus",
+      "collection": "Ephesus (431)",
+      "path": "councils/03-ephesus/council-ephesus-cyril-anathematisms.txt",
+      "title": "Cyril’s twelve anathematisms",
+      "category": "definition",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 206–217",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n247/mode/1up",
+      "notes": "The twelve appended to Cyril’s third letter; their reception and formal status at Ephesus are distinct from the eight council canons.",
+      "bytes": 7003,
+      "sha256": "4107da8d652bf8ac376df3fa6e2427d400586c75df02af1b01f8848a2832ae29",
+      "sections": [
+        {
+          "id": "anathematism-01",
+          "title": "Anathematism I",
+          "locator": "p. 206; x.ix.i-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n247/mode/1up",
+          "byteStart": 1250,
+          "byteEnd": 1515,
+          "sha256": "16c475a77d8a3d8dcca63d449ebcaaeff956e723801d5dcde68bf260f861d1d3"
+        },
+        {
+          "id": "anathematism-02",
+          "title": "Anathematism II",
+          "locator": "p. 210; x.ix.iii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n251/mode/1up",
+          "byteStart": 1674,
+          "byteEnd": 1883,
+          "sha256": "f89af31263a81b67ddf1cd97c13eb568cf6477fef52391ddb4fe5428d93b3b59"
+        },
+        {
+          "id": "anathematism-03",
+          "title": "Anathematism III",
+          "locator": "p. 211; x.ix.iv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n252/mode/1up",
+          "byteStart": 2042,
+          "byteEnd": 2371,
+          "sha256": "267f9351e2d39a98ef708c8e6fe0aba63a625704282d0f5ba632a9513f807553"
+        },
+        {
+          "id": "anathematism-04",
+          "title": "Anathematism IV",
+          "locator": "p. 211; x.ix.v-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n252/mode/1up",
+          "byteStart": 2528,
+          "byteEnd": 2959,
+          "sha256": "558edde9871aa4f311e5ab5d69ab6a8a0d77d9584fc33aa787cb034acb807cdd"
+        },
+        {
+          "id": "anathematism-05",
+          "title": "Anathematism V",
+          "locator": "p. 212; x.ix.vi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n253/mode/1up",
+          "byteStart": 3116,
+          "byteEnd": 3381,
+          "sha256": "d5d097d3fdc29231c88746429cdaddf864c52bad92e29e185ebb97a7aa61da77"
+        },
+        {
+          "id": "anathematism-06",
+          "title": "Anathematism VI",
+          "locator": "p. 213; x.ix.vii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n254/mode/1up",
+          "byteStart": 3540,
+          "byteEnd": 3798,
+          "sha256": "3779197fff7c0e2648ad774d017df9ed972e699e6782a102fa5fbd897e7db6c0"
+        },
+        {
+          "id": "anathematism-07",
+          "title": "Anathematism VII",
+          "locator": "p. 213; x.ix.viii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n254/mode/1up",
+          "byteStart": 3959,
+          "byteEnd": 4147,
+          "sha256": "b1c316c84859765400e88178e85079d302701774ede377a7407bde5475e8fcf4"
+        },
+        {
+          "id": "anathematism-08",
+          "title": "Anathematism VIII",
+          "locator": "p. 214; x.ix.ix-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n255/mode/1up",
+          "byteStart": 4307,
+          "byteEnd": 4819,
+          "sha256": "98d89fa895248bdd3586644908a339febb3420a931674cc782426a6bd3aec940"
+        },
+        {
+          "id": "anathematism-09",
+          "title": "Anathematism IX",
+          "locator": "pp. 214–215; x.ix.x-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n255/mode/1up",
+          "byteStart": 4983,
+          "byteEnd": 5326,
+          "sha256": "0a273f73463a6f2492eb05d8cb380119dbaa00a03e117d5bbcfe094776579c49"
+        },
+        {
+          "id": "anathematism-10",
+          "title": "Anathematism X",
+          "locator": "p. 216; x.ix.xii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n257/mode/1up",
+          "byteStart": 5484,
+          "byteEnd": 5934,
+          "sha256": "30a75f4dce145cf94f70668e37a11406964e91d0e9121b624b450fdebf3ac300"
+        },
+        {
+          "id": "anathematism-11",
+          "title": "Anathematism XI",
+          "locator": "p. 217; x.ix.xiii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n258/mode/1up",
+          "byteStart": 6094,
+          "byteEnd": 6540,
+          "sha256": "196ace3196d3968750329ca83fe3a09f778ecf8aed13e26b394981995e0e469a"
+        },
+        {
+          "id": "anathematism-12",
+          "title": "Anathematism XII",
+          "locator": "p. 217; x.ix.xiv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n258/mode/1up",
+          "byteStart": 6700,
+          "byteEnd": 7002,
+          "sha256": "bec87f286ae3e665cfa5b5767cf45568f3bbb43fe7801d21468b02a0309eb77b"
+        }
+      ]
+    },
+    {
+      "id": "council-ephesus-decree",
+      "ownerId": "ephesus",
+      "collection": "Ephesus (431)",
+      "path": "councils/03-ephesus/council-ephesus-decree.txt",
+      "title": "Decree concerning Nestorius",
+      "category": "decree",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "p. 218",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n259/mode/1up",
+      "notes": "The council’s sentence, as printed from its acts. Historical polemical language is retained.",
+      "bytes": 2059,
+      "sha256": "b52a4990c648b2d535dd1b4d0195ae08753d6c7c76d1d96439157cee693752bf",
+      "sections": [
+        {
+          "id": "text",
+          "title": "Text",
+          "locator": "p. 218; x.xi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n259/mode/1up",
+          "byteStart": 1163,
+          "byteEnd": 2058,
+          "sha256": "5309b2e3d93ab31c7750c2ea0504b998c76ca674a0d273359baba0510307d5a0"
+        }
+      ]
+    },
+    {
+      "id": "council-ephesus-canons",
+      "ownerId": "ephesus",
+      "collection": "Ephesus (431)",
+      "path": "councils/03-ephesus/council-ephesus-canons.txt",
+      "title": "Eight canons of Ephesus",
+      "category": "canons",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 225–235",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n266/mode/1up",
+      "notes": "The council’s circular preamble and eight received canons.",
+      "bytes": 9905,
+      "sha256": "3b8855dfce0dd333d7ae1e6ac38014d5fc382ac9425749327fa46b94c0f1715f",
+      "sections": [
+        {
+          "id": "preamble",
+          "title": "Preamble",
+          "locator": "p. 225; x.xvi.i-p4, x.xvi.i-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n266/mode/1up",
+          "byteStart": 1155,
+          "byteEnd": 2936,
+          "sha256": "25bbee0a6b877502f92417cd5f9d18ec9af2e6cfd521892961361292e3b7e92c"
+        },
+        {
+          "id": "canon-01",
+          "title": "Canon I",
+          "locator": "p. 225; x.xvi.ii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n266/mode/1up",
+          "byteStart": 3080,
+          "byteEnd": 3964,
+          "sha256": "bd01a0157d51ab5fc353d3d547683cf1dc1c326e161a7e05afb9c9de17295083"
+        },
+        {
+          "id": "canon-02",
+          "title": "Canon II",
+          "locator": "p. 228; x.xvi.iv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n269/mode/1up",
+          "byteStart": 4109,
+          "byteEnd": 4443,
+          "sha256": "d6a0a9c3b76d3efccdd1d175868a7fa0a9810cb77ef4aefbebc11bf77d6ac8c6"
+        },
+        {
+          "id": "canon-03",
+          "title": "Canon III",
+          "locator": "p. 228; x.xvi.v-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n269/mode/1up",
+          "byteStart": 4588,
+          "byteEnd": 5003,
+          "sha256": "1cb5307c7325ac0c6c374b6a2b2b019ced7b3e6483c431f6031e9973ac6ed602"
+        },
+        {
+          "id": "canon-04",
+          "title": "Canon IV",
+          "locator": "p. 229; x.xvi.vi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n270/mode/1up",
+          "byteStart": 5148,
+          "byteEnd": 5346,
+          "sha256": "c996983e7a5642fa027d483833f2556867207e29115b2244b1d2e670aea34f82"
+        },
+        {
+          "id": "canon-05",
+          "title": "Canon V",
+          "locator": "p. 230; x.xvi.viii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n271/mode/1up",
+          "byteStart": 5492,
+          "byteEnd": 5874,
+          "sha256": "babfb19fe8ed12c7886283de553aadfe79a9fac68e3bcd795f51d5cb4924fab5"
+        },
+        {
+          "id": "canon-06",
+          "title": "Canon VI",
+          "locator": "p. 230; x.xvi.ix-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n271/mode/1up",
+          "byteStart": 6019,
+          "byteEnd": 6290,
+          "sha256": "6f7a05d47cdf1e2b3c2c4a361e98cf7c2da99f124f2ab11bafdabb180ed4a39d"
+        },
+        {
+          "id": "canon-07",
+          "title": "Canon VII",
+          "locator": "p. 231; x.xvi.x-p2, x.xvi.x-p3, x.xvi.x-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n272/mode/1up",
+          "byteStart": 6459,
+          "byteEnd": 7719,
+          "sha256": "ba29d6800c3c1d64416c4b75f8420060fd3fadb8b192b4d019bd18b97183de44"
+        },
+        {
+          "id": "canon-08",
+          "title": "Canon VIII",
+          "locator": "pp. 234–235; x.xvi.xii-p2, x.xvi.xii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n275/mode/1up",
+          "byteStart": 7888,
+          "byteEnd": 9904,
+          "sha256": "c3d592c92fbbf05dcc6869ca21017367d101d961e92d66b8425e10d11a9da7f9"
+        }
+      ]
+    },
+    {
+      "id": "council-chalcedon-definition",
+      "ownerId": "chalcedon",
+      "collection": "Chalcedon (451)",
+      "path": "councils/04-chalcedon/council-chalcedon-definition.txt",
+      "title": "Definition of faith",
+      "category": "definition",
+      "completeness": "excerpt",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 262–265",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n303/mode/1up",
+      "notes": "The definition as printed by Percival, with its two earlier creeds abbreviated by the historical editor (“etc.”); the doctrinal definition itself is present.",
+      "bytes": 10083,
+      "sha256": "8e9c94d084dc8065c1bb6f78b58c58d4abeba4fde1252b7c258abb76c4c3ddb1",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 262; xi.xiii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n303/mode/1up",
+          "byteStart": 1249,
+          "byteEnd": 1552,
+          "sha256": "e813588f3945de75240a3bec46c5171fb0393a736c0b8132f70da0ea83ca3080"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "pp. 262–263; xi.xiii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n303/mode/1up",
+          "byteStart": 1710,
+          "byteEnd": 3698,
+          "sha256": "a8b44751cfce9e09ab331c71fe8fe3e951c3a59d5f6b805f0cf045374df40086"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 263; xi.xiii-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n304/mode/1up",
+          "byteStart": 3849,
+          "byteEnd": 3909,
+          "sha256": "a4a50dd6566052dbdcb12b9409dd85baa24a09c055cc1531f690dac5f095da7b"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "p. 263; xi.xiii-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n304/mode/1up",
+          "byteStart": 4060,
+          "byteEnd": 4087,
+          "sha256": "3ffd4dadeff021be86e4dee55a178984643a2caa6f0c7c62501a199aeb88851e"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 263; xi.xiii-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n304/mode/1up",
+          "byteStart": 4238,
+          "byteEnd": 4333,
+          "sha256": "485569a3011055ab3fbda840130d28b5772e7eff4cae5f1e9bc817537694d72f"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "p. 263; xi.xiii-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n304/mode/1up",
+          "byteStart": 4484,
+          "byteEnd": 4511,
+          "sha256": "3ffd4dadeff021be86e4dee55a178984643a2caa6f0c7c62501a199aeb88851e"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "pp. 263–264; xi.xiii-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n304/mode/1up",
+          "byteStart": 4669,
+          "byteEnd": 7754,
+          "sha256": "584d199e20d2a0d8d7fce742b8fabf6fd9b9c59ddb4ff3d9ffcad227e6437e4c"
+        },
+        {
+          "id": "paragraph-08",
+          "title": "Paragraph 8",
+          "locator": "pp. 264–265; xi.xiii-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n305/mode/1up",
+          "byteStart": 7913,
+          "byteEnd": 9190,
+          "sha256": "dbf08915d2ad416e942c875df19ffb8bd3ddb56aa59466f45cfd4eee94d29d30"
+        },
+        {
+          "id": "paragraph-09",
+          "title": "Paragraph 9",
+          "locator": "p. 265; xi.xiii-p12",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n306/mode/1up",
+          "byteStart": 9342,
+          "byteEnd": 10082,
+          "sha256": "28ea6037c3736759e096636598714d544abc7c52e2bd4e25771a760b89bdf42b"
+        }
+      ]
+    },
+    {
+      "id": "council-chalcedon-tome",
+      "ownerId": "chalcedon",
+      "collection": "Chalcedon (451)",
+      "path": "councils/04-chalcedon/council-chalcedon-tome.txt",
+      "title": "Tome of Leo to Flavian",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 254–258",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n295/mode/1up",
+      "notes": "Leo’s Letter 28, read at Chalcedon; it is a papal letter, not a council-authored decree. Translation as printed by Percival.",
+      "bytes": 23658,
+      "sha256": "1d8d199ba78e390d1b18fcae18562cf82749d4029c2019b49ce3bb0f97f942cf",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 254; xi.vii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n295/mode/1up",
+          "byteStart": 1216,
+          "byteEnd": 1268,
+          "sha256": "aa91ed67dc7bd375703a5dc8ccf575f9bc4a56c44959eaeb6e3f9eb79939c4d9"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "pp. 254–255; xi.vii-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n295/mode/1up",
+          "byteStart": 1425,
+          "byteEnd": 7606,
+          "sha256": "94f271722b8ec1c3fc0e32959ab43e6193cfac2a3a10bc7e06954d0a46af5713"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "pp. 255–257; xi.vii-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n296/mode/1up",
+          "byteStart": 7763,
+          "byteEnd": 15099,
+          "sha256": "61e75a5d861aa2d9635b8157b98f3fde78609ddf75d3c38b17c42b3c3c5d602a"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "pp. 257–258; xi.vii-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n298/mode/1up",
+          "byteStart": 15256,
+          "byteEnd": 23657,
+          "sha256": "d2e5be5a8031d525655d952f7f2115f8bd54b71239fc523c5760df662003bc55"
+        }
+      ]
+    },
+    {
+      "id": "council-chalcedon-canons",
+      "ownerId": "chalcedon",
+      "collection": "Chalcedon (451)",
+      "path": "councils/04-chalcedon/council-chalcedon-canons.txt",
+      "title": "Canons I–XXVIII of Chalcedon",
+      "category": "canons",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 267–287",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n308/mode/1up",
+      "notes": "Canon XXVIII on Constantinople’s privileges was disputed and not ratified by Pope Leo I. Inclusion records its transmission, not uniform reception.",
+      "bytes": 20321,
+      "sha256": "03e09e3f1ec7824dfafa631298ce4c9addfcc386c31f6bf5ff9f607d51276ef8",
+      "sections": [
+        {
+          "id": "canon-01",
+          "title": "Canon I",
+          "locator": "p. 267; xi.xviii.i-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n308/mode/1up",
+          "byteStart": 1245,
+          "byteEnd": 1364,
+          "sha256": "cfab00640b7c4ebc262fa693fc21463c7bfe0322e2c815ab2ca48ce22f415fce"
+        },
+        {
+          "id": "canon-02",
+          "title": "Canon II",
+          "locator": "p. 268; xi.xviii.ii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n309/mode/1up",
+          "byteStart": 1512,
+          "byteEnd": 2304,
+          "sha256": "4731c1004d15b3b023c837c85fdd4e0945305080eea234f040670be45bf248f7"
+        },
+        {
+          "id": "canon-03",
+          "title": "Canon III",
+          "locator": "p. 269; xi.xviii.iii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n310/mode/1up",
+          "byteStart": 2454,
+          "byteEnd": 3429,
+          "sha256": "e15d7aea7ee6aa9f7ac8a77d0dbc2b5c34920fc86bfe2647da27b0b25c78d7a1"
+        },
+        {
+          "id": "canon-04",
+          "title": "Canon IV",
+          "locator": "p. 270; xi.xviii.iv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n311/mode/1up",
+          "byteStart": 3577,
+          "byteEnd": 4825,
+          "sha256": "05401e416efbdff6f9f33fdcc9300998793033d02a2707d4028195a2e8723d97"
+        },
+        {
+          "id": "canon-05",
+          "title": "Canon V",
+          "locator": "p. 271; xi.xviii.v-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n312/mode/1up",
+          "byteStart": 4971,
+          "byteEnd": 5124,
+          "sha256": "47c8136812b665c6b71484cc2a33274e94d50531cfa56786569325d9c00de723"
+        },
+        {
+          "id": "canon-06",
+          "title": "Canon VI",
+          "locator": "p. 271; xi.xviii.vi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n312/mode/1up",
+          "byteStart": 5272,
+          "byteEnd": 5694,
+          "sha256": "5601945364a873088f70eec0eff0490a9a592b637d9c9774f615e9c9bd7a69c1"
+        },
+        {
+          "id": "canon-07",
+          "title": "Canon VII",
+          "locator": "p. 272; xi.xviii.vii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n313/mode/1up",
+          "byteStart": 5844,
+          "byteEnd": 6171,
+          "sha256": "40bed49d81b5985ead7a9abc63cf9c0c6650e45b1780f1c5de60a31da2fc9239"
+        },
+        {
+          "id": "canon-08",
+          "title": "Canon VIII",
+          "locator": "p. 273; xi.xviii.viii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n314/mode/1up",
+          "byteStart": 6323,
+          "byteEnd": 6779,
+          "sha256": "e7852b116652c69939d4dd9314afadcdd73abae47da2275895c0a3b0ef2ca0db"
+        },
+        {
+          "id": "canon-09",
+          "title": "Canon IX",
+          "locator": "p. 274; xi.xviii.ix-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n315/mode/1up",
+          "byteStart": 6927,
+          "byteEnd": 7658,
+          "sha256": "efed3f92aa37fc21a2271fcfc2cdf7c044816c0cb2cf6533d67715a9576d0749"
+        },
+        {
+          "id": "canon-10",
+          "title": "Canon X",
+          "locator": "p. 275; xi.xviii.x-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n316/mode/1up",
+          "byteStart": 7804,
+          "byteEnd": 8563,
+          "sha256": "511f370193f96e2c95c8f565c4e610081642e21b3656575ab8c0e3e2774da3b4"
+        },
+        {
+          "id": "canon-11",
+          "title": "Canon XI",
+          "locator": "p. 276; xi.xviii.xi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n317/mode/1up",
+          "byteStart": 8711,
+          "byteEnd": 8978,
+          "sha256": "7f546c7782f0caccba556a5e4ab41a5b31ca147f8e0aa8c8eba37b43ca0042bb"
+        },
+        {
+          "id": "canon-12",
+          "title": "Canon XII",
+          "locator": "pp. 276–277; xi.xviii.xii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n317/mode/1up",
+          "byteStart": 9135,
+          "byteEnd": 9793,
+          "sha256": "6890642bb3af1df0ce4ea3563cb5fda97205b69323c4861e7a400da2a2575243"
+        },
+        {
+          "id": "canon-13",
+          "title": "Canon XIII",
+          "locator": "p. 278; xi.xviii.xiii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n319/mode/1up",
+          "byteStart": 9945,
+          "byteEnd": 10086,
+          "sha256": "4145297c183de3a4e917639fa94acc94906ac94c46f3b887f7bbe46519ed8c4b"
+        },
+        {
+          "id": "canon-14",
+          "title": "Canon XIV",
+          "locator": "p. 278; xi.xviii.xiv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n319/mode/1up",
+          "byteStart": 10236,
+          "byteEnd": 10971,
+          "sha256": "90100ec60ef807257d8f061a1499a4fd3d234febbe5aed44312025a3c22181dc"
+        },
+        {
+          "id": "canon-15",
+          "title": "Canon XV",
+          "locator": "p. 279; xi.xviii.xv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n320/mode/1up",
+          "byteStart": 11119,
+          "byteEnd": 11456,
+          "sha256": "fefe9216b822c9c3469ab7c4c3cf440df9f7929ebdd2607fd3d29b398e172395"
+        },
+        {
+          "id": "canon-16",
+          "title": "Canon XVI",
+          "locator": "p. 280; xi.xviii.xvi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n321/mode/1up",
+          "byteStart": 11606,
+          "byteEnd": 11866,
+          "sha256": "cd1c857b0eb73b72854b4e42ec8dad823b80f0d3610605946ffe3099a29ea28b"
+        },
+        {
+          "id": "canon-17",
+          "title": "Canon XVII",
+          "locator": "p. 280; xi.xviii.xvii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n321/mode/1up",
+          "byteStart": 12018,
+          "byteEnd": 12753,
+          "sha256": "1d2156ebb11fac10a4352a84bd9d0d07589a134ddbedd4b7522fdaf10662ada4"
+        },
+        {
+          "id": "canon-18",
+          "title": "Canon XVIII",
+          "locator": "p. 281; xi.xviii.xviii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n322/mode/1up",
+          "byteStart": 12907,
+          "byteEnd": 13273,
+          "sha256": "741b0f2dd0519c9ea96205f7eaa9609edd18f896e64b3de4d4e7be65c4f54740"
+        },
+        {
+          "id": "canon-19",
+          "title": "Canon XIX",
+          "locator": "p. 282; xi.xviii.xix-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n323/mode/1up",
+          "byteStart": 13423,
+          "byteEnd": 14062,
+          "sha256": "6f95c5d37219e7278445506b19ac8091d4a481c1d8f2a1cd44da5b649326c570"
+        },
+        {
+          "id": "canon-20",
+          "title": "Canon XX",
+          "locator": "p. 282; xi.xviii.xx-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n323/mode/1up",
+          "byteStart": 14210,
+          "byteEnd": 14826,
+          "sha256": "f8fb50520ccae1c7c0f22b17aec7affc741a7d36638717758a7805d8a93cc2b0"
+        },
+        {
+          "id": "canon-21",
+          "title": "Canon XXI",
+          "locator": "p. 283; xi.xviii.xxi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n324/mode/1up",
+          "byteStart": 14976,
+          "byteEnd": 15164,
+          "sha256": "6dee3ab799f39f5177b07114a1d53d44097febf754abc1ea92f592cca6da89cc"
+        },
+        {
+          "id": "canon-22",
+          "title": "Canon XXII",
+          "locator": "p. 283; xi.xviii.xxii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n324/mode/1up",
+          "byteStart": 15316,
+          "byteEnd": 15535,
+          "sha256": "3457e3a8dc781f2876bc9b4403d120d19db3e15e655d704098b86b839c336054"
+        },
+        {
+          "id": "canon-23",
+          "title": "Canon XXIII",
+          "locator": "pp. 283–284; xi.xviii.xxiii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n324/mode/1up",
+          "byteStart": 15696,
+          "byteEnd": 16409,
+          "sha256": "180feadf27298f5b4bb587a6b04f232235bbfecbb99cdd6cce1652781f9f8bf4"
+        },
+        {
+          "id": "canon-24",
+          "title": "Canon XXIV",
+          "locator": "p. 284; xi.xviii.xxiv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n325/mode/1up",
+          "byteStart": 16561,
+          "byteEnd": 16868,
+          "sha256": "35a63044769bdee370c67490aaaf75e208d7125919e06a0ec3ae01e352d4ff66"
+        },
+        {
+          "id": "canon-25",
+          "title": "Canon XXV",
+          "locator": "p. 285; xi.xviii.xxv-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n326/mode/1up",
+          "byteStart": 17018,
+          "byteEnd": 17509,
+          "sha256": "7d8f0f65388e4b488e2bccc74238f91259803b89f11954e2c52979695e15b56d"
+        },
+        {
+          "id": "canon-26",
+          "title": "Canon XXVI",
+          "locator": "p. 285; xi.xviii.xxvi-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n326/mode/1up",
+          "byteStart": 17661,
+          "byteEnd": 18219,
+          "sha256": "44ff95ec47c23b0570963eef29b009f4d80b4f573a6fa87f199c7c1c0f88f72c"
+        },
+        {
+          "id": "canon-27",
+          "title": "Canon XXVII",
+          "locator": "p. 287; xi.xviii.xxvii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n328/mode/1up",
+          "byteStart": 18373,
+          "byteEnd": 18577,
+          "sha256": "b986d6cdb1e0820667f67f7577a5eb4dab3a8dfbf86e659a30ed9fb3cf9066f5"
+        },
+        {
+          "id": "canon-28",
+          "title": "Canon XXVIII",
+          "locator": "p. 287; xi.xviii.xxviii-p2",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n328/mode/1up",
+          "byteStart": 18733,
+          "byteEnd": 20320,
+          "sha256": "59cbabde4660a8110ddc4fa40b588c2e2f6de08ba424010c9f8c07b97194a31c"
+        }
+      ]
+    },
+    {
+      "id": "council-chalcedon-later-extracts",
+      "ownerId": "chalcedon",
+      "collection": "Chalcedon (451)",
+      "path": "councils/04-chalcedon/council-chalcedon-later-extracts.txt",
+      "title": "Acts excerpts later numbered XXIX–XXX",
+      "category": "acts",
+      "completeness": "excerpt",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 290–291",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n331/mode/1up",
+      "notes": "Two extracts from the proceedings later numbered as canons. Their textual status differs from I–XXVIII.",
+      "bytes": 3868,
+      "sha256": "87e60239445b2ca5ab2d2b0f3e18122f8319bcdc1f2d63f635a46cef45658e16",
+      "sections": [
+        {
+          "id": "canon-29",
+          "title": "Canon XXIX",
+          "locator": "p. 290; xi.xviii.xxx-p2, xi.xviii.xxx-p3, xi.xviii.xxx-p4, xi.xviii.xxx-p5, xi.xviii.xxx-p6, xi.xviii.xxx-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n331/mode/1up",
+          "byteStart": 1302,
+          "byteEnd": 2363,
+          "sha256": "5e973bc8a13551ffb2a32f0e4a550c7150e97db92f60ccd049ef53b747abfa24"
+        },
+        {
+          "id": "canon-30",
+          "title": "Canon XXX",
+          "locator": "p. 291; xi.xviii.xxxi-p2, xi.xviii.xxxi-p3, xi.xviii.xxxi-p5, xi.xviii.xxxi-p6, xi.xviii.xxxi-p7, xi.xviii.xxxi-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n332/mode/1up",
+          "byteStart": 2604,
+          "byteEnd": 3867,
+          "sha256": "a151bc462ca6fc9d91005be82462a56881c1ff33fc70b499e8866426571ab6ca"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-ii-sentence",
+      "ownerId": "constantinople-ii",
+      "collection": "Constantinople II (553)",
+      "path": "councils/05-constantinople-ii/council-constantinople-ii-sentence.txt",
+      "title": "Sentence of the synod",
+      "category": "decree",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 306–311",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+      "notes": "The recorded sentence from the eighth session, as transmitted and printed; not the entire acts.",
+      "bytes": 28821,
+      "sha256": "cdfff34ab7addd9fa4e3d876e5982785c768ff7929c485eb717867e87f11fa1d",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 306; xii.vi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 1204,
+          "byteEnd": 1969,
+          "sha256": "5aaf5b563c511425205ded1af7b39eae6bede9d3d84882229f8d68319342aa16"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 306; xii.vi-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 2119,
+          "byteEnd": 2386,
+          "sha256": "3067a7d26ede26ed6faef50f34c25675d116a48d11d6b8d11c34b871149ce1ce"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 306; xii.vi-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 2536,
+          "byteEnd": 3106,
+          "sha256": "0936735423856736d8ccae8b878edc263facb873d73a20488cc713b3c434fef6"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "p. 306; xii.vi-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 3256,
+          "byteEnd": 4617,
+          "sha256": "55a1261ac8157afc4b949c3f9ba2d78908850f547eeaa9d9f6aab845444b0d01"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 306; xii.vi-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 4767,
+          "byteEnd": 5078,
+          "sha256": "8921195360cace9af4814de348c251e4b29bbe229f801a654a9818f4a379ac1f"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "p. 306; xii.vi-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 5228,
+          "byteEnd": 5619,
+          "sha256": "9df431ea4f83c3b4dd605c3e607c3ea3c86088e9d2bd9f2aec6c369cd0b2d5c9"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "pp. 306–307; xii.vi-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n347/mode/1up",
+          "byteStart": 5777,
+          "byteEnd": 6218,
+          "sha256": "7f029008c431b99ba3866a63519c47254f32bb801d1b69b704590f828ea7d7f6"
+        },
+        {
+          "id": "paragraph-08",
+          "title": "Paragraph 8",
+          "locator": "p. 307; xii.vi-p11",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n348/mode/1up",
+          "byteStart": 6369,
+          "byteEnd": 6661,
+          "sha256": "eb72441385bc30424e8b610e0078769a81b60d648beed9c50e26950714cf5650"
+        },
+        {
+          "id": "paragraph-09",
+          "title": "Paragraph 9",
+          "locator": "p. 307; xii.vi-p12",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n348/mode/1up",
+          "byteStart": 6812,
+          "byteEnd": 7856,
+          "sha256": "1f70eeea073c0f1c0b3de3c9546759ec5446127ad3cf74b0f19b04367e65adcc"
+        },
+        {
+          "id": "paragraph-10",
+          "title": "Paragraph 10",
+          "locator": "p. 307; xii.vi-p13",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n348/mode/1up",
+          "byteStart": 8008,
+          "byteEnd": 9934,
+          "sha256": "d4b351646c9168ac76d6f2e15e052a227ed32d133fc9ca4ba331a43594d3f121"
+        },
+        {
+          "id": "paragraph-11",
+          "title": "Paragraph 11",
+          "locator": "p. 307; xii.vi-p14",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n348/mode/1up",
+          "byteStart": 10086,
+          "byteEnd": 10751,
+          "sha256": "920e03de17e1964dbe3279613a59713fb1b4d060cde9ebcdcf3c61e5dbbe8988"
+        },
+        {
+          "id": "paragraph-12",
+          "title": "Paragraph 12",
+          "locator": "pp. 307–308; xii.vi-p15",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n348/mode/1up",
+          "byteStart": 10910,
+          "byteEnd": 11603,
+          "sha256": "ab1860fc34d0ea2acbba84314f81bfba4b48a2d992bc53e672518431e725a7dd"
+        },
+        {
+          "id": "paragraph-13",
+          "title": "Paragraph 13",
+          "locator": "p. 308; xii.vi-p16",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n349/mode/1up",
+          "byteStart": 11755,
+          "byteEnd": 12105,
+          "sha256": "954967c7a975d3a8930a483ce851a04ab875620ee9f5af9ea5845459055f4f32"
+        },
+        {
+          "id": "paragraph-14",
+          "title": "Paragraph 14",
+          "locator": "p. 308; xii.vi-p17",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n349/mode/1up",
+          "byteStart": 12257,
+          "byteEnd": 13733,
+          "sha256": "dcd56348e8211c1d8e9ca4914fa397a40696723d59ff26268b876427fc6ff34a"
+        },
+        {
+          "id": "paragraph-15",
+          "title": "Paragraph 15",
+          "locator": "p. 308; xii.vi-p18",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n349/mode/1up",
+          "byteStart": 13885,
+          "byteEnd": 14486,
+          "sha256": "0a748a063930070eae3af981570cac7d56738afa3b94b5345c2ea6906846f338"
+        },
+        {
+          "id": "paragraph-16",
+          "title": "Paragraph 16",
+          "locator": "p. 308; xii.vi-p19",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n349/mode/1up",
+          "byteStart": 14638,
+          "byteEnd": 14855,
+          "sha256": "1bd4e3f33238b136148f8c91cc189d1336ccf04e65119d865428c7561768a34c"
+        },
+        {
+          "id": "paragraph-17",
+          "title": "Paragraph 17",
+          "locator": "pp. 308–309; xii.vi-p20",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n349/mode/1up",
+          "byteStart": 15014,
+          "byteEnd": 17678,
+          "sha256": "0db4c551f7ececcf6cc9e10f11642d9e51fc4dbe397d63d3e12361ef1dfe047d"
+        },
+        {
+          "id": "paragraph-18",
+          "title": "Paragraph 18",
+          "locator": "pp. 309–310; xii.vi-p21",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n350/mode/1up",
+          "byteStart": 17837,
+          "byteEnd": 23358,
+          "sha256": "61f270b88ccc07d813facb0299bed90c7da6845cc1d4fcb55591d6d87fdb2542"
+        },
+        {
+          "id": "paragraph-19",
+          "title": "Paragraph 19",
+          "locator": "p. 310; xii.vi-p22",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n351/mode/1up",
+          "byteStart": 23510,
+          "byteEnd": 23878,
+          "sha256": "4234e2365ba53e5e7ba0e92bbe89b8682d70f641329531f1dd972c73d17854e2"
+        },
+        {
+          "id": "paragraph-20",
+          "title": "Paragraph 20",
+          "locator": "p. 310; xii.vi-p23",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n351/mode/1up",
+          "byteStart": 24030,
+          "byteEnd": 24623,
+          "sha256": "f0f9acd741b21a952cd026413c561146469eca314f3bb2f318e58e0db1f0804c"
+        },
+        {
+          "id": "paragraph-21",
+          "title": "Paragraph 21",
+          "locator": "p. 310; xii.vi-p24",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n351/mode/1up",
+          "byteStart": 24775,
+          "byteEnd": 25479,
+          "sha256": "879c9f8c91e72927954f339b714a44fc1ff12036dc50e1c59a7dfab1cc1efe08"
+        },
+        {
+          "id": "paragraph-22",
+          "title": "Paragraph 22",
+          "locator": "pp. 310–311; xii.vi-p25",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n351/mode/1up",
+          "byteStart": 25638,
+          "byteEnd": 28820,
+          "sha256": "6e7adab79ec0aeb9546ce9eed0748ead2a7ecec3141bfcc6ba24a903a9a03e3d"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-ii-capitula",
+      "ownerId": "constantinople-ii",
+      "collection": "Constantinople II (553)",
+      "path": "councils/05-constantinople-ii/council-constantinople-ii-capitula.txt",
+      "title": "Fourteen chapters (capitula)",
+      "category": "definition",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 312–316",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n353/mode/1up",
+      "notes": "The fourteen chapters transmitted with the council’s condemnation of the Three Chapters. The separately disputed anti-Origen anathemas are not bundled.",
+      "bytes": 16518,
+      "sha256": "0f0a944ae2c0b43ebc8834dd6a860593955b51862361a023e62de4ebc77cb3b1",
+      "sections": [
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 312; xii.vii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n353/mode/1up",
+          "byteStart": 1266,
+          "byteEnd": 1713,
+          "sha256": "4958be3a72b412220704baa5376bd09abea1e4e95884922241ce403fccb398ab"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "p. 312; xii.vii-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n353/mode/1up",
+          "byteStart": 1861,
+          "byteEnd": 2180,
+          "sha256": "437619979b980836753bd79b560c09d578791355c7498d325c80b6e36d983a80"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 312; xii.vii-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n353/mode/1up",
+          "byteStart": 2329,
+          "byteEnd": 2781,
+          "sha256": "fd8c5e56f2b7e5db665a27b982c69a64bc7467c41b2d811dc21fcf21ca067ce9"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "p. 312; xii.vii-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n353/mode/1up",
+          "byteStart": 2930,
+          "byteEnd": 4744,
+          "sha256": "d0978a6aaa961d4dd9914f65d52d334e0eef4f7c7bf3e54bce0c0394705cb83f"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "pp. 312–313; xii.vii-p12",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n353/mode/1up",
+          "byteStart": 4899,
+          "byteEnd": 5893,
+          "sha256": "4e448461c8a303d691fff2a1776c9da4f45ff02c21d974c57133196e74b2c49d"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "p. 313; xii.vii-p14",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n354/mode/1up",
+          "byteStart": 6042,
+          "byteEnd": 7089,
+          "sha256": "a689d0b238b14b9eaeca9b83886bf408648aed349e1ea48d65cda6603d36b155"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "p. 313; xii.vii-p17",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n354/mode/1up",
+          "byteStart": 7239,
+          "byteEnd": 8251,
+          "sha256": "b92a8d3c208e3fe2784a3fb16b648294126d2bd41c0e406ab3c55cf5104c1674"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "pp. 313–314; xii.vii-p21",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n354/mode/1up",
+          "byteStart": 8409,
+          "byteEnd": 9538,
+          "sha256": "b856ee634e057957f885dfd3c3c20f3dcf0f623cda63be4ca22e4094ec023ba6"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "p. 314; xii.vii-p23",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n355/mode/1up",
+          "byteStart": 9687,
+          "byteEnd": 10345,
+          "sha256": "a941b15a394d32d9bf5b26ab1bdbc2879a3c4b0bd689b77b04c80dc8b7858c2c"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "p. 314; xii.vii-p25",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n355/mode/1up",
+          "byteStart": 10493,
+          "byteEnd": 10661,
+          "sha256": "2bdb1afe3d1b78583bf12d5df7bd842c9e98eda3dcdb8c71acccedf6479bcdeb"
+        },
+        {
+          "id": "chapter-11",
+          "title": "Chapter XI",
+          "locator": "p. 314; xii.vii-p27",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n355/mode/1up",
+          "byteStart": 10810,
+          "byteEnd": 11299,
+          "sha256": "bf87ac1463b11d01bdbc6b5cc29dfe37597031a3c153c2eeeec0a54235833a2a"
+        },
+        {
+          "id": "chapter-12",
+          "title": "Chapter XII",
+          "locator": "p. 315; xii.vii-p34",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n356/mode/1up",
+          "byteStart": 11449,
+          "byteEnd": 14046,
+          "sha256": "f018f163d74f65675cc818aa6b52c0cd36767e93223349f2479780bace11a810"
+        },
+        {
+          "id": "chapter-13",
+          "title": "Chapter XIII",
+          "locator": "p. 315; xii.vii-p36",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n356/mode/1up",
+          "byteStart": 14197,
+          "byteEnd": 14965,
+          "sha256": "7608fd49560e9e9395a8298b5e5d05691ba5ab641b03d642f9e0788f20c35e2e"
+        },
+        {
+          "id": "chapter-14",
+          "title": "Chapter XIV",
+          "locator": "pp. 315–316; xii.vii-p38",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n356/mode/1up",
+          "byteStart": 15122,
+          "byteEnd": 16517,
+          "sha256": "76903547af92b95e27b764239a5dfc2338ce67c665a1a8fb535c0e4bbe0c17ce"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-iii-sentence",
+      "ownerId": "constantinople-iii",
+      "collection": "Constantinople III (680–681)",
+      "path": "councils/06-constantinople-iii/council-constantinople-iii-sentence.txt",
+      "title": "Sentence from session XIII",
+      "category": "decree",
+      "completeness": "excerpt",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 342–343",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n383/mode/1up",
+      "notes": "An extract of the proceedings against the Monothelites; not complete session minutes.",
+      "bytes": 3260,
+      "sha256": "339255c356389c0094591933a515f1ce5cd977926b599cbc9edaf0a6a8eef0da",
+      "sections": [
+        {
+          "id": "text",
+          "title": "Text",
+          "locator": "pp. 342–343; xiii.viii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n383/mode/1up",
+          "byteStart": 1196,
+          "byteEnd": 3259,
+          "sha256": "287aa4d7a9b3d9143ac3cfeef2ad2d3554fcb6dcc917c24c17a32c75d3a64e18"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-iii-definition",
+      "ownerId": "constantinople-iii",
+      "collection": "Constantinople III (680–681)",
+      "path": "councils/06-constantinople-iii/council-constantinople-iii-definition.txt",
+      "title": "Definition of faith",
+      "category": "definition",
+      "completeness": "excerpt",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 344–346",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+      "notes": "The definition as printed from session XVIII. The two earlier creeds are abbreviated by the historical edition.",
+      "bytes": 12840,
+      "sha256": "04aaeb47755193f779a795ed5d8d869654a297d9bbdee36ad8fbc5711ddb5a79",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 344; xiii.x-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+          "byteStart": 1222,
+          "byteEnd": 1541,
+          "sha256": "b66410cc2cd8325034a915ec88912e76384b4ca8a0d2418490d4e2158bffcb1f"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 344; xiii.x-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+          "byteStart": 1691,
+          "byteEnd": 3726,
+          "sha256": "81a1e3ddcb63267907a61aacc03ac14be0d551f05156d1bf0549e0122829aa46"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 344; xiii.x-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+          "byteStart": 3876,
+          "byteEnd": 3917,
+          "sha256": "01cc67de3f4a6869c93bb10b1ac5e9b1d29ec9c5d58195c976db0355dcc970f4"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "p. 344; xiii.x-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+          "byteStart": 4067,
+          "byteEnd": 4083,
+          "sha256": "044a5e7a9fd5d8d2b9ef84ae90f01789c6bc2144c3e92a2e6fe1b0856307ded5"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 344; xiii.x-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+          "byteStart": 4233,
+          "byteEnd": 4312,
+          "sha256": "5e86f0bb9fc2af50ae08d043fd598d1de7e9819ec093ddf04acc83488791d31b"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "pp. 344–345; xiii.x-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n385/mode/1up",
+          "byteStart": 4469,
+          "byteEnd": 9792,
+          "sha256": "c79e69c8069363734b154ec2a3e844a04687fafbdce881ecfaa4b2736567f2fc"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "p. 345; xiii.x-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n386/mode/1up",
+          "byteStart": 9942,
+          "byteEnd": 10410,
+          "sha256": "db87350a80d0b840dc1826568825f3a0cbe98017c357e662dd0a40325d50403f"
+        },
+        {
+          "id": "paragraph-08",
+          "title": "Paragraph 8",
+          "locator": "p. 345; xiii.x-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n386/mode/1up",
+          "byteStart": 10561,
+          "byteEnd": 10785,
+          "sha256": "8671b471b80f3b0530305e60efdf2be40527031d4e36fc39fe71864899088a8f"
+        },
+        {
+          "id": "paragraph-09",
+          "title": "Paragraph 9",
+          "locator": "pp. 345–346; xiii.x-p11",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n386/mode/1up",
+          "byteStart": 10943,
+          "byteEnd": 11959,
+          "sha256": "8b4e5bb3f5b8b07951e39715d330d1b0861ce21fe37b82ffe0ac6ab8080733f7"
+        },
+        {
+          "id": "paragraph-10",
+          "title": "Paragraph 10",
+          "locator": "p. 346; xiii.x-p12",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n387/mode/1up",
+          "byteStart": 12111,
+          "byteEnd": 12839,
+          "sha256": "3a0e6ee1254899790e10449fff7a5592e56ea59d689658a78bd43e46f998700b"
+        }
+      ]
+    },
+    {
+      "id": "council-constantinople-iii-letter-agatho",
+      "ownerId": "constantinople-iii",
+      "collection": "Constantinople III (680–681)",
+      "path": "councils/06-constantinople-iii/council-constantinople-iii-letter-agatho.txt",
+      "title": "Letter of the council to Agatho",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 349–350",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n390/mode/1up",
+      "notes": "The council’s letter to Pope Agatho, as transmitted in the collections.",
+      "bytes": 9615,
+      "sha256": "c3959a4b22bf41bfc4f27d2b75c016937fe9f6152342d51c6c7cf5b1a74a65e7",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 349; xiii.xii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n390/mode/1up",
+          "byteStart": 1207,
+          "byteEnd": 1333,
+          "sha256": "a06dfc0e49ab2fe581059a425011d7c5d63a90befb8c786ad226f41374c84330"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 349; xiii.xii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n390/mode/1up",
+          "byteStart": 1485,
+          "byteEnd": 1878,
+          "sha256": "bf49aa0d80a535e9047dfed058c4261047f69f1837c01081ac1810036ef91e0f"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 349; xiii.xii-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n390/mode/1up",
+          "byteStart": 2030,
+          "byteEnd": 4563,
+          "sha256": "20ed10b1b44585b7d72d3bac3169f675925030f29ed274a1928441e354c9c8ff"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "pp. 349–350; xiii.xii-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n390/mode/1up",
+          "byteStart": 4722,
+          "byteEnd": 6165,
+          "sha256": "893442193b207bde5b48c8f9067d1f60bca02f4e7a9ed095e076f4ef88ae1e6b"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 350; xiii.xii-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n391/mode/1up",
+          "byteStart": 6317,
+          "byteEnd": 7081,
+          "sha256": "984d72e8dbef74772dc00870d1446f3abc946474c9f946318f0ea5d42d5a14dd"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "p. 350; xiii.xii-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n391/mode/1up",
+          "byteStart": 7233,
+          "byteEnd": 9370,
+          "sha256": "e65f31be79e5221697c441ad4f91691251d420234656a1a7078ee07ed68d738b"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "p. 350; xiii.xii-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n391/mode/1up",
+          "byteStart": 9523,
+          "byteEnd": 9614,
+          "sha256": "7016594f73000e6f12e720aceb63c0154ae6acedc3bea506a407333297cbea1e"
+        }
+      ]
+    },
+    {
+      "id": "council-nicaea-ii-definition",
+      "ownerId": "nicaea-ii",
+      "collection": "Nicaea II (787)",
+      "path": "councils/07-nicaea-ii/council-nicaea-ii-definition.txt",
+      "title": "Decree of the Second Council of Nicaea",
+      "category": "definition",
+      "completeness": "excerpt",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 549–550",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n590/mode/1up",
+      "notes": "The text as printed, with the earlier creed abbreviated by the editor. The distinction between veneration and worship is included.",
+      "bytes": 9737,
+      "sha256": "03ed1bf283e8aaf5876d2c2807374c5d5487d04cc019b59fe100112f5bf7ab90",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 549; xvi.xii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n590/mode/1up",
+          "byteStart": 1237,
+          "byteEnd": 1608,
+          "sha256": "db32bcb0dbbc9f0b36ea13477421ca608b810434185ac3e3c6b553341cc46491"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 549; xvi.xii-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n590/mode/1up",
+          "byteStart": 1759,
+          "byteEnd": 2885,
+          "sha256": "c5dbf9e0f314de6e006f01f0c7b9f6cceb2f04d810a62cf6fd3e9229dc95eca2"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 549; xvi.xii-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n590/mode/1up",
+          "byteStart": 3036,
+          "byteEnd": 4157,
+          "sha256": "a9d1a96741335241f6f3008ff0080845bb662735f47f66a068a47aa9f054014b"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "p. 549; xvi.xii-p6",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n590/mode/1up",
+          "byteStart": 4308,
+          "byteEnd": 4353,
+          "sha256": "112fbf36069f7887253c05dcc25ea885af8df3cdcc07a97727613de2a7224b71"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "pp. 549–550; xvi.xii-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n590/mode/1up",
+          "byteStart": 4511,
+          "byteEnd": 5931,
+          "sha256": "f298c7543f7459f258c26d3f4cdc87347a3285f10db5a3da9d8f32cd843ee8dc"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "p. 550; xvi.xii-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n591/mode/1up",
+          "byteStart": 6082,
+          "byteEnd": 6567,
+          "sha256": "7eef4fda9f26a4d0de7e050f8b2a8b837c5e0fd563f6803d75b05652b13a4430"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "p. 550; xvi.xii-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n591/mode/1up",
+          "byteStart": 6719,
+          "byteEnd": 8955,
+          "sha256": "8b6289bc3483f551c2e2ce7079d36fdb0c21b98c575236eae6c4755be3ef42c4"
+        },
+        {
+          "id": "paragraph-08",
+          "title": "Paragraph 8",
+          "locator": "p. 550; xvi.xii-p11",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n591/mode/1up",
+          "byteStart": 9107,
+          "byteEnd": 9736,
+          "sha256": "b1a7e8c5167f4a2bc36f8262525684dbcaa9d0e2627bcfb3c3ffd8824f7951d8"
+        }
+      ]
+    },
+    {
+      "id": "council-nicaea-ii-canons",
+      "ownerId": "nicaea-ii",
+      "collection": "Nicaea II (787)",
+      "path": "councils/07-nicaea-ii/council-nicaea-ii-canons.txt",
+      "title": "Twenty-two canons of Nicaea II",
+      "category": "canons",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 555–570",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n596/mode/1up",
+      "notes": "The twenty-two received canons with printed rubrics. Historical anti-Jewish wording is retained as source evidence, not endorsed.",
+      "bytes": 32098,
+      "sha256": "f072dd89f4d451f598ce06d4cf8be948ab8365ac418f9f32ad608dc6e418c3e5",
+      "sections": [
+        {
+          "id": "canon-01",
+          "title": "Canon I",
+          "locator": "p. 555; xvi.xiv.i-p4, xvi.xiv.i-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n596/mode/1up",
+          "byteStart": 1238,
+          "byteEnd": 3274,
+          "sha256": "8b73431f8658dce12d923d6846fea04ac11eacedb24edeb026fd3849b5a4aa78"
+        },
+        {
+          "id": "canon-02",
+          "title": "Canon II",
+          "locator": "p. 556; xvi.xiv.ii-p2, xvi.xiv.ii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n597/mode/1up",
+          "byteStart": 3436,
+          "byteEnd": 4774,
+          "sha256": "ba4d4b66f0e2f894497401a2f2f14a9cefadc34e73b0704d31f3520bbf220e08"
+        },
+        {
+          "id": "canon-03",
+          "title": "Canon III",
+          "locator": "p. 557; xvi.xiv.iii-p2, xvi.xiv.iii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n598/mode/1up",
+          "byteStart": 4939,
+          "byteEnd": 5914,
+          "sha256": "7ba958abca7a8dacc2c8d8e45a607f6f272ac97729d26119dbc33143bb698af3"
+        },
+        {
+          "id": "canon-04",
+          "title": "Canon IV",
+          "locator": "pp. 557–558; xvi.xiv.iv-p2, xvi.xiv.iv-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n598/mode/1up",
+          "byteStart": 6083,
+          "byteEnd": 8019,
+          "sha256": "a75c34537f6741bc0ed34b7634abadef8ac0c1ea90f7b4d7e38c00d54d2d918d"
+        },
+        {
+          "id": "canon-05",
+          "title": "Canon V",
+          "locator": "pp. 558–559; xvi.xiv.v-p2, xvi.xiv.v-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n599/mode/1up",
+          "byteStart": 8185,
+          "byteEnd": 11003,
+          "sha256": "32c6cd4ccd8b3247497620d0662ff8e3710321a4792bb50e6e58a89ac637b488"
+        },
+        {
+          "id": "canon-06",
+          "title": "Canon VI",
+          "locator": "pp. 559–560; xvi.xiv.vi-p2, xvi.xiv.vi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n600/mode/1up",
+          "byteStart": 11172,
+          "byteEnd": 12635,
+          "sha256": "60aeb30ba07584c731f1c0cbbecc26c1fcfa800de00228c3a3687a6f7bd44cb5"
+        },
+        {
+          "id": "canon-07",
+          "title": "Canon VII",
+          "locator": "p. 560; xvi.xiv.vii-p2, xvi.xiv.vii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n601/mode/1up",
+          "byteStart": 12800,
+          "byteEnd": 13730,
+          "sha256": "c7b1db8849b9b18553bc431e6d22976d29f7f0b12a938f6e1493b8a143deeec0"
+        },
+        {
+          "id": "canon-08",
+          "title": "Canon VIII",
+          "locator": "p. 561; xvi.xiv.viii-p2, xvi.xiv.viii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n602/mode/1up",
+          "byteStart": 13898,
+          "byteEnd": 14908,
+          "sha256": "fb4afdfe99a5921156ad026e0b0ce3a7614023c62748e73582bb6e2f863a4f24"
+        },
+        {
+          "id": "canon-09",
+          "title": "Canon IX",
+          "locator": "p. 561; xvi.xiv.ix-p2, xvi.xiv.ix-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n602/mode/1up",
+          "byteStart": 15070,
+          "byteEnd": 15539,
+          "sha256": "b93107facf8490880dc78b7690408a006dc8900b2a150d501ae65dabff384623"
+        },
+        {
+          "id": "canon-10",
+          "title": "Canon X",
+          "locator": "p. 562; xvi.xiv.x-p2, xvi.xiv.x-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n603/mode/1up",
+          "byteStart": 15698,
+          "byteEnd": 16818,
+          "sha256": "e713f60397ed2b254b411529dd9a126c83592532b1061f977105a56234abe277"
+        },
+        {
+          "id": "canon-11",
+          "title": "Canon XI",
+          "locator": "pp. 562–563; xvi.xiv.xi-p2, xvi.xiv.xi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n603/mode/1up",
+          "byteStart": 16987,
+          "byteEnd": 17666,
+          "sha256": "2cc1df103293e2ca671ab4a5c8f8004db57c97469dcfbfb3819d1687e8dd1b93"
+        },
+        {
+          "id": "canon-12",
+          "title": "Canon XII",
+          "locator": "p. 563; xvi.xiv.xii-p2, xvi.xiv.xii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n604/mode/1up",
+          "byteStart": 17831,
+          "byteEnd": 19171,
+          "sha256": "ff3270b44e837ac2874028d191289363f86246e26e9c45b21fefdfc490ee98c0"
+        },
+        {
+          "id": "canon-13",
+          "title": "Canon XIII",
+          "locator": "p. 564; xvi.xiv.xiii-p2, xvi.xiv.xiii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n605/mode/1up",
+          "byteStart": 19339,
+          "byteEnd": 20202,
+          "sha256": "e1858cdb0581db57cacdc81b5a36489e5ec2e695c459fd5ce0b7881c413574c0"
+        },
+        {
+          "id": "canon-14",
+          "title": "Canon XIV",
+          "locator": "p. 564; xvi.xiv.xiv-p2, xvi.xiv.xiv-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n605/mode/1up",
+          "byteStart": 20367,
+          "byteEnd": 21241,
+          "sha256": "ab846b49ef0160cdc94bea42aba2b219e0d2be0a8cb0d12aca4ba509174cbb44"
+        },
+        {
+          "id": "canon-15",
+          "title": "Canon XV",
+          "locator": "p. 565; xvi.xiv.xv-p2, xvi.xiv.xv-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n606/mode/1up",
+          "byteStart": 21403,
+          "byteEnd": 22510,
+          "sha256": "752f2cd6159624ecb9df6412b50ec5aa24ccf4108233c681ae6bb0edaf044d84"
+        },
+        {
+          "id": "canon-16",
+          "title": "Canon XVI",
+          "locator": "p. 566; xvi.xiv.xvi-p2, xvi.xiv.xvi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n607/mode/1up",
+          "byteStart": 22675,
+          "byteEnd": 24051,
+          "sha256": "bcb26b1f9a3b159dfdde9a7316cf5dfbd766c5a8282713ddd4e3408b60f991b2"
+        },
+        {
+          "id": "canon-17",
+          "title": "Canon XVII",
+          "locator": "p. 566; xvi.xiv.xvii-p2, xvi.xiv.xvii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n607/mode/1up",
+          "byteStart": 24219,
+          "byteEnd": 24777,
+          "sha256": "9efec79c4028ab32cfa1c1ad07e76576e75f0859c7f5023bce88905369c27d5a"
+        },
+        {
+          "id": "canon-18",
+          "title": "Canon XVIII",
+          "locator": "p. 567; xvi.xiv.xviii-p2, xvi.xiv.xviii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n608/mode/1up",
+          "byteStart": 24948,
+          "byteEnd": 25748,
+          "sha256": "8a2f23359350cea9edc6afc4aea87202458c7cbfe24e1c0f5b4195658264deef"
+        },
+        {
+          "id": "canon-19",
+          "title": "Canon XIX",
+          "locator": "p. 567; xvi.xiv.xix-p2, xvi.xiv.xix-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n608/mode/1up",
+          "byteStart": 25913,
+          "byteEnd": 27503,
+          "sha256": "9c7588b826ef4fbb3dd88fc5bdc1546e8703adf4365ba7bf15fab632f6222500"
+        },
+        {
+          "id": "canon-20",
+          "title": "Canon XX",
+          "locator": "p. 568; xvi.xiv.xx-p2, xvi.xiv.xx-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n609/mode/1up",
+          "byteStart": 27665,
+          "byteEnd": 29004,
+          "sha256": "4fe6a0b9db7e5a5c0524116bd46f150f84fa0514bb46d7792355a6c9cd58d83b"
+        },
+        {
+          "id": "canon-21",
+          "title": "Canon XXI",
+          "locator": "p. 569; xvi.xiv.xxi-p2, xvi.xiv.xxi-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n610/mode/1up",
+          "byteStart": 29169,
+          "byteEnd": 29509,
+          "sha256": "51ab67ff0be592179c87eaa0dbbabb44009f91a5c9c53d4bf3074db62dd90f48"
+        },
+        {
+          "id": "canon-22",
+          "title": "Canon XXII",
+          "locator": "pp. 569–570; xvi.xiv.xxii-p2, xvi.xiv.xxii-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n610/mode/1up",
+          "byteStart": 29684,
+          "byteEnd": 32097,
+          "sha256": "317b9c888a13776c7f0c073321b46cb3fc5919fea3037b90e9ddb0b68786aabe"
+        }
+      ]
+    },
+    {
+      "id": "council-nicaea-ii-letter",
+      "ownerId": "nicaea-ii",
+      "collection": "Nicaea II (787)",
+      "path": "councils/07-nicaea-ii/council-nicaea-ii-letter.txt",
+      "title": "Synodal letter to Constantine and Irene",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "npnf2-xiv-1900",
+      "locator": "pp. 571–574",
+      "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n612/mode/1up",
+      "notes": "Letter to Emperor Constantine VI and Empress Irene after the council. Its historical polemical language is retained.",
+      "bytes": 17814,
+      "sha256": "3cb717bbae6f8006d5bbd848aa706dbca7605dc471d6d9c92997b0a0445f8ccb",
+      "sections": [
+        {
+          "id": "paragraph-01",
+          "title": "Paragraph 1",
+          "locator": "p. 571; xvi.xv-p3",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n612/mode/1up",
+          "byteStart": 1225,
+          "byteEnd": 1574,
+          "sha256": "b398d4bce9942142c3edd11a10338046775f7f07f6e72719dd8c01932f2e75f4"
+        },
+        {
+          "id": "paragraph-02",
+          "title": "Paragraph 2",
+          "locator": "p. 571; xvi.xv-p4",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n612/mode/1up",
+          "byteStart": 1724,
+          "byteEnd": 3091,
+          "sha256": "2f59a1cb47c360e1c4079a6ac7926884981216a86c00ce323f3b6a9f562e36fe"
+        },
+        {
+          "id": "paragraph-03",
+          "title": "Paragraph 3",
+          "locator": "p. 571; xvi.xv-p5",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n612/mode/1up",
+          "byteStart": 3241,
+          "byteEnd": 5401,
+          "sha256": "f33e01ae11748891fc75739979cac2122249ffcc6d8edcab868b2f9297cce822"
+        },
+        {
+          "id": "paragraph-04",
+          "title": "Paragraph 4",
+          "locator": "pp. 571–572; xvi.xv-p7",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n612/mode/1up",
+          "byteStart": 5558,
+          "byteEnd": 6853,
+          "sha256": "8f895c9cdc6294d12ae7fb18389e2c2f0b762811f0c3b8e93a836d609227c1b0"
+        },
+        {
+          "id": "paragraph-05",
+          "title": "Paragraph 5",
+          "locator": "p. 572; xvi.xv-p8",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n613/mode/1up",
+          "byteStart": 7003,
+          "byteEnd": 8297,
+          "sha256": "5ce210df020ff69ba76660b6a2cf621b120254a9bd5ea20bfa699e46f568daa1"
+        },
+        {
+          "id": "paragraph-06",
+          "title": "Paragraph 6",
+          "locator": "pp. 572–573; xvi.xv-p9",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n613/mode/1up",
+          "byteStart": 8454,
+          "byteEnd": 12177,
+          "sha256": "85427b0005f76a7f7d24ee2391e942528c71e327134a849113077c5f6c77b07a"
+        },
+        {
+          "id": "paragraph-07",
+          "title": "Paragraph 7",
+          "locator": "p. 573; xvi.xv-p10",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n614/mode/1up",
+          "byteStart": 12328,
+          "byteEnd": 12891,
+          "sha256": "fa3a13ee32bdf39242c4f6e80035d81e39c046698d102d646a2ede2f156dc11a"
+        },
+        {
+          "id": "paragraph-08",
+          "title": "Paragraph 8",
+          "locator": "p. 573; xvi.xv-p11",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n614/mode/1up",
+          "byteStart": 13042,
+          "byteEnd": 14704,
+          "sha256": "752e2975dc0f87ead9d2f3f85dde152d20f4f3a262f6ade83420c5fa56cdedf1"
+        },
+        {
+          "id": "paragraph-09",
+          "title": "Paragraph 9",
+          "locator": "pp. 573–574; xvi.xv-p12",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n614/mode/1up",
+          "byteStart": 14862,
+          "byteEnd": 16047,
+          "sha256": "248fed5848c07f6fd1fe37515043263e5d487804bb4e8cf8dd2349369dbbd39d"
+        },
+        {
+          "id": "paragraph-10",
+          "title": "Paragraph 10",
+          "locator": "p. 574; xvi.xv-p13",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n615/mode/1up",
+          "byteStart": 16199,
+          "byteEnd": 16640,
+          "sha256": "d4189cb760c3be52446a7393b61e6787d4598e3f429143db28315387f810a45b"
+        },
+        {
+          "id": "paragraph-11",
+          "title": "Paragraph 11",
+          "locator": "p. 574; xvi.xv-p14",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n615/mode/1up",
+          "byteStart": 16792,
+          "byteEnd": 17347,
+          "sha256": "6b7654a72e997c630abac932e1b10a53a01b990958daf3810f18556d66f80892"
+        },
+        {
+          "id": "paragraph-12",
+          "title": "Paragraph 12",
+          "locator": "p. 574; xvi.xv-p15",
+          "scan": "https://archive.org/details/sevenecumenicalc00perc/page/n615/mode/1up",
+          "byteStart": 17499,
+          "byteEnd": 17813,
+          "sha256": "def115fb00c116ffcc5be215451fb340ac0e6076e267a0d5fb1f505a862e7291"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-ephesians",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-ephesians.txt",
+      "title": "Epistle to the Ephesians",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 49–58",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n66/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 19200,
+      "sha256": "696133ae63adbe5a807036b921cf98a4a1ba0b85920fb9fa721b29e31a30d61b",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 49; v.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n66/mode/1up",
+          "byteStart": 1355,
+          "byteEnd": 1807,
+          "sha256": "46006bb5669c628d97b89a3305ab071265d6b384e829a21dc82ab0352aa182c0"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 49; v.ii.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n66/mode/1up",
+          "byteStart": 1952,
+          "byteEnd": 2894,
+          "sha256": "ecf884073b4247c5ee6b0934292b9396d31a46b981eee489233cea337bce10bd"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "p. 50; v.ii.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n67/mode/1up",
+          "byteStart": 3041,
+          "byteEnd": 3957,
+          "sha256": "bf8fc704bafb2480854d371b75c1ec4045b0b81a191bb82947ef7fd06f617bd1"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 50; v.ii.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n67/mode/1up",
+          "byteStart": 4106,
+          "byteEnd": 4824,
+          "sha256": "5f6a247788ae4b89b3331982f86e5ddbeaf262c1e59350d01472fdbb3b3a11f6"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "pp. 50–51; v.ii.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n67/mode/1up",
+          "byteStart": 4977,
+          "byteEnd": 5683,
+          "sha256": "2587ad40510f667401bcf2606639b6643307a543f3bf27fd520bf3ed071d318a"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "p. 51; v.ii.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n68/mode/1up",
+          "byteStart": 5828,
+          "byteEnd": 6633,
+          "sha256": "e1f3cdc5bd0a986894ccf00f9263f7a7d59fcd26ab09739eb39fc5556541b901"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "pp. 51–52; v.ii.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n68/mode/1up",
+          "byteStart": 6786,
+          "byteEnd": 7350,
+          "sha256": "746ab84e6950de4fb704e58d59067f7bf31d7ee13c622666a33b4ee0a8440f83"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "p. 52; v.ii.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n69/mode/1up",
+          "byteStart": 7499,
+          "byteEnd": 8040,
+          "sha256": "b3d9ff9b555643d9f130daf0a9236d4cf4dfe928a90edf2ab59fa27c2c47659c"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "pp. 52–53; v.ii.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n69/mode/1up",
+          "byteStart": 8197,
+          "byteEnd": 8860,
+          "sha256": "0afd13b8009419c042da0a3665ab71d3df94fd719a8f47e2734ec59da1288a2a"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "p. 53; v.ii.ix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n70/mode/1up",
+          "byteStart": 9007,
+          "byteEnd": 9908,
+          "sha256": "0af6561e2d942d36540f84212f421718ee096d8a72e2ddb4b9da59335b9ed857"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "pp. 53–54; v.ii.x-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n70/mode/1up",
+          "byteStart": 10059,
+          "byteEnd": 10847,
+          "sha256": "defab18c0ee139b0d587c295412d56f00e31cc13aa656df5e2de7a7916cc8769"
+        },
+        {
+          "id": "chapter-11",
+          "title": "Chapter XI",
+          "locator": "p. 54; v.ii.xi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n71/mode/1up",
+          "byteStart": 10994,
+          "byteEnd": 11699,
+          "sha256": "8ed9130a3c71346510c189510a3df5643daff264c8466dce45cce15dd93efc78"
+        },
+        {
+          "id": "chapter-12",
+          "title": "Chapter XII",
+          "locator": "pp. 54–55; v.ii.xii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n71/mode/1up",
+          "byteStart": 11854,
+          "byteEnd": 12320,
+          "sha256": "bf58bbf8c924b1c995010bec25f384bf375e9cd33331fc24135941ff5468cd65"
+        },
+        {
+          "id": "chapter-13",
+          "title": "Chapter XIII",
+          "locator": "p. 55; v.ii.xiii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n72/mode/1up",
+          "byteStart": 12471,
+          "byteEnd": 12827,
+          "sha256": "9b26e51f0ff91a135de9f1548c0719e546bd1bd7968e7ff7d3cc53871392a777"
+        },
+        {
+          "id": "chapter-14",
+          "title": "Chapter XIV",
+          "locator": "p. 55; v.ii.xiv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n72/mode/1up",
+          "byteStart": 12976,
+          "byteEnd": 13662,
+          "sha256": "e0e677be742a11f65bbff1d400976b7b79b2fdfd92ee8da986eaa81bb9016744"
+        },
+        {
+          "id": "chapter-15",
+          "title": "Chapter XV",
+          "locator": "pp. 55–56; v.ii.xv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n72/mode/1up",
+          "byteStart": 13815,
+          "byteEnd": 14552,
+          "sha256": "8d3d34f47b0e054cfacf49de12ecb45f94f3632f5c6eddbd227beb424b0025df"
+        },
+        {
+          "id": "chapter-16",
+          "title": "Chapter XVI",
+          "locator": "p. 56; v.ii.xvi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n73/mode/1up",
+          "byteStart": 14701,
+          "byteEnd": 15128,
+          "sha256": "75ecfebc0a4336ce1811e9782ff71ed5c70f2fb63ac0d92b274b1d0d11cd92e4"
+        },
+        {
+          "id": "chapter-17",
+          "title": "Chapter XVII",
+          "locator": "p. 56; v.ii.xvii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n73/mode/1up",
+          "byteStart": 15279,
+          "byteEnd": 15754,
+          "sha256": "169eab9341ee615d29bb0e20d634ab34ed21a86d2e151b9c16ea215febfd2819"
+        },
+        {
+          "id": "chapter-18",
+          "title": "Chapter XVIII",
+          "locator": "pp. 56–57; v.ii.xviii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n73/mode/1up",
+          "byteStart": 15913,
+          "byteEnd": 16392,
+          "sha256": "f3647e15bab13cbfda913e4d3a3d963964f394c465a8ba668a17de75ec90af87"
+        },
+        {
+          "id": "chapter-19",
+          "title": "Chapter XIX",
+          "locator": "p. 57; v.ii.xix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n74/mode/1up",
+          "byteStart": 16541,
+          "byteEnd": 17531,
+          "sha256": "0eb259b111e4b9983e2439c48fa1590be2453f2881fd94b72dde30b531be0a6a"
+        },
+        {
+          "id": "chapter-20",
+          "title": "Chapter XX",
+          "locator": "pp. 57–58; v.ii.xx-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n74/mode/1up",
+          "byteStart": 17684,
+          "byteEnd": 18554,
+          "sha256": "2d8ab99b57664cd8ab45924da72e00df055684c1bc4220e2ed5d4d881293af97"
+        },
+        {
+          "id": "chapter-21",
+          "title": "Chapter XXI",
+          "locator": "p. 58; v.ii.xxii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n75/mode/1up",
+          "byteStart": 18704,
+          "byteEnd": 19199,
+          "sha256": "9f06e7338d4bca36bd58211b8997e66ace4a11cd0479f1cd4f11ed9ae11b951d"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-magnesians",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-magnesians.txt",
+      "title": "Epistle to the Magnesians",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 59–65",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n76/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 11968,
+      "sha256": "db4e1879fb2d5c353cd613a0a95a403bea69a2bb907124aba6f715d2efd5e07a",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 59; v.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n76/mode/1up",
+          "byteStart": 1358,
+          "byteEnd": 1627,
+          "sha256": "6a8fe27ec3d5c00d759eebd9f5adbb9c15af6949526d9882ca411378ebd01e79"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 59; v.iii.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n76/mode/1up",
+          "byteStart": 1773,
+          "byteEnd": 2362,
+          "sha256": "686af615a1025e416fdd3f54368c29af530284e24cfaac7c4b8ba330db56eced"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "p. 59; v.iii.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n76/mode/1up",
+          "byteStart": 2510,
+          "byteEnd": 2881,
+          "sha256": "0818801b222b113d07b5c78fa4bda2711ea2364ae3aa0f7b6818794ec6578fbf"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 60; v.iii.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n77/mode/1up",
+          "byteStart": 3031,
+          "byteEnd": 3801,
+          "sha256": "ad3fbd7a0f54a33165b175b5284f7b4204b4b589c8a596f1391548fd3ac6a04c"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "p. 61; v.iii.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n78/mode/1up",
+          "byteStart": 3949,
+          "byteEnd": 4253,
+          "sha256": "2d718ad8b7b3939770d80003fd8e91a5c7c446df1b338c33da8e722dcc699a32"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "p. 61; v.iii.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n78/mode/1up",
+          "byteStart": 4399,
+          "byteEnd": 4908,
+          "sha256": "3ac6b6555686a117f0d22318b064095dbf568289e5a6c58c9cbbd62c21fdf890"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "p. 61; v.iii.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n78/mode/1up",
+          "byteStart": 5056,
+          "byteEnd": 5878,
+          "sha256": "692f71040d008ffaeeaecb534726f2a0d53655f5d5225df28ed2d98a12912824"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "p. 62; v.iii.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n79/mode/1up",
+          "byteStart": 6028,
+          "byteEnd": 6653,
+          "sha256": "aae31a66995336a248795dc2ea810929d09807e054c81b523d9294a67769894d"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "p. 62; v.iii.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n79/mode/1up",
+          "byteStart": 6805,
+          "byteEnd": 7335,
+          "sha256": "63e145d8bb7873ca4f9fcea6b0c2433bb33aa775d1e3863430be4ae5151e1b1b"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "p. 62; v.iii.ix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n79/mode/1up",
+          "byteStart": 7483,
+          "byteEnd": 8118,
+          "sha256": "c91d84eb536961e3ad0c789a182562df31b20d8e9971361f202e3ddde825dc90"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "p. 63; v.iii.x-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n80/mode/1up",
+          "byteStart": 8264,
+          "byteEnd": 8989,
+          "sha256": "e099bb8caccc2f1d85858f7f2caa0f80fdde484f8534df8287978204bdb0b417"
+        },
+        {
+          "id": "chapter-11",
+          "title": "Chapter XI",
+          "locator": "pp. 63–64; v.iii.xi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n80/mode/1up",
+          "byteStart": 9143,
+          "byteEnd": 9632,
+          "sha256": "c2fc7ef203cb7fbaaac2328554672cc83919b4501f9f33f600f5273492e0e5f0"
+        },
+        {
+          "id": "chapter-12",
+          "title": "Chapter XII",
+          "locator": "p. 64; v.iii.xii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n81/mode/1up",
+          "byteStart": 9782,
+          "byteEnd": 10141,
+          "sha256": "a42823c2f0ff9411476621851f897310cd7ae48ff676a9455ef788eb9c9fa838"
+        },
+        {
+          "id": "chapter-13",
+          "title": "Chapter XIII",
+          "locator": "pp. 64–65; v.iii.xiii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n81/mode/1up",
+          "byteStart": 10299,
+          "byteEnd": 10924,
+          "sha256": "563dc44a316cba9abdd48b1abff7b5d9f263395579880b50b5e8415562c4015a"
+        },
+        {
+          "id": "chapter-14",
+          "title": "Chapter XIV",
+          "locator": "p. 65; v.iii.xiv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n82/mode/1up",
+          "byteStart": 11074,
+          "byteEnd": 11441,
+          "sha256": "ccf40629c7ad9e329b7fca39bf40ffa1347e1b6b2e6a7e4849487a7fc507bc14"
+        },
+        {
+          "id": "chapter-15",
+          "title": "Chapter XV",
+          "locator": "p. 65; v.iii.xv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n82/mode/1up",
+          "byteStart": 11589,
+          "byteEnd": 11967,
+          "sha256": "c738633d1ed86940b399af15b230034af85364ec777c16e139ac0fd1d45d86d0"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-trallians",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-trallians.txt",
+      "title": "Epistle to the Trallians",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 66–72",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n83/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 11069,
+      "sha256": "00ebb6883588fe83d4fdcd94fc30f09b47da1bfe770c7832767242e0626636b2",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 66; v.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n83/mode/1up",
+          "byteStart": 1355,
+          "byteEnd": 1743,
+          "sha256": "08a8976d94d84d42220edd85f576f3089f37fc881bedaf70a88c200d58b9ec09"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 66; v.iv.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n83/mode/1up",
+          "byteStart": 1888,
+          "byteEnd": 2401,
+          "sha256": "9e4feae33bce6bb336906fd564e3f9cfe2c8cfa9d79a0479b091b300c74d22c4"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "pp. 66–67; v.iv.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n83/mode/1up",
+          "byteStart": 2554,
+          "byteEnd": 3340,
+          "sha256": "6223c02299d154818106097ae20cb4fcb065ab9523d2036cc338590e6db00564"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 67; v.iv.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n84/mode/1up",
+          "byteStart": 3489,
+          "byteEnd": 4272,
+          "sha256": "e6aee1e47ad8be81b064586ddf7535913f8ecd2deb44965d37a587dffae2afb2"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "p. 67; v.iv.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n84/mode/1up",
+          "byteStart": 4419,
+          "byteEnd": 4930,
+          "sha256": "ae52f6b7ab1e8a401905f3ab6971fe8df7f062c8a87c35dac7625658bc4ed91a"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "p. 68; v.iv.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n85/mode/1up",
+          "byteStart": 5075,
+          "byteEnd": 5701,
+          "sha256": "257a2102525d8203217879c7b3c185ca057b675b41330011a33963c4b2f23121"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "p. 68; v.iv.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n85/mode/1up",
+          "byteStart": 5848,
+          "byteEnd": 6289,
+          "sha256": "071b261735e7faf4dd83bc8f1ea191ce314357192944c4d3e89199d623410315"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "pp. 68–69; v.iv.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n85/mode/1up",
+          "byteStart": 6444,
+          "byteEnd": 6862,
+          "sha256": "9dd49cfb9a494897e0aa0bd52d3d364b40d159da5e9b680a73ed044e0b4e9669"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "p. 69; v.iv.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n86/mode/1up",
+          "byteStart": 7013,
+          "byteEnd": 7587,
+          "sha256": "1ac4b151a1e93e6ade664b2742501d9640f99be79b61ae1c18b97eb8a0f253a1"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "pp. 69–70; v.iv.ix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n86/mode/1up",
+          "byteStart": 7740,
+          "byteEnd": 8289,
+          "sha256": "8f5c92198caf32697ddd2916c94119b7f1f8e4d599b892d9e8f6b64bbbe4bb79"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "p. 70; v.iv.x-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n87/mode/1up",
+          "byteStart": 8434,
+          "byteEnd": 8740,
+          "sha256": "d2297a861aedb7a37ca7754ec3485d54e8df9f3caf8d6616124c0b2c80a34e9c"
+        },
+        {
+          "id": "chapter-11",
+          "title": "Chapter XI",
+          "locator": "p. 71; v.iv.xi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n88/mode/1up",
+          "byteStart": 8887,
+          "byteEnd": 9363,
+          "sha256": "834eff8334383580ee31b5cf76ef36fe8bf01984f3c59176e03419024df415c5"
+        },
+        {
+          "id": "chapter-12",
+          "title": "Chapter XII",
+          "locator": "p. 72; v.iv.xii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n89/mode/1up",
+          "byteStart": 9512,
+          "byteEnd": 10281,
+          "sha256": "3f83ec0ac4a9254c88eaa328dcd41c0da3a4cb17a5abe9dcc784d10c2b2d4226"
+        },
+        {
+          "id": "chapter-13",
+          "title": "Chapter XIII",
+          "locator": "p. 72; v.iv.xiii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n89/mode/1up",
+          "byteStart": 10432,
+          "byteEnd": 11068,
+          "sha256": "017497874806f0ec27fb374d5c0e2e9399352dda32d8cf9d50a7e34e65aeafaa"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-romans",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-romans.txt",
+      "title": "Epistle to the Romans",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 73–78",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n90/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 11956,
+      "sha256": "41c9f51f7f027165d14c20be9a485ed8b9690464f7b31e23e4b895a65d0bdc0f",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 73; v.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n90/mode/1up",
+          "byteStart": 1348,
+          "byteEnd": 2278,
+          "sha256": "6fd85fa53fc7bc2d32cee6d8b5e3c50aa90f44d5f44fe5bfd65126e213d66d17"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "pp. 73–74; v.v.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n90/mode/1up",
+          "byteStart": 2428,
+          "byteEnd": 2994,
+          "sha256": "1e40a72631409b3aec9ad6c676d3ce505b03ef7bba7dd760629c9c016c87dc7e"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "p. 74; v.v.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n91/mode/1up",
+          "byteStart": 3140,
+          "byteEnd": 3943,
+          "sha256": "cd356d75f16810441a4f06126c630e60d31b35c2ec02e70284780d2204e302fb"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "pp. 74–75; v.v.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n91/mode/1up",
+          "byteStart": 4097,
+          "byteEnd": 4893,
+          "sha256": "775152a52a95cd3aefdc50367280a1f1d2b52c3b6a8c6fd6198c46562119e935"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "p. 75; v.v.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n92/mode/1up",
+          "byteStart": 5039,
+          "byteEnd": 6132,
+          "sha256": "c3772eb5c4448f1273e534725ee15436cc04362fcf13cf634a17e0faef40a73f"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "pp. 75–76; v.v.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n92/mode/1up",
+          "byteStart": 6282,
+          "byteEnd": 7359,
+          "sha256": "55b5f932168c90eeff6eda363ba6c9700194b53ba3055b89549aabe5af203dac"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "p. 76; v.v.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n93/mode/1up",
+          "byteStart": 7505,
+          "byteEnd": 8349,
+          "sha256": "f90710d72b23131b67bdd9d58e2d2787932db73105158d49db5003a83c992cc8"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "pp. 76–77; v.v.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n93/mode/1up",
+          "byteStart": 8503,
+          "byteEnd": 9561,
+          "sha256": "fd88e6769ccf8229b7d867403697a6c0cc8dcf0d489489fdb72ba74ec8fcc083"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "p. 77; v.v.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n94/mode/1up",
+          "byteStart": 9711,
+          "byteEnd": 10345,
+          "sha256": "9148825195493516089e0d35233302d61361fcd045ebd7cf3a64083e3a4db948"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "p. 77; v.v.ix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n94/mode/1up",
+          "byteStart": 10491,
+          "byteEnd": 11147,
+          "sha256": "80cdcb351d0a15630e07d85a8e36846f936fbfad0cea04a7e0db11d5ff3e6702"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "p. 78; v.v.x-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n95/mode/1up",
+          "byteStart": 11291,
+          "byteEnd": 11955,
+          "sha256": "afbc702f277620dca699ee75d5a0cc42d43991c4d1fed8fabd9a69a7fb7ae21b"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-philadelphians",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-philadelphians.txt",
+      "title": "Epistle to the Philadelphians",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 79–85",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n96/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 10943,
+      "sha256": "9dbe7ec130aa1f9bea8501c6a83a382618cc40c38c1280b22433d88b8363fbc4",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 79; v.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n96/mode/1up",
+          "byteStart": 1365,
+          "byteEnd": 1986,
+          "sha256": "ea2f8acf0ed8db3d2bce4c67113c919c2ec0d364336ab87daaa5374f03109deb"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 79; v.vi.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n96/mode/1up",
+          "byteStart": 2131,
+          "byteEnd": 2766,
+          "sha256": "e669c8daeb6917b9f37002e8f047cdb24a75408da1bcf833e771f864b9512cee"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "pp. 79–80; v.vi.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n96/mode/1up",
+          "byteStart": 2919,
+          "byteEnd": 3248,
+          "sha256": "89cf3072564fc20e46023605c5115a5e52b78af3f0f9ab11232367b48bac0b8b"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 80; v.vi.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n97/mode/1up",
+          "byteStart": 3397,
+          "byteEnd": 4045,
+          "sha256": "17e63a2d382ff14ebe48ff462a3f1da876215a12ef45a90af9582a85a8190f55"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "p. 81; v.vi.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n98/mode/1up",
+          "byteStart": 4192,
+          "byteEnd": 4505,
+          "sha256": "aa56704484a72f71cc5be5f41d4b483abe23c59af69047348052a8527191b75f"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "p. 82; v.vi.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n99/mode/1up",
+          "byteStart": 4650,
+          "byteEnd": 5479,
+          "sha256": "1a9cc95789960e5c9096644f1bd7c9d5fd171841044686b164f3a4df518d8f06"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "pp. 82–83; v.vi.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n99/mode/1up",
+          "byteStart": 5632,
+          "byteEnd": 6522,
+          "sha256": "2f98044e2f5c9c2f71d00345921a9c09c8ed7911bbdfca1025eda65b7fad4d76"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "pp. 83–84; v.vi.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n100/mode/1up",
+          "byteStart": 6678,
+          "byteEnd": 7412,
+          "sha256": "494aa3b15ae24f3cd2610e2adada7cf54293d36fb9f9b9138168c1ac54081752"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "p. 84; v.vi.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n101/mode/1up",
+          "byteStart": 7564,
+          "byteEnd": 8410,
+          "sha256": "3f3c64e5dc2118fd68c7a7ffb6015be1fb76249b2428f12ca3be87b6d7900ec2"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "p. 84; v.vi.ix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n101/mode/1up",
+          "byteStart": 8558,
+          "byteEnd": 9224,
+          "sha256": "5bd65624c96c73ced6e251b6850177b3f3f89204cf0db87d4667ddc19d365cc1"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "p. 85; v.vi.x-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n102/mode/1up",
+          "byteStart": 9370,
+          "byteEnd": 10050,
+          "sha256": "e708f1ece61e87999e1e4d784e1f64f00833756b6baa8eca555581de89c3e173"
+        },
+        {
+          "id": "chapter-11",
+          "title": "Chapter XI",
+          "locator": "p. 85; v.vi.xi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n102/mode/1up",
+          "byteStart": 10198,
+          "byteEnd": 10942,
+          "sha256": "d1de26eec1084d200991bb6defd0ec8519be63e36f077bd94530e768b96d1956"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-smyrnaeans",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-smyrnaeans.txt",
+      "title": "Epistle to the Smyrnaeans",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 86–92",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n103/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 12935,
+      "sha256": "d53a521e304ce8075dd78b72140887cf25c3a714e45b7a36ad0e4caab6774a2b",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 86; v.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n103/mode/1up",
+          "byteStart": 1360,
+          "byteEnd": 1750,
+          "sha256": "871e657f232c2b08e9f51f62fc5a63d1a9ed2ebd637e45375eeea540358566fd"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 86; v.vii.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n103/mode/1up",
+          "byteStart": 1897,
+          "byteEnd": 2802,
+          "sha256": "9704d0018256caf22189a245c4e32808ea0e9721ebb4fc88956263e9fd182e65"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "p. 87; v.vii.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n104/mode/1up",
+          "byteStart": 2951,
+          "byteEnd": 3327,
+          "sha256": "c35aa8bb8d66885e5c4b19661155abc6b0bf3a686ff3a427a0d35baa20683ac3"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 87; v.vii.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n104/mode/1up",
+          "byteStart": 3478,
+          "byteEnd": 4038,
+          "sha256": "a6673355599929bb35e1c909c39d5b40099052fe51bc3dd0c682c5114c86ca8a"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "pp. 87–88; v.vii.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n104/mode/1up",
+          "byteStart": 4193,
+          "byteEnd": 5118,
+          "sha256": "8416e5a9a1f3b937a65220c08cd749593426cfc50bb42939ab6c618dfed68378"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "p. 88; v.vii.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n105/mode/1up",
+          "byteStart": 5265,
+          "byteEnd": 6069,
+          "sha256": "19de31acf7739ea8cce599adb051828614c9f4754538249f8eb7aec22b9b6d12"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "pp. 88–89; v.vii.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n105/mode/1up",
+          "byteStart": 6224,
+          "byteEnd": 6919,
+          "sha256": "c8018fb82c1880ead5bc28d637c2fe60580558e82dc90ee2b46a8a5e19c3b863"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "p. 89; v.vii.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n106/mode/1up",
+          "byteStart": 7070,
+          "byteEnd": 7818,
+          "sha256": "862c810e829e4ab65ab7afbbe17246dd3ae8b0921ca1618bc7549a89d14340c8"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "pp. 89–90; v.vii.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n106/mode/1up",
+          "byteStart": 7977,
+          "byteEnd": 8702,
+          "sha256": "a8afefd6379957042aca25af62bf34b8c42cf502aa40d35957ec762cd14b02d9"
+        },
+        {
+          "id": "chapter-09",
+          "title": "Chapter IX",
+          "locator": "p. 90; v.vii.ix-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n107/mode/1up",
+          "byteStart": 8851,
+          "byteEnd": 9496,
+          "sha256": "83d88d00d6365030e97fbf9a81364d0bab33f979b9974d9712ca15663d815059"
+        },
+        {
+          "id": "chapter-10",
+          "title": "Chapter X",
+          "locator": "p. 91; v.vii.x-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n108/mode/1up",
+          "byteStart": 9643,
+          "byteEnd": 10056,
+          "sha256": "98a380a09a4fbe39af9ffcfdce57e343044ce77b74f822edfc6c3eaa0c90fdec"
+        },
+        {
+          "id": "chapter-11",
+          "title": "Chapter XI",
+          "locator": "p. 91; v.vii.xi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n108/mode/1up",
+          "byteStart": 10205,
+          "byteEnd": 11514,
+          "sha256": "9d8538ab21b46d80a27b60add0314aaae75f85c726b0edc358624cba8511721b"
+        },
+        {
+          "id": "chapter-12",
+          "title": "Chapter XII",
+          "locator": "pp. 91–92; v.vii.xii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n108/mode/1up",
+          "byteStart": 11671,
+          "byteEnd": 12345,
+          "sha256": "9be31483557a567b11c15c9004706c782e6165a8ca8c6bc5080e74e275c5b59f"
+        },
+        {
+          "id": "chapter-13",
+          "title": "Chapter XIII",
+          "locator": "p. 92; v.vii.xiii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n109/mode/1up",
+          "byteStart": 12498,
+          "byteEnd": 12934,
+          "sha256": "882ad7af8fc75ee83c89a833f2d9ec2fe8ba74def961a8b2a515690000649994"
+        }
+      ]
+    },
+    {
+      "id": "father-ignatius-epistle-polycarp",
+      "ownerId": "ignatius",
+      "collection": "Ignatius of Antioch",
+      "path": "fathers/ignatius-of-antioch/father-ignatius-epistle-polycarp.txt",
+      "title": "Epistle to Polycarp",
+      "category": "letter",
+      "completeness": "complete",
+      "editionId": "anf-i-1887",
+      "locator": "pp. 93–96",
+      "scan": "https://archive.org/details/antenicenefathers01robe/page/n110/mode/1up",
+      "notes": "The traditionally authentic seven-letter Greek middle recension, called the shorter version in this edition. Excludes the expanded longer recension and spurious letters. Period polemical language is quoted for historical study, not endorsed.",
+      "bytes": 9482,
+      "sha256": "924a338cd72be45cce0d2d42f258f5e553a365da0dcef4c0a0c55758da286736",
+      "sections": [
+        {
+          "id": "salutation",
+          "title": "Salutation",
+          "locator": "p. 93; v.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n110/mode/1up",
+          "byteStart": 1353,
+          "byteEnd": 1561,
+          "sha256": "35e801610da04ddd7811836c0f7c4d2f677d7b1395fa0ce3c85769d7e61d5ca0"
+        },
+        {
+          "id": "chapter-01",
+          "title": "Chapter I",
+          "locator": "p. 93; v.viii.i-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n110/mode/1up",
+          "byteStart": 1709,
+          "byteEnd": 2597,
+          "sha256": "44901975cc20a41e523470d43f715f682c24e83c1c405458369102487f760c7c"
+        },
+        {
+          "id": "chapter-02",
+          "title": "Chapter II",
+          "locator": "pp. 93–94; v.viii.ii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n110/mode/1up",
+          "byteStart": 2753,
+          "byteEnd": 3774,
+          "sha256": "924b0ffd4e3b6d6bf5d1e5cbe83eecf5e6858d419b84bb087aa8d11838b19a0c"
+        },
+        {
+          "id": "chapter-03",
+          "title": "Chapter III",
+          "locator": "p. 94; v.viii.iii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n111/mode/1up",
+          "byteStart": 3926,
+          "byteEnd": 4529,
+          "sha256": "1a7884124f4898f9b01aeadae94a2e0f2d0373a800bc7c4e5c380c0ff9ce24ff"
+        },
+        {
+          "id": "chapter-04",
+          "title": "Chapter IV",
+          "locator": "pp. 94–95; v.viii.iv-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n111/mode/1up",
+          "byteStart": 4685,
+          "byteEnd": 5334,
+          "sha256": "093c6432878e0a97b31e8bda742a61b147f1c0476c5f45d09648c1b3c5d15393"
+        },
+        {
+          "id": "chapter-05",
+          "title": "Chapter V",
+          "locator": "p. 95; v.viii.v-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n112/mode/1up",
+          "byteStart": 5482,
+          "byteEnd": 6238,
+          "sha256": "0d7ac2173f183def10d196ccb9f857e52e3359ff688ee02c81646629818c0a4c"
+        },
+        {
+          "id": "chapter-06",
+          "title": "Chapter VI",
+          "locator": "p. 95; v.viii.vi-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n112/mode/1up",
+          "byteStart": 6388,
+          "byteEnd": 7215,
+          "sha256": "21d92430ac6d2656b0aef0f0ff15aa3535fd7454385d4962b8a4ad731b8c4279"
+        },
+        {
+          "id": "chapter-07",
+          "title": "Chapter VII",
+          "locator": "p. 96; v.viii.vii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n113/mode/1up",
+          "byteStart": 7367,
+          "byteEnd": 8349,
+          "sha256": "8bc8556bedff52f330ffe6a36307b7f2b9cf69737e98446aa5d80c002dc29886"
+        },
+        {
+          "id": "chapter-08",
+          "title": "Chapter VIII",
+          "locator": "p. 96; v.viii.viii-p1",
+          "scan": "https://archive.org/details/antenicenefathers01robe/page/n113/mode/1up",
+          "byteStart": 8503,
+          "byteEnd": 9481,
+          "sha256": "8c98a6221305792c1326e4cf9e574589490b422eae40a0f2d37e43466f9cb9f1"
+        }
+      ]
+    }
+  ]
+}

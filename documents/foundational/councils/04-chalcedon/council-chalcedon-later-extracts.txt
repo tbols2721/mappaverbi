@@ -1,0 +1,47 @@
+Acts excerpts later numbered XXIX–XXX
+Collection: Chalcedon (451)
+Document ID: council-chalcedon-later-extracts
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: pp. 290–291
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Excerpt: source edition abbreviates or preserves only part of the selected text.
+Editorial context: Two extracts from the proceedings later numbered as canons. Their textual status differs from I–XXVIII.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n331/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Canon XXIX [canon-29]
+Printed locator: p. 290; xi.xviii.xxx-p2, xi.xviii.xxx-p3, xi.xviii.xxx-p4, xi.xviii.xxx-p5, xi.xviii.xxx-p6, xi.xviii.xxx-p7
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n331/mode/1up
+
+It is sacrilege to degrade a bishop to the rank of a presbyter; but, if they are for just cause removed from episcopal functions, neither ought they to have the position of a Presbyter; and if they have been displaced without any charge, they shall be restored to their episcopal dignity.
+
+And Anatolius, the most reverend Archbishop of Constantinople, said: If those who are alleged to have been removed from the episcopal dignity to the order of presbyter, have indeed been condemned for any sufficient causes, clearly they are not worthy of the honour of a presbyter. But if they have been forced down into the lower rank without just cause, they are worthy, if they appear guiltless, to receive again both the dignity and priesthood of the Episcopate.
+
+And all the most reverend Bishops cried out:
+
+The judgment of the Fathers is right. We all say the same. The Fathers have righteously decided. Let the sentence of the Archbishops prevail.
+
+And the most magnificent and glorious judges said:
+
+Let the pleasure of the Holy Synod be established for all time.
+
+Canon XXX [canon-30]
+Printed locator: p. 291; xi.xviii.xxxi-p2, xi.xviii.xxxi-p3, xi.xviii.xxxi-p5, xi.xviii.xxxi-p6, xi.xviii.xxxi-p7, xi.xviii.xxxi-p8
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n332/mode/1up
+
+Since the most religious bishops of Egypt have postponed for the present their subscription to the letter of the most holy Archbishop Leo, not because they oppose the Catholic Faith, but because they declare that it is the custom in the Egyptian diocese to do no such thing without the consent and order of their Archbishop, and ask to be excused until the ordination of the new bishop of the metropolis of Alexandria, it has seemed to us reasonable and kind that this concession should be made to them, they remaining in their official habit in the imperial city until the Archbishop of the Metropolis of Alexandria shall have been ordained.
+
+And the most religious Bishop Paschasinus, representative of the Apostolic throne for Rome], said:
+
+If your authority suggests and commands that any indulgence be shewn to them, let them give securities that they will not depart from this city until the city of Alexandria receives a Bishop.
+
+And the most magnificent and glorious judges, and the whole Senate, said:
+
+Let the sentence of the most holy Paschasinus be confirmed.
+
+And therefore let them [i.e., the most religious Bishops of the Egyptians] remain in their official habit, either giving securities, if they can, or being bound by the obligation of an oath.

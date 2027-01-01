@@ -1,0 +1,21 @@
+Decree concerning Nestorius
+Collection: Ephesus (431)
+Document ID: council-ephesus-decree
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: p. 218
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Complete selected historical translation body (not complete proceedings or apparatus).
+Editorial context: The council’s sentence, as printed from its acts. Historical polemical language is retained.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n259/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Text [text]
+Printed locator: p. 218; x.xi-p3
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n259/mode/1up
+
+As, in addition to other things, the impious Nestorius has not obeyed our citation, and did not receive the holy bishops who were sent by us to him, we were compelled to examine his ungodly doctrines. We discovered that he had held and published impious doctrines in his letters and treatises, as well as in discourses which he delivered in this city, and which have been testified to. Compelled thereto by the canons and by the letter (ἀναγκαίως κατεπειχθέντες ἀπό τε τῶν κανόνων, καὶ ἐκ τὴς ἐπιστολῆς, κ.τ.λ.) of our most holy father and fellow-servant Cœlestine, the Roman bishop, we have come, with many tears, to this sorrowful sentence against him, namely, that our Lord Jesus Christ, whom he has blasphemed, decrees by the holy Synod that Nestorius be excluded from the episcopal dignity, and from all priestly communion.

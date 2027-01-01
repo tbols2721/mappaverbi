@@ -199,6 +199,10 @@ Numbering follows each source. Parallel passages are approximate where editions 
 
 See the [source directory](src/links.json) and [credits, data revisions and rights notices](public/NOTICES.txt). Special rights apply to the King James Version in the United Kingdom.
 
+## Foundational documents archive
+
+The [repository archive](documents/foundational/README.md) contains the selected historical council documents and seven letters of Ignatius as local text files, with precise edition, printed page, scan links and checksums. This is a separate archival library, not a second copy bundled into the app.
+
 ## Offline use and personal data
 
 Stay connected on the first visit until **Settings → Offline reading** confirms readiness. External references require a connection. Listening depends on available speech voices.
