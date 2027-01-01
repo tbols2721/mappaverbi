@@ -1,10 +1,11 @@
-import {createHash} from 'node:crypto'
-import {existsSync,lstatSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {createHash,randomBytes} from 'node:crypto'
+import {closeSync,constants,fstatSync,fsyncSync,lstatSync,mkdirSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {churchDocuments,churchDocumentEditions} from '../src/churchDocuments.js'
 
-const root=fileURLToPath(new URL('../documents/foundational/',import.meta.url))
+const repo=resolve(fileURLToPath(new URL('../',import.meta.url)))
+const root=join(repo,'documents','foundational')
 const sourceFile=fileURLToPath(new URL('../src/churchDocuments.js',import.meta.url))
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const groups={
@@ -82,48 +83,94 @@ function prepare(){
   return files
 }
 export function expectedArchive(){return prepare()}
+function safeDirectory(path) {
+  const info=lstatSync(path)
+  if(!info.isDirectory()||info.isSymbolicLink())throw new Error('Unsafe archive directory')
+}
+function checkAncestors(){
+  // Validate all components from the repository root. A symlinked
+  // 'documents' parent must not redirect the otherwise regular archive root.
+  for(const path of [repo,join(repo,'documents'),root])safeDirectory(path)
+}
+function statIfPresent(path){
+  try{return lstatSync(path)}catch(error){if(error.code==='ENOENT')return null;throw error}
+}
+function safeRegular(info){
+  if(!info?.isFile()||info.isSymbolicLink()||info.nlink!==1)throw new Error('Unsafe archive file (nonregular, link or special file)')
+}
 function safeDirectories(path){
-  // Refuse symlink components before creating or overwriting generated files.
-  const parts=path.split('/')
+  checkAncestors()
   let current=root
-  if(!existsSync(current))throw new Error('Archive root missing')
-  if(!lstatSync(current).isDirectory()||lstatSync(current).isSymbolicLink())throw new Error('Unsafe archive root')
-  for(const name of parts.slice(0,-1)){
+  for(const name of path.split('/').slice(0,-1)){
     current=join(current,name)
-    if(!existsSync(current))mkdirSync(current)
-    const info=lstatSync(current)
-    if(!info.isDirectory()||info.isSymbolicLink())throw new Error('Unsafe archive directory')
+    if(!statIfPresent(current))mkdirSync(current)
+    safeDirectory(current)
   }
 }
 function managed(path){return path==='manifest.json'||path==='README.md'||path.endsWith('.txt')}
 function existingFiles(path=root,prefix=''){
-  const info=lstatSync(path)
-  if(info.isSymbolicLink()||!info.isDirectory())throw new Error('Unsafe archive directory')
+  if(path===root)checkAncestors()
+  safeDirectory(path)
   const result=[]
   for(const name of readdirSync(path)){
     const sub=prefix+name,actual=join(path,name),info=lstatSync(actual)
     if(info.isSymbolicLink())throw new Error('Archive contains symlink')
-    if(info.isDirectory())result.push(...existingFiles(actual,sub+'/'))
-    else if(info.isFile()&&managed(sub))result.push(sub)
-    else if(sub!=='GUIDE.md')throw new Error('Unexpected archive entry: '+sub)
+    if(info.isDirectory()){
+      if(sub==='GUIDE.md')throw new Error('Unsafe archival guide')
+      result.push(...existingFiles(actual,sub+'/'))
+    }else{
+      safeRegular(info)
+      if(managed(sub))result.push(sub)
+      else if(sub!=='GUIDE.md')throw new Error('Unexpected archive entry: '+sub)
+    }
   }
   return result
+}
+function readManaged(path,expectedSize){
+  // On supported POSIX systems, also refuse final symlinks and avoid blocking
+  // on a pipe even if the leaf is replaced after the preflight.
+  const flags=constants.O_RDONLY|(constants.O_NOFOLLOW||0)|(constants.O_NONBLOCK||0)
+  const fd=openSync(path,flags)
+  try{const info=fstatSync(fd);safeRegular(info);if(info.size!==expectedSize)throw new Error('Archive size differs');return readFileSync(fd)}finally{closeSync(fd)}
 }
 export function checkArchive(){
   const expected=prepare(), actual=existingFiles()
   if(actual.length!==expected.size||actual.some(p=>!expected.has(p)))throw new Error('Archive file set differs from the text catalogue')
-  for(const [path,bytes] of expected)if(!readFileSync(join(root,path)).equals(bytes))throw new Error('Archive bytes differ: '+path)
+  for(const [path,bytes] of expected){
+    safeRegular(lstatSync(join(root,path)))
+    if(!readManaged(join(root,path),bytes.length).equals(bytes))throw new Error('Archive bytes differ: '+path)
+  }
   return expected.size
+}
+function replaceFile(path,bytes){
+  safeDirectories(path)
+  const dest=join(root,path), existing=statIfPresent(dest)
+  if(existing)safeRegular(existing)
+  // Exclusive sibling in the same directory; never truncate an existing
+  // inode. Rename replaces the directory entry rather than following it.
+  const temp=join(dirname(dest),'.mappaverbi-archive-'+randomBytes(16).toString('hex')+'.tmp')
+  let fd,created=false
+  try{
+    fd=openSync(temp,'wx',0o644)
+    created=true
+    writeFileSync(fd,bytes)
+    fsyncSync(fd)
+    closeSync(fd);fd=undefined
+    safeDirectories(path)
+    safeRegular(lstatSync(temp))
+    const latest=statIfPresent(dest)
+    if(latest)safeRegular(latest)
+    renameSync(temp,dest)
+    created=false
+  }finally{
+    try{if(fd!==undefined)closeSync(fd)}finally{if(created)unlinkSync(temp)}
+  }
 }
 function writeArchive(){
   const files=prepare()
+  // Preflight the entire known archive before changing any file.
   if(existingFiles().some(path=>!files.has(path)))throw new Error('Unrecognized managed archive file: review before regeneration')
-  for(const [path,bytes] of files){
-    safeDirectories(path)
-    const dest=join(root,path)
-    if(existsSync(dest)&&(!lstatSync(dest).isFile()||lstatSync(dest).isSymbolicLink()))throw new Error('Unsafe archive output')
-    writeFileSync(dest,bytes)
-  }
+  for(const [path,bytes] of files)replaceFile(path,bytes)
   return checkArchive()
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

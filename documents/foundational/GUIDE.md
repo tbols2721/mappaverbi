@@ -24,7 +24,7 @@ node scripts/foundational-archive.mjs --write
 node scripts/foundational-archive.mjs --check
 ```
 
-No external sources are fetched during regeneration. The generator refuses unrecognized managed archive paths or symlinks. Inspect the diff and source rights before committing an updated archive.
+No external sources are fetched during regeneration. The generator preflights the repository-root archive ancestors and files, refuses symlinks, hardlinks, special files and unknown managed paths, then stages each output in an exclusive same-directory temporary file and atomically replaces the known output. It preserves the human-maintained GUIDE.md. Use a clean checkout under your control, with no concurrent filesystem writers; the generator is not a transaction across the complete archive or a defense against an adversary controlling its directories during execution. Inspect the diff and source rights before committing an updated archive.
 
 The original source scan PDFs and entire XML source volumes are **not included**. Those volumes contain substantially more than the selected texts, including material not independently reviewed for redistribution or identity. The direct archived scan links and source-volume SHA-256 values preserve verification and discovery without duplicating unreviewed material. The actual selected text is stored here rather than merely linked.
 
