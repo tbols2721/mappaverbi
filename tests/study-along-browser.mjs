@@ -216,9 +216,14 @@ export async function checkStudyAlong(browser,url){
     await page.reload()
     await along.getByRole('heading',{name:studyAlongSeasons.find(s=>s.season===6).episodes[0].title,exact:true}).waitFor()
     await button('Prayer library',along).click()
-    await along.locator('.along-prayer-list').getByRole('button').first().click()
+    await page.setViewportSize({width:393,height:852})
+    const mobilePrayer=along.getByRole('combobox',{name:'Choose prayer'})
+    await mobilePrayer.waitFor()
+    assert.equal(await mobilePrayer.locator('option').count(),prayerGlossary.length+1)
+    await mobilePrayer.selectOption(prayerGlossary[0].id)
     await page.reload()
     await along.locator('#along-prayer-heading').getByText(prayerGlossary[0].title,{exact:true}).waitFor()
+    assert.equal(await mobilePrayer.inputValue(),prayerGlossary[0].id)
     console.log('Study Along: '+studyAlongEpisodes.length+' episodes/specials, '+cardCount+' cards, '+prayerGlossary.length+' prayer entries, source URLs, responsive interfaces, offline, no external auto-fetch and separate progress passed.')
   }finally{await context.close()}
 }

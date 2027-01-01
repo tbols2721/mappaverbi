@@ -69,6 +69,9 @@ function PrayerLibrary({prayerId,edition,setEdition,choose}){
         <option value="">All categories</option>{families.map(name=><option key={name}>{name}</option>)}
       </select></label>
       <p className="small" role="status">{results.length} of {prayerGlossary.length} entries</p>
+      <label className="along-prayer-picker along-select-label">Choose prayer<select value={results.some(item=>item.id===selected?.id)?selected.id:''} onChange={event=>choose(event.target.value)}>
+        <option value="">Choose an entry</option>{results.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
+      </select></label>
       <ul className="along-prayer-list">{results.map(item=><li key={item.id}><button className="along-episode" aria-current={selected?.id===item.id?'true':undefined} onClick={()=>choose(item.id)}><BookOpen size={16}/><span><strong>{item.title}</strong><small>{item.family}</small></span><ChevronRight size={15}/></button></li>)}</ul>
       {!results.length&&<p className="small">No matching prayers. Change the search or category.</p>}
     </aside>
