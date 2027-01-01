@@ -22,6 +22,7 @@ const open=async()=>{
   assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
   // Inspect plugin registration only. Do not attempt a live HTTP request.
   assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
+  assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorCookies')),false)
   assert.equal(new URL(page.url()).origin,'https://localhost')
   return page
 }

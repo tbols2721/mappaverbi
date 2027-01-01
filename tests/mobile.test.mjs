@@ -20,6 +20,7 @@ test('native config is bundled-only and IDs agree',()=>{
   assert.equal(config.android.allowMixedContent,false)
   assert.notEqual(config.android.webContentsDebuggingEnabled,true)
   assert.equal(config.plugins.CapacitorHttp.disabled,true)
+  assert.equal(config.plugins.CapacitorCookies.disabled,true)
   const android=readFileSync('android/app/src/main/AndroidManifest.xml','utf8')
   assert.doesNotMatch(android,/android.permission.INTERNET/)
   assert.match(android,/android:allowBackup="false"/)

@@ -13,12 +13,14 @@ The Capacitor WebView serves the bundle from its internal localhost origin:
 Native compressed assets use .bin filenames (the original gzip bytes) to avoid Android AAPT stripping .gz extensions; the web build keeps .gz names. Native service worker code is removed from the copied bundle. No remote production URL, no remote navigation allowlist, no account, no
 analytics, and no background sensor or location permissions. Capacitor includes
 a native HTTP bridge by default. The native configuration explicitly sets
-`plugins.CapacitorHttp.disabled=true` so the HTTP bridge cannot load; its native
-code remains bundled in the Capacitor runtime. Android tests check that the plugin
-is unavailable, without attempting a request. The Filesystem plugin still
+`plugins.CapacitorHttp.disabled=true` and `plugins.CapacitorCookies.disabled=true`
+so the HTTP and cookie bridges cannot load; their native code remains bundled in
+the Capacitor runtime. Android tests check that both plugins are unavailable,
+without attempting a request. The Filesystem plugin still
 contains its deprecated download API; MappaVerbi does not invoke it, and uses
-only local cache file operations for user-initiated exports. No claim is made
-that the native framework contains no networking code.
+only local cache file operations for user-initiated exports. The app does not make native network requests. This is not a guarantee of full
+native network isolation: framework or plugin networking code still exists, and
+iOS does not expose an Android-style Internet permission.
 Android's application manifest omits the Internet permission, disallows cleartext
 traffic and disables Android application backup. Release builds do not enable
 WebView debugging. iOS uses WKWebView; the existing strict web CSP permits

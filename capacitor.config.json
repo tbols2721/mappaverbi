@@ -15,6 +15,9 @@
   "plugins": {
     "CapacitorHttp": {
       "disabled": true
+    },
+    "CapacitorCookies": {
+      "disabled": true
     }
   }
 }
