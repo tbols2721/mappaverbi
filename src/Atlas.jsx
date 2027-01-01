@@ -1,7 +1,7 @@
 import { Dropdown } from './Dropdown.jsx'
 import { useState, useMemo } from 'react'
 import { ChevronLeft, ChevronRight, BookOpen, ArrowLeftRight, Network, Search, Info, MapPin, Layers } from 'lucide-react'
-import { Sheet, useApp, Row, Refs, Source } from './ui.jsx'
+import { Sheet, useApp, Row, Source } from './ui.jsx'
 import { places as originalPlaces, layers as originalLayers } from './places.js'
 import { exodusPlaces, exodusLayer, exodusChapters } from './atlasStudy.js'
 import {otEventPlaces,otEventGroups,otEvents,otEventEvidenceLabels,referenceForOtEvent} from './atlasOtEvents.js'
@@ -141,7 +141,7 @@ export function AtlasDesk({place,layer,chapter:initialChapter, uncertainty:initi
           <Row icon={BookOpen} title="Read in context" onClick={()=>open('chapter',{start:ref,edition})}/>
           <Row icon={ArrowLeftRight} title="Compare editions" onClick={()=>open('compare',{start:ref,edition})}/>
           <Row icon={Network} title="Connections" onClick={()=>open('study',{verse:ref,edition,view:'links'})}/>
-          <Refs ids={[ref]}/>
+          <button className="pill" onClick={()=>open('study',{verse:ref,edition})}><BookOpen size={16}/>{reading.ref}</button>
         </div>}
         {otStudy&&!ref&&<p className="small" role="status">The cited reading is not available in the selected edition. Change Scripture edition in the reader.</p>}
         {romanPlace&&reading&&!reading[lang]&&<p className="small" role="status">The cited reading is not available in the selected edition.</p>}

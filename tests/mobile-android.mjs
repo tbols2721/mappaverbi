@@ -88,6 +88,8 @@ async function run(){
   await stage('Classic offline Atlas canvas and native Back',40000,async()=>{
     await btn('Atlas').click()
     await sheet.getByRole('img',{name:/Map of selected places/}).waitFor()
+    await sheet.locator('[data-map-detail="ready"][data-map-level="50"]').waitFor()
+    assert.equal(await sheet.locator('.atlas-map .chart').getAttribute('data-local-relief-count'),'0')
     await btn('Zoom in',sheet).click()
     await shell('input keyevent 4')
     await sheet.waitFor({state:'hidden'})

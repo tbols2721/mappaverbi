@@ -21,7 +21,8 @@ try{
   const map=sheet.getByRole('combobox',{name:'Map collection'})
   await chart.locator('canvas').waitFor()
   await sheet.locator('.atlas-map .chart[data-map-detail="ready"]').waitFor()
-  assert.equal(await chart.getAttribute('data-local-relief-count'),'2','Both verified local terrain crops must load')
+  assert.equal(await chart.getAttribute('data-local-relief-count'),'0','Regional map must not hydrate local terrain')
+  assert.equal(await chart.getAttribute('data-map-level'),'50','Regional map uses 50m vectors')
   const bounds=await canvas.boundingBox()
   if(touch){
     assert.ok(bounds.y<350&&bounds.y+bounds.height<viewport.height,'Map and controls should fit above the fold')
@@ -42,12 +43,14 @@ try{
   await sheet.locator('[data-map-zoom="1.000"]').waitFor()
   await map.selectOption('city')
   await sheet.getByRole('heading',{name:'Jerusalem',exact:true}).last().waitFor()
-  await sheet.locator('[data-map-detail="ready"]').waitFor()
+  await sheet.locator('[data-map-detail="ready"][data-local-detail="ready"]').waitFor()
+  assert.equal(await chart.getAttribute('data-local-relief-count'),'1')
   await canvas.scrollIntoViewIfNeeded()
   await canvas.screenshot({path:`test-results/refined-jerusalem-${name}.png`})
   await map.selectOption('disciples')
   await sheet.getByRole('heading',{name:'Nazareth',exact:true}).waitFor()
-  await sheet.locator('[data-map-detail="ready"]').waitFor()
+  await sheet.locator('[data-map-detail="ready"][data-local-detail="ready"]').waitFor()
+  assert.equal(await chart.getAttribute('data-local-relief-count'),'1')
   await canvas.scrollIntoViewIfNeeded()
   await canvas.screenshot({path:`test-results/refined-galilee-${name}.png`})
   await map.selectOption('ot-events')
@@ -99,7 +102,39 @@ try{
   await p.reload()
   await embedded.locator('[data-map-detail="ready"]').waitFor()
   assert.deepEqual(errors,[]);assert.deepEqual(external,[])
+  await c.setOffline(false)
+  await p.goto(server.resolvedUrls.local[0]+'#Matt.2.1/kjv')
+  await p.getByRole('button',{name:'Matthew 2:1',exact:true}).waitFor()
+  await click('Atlas')
+  await map.selectOption('roman-herodian')
+  await sheet.getByRole('heading',{name:'Jerusalem',exact:true}).waitFor()
+  await click('Luke 2:41',sheet)
+  await p.waitForFunction(()=>location.hash.startsWith('#study/Luke.2.41/kjv'))
+  await click('Back',p.getByRole('dialog'))
+  await map.selectOption('ot-events')
+  await sheet.getByRole('combobox',{name:'Old Testament period'}).selectOption('maccabees')
+  await sheet.getByText(/cited reading is not available in the selected edition/).waitFor()
+  assert.equal(await sheet.getByRole('button',{name:'Read in context',exact:true}).count(),0)
   await c.close()
   console.log(name+' detailed basemap, pinch/keyboard, dated context, nested map and offline passed')
+ }
+ // Simulate corrupt bundled assets in fresh contexts. Never fetch a foreign URL.
+ for(const [match,body,contentType] of [
+  ['**/maps/physical-50.json',JSON.stringify({scale:50,land:null,lakes:[],rivers:[],waterLabels:[]}),'application/json'],
+  ['**/maps/relief.webp','invalid image','image/webp']
+ ]){
+  const c=await browser.newContext({serviceWorkers:'block',viewport:{width:393,height:852}})
+  const p=await c.newPage(),errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.route(match,r=>r.fulfill({status:200,body,contentType}))
+  await p.goto(server.resolvedUrls.local[0])
+  await p.getByRole('button',{name:'Atlas',exact:true}).click()
+  const sheet=p.getByRole('dialog',{name:'Historical atlas'})
+  await sheet.locator('[data-map-detail="coarse"]').waitFor()
+  await sheet.getByRole('status').getByText(/Detailed map unavailable/).waitFor()
+  await sheet.getByRole('button',{name:'Close',exact:true}).click()
+  await p.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()
+  assert.deepEqual(errors,[])
+  await c.close()
  }
 }finally{await browser.close();server.httpServer.close()}

@@ -49,3 +49,25 @@ re-centers without changing zoom. All places are selectable from the accessible
 list. Turning off terrain and rivers reduces visual detail; uncertainty halos
 are constant screen markers rather than distance or measured error radius.
 No exact Exodus crossing or ancient route is drawn.
+
+## Runtime bounds and hydration
+
+Regional views use 1:50m geometry; the 1:10m geometry is loaded for tighter
+zoom levels. Both remain available offline. Only relevant high-zoom Jerusalem
+or Galilee terrain is decoded, instead of decoding both tiles when opening the
+regional Atlas. Cached, validated geographic paths avoid reprocessing every
+vertex on each pan. These are rendering optimizations, not a claim that
+historical or modern geography is more precise than its source.
+
+The service worker still precaches the complete bundle on initial installation,
+including the offline map assets. WebView/native packages include all assets.
+Lazy hydration reduces work when the Atlas is actually opened; it does not
+remove the initial offline cache download. No online tile fallback is used.
+
+Map JSON is read through a streamed byte cap (300 KB coarse, 2 MB detailed).
+Only the expected finite coordinate/ring/line/label shape and bounded number
+of vertices are accepted. Terrain WebP files have independent byte caps,
+fixed file identities and exact verified dimensions before decoding. A missing,
+oversized or corrupt bundled asset falls back to coarse geography (or regional
+relief if only a local tile is unavailable), with a visible notice. The reader
+remains usable; no input is evaluated as code or inserted as raw HTML.

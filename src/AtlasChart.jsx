@@ -1,35 +1,44 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {Plus,Minus,LocateFixed,MapPin} from 'lucide-react'
 import coast from './coast.json'
+import {boundedJson,boundedAssetBytes,validatePhysicalMap,geographicByteLimits,localTerrainBounds,reliefLimits,validateReliefHeader} from './atlasAssets.js'
 import {MAP_BOUNDS,clamp,mapFrame,projection,zoomAt,panBy,intersects,distanceScale,zoomLimits} from './atlasMap.js'
 
 const requests=new Map(),images=new Map()
 function localImage(path){
-  if(!images.has(path))images.set(path,new Promise((resolve,reject)=>{
-    const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='./maps/'+path
-  }).catch(error=>{images.delete(path);throw error}))
+  if(!Object.hasOwn(reliefLimits,path))return Promise.reject(new Error('Invalid terrain asset'))
+  if(!images.has(path)){
+    const pending=fetch('./maps/'+path).then(response=>boundedAssetBytes(response,reliefLimits[path][0])).then(bytes=>validateReliefHeader(bytes,path)).then(bytes=>new Promise((resolve,reject)=>{
+      const img=new Image(),url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}))
+      img.onload=()=>{URL.revokeObjectURL(url);if(img.naturalWidth===reliefLimits[path][1]&&img.naturalHeight===reliefLimits[path][2])resolve(img);else reject(new Error('Invalid terrain dimensions'))}
+      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Invalid terrain image'))}
+      img.src=url
+    })).catch(error=>{images.delete(path);throw error})
+    images.set(path,pending)
+  }
   return images.get(path)
 }
-let localReliefPromise
-function localRelief(){
-  if(!localReliefPromise)localReliefPromise=fetch('./maps/provenance.json').then(r=>{
-    if(!r.ok)throw new Error('Terrain metadata unavailable')
-    return r.json()
-  }).then(manifest=>Promise.all(manifest.localRelief.map(async item=>{
-    if(!['jerusalem-relief.webp','galilee-relief.webp'].includes(item.file))throw new Error('Unexpected terrain asset')
-    return {bounds:item.bounds,image:await localImage(item.file)}
-  }))).catch(()=>[])
-  return localReliefPromise
-}
 function bundledMap(level){
-  if(!requests.has(level)) {
-    const pending=Promise.all([fetch('./maps/physical-'+level+'.json').then(response=>{
-      if(!response.ok)throw new Error('Bundled geography unavailable')
-      return response.json()
-    }),localImage('relief.webp'),localRelief()]).catch(error=>{requests.delete(level);throw error})
+  if(!requests.has(level)){
+    const pending=Promise.all([fetch('./maps/physical-'+level+'.json').then(response=>boundedJson(response,geographicByteLimits[level])).then(data=>validatePhysicalMap(data,level)),localImage('relief.webp')]).catch(error=>{requests.delete(level);throw error})
     requests.set(level,pending)
   }
   return requests.get(level)
+}
+const geometryCache=new WeakMap()
+function mapGeometry(data){
+  if(geometryCache.has(data))return geometryCache.get(data)
+  function path(rings,close){
+    const out=new Path2D()
+    for(const ring of rings){
+      if(!ring.length)continue
+      out.moveTo(...ring[0]);for(let i=1;i<ring.length;i++)out.lineTo(...ring[i])
+      if(close)out.closePath()
+    }
+    return out
+  }
+  const shape={land:data.land.map(([box,rings])=>[box,path(rings,true)]),lakes:data.lakes.map(([box,rings])=>[box,path(rings,true)]),rivers:data.rivers.map(([box,name,rank,line])=>[box,name,rank,path([line],false)])}
+  geometryCache.set(data,shape);return shape
 }
 // Approximate placement of labels for modern water bodies; not historical sites.
 const waters=[
@@ -39,13 +48,15 @@ const waters=[
 ]
 export function Chart({names,active,select,route,kinds,desk=false,regional=false,uncertainty=true,places,extent,details=true,contextLabels=[],initialView=null,onViewChange}) {
   const previousActive=useRef(active),ref=useRef(null),gesture=useRef(null),pointers=useRef(new Map()),raf=useRef(0),pending=useRef(null)
-  const [size,resize]=useState([600,400]),[viewport,setViewport]=useState(initialView),[data,setData]=useState(null),[failed,setFailed]=useState(false)
+  const [size,resize]=useState([600,400]),[viewport,setViewport]=useState(initialView),[data,setData]=useState(null),[failed,setFailed]=useState(false),[localTerrain,setLocalTerrain]=useState([]),[localFailed,setLocalFailed]=useState(false)
   const [w,h]=size
   const coords=names.map(n=>places[n]).filter(Boolean)
   const frame=mapFrame(coords.length?coords:[[32,31]],w,h,regional,extent)
   const view=viewport||{zoom:1,x:frame.x,y:frame.y}
-  const {project,visible,sy}=projection(frame,view,w,h)
-  const level=sy>28?10:50
+  const {project,visible,sy,sx}=projection(frame,view,w,h)
+  const level=sy>105?10:50
+  const localNeeded=details&&sy>220?localTerrainBounds.filter(item=>intersects(item.bounds,visible)):[]
+  const localKey=localNeeded.map(item=>item.file).join('|')
   const points=names.map(n=>project(places[n]))
   function update(next){
     pending.current=next
@@ -66,6 +77,12 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     bundledMap(level).then(asset=>{if(!cancelled){setData(asset);setFailed(false)}}).catch(()=>{if(!cancelled)setFailed(true)})
     return ()=>{cancelled=true}
   },[level])
+  useEffect(()=>{
+    let cancelled=false
+    setLocalFailed(false);setLocalTerrain([])
+    if(localNeeded.length)Promise.all(localNeeded.map(async item=>({...item,image:await localImage(item.file)}))).then(result=>{if(!cancelled)setLocalTerrain(result)}).catch(()=>{if(!cancelled)setLocalFailed(true)})
+    return ()=>{cancelled=true}
+  },[localKey])
   // Preserve panning/zoom when selecting a nearby map marker; explicitly
   // recenter only if the new selection is off-screen.
   useEffect(()=>{
@@ -77,25 +94,32 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
   },[active])
   useLayoutEffect(()=>{
     const el=ref.current,r=Math.min(2,window.devicePixelRatio)
-    el.width=Math.max(1,Math.round(w*r));el.height=Math.max(1,Math.round(h*r))
-    const ctx=el.getContext('2d');ctx.scale(r,r)
+    const pw=Math.max(1,Math.round(w*r)),ph=Math.max(1,Math.round(h*r))
+    if(el.width!==pw)el.width=pw;if(el.height!==ph)el.height=ph
+    const ctx=el.getContext('2d');ctx.setTransform(r,0,0,r,0,0)
+    const pixels=()=>ctx.setTransform(r,0,0,r,0,0)
+    const geography=()=>ctx.setTransform(r*sx,0,0,-r*sy,r*(w/2-view.x*sx),r*(h/2+view.y*sy))
     const sea=desk?'#a4c8cc':'#b3d1d1',land=desk?'#e5d4ad':'#f0e2c1'
     ctx.fillStyle=sea;ctx.fillRect(0,0,w,h)
     function path(rings){ctx.beginPath();for(const ring of rings){if(!ring.length)continue;ctx.moveTo(...project(ring[0]));for(let i=1;i<ring.length;i++)ctx.lineTo(...project(ring[i]));ctx.closePath()}}
     function fill(rings,color,stroke=true){path(rings);ctx.fillStyle=color;ctx.fill('evenodd');if(stroke){ctx.lineWidth=.65;ctx.strokeStyle='#789492';ctx.stroke()}}
-    coast.forEach((rings,i)=>fill(rings,i?sea:land))
+    if(!data||visible[0]<MAP_BOUNDS[0]||visible[1]<MAP_BOUNDS[1]||visible[2]>MAP_BOUNDS[2]||visible[3]>MAP_BOUNDS[3])coast.forEach((rings,i)=>fill(rings,i?sea:land))
     const [left,bottom,right,top]=MAP_BOUNDS
     const [x1,y1]=project([left,top]),[x2,y2]=project([right,bottom])
     if(data&&intersects(visible,MAP_BOUNDS)){
-      const [geo,relief,local]=data
+      const [geo,relief]=data,geometry=mapGeometry(geo)
       ctx.save();ctx.beginPath();ctx.rect(x1,y1,x2-x1,y2-y1);ctx.clip()
       ctx.fillStyle=sea;ctx.fillRect(x1,y1,x2-x1,y2-y1)
       // Land clip keeps relief out of current water bodies.
-      const visibleLand=geo.land.filter(([box])=>intersects(box,visible))
-      for(const [,rings] of visibleLand)fill(rings,land,false)
+      const visibleLand=geometry.land.filter(([box])=>intersects(box,visible))
+      geography();ctx.fillStyle=land
+      for(const [,path] of visibleLand)ctx.fill(path,'evenodd')
+      pixels()
       if(details){
         ctx.save()
-        path(visibleLand.flatMap(([,rings])=>rings));ctx.clip('evenodd')
+        const clip=new Path2D()
+        for(const [,path] of visibleLand)clip.addPath(path)
+        geography();ctx.clip(clip,'evenodd');pixels()
         function terrain(img,bounds,opacity){
           const [west,south,east,north]=bounds
           const part=[Math.max(west,visible[0]),Math.max(south,visible[1]),Math.min(east,visible[2]),Math.min(north,visible[3])]
@@ -105,16 +129,18 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
           ctx.drawImage(img,(part[0]-west)/(east-west)*img.width,(north-part[3])/(north-south)*img.height,(part[2]-part[0])/(east-west)*img.width,(part[3]-part[1])/(north-south)*img.height,a,b,c-a,d-b)
         }
         terrain(relief,MAP_BOUNDS,.68)
-        if(sy>220)for(const item of local)terrain(item.image,item.bounds,.85)
+        if(sy>220)for(const item of localTerrain)if(localNeeded.some(needed=>needed.file===item.file))terrain(item.image,item.bounds,.85)
         ctx.restore()
       }
-      for(const [,rings] of visibleLand){path(rings);ctx.strokeStyle='#779691';ctx.lineWidth=.85;ctx.stroke()}
-      for(const [box,rings] of geo.lakes)if(intersects(box,visible))fill(rings,sea)
-      if(details)for(const [box,,rank,line] of geo.rivers){
-        if(!intersects(box,visible)||rank> (sy>190?9:sy>48?7:4))continue
-        ctx.beginPath();ctx.moveTo(...project(line[0]));for(let i=1;i<line.length;i++)ctx.lineTo(...project(line[i]))
-        ctx.strokeStyle='#639ca8';ctx.lineWidth=Math.min(2.5,rank<=3?1.65:1.15);ctx.stroke()
+      geography();ctx.strokeStyle='#779691';ctx.lineWidth=.85/sy
+      for(const [,path] of visibleLand)ctx.stroke(path)
+      ctx.fillStyle=sea;ctx.strokeStyle='#789492';ctx.lineWidth=.65/sy
+      for(const [box,path] of geometry.lakes)if(intersects(box,visible)){ctx.fill(path,'evenodd');ctx.stroke(path)}
+      if(details)for(const [box,,rank,path] of geometry.rivers){
+        if(!intersects(box,visible)||rank> (sy>190?9:sy>36?7:4))continue
+        ctx.strokeStyle='#639ca8';ctx.lineWidth=Math.min(2.5,rank<=3?1.65:1.15)/sy;ctx.stroke(path)
       }
+      pixels()
       ctx.restore()
     }
     const occupied=points.map(([u,v])=>[u-9,v-9,u+9,v+9])
@@ -172,7 +198,7 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     // Local projection is north-up; directional decoration is not a compass sensor.
     ctx.fillStyle='#234e43';ctx.textAlign='center';ctx.font='bold 12px system-ui';ctx.fillText('N',w-22,14)
     ctx.beginPath();ctx.moveTo(w-22,19);ctx.lineTo(w-29,36);ctx.lineTo(w-22,32);ctx.lineTo(w-15,36);ctx.closePath();ctx.fill();ctx.textAlign='start'
-  },[size,viewport,active,names,kinds,route,desk,regional,uncertainty,data,details,contextLabels,extent])
+  },[size,viewport,active,names,kinds,route,desk,regional,uncertainty,data,details,contextLabels,extent,localTerrain,localKey])
   function local(e){const rect=ref.current.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top]}
   function info(){
     const values=[...pointers.current.values()]
@@ -213,10 +239,10 @@ export function Chart({names,active,select,route,kinds,desk=false,regional=false
     if(arrows[e.key]){e.preventDefault();update(panBy(frame,current(),...arrows[e.key]))}
     else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')reset();else zoomBy(e.key==='-'?.5:2)}
   }
-  return <div className="chart" data-map-detail={data?.[0].scale===level?'ready':failed?'coarse':'loading'} data-map-level={data?.[0].scale} data-local-relief-count={data?.[2].length||0} data-map-zoom={view.zoom.toFixed(3)} data-map-center={view.x.toFixed(4)+','+view.y.toFixed(4)}>
+  return <div className="chart" data-map-detail={data?.[0].scale===level?'ready':failed?'coarse':'loading'} data-map-level={data?.[0].scale} data-local-relief-count={localTerrain.length} data-local-detail={localNeeded.length?(localFailed?'unavailable':localTerrain.length===localNeeded.length?'ready':'loading'):'not-needed'} data-map-zoom={view.zoom.toFixed(3)} data-map-center={view.x.toFixed(4)+','+view.y.toFixed(4)}>
     <canvas ref={ref} aria-label="Map of selected places. Choose any place using the list." role="img" tabIndex={0} aria-description="Arrow keys pan; plus and minus zoom; Home fits the map."
       onKeyDown={keyboard} onPointerDown={down} onPointerMove={move} onPointerUp={e=>up(e)} onPointerCancel={e=>up(e,true)}/>
-    {failed&&<small className="map-fallback" role="status">Detailed map unavailable; showing coarse geography.</small>}
+    {(failed||localFailed)&&<small className="map-fallback" role="status">{failed?'Detailed map unavailable; showing coarse geography.':'Local terrain unavailable; showing regional geography.'}</small>}
     <div className="map-controls">
       <button className="icon" aria-label="Zoom in" disabled={view.zoom>=zoomLimits.max} onClick={()=>zoomBy(2)}><Plus/></button>
       <button className="icon" aria-label="Zoom out" disabled={view.zoom<=zoomLimits.min} onClick={()=>zoomBy(.5)}><Minus/></button>
