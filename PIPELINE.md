@@ -13,6 +13,7 @@ and publication status for each deployment.
 | Workflow | Trigger | Required evidence / output |
 |---|---|---|
 | [Check Mappa Verbi](.github/workflows/check.yml) | Pull request, every main push, manual dispatch | `test` and `CodeQL source analysis`; exact push also retains a checked Pages build for seven days |
+| [Audit published Mappa Verbi](.github/workflows/published-audit.yml) | Explicit manual dispatch on main with exact source SHA and successful checked web push run ID | Read-only canonical live artifact and complete published browser verification; no signing/publishing, separate 15-minute runner |
 | [Native mobile builds](.github/workflows/mobile.yml) | Relevant PR paths, every main push | `Android debug APK and offline emulator`, `iPhone unsigned simulator build`; debug/test artifacts, not distribution signing |
 | [Android installable release](.github/workflows/android-release.yml) | PR to main, every main push, explicit recovery dispatch | PR validates a disposable synthetic-signed upgrade; main release waits for all four exact successful source/native jobs before signing and publishing |
 
@@ -174,12 +175,29 @@ gh run list -R "$repo" --commit "$source" --workflow mobile.yml
    served regular artifact file against the staged SHA-256 inventory. `.nojekyll`
    is a Pages control file, not a required served asset. Permit bounded time for
    Pages/CDN propagation; a stale marker is not a successful deployment.
-6. Dispatch the independent exact-published test once the site bytes match:
-   `gh workflow run check.yml -R "$repo" --ref main -f verify_published=true`.
-   Identify the actual matching dispatch with the exact source SHA and confirm
-   both jobs pass, including the published browser step. It builds the expected
-   source, checks the live marker, worker and static bytes, then exercises the
-   live reader with synthetic browser data. Record the actual run and public URL.
+6. Dispatch the dedicated read-only audit once the site bytes match and its
+   workflow is present on the current checked main:
+   `gh workflow run published-audit.yml -R "$repo" --ref main -f source_sha="$source" -f checked_run_id="<successful-web-push-run-id>"`.
+   Identify the actual matching dispatch with the exact source SHA. Require its
+   published audit job to pass; record the run and public URL. It requires
+   the exact current main, successful web source and CodeQL checks, and exactly
+   one unexpired site artifact from that push. It downloads the artifact by
+   verified ID, checks GitHub's SHA-256 and byte size, extracts a bounded
+   regular-file inventory and validates the release marker and exact release-mode
+   changelog bytes against the checked first-parent source. The unchanged
+   full published-browser test compares the canonical live marker, worker and
+   static asset bytes before exercising the live reader using synthetic data.
+   It rechecks current main and the canonical release marker after the audit
+   to detect a concurrent source advance or Pages deployment. This workflow has
+   an independent 15-minute job budget and never rebuilds, pushes, signs or publishes. It
+   does not replace any required source/native check. Do not run it before
+   the checked artifact is deployed. The previous `verify_published` input on
+   `check.yml` is retired on current main: that workflow now runs source checks
+   only, while the dedicated audit verifies the published artifact. For an
+   older already-deployed source without `published-audit.yml`, use the same
+   full standalone published browser suite against the exact checked artifact;
+   distinguish this from a successful hosted audit. Do not mark a canceled or
+   failed hosted audit passed. Diagnose the failure before a retry.
 
 Artifact retention is seven days. Do not substitute a PR artifact, unreviewed
 local build, or another SHA to make an expired artifact look current. Recover
@@ -204,3 +222,17 @@ The [release policy](release/README.md), [mobile runbook](mobile/README.md) and
 [historical reader documentation](docs/historical-document-reader.md) remain the
 component-specific references. Update this runbook when a workflow, required
 check name, artifact, signing boundary, or deployment mechanism changes.
+
+
+## Changelog acceptance
+
+Maintain `release/changelog.json` and the generated `CHANGELOG.md` together.
+See [release notes policy](release/README.md#version-matched-changelog).
+Protected main build embeds the exact checked source/version, and Android
+release packaging independently verifies the offline payload against canonical
+notes before accessing the signing key. PR/debug/iPhone unsigned developer
+builds do not claim publication. The verified signed APK supplies GitHub's
+version-matched notes; the publisher compares the resulting body without
+overwriting an immutable release. The dedicated published web verifier uses the
+same exact release mode and full first-parent history to check the downloaded
+artifact's changelog bytes; it does not rebuild the site.

@@ -1,9 +1,10 @@
 import {readFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import { defineConfig } from 'vite'
+import { changelogPlugin } from './scripts/changelog.mjs'
 
 export default defineConfig({
-  plugins: [{
+  plugins: [changelogPlugin(),{
     name:'patristic-index',
     buildStart(){
       this.addWatchFile('data/patristic.json')

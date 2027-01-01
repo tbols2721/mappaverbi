@@ -19,6 +19,7 @@ import { checkCleanFlow } from './clean-flow-browser.mjs'
 import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
 import { checkHistoricalArchive } from './historical-archive-browser.mjs'
 import { checkChurchReader } from './church-reader-browser.mjs'
+import {checkChangelog} from './changelog-browser.mjs'
 import { checkPrivacySupport } from './privacy-support-browser.mjs'
 import { checkDictionary } from './dictionary-browser.mjs'
 import {checkPerspectivesShell,checkComparativeExpansion} from './perspectives-shell-browser.mjs'
@@ -532,6 +533,7 @@ try{
   await checkHistoricalArchive(browser,url)
   await checkChurchReader(browser,url)
   await checkPrivacySupport(browser,url)
+  await checkChangelog(browser,url)
   await checkDictionary(browser,url)
   await checkCompareOrder(browser,url)
   await checkBookReading(browser,url)

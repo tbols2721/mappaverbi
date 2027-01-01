@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import zipfile
+import changelog_policy
 
 APP_ID = "io.github.tbols2721.mappaverbi"
 APK_NAME = "MappaVerbi.apk"
@@ -102,7 +103,7 @@ def verify_unsigned_result(result):
             "Expected unsigned APK verifier verdict")
 
 
-def verify_apk(tools, apk, meta, cert=None):
+def verify_apk(tools, apk, meta, cert=None, changelog_mode="release", changelog_data=None):
     meta = validate_meta(meta)
     apk = pathlib.Path(apk)
     require(apk.is_file() and not apk.is_symlink(), "APK missing")
@@ -117,6 +118,7 @@ def verify_apk(tools, apk, meta, cert=None):
         require(all(name in names for name in ("assets/public/text/0.bin", "assets/public/study/patristic.bin", "assets/public/release.json", "assets/capacitor.config.json")), "Bundled offline content missing")
         marker = read_json_member(z, "assets/public/release.json")
         require(marker == {"name": "Mappa Verbi", "source": meta["source"]}, "APK source marker mismatch")
+        changelog_policy.verify_member(z, meta, changelog_mode, data=changelog_data)
         config = read_json_member(z, "assets/capacitor.config.json")
         require(config.get("appId") == APP_ID, "Capacitor identity mismatch")
         server = config.get("server", {})
@@ -144,11 +146,12 @@ def manifest(directory, meta, cert):
     (directory / "release-metadata.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
 
 
-def verify_distribution(tools, directory, meta, cert):
+def verify_distribution(tools, directory, meta, cert, checked_history=False):
     directory = pathlib.Path(directory)
     require({x.name for x in directory.iterdir()} == ASSETS, "Release asset set mismatch")
     require(all(x.is_file() and not x.is_symlink() for x in directory.iterdir()), "Unexpected release file")
-    verify_apk(tools, directory / APK_NAME, meta, cert)
+    notes=changelog_policy.checked_history_config(validate_meta(meta)) if checked_history else None
+    verify_apk(tools, directory / APK_NAME, meta, cert, changelog_data=notes)
     digest = sha256_file(directory / APK_NAME)
     require((directory / (APK_NAME + ".sha256")).read_text() == f"{digest}  {APK_NAME}\n", "APK stored checksum mismatch")
     record = json.loads((directory / "release-metadata.json").read_text())
@@ -221,17 +224,19 @@ def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("version"); a.add_argument("count", type=int); a.add_argument("source")
-    a = sub.add_parser("verify-apk"); a.add_argument("tools"); a.add_argument("apk"); a.add_argument("meta"); a.add_argument("--cert")
+    a = sub.add_parser("verify-apk"); a.add_argument("tools"); a.add_argument("apk"); a.add_argument("meta"); a.add_argument("--cert"); a.add_argument("--changelog-mode", choices=["release","fixture"], default="release")
+    a = sub.add_parser("release-notes"); a.add_argument("apk"); a.add_argument("meta")
     a = sub.add_parser("manifest"); a.add_argument("directory"); a.add_argument("meta"); a.add_argument("cert")
-    a = sub.add_parser("verify-distribution"); a.add_argument("tools"); a.add_argument("directory"); a.add_argument("meta"); a.add_argument("cert")
+    a = sub.add_parser("verify-distribution"); a.add_argument("tools"); a.add_argument("directory"); a.add_argument("meta"); a.add_argument("cert"); a.add_argument("--checked-history",action="store_true")
     a = sub.add_parser("plan"); a.add_argument("meta"); a.add_argument("releases")
     a = sub.add_parser("latest"); a.add_argument("releases")
     a = sub.add_parser("verify-jobs"); a.add_argument("workflow", choices=["check","mobile"]); a.add_argument("jobs")
     args = p.parse_args()
     if args.cmd == "version": print(json.dumps(metadata_for(args.count, args.source), sort_keys=True))
-    elif args.cmd == "verify-apk": verify_apk(args.tools, args.apk, read_meta(args.meta), pin(args.cert) if args.cert else None)
+    elif args.cmd == "verify-apk": verify_apk(args.tools, args.apk, read_meta(args.meta), pin(args.cert) if args.cert else None, args.changelog_mode)
+    elif args.cmd == "release-notes": print(changelog_policy.release_notes(args.apk, read_meta(args.meta)), end="")
     elif args.cmd == "manifest": manifest(args.directory, read_meta(args.meta), pin(args.cert))
-    elif args.cmd == "verify-distribution": verify_distribution(args.tools, args.directory, read_meta(args.meta), pin(args.cert))
+    elif args.cmd == "verify-distribution": verify_distribution(args.tools, args.directory, read_meta(args.meta), pin(args.cert), args.checked_history)
     elif args.cmd == "plan": print(json.dumps(release_plan(load_releases(args.releases), read_meta(args.meta)), sort_keys=True))
     elif args.cmd == "latest": print(managed_latest(load_releases(args.releases)))
     elif args.cmd == "verify-jobs":

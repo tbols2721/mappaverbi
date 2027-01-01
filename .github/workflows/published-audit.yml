@@ -1,0 +1,96 @@
+name: Audit published Mappa Verbi
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: 'Exact current main SHA of the already published site'
+        required: true
+        type: string
+      checked_run_id:
+        description: 'Successful exact main Check Mappa Verbi push run ID'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  published:
+    name: Read-only published site audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE: ${{ inputs.source_sha }}
+      CHECKED_RUN: ${{ inputs.checked_run_id }}
+    steps:
+      - name: Require explicit exact current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == tbols2721/mappaverbi && "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$SOURCE" =~ ^[a-f0-9]{40}$ && "$CHECKED_RUN" =~ ^[1-9][0-9]{0,19}$ && "$SOURCE" == "$GITHUB_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .id)" == 1513168547 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" == "$SOURCE" ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test read-only artifact policy and verify exact checked source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$SOURCE" && ! -e dist && ! -L dist ]]
+          python3 -B -m unittest discover -s .github/ci -p 'test_published_audit.py' -v
+          tmp=$(mktemp -d "$RUNNER_TEMP/mappa-published-audit.XXXXXX")
+          trap 'rm -rf "$tmp"' EXIT
+          api="repos/$GITHUB_REPOSITORY/actions"
+          gh api "$api/runs/$CHECKED_RUN" > "$tmp/run.json"
+          gh api "$api/runs/$CHECKED_RUN/jobs?filter=latest&per_page=100" > "$tmp/jobs.json"
+          gh api "$api/runs/$CHECKED_RUN/artifacts?per_page=100" > "$tmp/artifacts.json"
+          python3 -B .github/ci/published_audit.py identify "$SOURCE" "$CHECKED_RUN" "$tmp/run.json" "$tmp/jobs.json" "$tmp/artifacts.json" > "$tmp/meta.json"
+          id=$(jq -er '.id' "$tmp/meta.json")
+          [[ "$id" =~ ^[1-9][0-9]{0,19}$ ]]
+          gh api "$api/artifacts/$id/zip" | head -c 134217729 > "$tmp/build.zip"
+          python3 -B .github/ci/published_audit.py extract "$tmp/build.zip" "$tmp/meta.json" "$tmp/dist"
+          mv "$tmp/dist" dist
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Verify checked artifact's exact release-mode changelog
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ inputs.source_sha }}
+          MAPPAVERBI_CHANGELOG_MODE: release
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          import {buildChangelog} from './scripts/changelog.mjs'
+          const expected=Buffer.from(JSON.stringify(buildChangelog())+'\n')
+          assert.deepEqual(readFileSync('dist/whats-new.json'),expected,
+                           'Checked artifact changelog differs from exact main release mode')
+          console.log('Exact checked release-mode changelog bytes verified.')
+          JS
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Verify canonical published site and full live browser suite
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          google-chrome --version
+          CHROME_PATH="$(command -v google-chrome)" npm run test:browser -- --published
+      - name: Confirm current source and canonical marker did not advance during audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" == "$SOURCE" ]]
+          url=https://tbols2721.github.io/mappaverbi/release.json
+          marker=$(mktemp "$RUNNER_TEMP/mappa-published-marker.XXXXXX")
+          trap 'rm -f "$marker"' EXIT
+          result=$(curl --proto '=https' --fail --silent --show-error --max-time 20 --max-filesize 1024 --header 'Cache-Control: no-cache' --output "$marker" --write-out '%{http_code} %{url_effective}' "$url")
+          [[ "$result" == "200 $url" ]]
+          cmp dist/release.json "$marker"

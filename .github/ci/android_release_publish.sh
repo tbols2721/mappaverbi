@@ -42,7 +42,7 @@ verify_prior(){
   [[ "$(jq -r .tag "$previous_meta")" == "$selected" ]]
   mkdir -p "$dir"
   gh release download "$selected" --repo "$REPO" -D "$dir" -p MappaVerbi.apk -p MappaVerbi.apk.sha256 -p release-metadata.json
-  python3 "$policy" verify-distribution "$tools" "$dir" "$previous_meta" "$cert"
+  python3 "$policy" verify-distribution "$tools" "$dir" "$previous_meta" "$cert" --checked-history
 }
 if [[ -n "$previous" ]]; then
   verify_prior "$previous" "$RUNNER_TEMP/previous"
@@ -65,6 +65,8 @@ fi
 if [[ "$action" == existing ]]; then
   [[ "$tag_exists" == true ]]
   python3 "$policy" verify-distribution "$tools" "$existing" "$meta" "$cert"
+  python3 "$policy" release-notes "$existing/MappaVerbi.apk" "$meta" > "$RUNNER_TEMP/release-notes.md"
+  [[ "$(gh release view "$tag" --repo "$REPO" --json body --jq .body)" == "$(cat "$RUNNER_TEMP/release-notes.md")" ]]
   echo 'Exact immutable release already published and verified.'
 else
   if [[ "$action" == resume ]]; then
@@ -78,13 +80,16 @@ else
     cp "$RUNNER_TEMP/signed/"{MappaVerbi.apk,MappaVerbi.apk.sha256,release-metadata.json} "$distribution/"
   fi
   python3 "$policy" verify-distribution "$tools" "$distribution" "$meta" "$cert"
+  notes="$RUNNER_TEMP/release-notes.md"
+  python3 "$policy" release-notes "$distribution/MappaVerbi.apk" "$meta" > "$notes"
   if [[ -z "$existing_release" ]]; then
     extra=()
     if [[ "$tag_exists" == true ]]; then extra+=(--verify-tag); fi
     gh release create "$tag" --repo "$REPO" --target "$COMMIT" --draft --latest=false "${extra[@]}" \
       --title "MappaVerbi Android $version" \
-      --notes "Signed Android APK from checked main source $COMMIT (versionCode $code). Update an existing installation only if its signing certificate matches. Old debug APKs use a different certificate; back up the journal before changing signing lineage; device-local Study Along completion and interface preferences are not in that backup. No iPhone package is included."
+      --notes-file "$notes"
   fi
+  [[ "$(gh release view "$tag" --repo "$REPO" --json body --jq .body)" == "$(cat "$notes")" ]]
   for asset in MappaVerbi.apk MappaVerbi.apk.sha256 release-metadata.json; do
     if [[ -f "$existing/$asset" ]]; then
       cmp "$existing/$asset" "$distribution/$asset" || { echo "Existing draft asset differs: $asset; no overwrite"; exit 1; }
@@ -103,6 +108,7 @@ else
   gh release edit "$tag" --repo "$REPO" --draft=false --latest=false
   [[ "$(gh api "repos/$REPO/commits/$tag" --jq .sha)" == "$COMMIT" ]]
   [[ "$(gh release view "$tag" --repo "$REPO" --json isDraft --jq .isDraft)" == false ]]
+  [[ "$(gh release view "$tag" --repo "$REPO" --json body --jq .body)" == "$(cat "$notes")" ]]
 fi
 
 # Runs are serialized with queue:max. Select highest checked main version,

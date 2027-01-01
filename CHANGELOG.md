@@ -1,0 +1,53 @@
+# Changelog
+
+Generated from release/changelog.json. Update the canonical JSON, then run node scripts/changelog.mjs --write.
+
+Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
+
+## 1.0.1047 — Unpublished candidate
+
+See what changed
+
+- **App:** Open What's new in Settings to see this build and recent updates without an Internet connection.
+- **Reliability:** Android release notes and the in-app changelog use the same version-checked source.
+
+## 1.0.1046 — 2027-01-01
+
+Complete Gospel study guides
+
+- **Study:** Added 2,709 source-reviewed verse guides for Mark, Luke and John, alongside Matthew.
+- **Sources:** Preserved exact edition-specific references, including differences in verse numbering and explicitly unavailable verses.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1046) · [Source](https://github.com/tbols2721/mappaverbi/commit/6b7055c0a9a469f686f1e025f60c612eec8b434d)
+
+## 1.0.1045 — 2027-01-01
+
+Safer offline web updates
+
+- **Reliability:** Verify the complete new offline build before activation, retain prior verified resources for older open tabs and offer a deliberate reload.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1045) · [Source](https://github.com/tbols2721/mappaverbi/commit/4d2eb9b6301c78d6bb1bcf96603ee78b21d3dcc5)
+
+## 1.0.1044 — 2027-01-01
+
+Independent edition comparison
+
+- **Reading:** Choose both Bible editions independently in the comparison workspace, and see a clearer description in Settings.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1044) · [Source](https://github.com/tbols2721/mappaverbi/commit/c092611aa6a211f1fd9eef76244d5c4d20b0d3f8)
+
+## 1.0.1043 — 2027-01-01
+
+King David dictionary dossier
+
+- **Study:** Explore David's source-grounded biography, timeline, cited evidence and limits from the dictionary.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1043) · [Source](https://github.com/tbols2721/mappaverbi/commit/b2f4d063179e974a4dc5622b1749fe3607699b93)
+
+## 1.0.1042 — 2027-01-01
+
+Contextual dictionary identities
+
+- **Study:** Added researched contextual person profiles and exact identity markers instead of relying only on dictionary index entries.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1042) · [Source](https://github.com/tbols2721/mappaverbi/commit/437c19fe7828a5af01711ba4ec7f6408c0673ad7)

@@ -44,7 +44,7 @@ within the supported Android integer bound. Main is protected against
 non-fast-forward changes; do not rewrite that history. The versionName is
 `1.0.<versionCode>` and tag is `android-v1.0.<versionCode>`. This provides a
 deterministic immutable version per checked source, including superseded
-successful main commits, without requiring manual version bumps. An older
+successful main commits, without requiring manual native version bumps. The canonical changelog must be curated for that exact next version. An older
 checked commit may finish later; the highest managed numeric version is
 always selected as GitHub's latest release. Releases do not overwrite any
 existing tag or asset. The GitHub Actions [queue:max](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
@@ -89,3 +89,20 @@ draft or tag fails closed and needs explicit repair. Do not delete published
 release tags or assets to recover a failed release.
 
 The source checkout and GitHub Pages website deployment remain independent.
+
+
+## Version-matched changelog
+
+`release/changelog.json` is the canonical source. Before the next protected
+main change, move the previous entry into history only after checking its
+actual Android release tag, source commit, source date and publication time.
+Write concise factual notes for the next deterministic first-parent version;
+regenerate `CHANGELOG.md` using `node scripts/changelog.mjs --write` and check
+it with `--check`. The JSON uses deterministic two-space indentation, unique keys and plain prose. Do not claim web or iPhone publication from Android dates.
+The checked web build and signed APK contain the same source/version notes.
+Settings → What's new works offline. Ordinary developer builds are labeled
+unreleased, and synthetic upgrade APKs carry their exact fixture version
+without claiming publication. Production checks reject an incorrect or missing
+version, date, source, news payload or changed existing release body before
+signing/publication. Old genuine pre-introduction APKs remain valid without
+the new member. Delayed publication retries validate the exact selected main commit’s canonical notes and first-parent version rather than the retry checkout’s notes. Never rewrite a published release to conceal a mismatch.
