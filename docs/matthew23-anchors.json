@@ -1,0 +1,665 @@
+[
+  {
+    "id": "matthew23-1",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.1",
+      "vul": "Matt.23.1",
+      "cpdv": "Matt.23.1",
+      "kjv": "Matt.23.1",
+      "web": "Matt.23.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-2",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.2",
+      "vul": "Matt.23.2",
+      "cpdv": "Matt.23.2",
+      "kjv": "Matt.23.2",
+      "web": "Matt.23.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-3",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.3",
+      "vul": "Matt.23.3",
+      "cpdv": "Matt.23.3",
+      "kjv": "Matt.23.3",
+      "web": "Matt.23.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-4",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.4",
+      "vul": "Matt.23.4",
+      "cpdv": "Matt.23.4",
+      "kjv": "Matt.23.4",
+      "web": "Matt.23.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-5",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.5",
+      "vul": "Matt.23.5",
+      "cpdv": "Matt.23.5",
+      "kjv": "Matt.23.5",
+      "web": "Matt.23.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-6",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.6",
+      "vul": "Matt.23.6",
+      "cpdv": "Matt.23.6",
+      "kjv": "Matt.23.6",
+      "web": "Matt.23.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-7",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.7",
+      "vul": "Matt.23.7",
+      "cpdv": "Matt.23.7",
+      "kjv": "Matt.23.7",
+      "web": "Matt.23.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-8",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.8",
+      "vul": "Matt.23.8",
+      "cpdv": "Matt.23.8",
+      "kjv": "Matt.23.8",
+      "web": "Matt.23.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-9",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.9",
+      "vul": "Matt.23.9",
+      "cpdv": "Matt.23.9",
+      "kjv": "Matt.23.9",
+      "web": "Matt.23.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-10",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.10",
+      "vul": "Matt.23.10",
+      "cpdv": "Matt.23.10",
+      "kjv": "Matt.23.10",
+      "web": "Matt.23.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-11",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.11",
+      "vul": "Matt.23.11",
+      "cpdv": "Matt.23.11",
+      "kjv": "Matt.23.11",
+      "web": "Matt.23.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-12",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.12",
+      "vul": "Matt.23.12",
+      "cpdv": "Matt.23.12",
+      "kjv": "Matt.23.12",
+      "web": "Matt.23.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-13",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.13",
+      "vul": "Matt.23.13",
+      "cpdv": "Matt.23.13",
+      "kjv": "Matt.23.13",
+      "web": "Matt.23.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-14",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.14",
+      "vul": "Matt.23.14",
+      "cpdv": "Matt.23.14",
+      "kjv": "Matt.23.14",
+      "web": "Matt.23.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-15",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.15",
+      "vul": "Matt.23.15",
+      "cpdv": "Matt.23.15",
+      "kjv": "Matt.23.15",
+      "web": "Matt.23.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-16",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.16",
+      "vul": "Matt.23.16",
+      "cpdv": "Matt.23.16",
+      "kjv": "Matt.23.16",
+      "web": "Matt.23.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-17",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.17",
+      "vul": "Matt.23.17",
+      "cpdv": "Matt.23.17",
+      "kjv": "Matt.23.17",
+      "web": "Matt.23.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-18",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.18",
+      "vul": "Matt.23.18",
+      "cpdv": "Matt.23.18",
+      "kjv": "Matt.23.18",
+      "web": "Matt.23.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-19",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.19",
+      "vul": "Matt.23.19",
+      "cpdv": "Matt.23.19",
+      "kjv": "Matt.23.19",
+      "web": "Matt.23.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-20",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.20",
+      "vul": "Matt.23.20",
+      "cpdv": "Matt.23.20",
+      "kjv": "Matt.23.20",
+      "web": "Matt.23.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-21",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.21",
+      "vul": "Matt.23.21",
+      "cpdv": "Matt.23.21",
+      "kjv": "Matt.23.21",
+      "web": "Matt.23.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-22",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.22",
+      "vul": "Matt.23.22",
+      "cpdv": "Matt.23.22",
+      "kjv": "Matt.23.22",
+      "web": "Matt.23.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-23",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.23",
+      "vul": "Matt.23.23",
+      "cpdv": "Matt.23.23",
+      "kjv": "Matt.23.23",
+      "web": "Matt.23.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-24",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.24",
+      "vul": "Matt.23.24",
+      "cpdv": "Matt.23.24",
+      "kjv": "Matt.23.24",
+      "web": "Matt.23.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-25",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.25",
+      "vul": "Matt.23.25",
+      "cpdv": "Matt.23.25",
+      "kjv": "Matt.23.25",
+      "web": "Matt.23.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-26",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.26",
+      "vul": "Matt.23.26",
+      "cpdv": "Matt.23.26",
+      "kjv": "Matt.23.26",
+      "web": "Matt.23.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-27",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.27",
+      "vul": "Matt.23.27",
+      "cpdv": "Matt.23.27",
+      "kjv": "Matt.23.27",
+      "web": "Matt.23.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-28",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.28",
+      "vul": "Matt.23.28",
+      "cpdv": "Matt.23.28",
+      "kjv": "Matt.23.28",
+      "web": "Matt.23.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-29",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.29",
+      "vul": "Matt.23.29",
+      "cpdv": "Matt.23.29",
+      "kjv": "Matt.23.29",
+      "web": "Matt.23.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-30",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.30",
+      "vul": "Matt.23.30",
+      "cpdv": "Matt.23.30",
+      "kjv": "Matt.23.30",
+      "web": "Matt.23.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-31",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.31",
+      "vul": "Matt.23.31",
+      "cpdv": "Matt.23.31",
+      "kjv": "Matt.23.31",
+      "web": "Matt.23.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-32",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.32",
+      "vul": "Matt.23.32",
+      "cpdv": "Matt.23.32",
+      "kjv": "Matt.23.32",
+      "web": "Matt.23.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-33",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.33",
+      "vul": "Matt.23.33",
+      "cpdv": "Matt.23.33",
+      "kjv": "Matt.23.33",
+      "web": "Matt.23.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-34",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.34",
+      "vul": "Matt.23.34",
+      "cpdv": "Matt.23.34",
+      "kjv": "Matt.23.34",
+      "web": "Matt.23.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-35",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.35",
+      "vul": "Matt.23.35",
+      "cpdv": "Matt.23.35",
+      "kjv": "Matt.23.35",
+      "web": "Matt.23.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-36",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.36",
+      "vul": "Matt.23.36",
+      "cpdv": "Matt.23.36",
+      "kjv": "Matt.23.36",
+      "web": "Matt.23.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-37",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.37",
+      "vul": "Matt.23.37",
+      "cpdv": "Matt.23.37",
+      "kjv": "Matt.23.37",
+      "web": "Matt.23.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-38",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.38",
+      "vul": "Matt.23.38",
+      "cpdv": "Matt.23.38",
+      "kjv": "Matt.23.38",
+      "web": "Matt.23.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew23-39",
+    "book": "Matt",
+    "shard": "matthew23",
+    "refs": {
+      "drc": "Matt.23.39",
+      "vul": "Matt.23.39",
+      "cpdv": "Matt.23.39",
+      "kjv": "Matt.23.39",
+      "web": "Matt.23.39"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]

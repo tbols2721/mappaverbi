@@ -1,0 +1,11 @@
+# Matthew 9 source check
+
+Checked 2027-01-01. Source-only chapter pack: 38 individual explanations, all 190 actual native edition rows, eight named sources. The module is not yet registered, independently reviewed or published.
+
+All DRC, VUL, CPDV, KJV and WEB rows 1–38 exist. Key native differences retained: 9:8 crowd fear/awe versus marveling; 9:13 KJV/WEB add repentance while Latin family does not; 9:15 wedding attendants expressed in different idioms; 9:17 older English bottles refer to skins; 9:21 CPDV saved versus restoration language in the other English versions. Exact row anchors do not assert identical wording. Matthew's accounts and Mark's differences remain distinct, particularly the name Levi versus Matthew (9:9), who owns the meal location (9:10), and the daughter's reported death versus approach when near death (9:18).
+
+Sources: [USCCB Matthew 9 and notes](https://bible.usccb.org/bible/matthew/9?33=) including specific source locators, [Chrysostom homily 29](https://www.newadvent.org/fathers/200129.htm), [30](https://www.newadvent.org/fathers/200130.htm), [31](https://www.newadvent.org/fathers/200131.htm), [32](https://www.newadvent.org/fathers/200132.htm); [Hosea 6](https://www.chabad.org/library/bible_cdo/aid/16160/jewish/Chapter-6.htm), [Numbers 15](https://www.chabad.org/library/bible_cdo/aid/9943/jewish/Chapter-15.htm), [Ezekiel 34](https://www.chabad.org/library/bible_cdo/aid/16132/jewish/Chapter-34.htm). Jewish textual context is not identified as commentary on Matthew. Historic polemics are not adopted. All source excerpts are original editorial paraphrase (no modern copied commentary).
+
+The chapter distinguishes religious claims from medical evidence and prohibits reading illness or disability as a measure of faith, diagnosing spirit possession, or using stories as a substitute for care. The mercy/sacrifice conflict and old/new images are situated within Jewish biblical context, not generalizations about Jewish people or rites. Source metadata remains link-only; no network call at runtime.
+
+Validation used the production record validator and actual corpus loader: 38/38 records, 190 available native anchors, question-shaped reflections and unique source IDs. Independent editorial review and integrated ledger/browser checks are still required.

@@ -1,0 +1,121 @@
+// Exact, small routing manifest. No commentary text or network is loaded in Read.
+// Entries are manually audited against the bundled native edition rows. Never
+// infer exact editorial coverage from db.parallel(), which is a reading aid.
+export const meaningEditions=Object.freeze(['drc','vul','cpdv','kjv','web'])
+export const reviewStatuses=Object.freeze(['draft','source-checked','independently-reviewed','published','withdrawn'])
+const frozen=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(frozen);Object.freeze(x)}return x}
+const ps=n=>({id:'psalm25-'+n,book:'Ps',shard:'psalm25',refs:{drc:'Ps.24.'+n,vul:'Ps.24.'+n,cpdv:'Ps.24.'+n,kjv:'Ps.25.'+n,web:'Ps.25.'+n}})
+const mt=n=>({id:'matthew1-'+n,book:'Matt',shard:n<=17?'matthew1genealogy':'matthew1',refs:Object.fromEntries(meaningEditions.map(e=>[e,'Matt.1.'+n]))})
+// Publication and independent review are separate evidence events, never
+// silently promoted by a source check or by rendering in a development build.
+const firstReview={date:'2027-01-01',artifact:'d95fa42f605b648eb5acf75b6ae6954012974fcc',scope:'Independent agent source, actual native-edition anchor and interface regression review; not human scholarly or owner review.'}
+const reviewedEntry=x=>({...x,status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed:firstReview,publication:null})
+const genealogyReview={date:'2027-01-01',artifact:'52482365e2cb060c867bbf2c8d0eefa13dffff34',scope:'Independent agent source and locator checks, actual edition anchors and integrated mobile/Research verification; not human scholarly or owner review.'}
+const genealogyEntry=x=>({...x,status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed:genealogyReview,publication:null})
+const latinEditions=new Set(['drc','vul','cpdv'])
+const chapterReview=(artifact,scope)=>({date:'2027-01-01',artifact,scope:scope+' Independently checked by an agent, not human scholarly or owner review.'})
+const earlyNarrativeReview=chapterReview('4fc529f13e4740c900aa956da499c0a1c52e5d0c','Matthew 2–4 source locators, original wording and exact native edition rows.')
+const sermonReview=chapterReview('a64c57d056b497b6e0942c13b8f51b06e1d0aa4a','Matthew 5–7 source locators, historical contexts, textual variants and semantic Beatitudes alignment.')
+const chapter8Review=chapterReview('8c80b0d51b508909119c398a219c1b495da53e4d','Matthew 8 source locators, native edition rows, historical polemic boundaries and medical-claim limits.')
+const missionReview=chapterReview('1e868ff7f3918b9a16d9e46414ae9f9165a06bcf','Matthew 9–10 actual source locators, edition distinctions and medical/polemic boundaries.')
+const parableReview=chapterReview('f7b46d0334f35cb946bd210230102ed3d906094a','Matthew 11–13 corrected source locators, exact anchors and historical context.')
+const authorityReview=chapterReview('ab9583958b67325aa1bc1797872a7ca82a0c3da1','Matthew 14–16 source fidelity, exact native slots, distinct historical, Jewish and Christian authority readings.')
+const discipleshipReview=chapterReview('dd4dacec4bcd136b9a997709c97d7619f3a715c1','Matthew 17–19 corrected source claims and semantic edition mappings, safeguards on medical and coercive readings.')
+const jerusalemReview=chapterReview('1f75712ad1b9f14db8253d6b11d88cebbf35b6cb','Matthew 20–22 exact native rows, source fidelity, historical and legal boundaries.')
+const discourseReview=chapterReview('4be7e69851fcd3d2f3b1b56a0756eeef65f49fee','Matthew 23–25 precise source locators, native mappings and historical/theological limits.')
+// Chapter counts and all same-number native mappings were checked against
+// the actual bundled rows and the source-specific editorial audit.
+// In Matthew 5 the Latin-family order of mourning and meekness is reversed.
+// Do not assign a guide by matching its source-locator numeral alone.
+const laterChapter=(chapter,length,reviewed)=>Array.from({length},(_,i)=>{
+ const n=i+1
+ return {id:'matthew'+chapter+'-'+n,book:'Matt',shard:'matthew'+chapter,
+ refs:Object.fromEntries(meaningEditions.map(e=>{
+  // Matthew 17:14 combines the approach and petition in the Latin family;
+  // the distinct petition record has no separate native anchor there.
+  if(chapter===17&&latinEditions.has(e)&&n===15)return [e,null]
+  let native=n
+  if(chapter===5&&latinEditions.has(e)&&(n===4||n===5))native=9-n
+  if(chapter===17&&latinEditions.has(e)&&n>=16)native=n-1
+  if(chapter===23&&e==='web'&&(n===13||n===14))native=27-n
+  return [e,'Matt.'+chapter+'.'+native]
+ })),status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed,publication:null}
+})
+export const verseMeaningManifest=frozen([
+ ...[14,15,16].map(ps).map(reviewedEntry),
+ ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
+ ...[18,19,20,21,22,23,24,25].map(mt).map(reviewedEntry),
+ ...laterChapter(2,23,earlyNarrativeReview),...laterChapter(3,17,earlyNarrativeReview),...laterChapter(4,25,earlyNarrativeReview),
+ ...laterChapter(5,48,sermonReview),...laterChapter(6,34,sermonReview),...laterChapter(7,29,sermonReview),...laterChapter(8,34,chapter8Review),
+ ...laterChapter(9,38,missionReview),...laterChapter(10,42,missionReview),
+ ...laterChapter(11,30,parableReview),...laterChapter(12,50,parableReview),...laterChapter(13,58,parableReview),
+ ...laterChapter(14,36,authorityReview),...laterChapter(15,39,authorityReview),...laterChapter(16,28,authorityReview),
+ ...laterChapter(17,27,discipleshipReview),...laterChapter(18,35,discipleshipReview),...laterChapter(19,30,discipleshipReview),
+ ...laterChapter(20,34,jerusalemReview),...laterChapter(21,46,jerusalemReview),...laterChapter(22,46,jerusalemReview),
+ ...laterChapter(23,39,discourseReview),...laterChapter(24,51,discourseReview),...laterChapter(25,46,discourseReview)
+])
+const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
+const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
+export function validMeaningStatus(entry){
+ if(!reviewStatuses.includes(entry.status)||typeof entry.revision!=='string'||!entry.revision)return false
+ const review=entry.reviewed,publication=entry.publication
+ const reviewed=review&&date(review.date)&&artifact(review.artifact)&&typeof review.scope==='string'&&review.scope.trim().length>0
+ const published=publication&&date(publication.date)&&artifact(publication.artifact)&&typeof publication.release==='string'&&publication.release.trim().length>0
+ if(entry.status==='draft')return entry.checked===null&&review===null&&publication===null
+ if(entry.status==='source-checked')return date(entry.checked)&&review===null&&publication===null
+ if(entry.status==='independently-reviewed')return date(entry.checked)&&!!reviewed&&publication===null
+ if(entry.status==='published')return date(entry.checked)&&!!reviewed&&!!published
+ return (entry.checked===null||date(entry.checked))&&(review===null||!!reviewed)&&(publication===null||!!published)
+}
+const byRef=new Map()
+for(const entry of verseMeaningManifest){
+ if(!validMeaningStatus(entry))throw Error('Missing verse guide review evidence')
+ for(const e of meaningEditions){
+ const id=entry.refs[e]
+ if(id===null)continue
+ const key=e+':'+id
+ if(byRef.has(key))throw Error('Duplicate verse-meaning anchor')
+ byRef.set(key,entry)
+ }
+}
+export function verseMeaningAt(db,verse,edition){
+ if(!meaningEditions.includes(edition)||typeof verse!=='string'||!db.get(verse)?.[edition])return null
+ const entry=byRef.get(edition+':'+verse)
+ return entry&&['source-checked','independently-reviewed','published'].includes(entry.status)?entry:null
+}
+const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>import('./verseMeaning/matthew.js'),matthew1genealogy:()=>import('./verseMeaning/matthew1genealogy.js'),
+ matthew2:()=>import('./verseMeaning/matthew2.js'),matthew3:()=>import('./verseMeaning/matthew3.js'),matthew4:()=>import('./verseMeaning/matthew4.js'),
+ matthew5:()=>import('./verseMeaning/matthew5.js'),matthew6:()=>import('./verseMeaning/matthew6.js'),matthew7:()=>import('./verseMeaning/matthew7.js'),matthew8:()=>import('./verseMeaning/matthew8.js'),
+ matthew9:()=>import('./verseMeaning/matthew9.js'),matthew10:()=>import('./verseMeaning/matthew10.js'),matthew11:()=>import('./verseMeaning/matthew11.js'),
+ matthew12:()=>import('./verseMeaning/matthew12.js'),matthew13:()=>import('./verseMeaning/matthew13.js'),matthew14:()=>import('./verseMeaning/matthew14.js'),
+ matthew15:()=>import('./verseMeaning/matthew15.js'),matthew16:()=>import('./verseMeaning/matthew16.js'),matthew17:()=>import('./verseMeaning/matthew17.js'),
+ matthew18:()=>import('./verseMeaning/matthew18.js'),matthew19:()=>import('./verseMeaning/matthew19.js'),matthew20:()=>import('./verseMeaning/matthew20.js'),
+ matthew21:()=>import('./verseMeaning/matthew21.js'),matthew22:()=>import('./verseMeaning/matthew22.js'),matthew23:()=>import('./verseMeaning/matthew23.js'),
+ matthew24:()=>import('./verseMeaning/matthew24.js'),matthew25:()=>import('./verseMeaning/matthew25.js')}
+// The static source packs contain original editorial text only. Validate the
+// actual local shape before handing any source URL to the UI.
+const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)
+const safeURL=x=>{
+ if(!plain(x,2048)||!/^https:\/\/[^/?#\\\s]+(?:[/?#]|$)/.test(x)||/[\\\s]/.test(x))return false
+ try{const u=new URL(x);return u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password&&!/^https:\/\/[^/?#]*@/.test(x)}catch{return false}
+}
+export function validVerseMeaningRecord(x,sources){
+ if(!x||!sources||!Object.hasOwn(sources,x.basis))return false
+ for(const k of ['locator','contextLocator','summary','context','reflection','limits'])if(!plain(x[k]))return false
+ if(!Array.isArray(x.phrases)||x.phrases.length<1||x.phrases.length>6||x.phrases.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!plain(v,600))))return false
+ if(!Array.isArray(x.readings)||x.readings.length>6||x.readings.some(r=>!r||!Object.hasOwn(sources,r.sourceId)||!['direct-commentary','context'].includes(r.relation)||!['locator','body','limit'].every(k=>plain(r[k]))))return false
+ if(new Set(x.readings.map(r=>r.sourceId)).size!==x.readings.length)return false
+ for(const k of new Set([x.basis,...x.readings.map(r=>r.sourceId)])){
+  const a=sources[k]
+  if(a?.id!==k||!['author','title','tradition','edition','rights'].every(p=>plain(a[p]))||!safeURL(a.url))return false
+ }
+ return true
+}
+export async function loadVerseMeaning(entry){
+ if(!verseMeaningManifest.includes(entry)||!Object.hasOwn(loaders,entry.shard))throw Error('Unrecognized verse-meaning anchor')
+ const {records,sources}=await loaders[entry.shard]()
+ const record=Object.hasOwn(records,entry.id)?records[entry.id]:null
+ if(!validVerseMeaningRecord(record,sources))throw Error('Local explanation unavailable')
+ return {entry,record,sources}
+}
+export {frozen as freezeMeaning}
