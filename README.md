@@ -107,8 +107,7 @@ theology and the dramatization have different evidentiary roles. Historical
 method does not itself demonstrate a miracle or theological truth.
 
 Read [the source audit](docs/historical-evidence-source-audit.md) for scope,
-selection, publication rights and unresolved historical questions. Third-party
-material is linked, not copied or republished.
+selection, publication rights and unresolved historical questions. The evidence-card catalogue links third-party material. Its named local historical archive reader uses separate reviewed redistributable source editions.
 
 ## Study a passage
 
@@ -203,7 +202,7 @@ See the [source directory](src/links.json) and [credits, data revisions and righ
 
 ## Foundational documents archive
 
-The [repository archive](documents/foundational/README.md) contains the selected historical council documents and seven letters of Ignatius as local text files, with precise edition, printed page, scan links and checksums. This is a separate archival library, not a second copy bundled into the app. The [historical primary texts](documents/historical/README.md) and [Jewish historical primary texts](documents/jewish-historical/README.md) are also repository-only reading archives, with edition-specific source records, rights and scope limits.
+The [repository archive](documents/foundational/README.md) contains the selected historical council documents and seven letters of Ignatius as local text files, with precise edition, printed page, scan links and checksums. This is a separate archival library, not a second copy bundled into the app. The [historical primary texts](documents/historical/README.md) and [Jewish historical primary texts](documents/jewish-historical/README.md) are now also available in the [in-app historical documents reader](https://tbols2721.github.io/mappaverbi/#learn/archive). The app loads the exact reviewed files one at a time, checks each document and section against the archived SHA-256 manifest, and displays edition-specific source records, rights and scope limits. No original scan, modern translation or remote API result is bundled. See [reader method and verification](docs/historical-document-reader.md).
 
 ## Offline use and personal data
 

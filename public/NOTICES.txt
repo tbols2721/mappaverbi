@@ -369,3 +369,41 @@ Approximate coordinates are linked to explicit Wikidata (CC0) or Pleiades
 https://www.wikidata.org/wiki/Wikidata:Licensing
 https://pleiades.stoa.org/downloads
 A modern display point is not proof of an exact ancient event or boundary.
+
+Historical document reader
+--------------------------
+The exact selected texts from documents/historical and documents/jewish-historical
+are individual offline assets. Every text is tied to the source snapshot and
+section SHA-256 in the archive manifests. The historical English translations
+are public domain in the United States; individual digital source rights and
+applicable local laws remain separate. The Mishnah edition source metadata
+explicitly marks the selected editions Public Domain; it is a later compilation.
+
+William Whiston, Josephus Antiquities and War (1737); Alexander Thomson,
+revised Thomas Forester, Suetonius (1855); William Melmoth, revised F. C. T.
+Bosanquet, Pliny and Trajan (1909). Project Gutenberg digital transcriptions:
+https://www.gutenberg.org/ebooks/2848
+https://www.gutenberg.org/ebooks/2850
+https://www.gutenberg.org/ebooks/6390
+https://www.gutenberg.org/ebooks/6391
+https://www.gutenberg.org/ebooks/2811
+The required reuse notice and full source-specific license are kept in each
+local extract and displayed in the reader. https://www.gutenberg.org/policy/license.html
+
+Philo, Embassy XXXVIII, C. D. Yonge (Bohn, 1855), Wikisource contributors,
+revision 15950058; transcription contributions CC BY-SA 4.0. Selected HTML
+paragraphs converted to plain text, page wrappers removed.
+https://en.wikisource.org/wiki/The_Works_of_Philo_Judaeus/Volume_4/On_the_Virtues_and_Office_of_Ambassadors
+Tacitus, Annals XV.44, Church and Brodribb (1869), Perseus Digital Library,
+Trustees of Tufts University (digital edition CC BY-SA 4.0), TEI markup removed.
+https://beta.perseus.tufts.edu/urn:cts:latinLit:phi1351.phi005.perseus-eng2:15.44/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Mishnah English: de Sola and Raphall (1843 print witness, specific Sefaria
+version dated 1845); selected later Romm Vilna 1913 Hebrew edition;
+Public Domain, exact version declarations and links in manifest.
+Printed Pesachim X text is independently transcribed from Wellcome holding:
+https://wellcomecollection.org/works/vqz9gyx6
+See precise source and rights record, no blanket grant for other site content:
+https://github.com/tbols2721/mappaverbi/tree/main/documents/historical
+https://github.com/tbols2721/mappaverbi/tree/main/documents/jewish-historical

@@ -5,6 +5,7 @@ import { churchHash, churchPath } from './church.js'
 import {findStudyAlongEpisode,episodeToken,prayerGlossary} from './studyAlongCatalog.js'
 import {historicalEvidenceCards} from './historicalEvidenceData.js'
 import {validDictionaryId} from './dictionary.js'
+import {validArchiveId,archiveSection} from './historicalArchiveRoutes.js'
 
 export function inPage(db,hash){
   const [section,verse,edition,view,span]=hash.slice(1).split('/')
@@ -25,6 +26,7 @@ export function inPage(db,hash){
       return {name:'studyAlong',season:selected.season,episode:selected.episode}
     }
     if(verse==='dictionary')return {name:'dictionary',...(validDictionaryId(edition)?{entityId:edition}:{}),...(Object.hasOwn(versions,view)?{studyEdition:view}:{})}
+    if(verse==='archive')return {name:'historicalArchive',...(validArchiveId(edition)?{archiveId:edition,archivePart:archiveSection(edition,view)}:{})}
     if(verse==='history')return {name:'historicalEvidence',...(historicalEvidenceCards.some(card=>card.id===edition)?{cardId:edition}:{})}
     const p=courseById.get(verse)
     const n=Number(edition)
@@ -36,8 +38,9 @@ export function inPage(db,hash){
   return profileHash(hash)||churchHash(hash)
 }
 export function addressFor(stack,id,lang){
-  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence','dictionary'].includes(item.name))
+  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence','historicalArchive','dictionary'].includes(item.name))
   if(p?.name==='dictionary')return '#learn/dictionary'+(validDictionaryId(p.entityId)?'/'+p.entityId+(Object.hasOwn(versions,p.studyEdition)?'/'+p.studyEdition:''):'')
+  if(p?.name==='historicalArchive')return '#learn/archive'+(validArchiveId(p.archiveId)?'/'+p.archiveId+'/'+archiveSection(p.archiveId,p.archivePart):'')
   if(p?.name==='historicalEvidence')return '#learn/history'+(p.cardId?'/'+p.cardId:'')
   if(p?.name==='studyAlong'){
     if(p.section==='prayers')return '#learn/chosen/prayers'+(p.prayerId?'/'+p.prayerId:'')
