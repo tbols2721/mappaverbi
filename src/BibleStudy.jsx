@@ -1,4 +1,5 @@
 import PerspectivesPanel from './PerspectivesPanel.jsx'
+import {archiveForPassage} from './historicalArchiveRoutes.js'
 import BaptistStudyEntry from './BaptistStudyEntry.jsx'
 import RomanContextEntry from './RomanContextEntry.jsx'
 import { ChurchLink, Reception } from './Reception.jsx'
@@ -84,6 +85,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
   const span=passage(db,v,version,from,to)
   const entry=guides[traditional?.id]
   const study=receptionFor(traditional||v)
+  const localArchive=archiveForPassage(traditional?.id)
   const detail=notesAt(volume,point)
   const chapter=chapterGuide(traditional), map=mapFor(traditional||v)
   function chapterBackground(){
@@ -292,6 +294,9 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <Historical notes={detail} point={point} hay={hay}/>
         {!named&&!(panel?.studyDisclosures?.fathers??selected==='fathers')&&explanation()}
         <h3>Read the commentaries</h3>{commentary()}
+        <h3>Historical primary documents</h3>
+        {localArchive&&<Row icon={ScrollText} title={localArchive.label} sub="Contextual reading, not independent confirmation of Scripture" onClick={()=>open('historicalArchive',{archiveId:localArchive.archiveId,archivePart:localArchive.archivePart})}/>}
+        <Row icon={ScrollText} title="Historical documents" sub="Browse reviewed Jewish and Roman primary-source text editions" onClick={()=>open('historicalArchive')}/>
         <h3>In the study library</h3>
         {Object.entries(catalog).map(([group,items])=>items.filter(x=>x.refs?.includes(traditional?.id)).map(x=>
           <Row key={x.id} title={x.name} icon={ScrollText} sub={x.dates} onClick={()=>open('church',{group,subject:x.id})}/>))}

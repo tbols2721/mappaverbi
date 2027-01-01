@@ -1,6 +1,6 @@
 # Historical primary sources
 
-This repository-only library preserves the actual English text of selected ancient sources for New Testament historical study. It is separate from the [Church document archive](../foundational/), Bible corpus and app bundle. These are historical works, not Scripture or current religious authority. Their authors' claims, vocabulary and prejudices are preserved as evidence, not endorsed.
+This repository library preserves the actual English text of selected ancient sources for New Testament historical study. It is separate from the [Church document archive](../foundational/), Bible corpus. The app also provides a local document reader for these exact source files. These are historical works, not Scripture or current religious authority. Their authors' claims, vocabulary and prejudices are preserved as evidence, not endorsed.
 
 The first collection contains nine documents: two complete selected book bodies, six selected chapters or chapter groups, and one selected pair of letters. It does not represent every work by these authors or every ancient source.
 
@@ -33,4 +33,4 @@ The files contain selected historical text bodies, not translator footnotes, edi
 
 For ordinary offline verification run the repository test `node --test tests/historical-archive.test.mjs`. For full source-boundary re-extraction, obtain the exact recorded source files at the URLs in the manifest in a separate directory, using the recorded source filenames, then run `python3 scripts/verify-historical-archive.py /path/to/snapshots`. It has no network or write mode. A changed source checksum is a review trigger, not permission to regenerate or replace the archive.
 
-This archive is not loaded in the website, Android/iPhone app, or CLI. It is a repository research library only.
+The historical documents reader uses the exact archive files as individual local assets in the website and native app builds. It verifies their hashes before presenting text. The CLI does not load this archive. See [the reader method](../../docs/historical-document-reader.md).

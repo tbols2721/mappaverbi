@@ -30,9 +30,10 @@ import { readInterface, writeInterface, validInterface, getNativeInterfaceStore 
 import {readReadingMode,writeReadingMode,validReadingMode,effectiveReadingMode,getNativeReadingModeStore} from './readingMode.js'
 import './reading-mode.css'
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
+const HistoricalArchive=lazy(()=>import('./HistoricalArchive.jsx'))
 
 
-const panels={paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
@@ -270,7 +271,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}
-      {Panel && <Panel key={panel._viewId} {...panel}/>}
+      {Panel && <Suspense fallback={<p role="status">Opening local source…</p>}><Panel key={panel._viewId} {...panel}/></Suspense>}
       {(toast||s.temporary) && <div role="status" className="toast">{toast||'Temporary session · Export before leaving'}</div>}
     </div>
   </AppContext.Provider>

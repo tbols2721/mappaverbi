@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import {_android as android} from 'playwright'
 import {studyAlongEpisodes,studyAlongSeasons,studyAlongSources,prayerGlossary} from '../src/studyAlongCatalog.js'
 import {studyAlongProgressKey} from '../src/studyAlongProgress.js'
+import {readFileSync} from 'node:fs'
+import {webcrypto} from 'node:crypto'
+import {archiveById,verifyArchiveBytes} from '../src/historicalArchiveData.js'
 const id='io.github.tbols2721.mappaverbi'
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
 
@@ -329,6 +332,42 @@ async function run(){
     assert.equal(await history.getByRole('searchbox',{name:'Search historical evidence'}).inputValue(),'josephus james')
     assert.equal(await history.getByRole('combobox',{name:'Evidence category'}).inputValue(),'external-witness')
   })
+  await stage('historical document reader verifies exact offline sources and native Back',45000,async()=>{
+    const history=page.getByRole('dialog',{name:'Historical evidence',exact:true})
+    await btn('Read historical documents',history).click()
+    const archive=page.getByRole('dialog',{name:'Historical documents',exact:true})
+    await archive.waitFor()
+    await archive.getByRole('searchbox',{name:'Search historical documents'}).fill('josephus')
+    await btn(/Jewish Antiquities, Book XVIII/,archive).click()
+    const text=archive.getByRole('region',{name:'Historical source text'}).locator('.archive-text')
+    await text.waitFor()
+    await archive.getByRole('combobox',{name:'Source section'}).selectOption('5')
+    await archive.getByRole('heading',{name:'Whiston chapter 5',exact:true}).waitFor()
+    const expected=async archiveId=>{
+      const doc=archiveById(archiveId)
+      const prefix=doc.kind==='historical'?'historical/':'jewish-historical/'
+      return verifyArchiveBytes(doc,new Uint8Array(readFileSync(new URL('../documents/'+prefix+doc.path,import.meta.url))),webcrypto)
+    }
+    assert.equal(await text.textContent(),(await expected('antiquities-18')).parts[4].text)
+    assert.match(new URL(page.url()).hash,/#learn\/archive\/antiquities-18\/5$/)
+    await btn('Full local reuse terms',archive).click()
+    assert.notEqual(await archive.locator('#archive-reuse-terms').getAttribute('open'),null)
+    await shell('input keyevent 4')
+    await archive.getByRole('searchbox',{name:'Search historical documents'}).waitFor()
+    assert.equal(await archive.getByRole('searchbox',{name:'Search historical documents'}).inputValue(),'josephus')
+    await archive.getByRole('searchbox',{name:'Search historical documents'}).fill('')
+    await archive.getByRole('combobox',{name:'Historical document collection'}).selectOption('he')
+    await btn(/Mishnah – Pesachim, chapter 10/,archive).click()
+    await text.waitFor()
+    assert.equal(await text.getAttribute('dir'),'rtl')
+    assert.equal(await text.textContent(),(await expected('mishnah-pesachim-10-he')).parts[0].text)
+    await shell('input keyevent 4')
+    await archive.getByRole('combobox',{name:'Historical document collection'}).waitFor()
+    await shell('input keyevent 4')
+    await history.getByRole('searchbox',{name:'Search historical evidence'}).waitFor()
+    assert.equal(await history.getByRole('searchbox',{name:'Search historical evidence'}).inputValue(),'josephus james')
+    assert.deepEqual(externalRequests,[],'No external requests from historical archive')
+  })
   await stage('settled multi-season completion and local journal before restart',15000,async()=>{
     assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),studiedIds)
     assert.equal(new URL(page.url()).origin,'https://localhost')
@@ -434,7 +473,7 @@ async function run(){
     await edition.selectOption('kjv');assert.equal(await verse.getAttribute('aria-pressed'),'true')
     assert.deepEqual(externalRequests,[],'No external requests from John atlas')
   })
-  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, settled multi-season progress after force-stop, offline dictionary person/place identity, and John the Baptist Atlas exact edition and unlocated evidence passed.')
+  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, exact historical archive sections and native Back, settled multi-season progress after force-stop, offline dictionary person/place identity, and John the Baptist Atlas exact edition and unlocated evidence passed.')
 }
 
 let failed=false

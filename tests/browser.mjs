@@ -10,6 +10,7 @@ import {checkReadingSize} from './reading-size-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
 import { checkCleanFlow } from './clean-flow-browser.mjs'
 import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
+import { checkHistoricalArchive } from './historical-archive-browser.mjs'
 import { checkChurchReader } from './church-reader-browser.mjs'
 import { checkPrivacySupport } from './privacy-support-browser.mjs'
 import { checkDictionary } from './dictionary-browser.mjs'
@@ -512,6 +513,7 @@ try{
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)
   await checkHistoricalEvidence(browser,url)
+  await checkHistoricalArchive(browser,url)
   await checkChurchReader(browser,url)
   await checkPrivacySupport(browser,url)
   await checkDictionary(browser,url)

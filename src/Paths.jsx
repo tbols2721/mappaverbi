@@ -38,6 +38,7 @@ const libraryGroups=[
   {id:'episodes',label:'The Chosen Study Along',icon:'chosen',description:'Six seasons and specials · Scripture and historical context',target:{name:'studyAlong',episode:1}},
   {id:'prayers',label:'Prayer library',icon:'prayers',description:'Dated prayer traditions and evidence limits',target:{name:'studyAlong',section:'prayers'}},
   {id:'history',label:'Historical evidence',icon:'history',description:'Ancient witnesses, manuscripts and archaeology',target:{name:'historicalEvidence'}},
+  {id:'archive',label:'Historical documents',icon:'history',description:'Read selected Jewish and Roman sources in the local archive',target:{name:'historicalArchive'}},
   {id:'dictionary',label:'People & Places',icon:'dictionary',description:'Names, distinct identities and source references',target:{name:'dictionary'}},
   {id:'atlas',label:'Bible Atlas',icon:'atlas',description:'Places and regional context',target:{name:'atlas'}},
 ]
@@ -62,9 +63,10 @@ function Directory({libraryQuery='',libraryCategory='all',relatedVerse,relatedEd
       <div className="flow-hub-head"><span className="overline">Study library</span><h3>Explore Scripture and its context</h3><p>Choose a collection or search study topics, names, prayers and historical evidence.</p></div>
       <div className="flow-library-search">
         <label>Search study library<input type="search" aria-label="Search guided studies" placeholder="Topic, prayer, reference or place" value={libraryQuery} maxLength={120} onChange={e=>amend({libraryQuery:e.target.value})}/></label>
-        <label>Collection<select value={category} onChange={e=>amend({libraryCategory:e.target.value})}><option value="all">All collections</option><option value="guided">Guided studies</option><option value="episodes">Study Along</option><option value="prayers">Prayers</option><option value="history">Historical evidence</option><option value="dictionary">People &amp; Places</option></select></label>
+        <label>Collection<select value={category} onChange={e=>amend({libraryCategory:e.target.value})}><option value="all">All collections</option><option value="guided">Guided studies</option><option value="episodes">Study Along</option><option value="prayers">Prayers</option><option value="history">Historical evidence</option><option value="archive">Historical documents</option><option value="dictionary">People &amp; Places</option></select></label>
       </div>
       {!filter&&<div className="flow-library-destinations">{libraryGroups.filter(g=>category==='all'||g.id===category).map(g=><button key={g.id} className="study-trail" onClick={()=>selectTarget(g.target)}><Badge id={g.icon}/><span><strong>{g.label}</strong><span className="path-description">{g.description}</span></span><ChevronRight size={18}/></button>)}</div>}
+      {filter&&(category==='all'||category==='archive')&&<button className="study-trail" onClick={()=>open('historicalArchive',{archiveQuery:libraryQuery})}><Badge id="history"/><span><strong>Search historical documents</strong><span className="path-description">Look up {libraryQuery} in the source catalogue</span></span><ChevronRight size={18}/></button>}
       {filter&&(category==='all'||category==='dictionary')&&<button className="study-trail" onClick={()=>open('dictionary',{dictionaryQuery:libraryQuery})}><Badge id="dictionary"/><span><strong>Search People &amp; Places</strong><span className="path-description">Look up {libraryQuery}</span></span><ChevronRight size={18}/></button>}
       {filter&&(category==='all'||category==='episodes')&&searchResults('Study Along',episodeResults)}
       {filter&&(category==='all'||category==='prayers')&&searchResults('Prayer library',prayerResults)}
@@ -73,7 +75,7 @@ function Directory({libraryQuery='',libraryCategory='all',relatedVerse,relatedEd
         {results.map(p=>{const pos=courseStep(s,p),state=s.paths?.[p.id];return <button key={p.id} className="path-card" onClick={()=>open('paths',{course:p.id,step:state?.done?0:pos})}>
           <Badge id={p.id}/><span><span className="overline">{p.topic}</span><strong>{p.title}</strong><span className="path-description">{p.summary}</span><span className="path-indicator">{state?.done?<><Check size={16}/>Completed · Review</>:!pos?p.steps.length+' readings':pos===p.steps.length?'Continue to review':'Continue at reading '+(pos+1)+' of '+p.steps.length}<ChevronRight size={15}/></span></span>
         </button>})}</div></>}
-      {filter&&category!=='dictionary'&&!((category==='all'||category==='guided')&&results.length||(category==='all'||category==='episodes')&&episodeResults.length||(category==='all'||category==='prayers')&&prayerResults.length||(category==='all'||category==='history')&&historyResults.length)&&<p>No matching study. <button className="link" onClick={()=>amend({libraryQuery:'',libraryCategory:'all'})}>See all studies</button></p>}
+      {filter&&category!=='dictionary'&&category!=='archive'&&!((category==='all'||category==='guided')&&results.length||(category==='all'||category==='episodes')&&episodeResults.length||(category==='all'||category==='prayers')&&prayerResults.length||(category==='all'||category==='history')&&historyResults.length)&&<p>No matching study. <button className="link" onClick={()=>amend({libraryQuery:'',libraryCategory:'all'})}>See all studies</button></p>}
     </>}
   </Sheet>
 }

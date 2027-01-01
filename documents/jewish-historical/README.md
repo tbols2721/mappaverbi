@@ -1,6 +1,6 @@
 # Jewish historical primary texts
 
-A bounded, local source archive for historical study. These files are actual source texts, not MappaVerbi commentary. This archive is separate from the app's offline corpus and its managed Church documents. It does not assert that a later rabbinic description records the precise practice, language or law of the first century.
+A bounded, local source archive for historical study. These files are actual source texts, not MappaVerbi commentary. This archive is separate from the Scripture corpus and its managed Church documents. The historical documents reader loads these exact files as individual local assets and verifies their hashes before presenting text. It does not assert that a later rabbinic description records the precise practice, language or law of the first century.
 
 ## Contents
 
@@ -49,4 +49,4 @@ This checks exact file inventory, safe source links, edition metadata, byte and 
 - [Israel Antiquities Authority, Leon Levy Dead Sea Scrolls Digital Library](https://www.deadseascrolls.org.il/) and [terms](https://data-5.iaa-dss.appspot.com/terms?locale=en_US): the site restricts redistribution of its text and images. Link only.
 - [Israel Museum, Digital Dead Sea Scrolls](https://dss.collections.imj.org.il/): includes the Community Rule (1QS) and other Second Temple manuscript witnesses. The archive does not copy current editions, translations or digital images whose redistribution rights have not been verified.
 
-These are source links, not assertions of equivalence to the Bible or of medieval translations as evidence for first-century wording. No account, network access or external service is needed to read the local files.
+These are source links, not assertions of equivalence to the Bible or of medieval translations as evidence for first-century wording. No account, network access or external service is needed to read the local files. See [the reader method](../../docs/historical-document-reader.md). The specific selected editions are marked Public Domain; verify applicable local copyright laws before redistribution.

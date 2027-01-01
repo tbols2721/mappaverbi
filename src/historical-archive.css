@@ -1,0 +1,25 @@
+.archive-reader{max-width:940px;margin:0 auto;padding-bottom:1rem;min-width:0}
+.archive-heading{display:flex;align-items:flex-start;gap:1rem;margin:0 0 1rem}
+.archive-heading svg{flex:none;margin-top:.35rem}
+.archive-heading h3,.archive-document h3{margin:.25rem 0}
+.archive-heading p,.archive-document p{margin:.45rem 0;line-height:1.55}
+.archive-filters,.archive-part-controls{display:flex;align-items:end;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.archive-filters label,.archive-part-controls label{display:flex;flex:1 1 190px;flex-direction:column;gap:.35rem;font-size:.9rem;min-width:0}
+.archive-filters input,.archive-filters select,.archive-part-controls select{max-width:100%;width:100%;min-width:0;font:inherit;padding:.5rem}
+.archive-list{display:grid;gap:.3rem;min-width:0}
+.archive-row{text-align:start;white-space:normal;min-width:0}
+.archive-row span{min-width:0;overflow-wrap:anywhere}
+.archive-row svg{flex:none}
+.archive-document{min-width:0;margin-top:1rem}
+.archive-source-note,.archive-citation,.archive-reuse{padding:.8rem;margin:1rem 0;border:1px solid currentColor;border-radius:.5rem;overflow-wrap:anywhere}
+.archive-reading{padding:1rem 0;border-block:1px solid currentColor}
+.archive-reading h4{margin:0 0 .8rem}
+.archive-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif;font-size:1.08rem;line-height:1.65}
+.archive-text[dir=rtl]{text-align:start;font-family:serif;font-size:1.3rem}
+.archive-license{font-family:inherit;font-size:.9rem}
+.archive-checksums{display:grid;gap:.25rem}
+.archive-checksums dd{margin:0;overflow-wrap:anywhere;font-family:monospace;font-size:.8rem}
+.archive-source-note .source{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:520px){.archive-heading{gap:.6rem}.archive-filters{display:grid}.archive-part-controls label{flex:1 1 110px}.archive-part-controls{flex-wrap:nowrap;align-items:center}.archive-part-controls .icon{flex:none}}
+/* Global header geometry belongs to the Scripture reader, not this source. */
+.archive-document>header{display:block;position:static;width:100%;height:auto;padding:0;margin:0 0 .75rem;overflow-wrap:anywhere}

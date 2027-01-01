@@ -4,11 +4,13 @@ import {historicalEvidenceCategories as categories,historicalEvidenceCards as ca
   historicalEvidenceSources as sources,historicalEvidenceNotice as notice} from './historicalEvidenceData.js'
 import {historicalEvidenceById, findHistoricalEvidence, evidenceClassLabel} from './historicalEvidenceBrowse.js'
 import './historical-evidence.css'
+import {archiveForEvidence} from './historicalArchiveRoutes.js'
 import {StudyMapLink} from './RelatedStudy.jsx'
 
 function EvidenceDetail({card,onList,studyEdition}){
   const {db,lang:currentEdition,open}=useApp()
   const lang=studyEdition||currentEdition
+  const local=archiveForEvidence(card.id)
   return <article className="history-evidence-detail">
     <button className="pill history-return" onClick={onList}><ArrowLeft size={16}/>All evidence</button>
     <div className="history-evidence-heading">
@@ -34,6 +36,7 @@ function EvidenceDetail({card,onList,studyEdition}){
       <div className="actions">{card.atlasPlaces.map(place=><button key={place} className="pill" onClick={()=>open('atlas',{place})}><MapPin size={16}/>{place}</button>)}</div></section>}
     <StudyMapLink edition={lang} place={card.atlasPlaces[0]}/>
     <section className="history-evidence-sources"><h4>Sources and provenance</h4>
+      {local&&<div><p className="small">Read the historical source in a separate named archive edition; wording may differ from the linked external edition.</p><button className="pill" onClick={()=>open('historicalArchive',{archiveId:local.archiveId,archivePart:local.archivePart})}>{local.label}</button></div>}
       <p className="small">Source links open a separate website only when selected. No external source text or media is included in this catalogue.</p>
       {card.sourceIds.map(id=>{
         const source=sources[id]
@@ -63,6 +66,7 @@ export function HistoricalEvidence({cardId,historyQuery='',historyCategory='all'
       <h3>{card?'Historical evidence':'Evidence and reception of Jesus'}</h3><details className="flow-help"><summary>How to read the evidence</summary><p>{notice}</p></details></div>
     </div>
     {card?<EvidenceDetail card={card} onList={onList} studyEdition={studyEdition}/>:<>
+      <button className="pill" onClick={()=>open('historicalArchive')}><BookOpen size={16}/>Read historical documents</button>
       <div className="history-evidence-filters">
         <label>Search evidence<input aria-label="Search historical evidence" type="search" maxLength={120} value={query} onChange={e=>amend({historyQuery:e.target.value.slice(0,120)})} placeholder="Person, source or place"/></label>
         <label>Evidence category<select aria-label="Evidence category" value={category} onChange={e=>amend({historyCategory:e.target.value})}>
