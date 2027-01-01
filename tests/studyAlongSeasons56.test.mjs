@@ -31,6 +31,7 @@ test('Seasons 5–6 list all 14 verified catalog entries; official readings are 
       assert.match(discussion.label,/Aftershow.*Bible Roundtable not verified/)
       assert.equal(discussion.kind,'official-catalog')
       assert.match(sources[episode.episodeSource].label,/Apple TV.*episode catalog/)
+      assert.equal(sources[episode.episodeSource].kind,'distributor')
     }else assert.equal(discussion.kind,'official-roundtable')
   })
 })
@@ -52,7 +53,7 @@ test('All cards preserve unique IDs, source types, original questions and distin
       const provenance=card.sourceIds.map(id=>{used.add(id);return sources[id]})
       assert.ok(provenance.every(Boolean))
       assert.ok(provenance.some(src=>src.kind==='scripture'))
-      if(card.type==='jewish-prayer') assert.ok(provenance.some(src=>src.kind==='jewish-text'))
+      if(card.type==='jewish-prayer') assert.ok(provenance.some(src=>['jewish-text','historical-study'].includes(src.kind)))
       if(card.type==='catholic-interpretation') assert.ok(provenance.some(src=>src.kind==='catholic-teaching'))
       if(card.type!=='official-related') assert.ok(provenance.every(src=>src.kind!=='official-episode'))
     }
@@ -62,11 +63,13 @@ test('All cards preserve unique IDs, source types, original questions and distin
 })
 test('Every source has explicit HTTPS provenance, no credentials, and known source kind',()=>{
   const hosts={
-    'official-catalog':['watch.thechosen.tv','www.thechosen.tv','www.primevideo.com'],
-    'official-episode':['watch.thechosen.tv','tv.apple.com'],
+    'official-catalog':['watch.thechosen.tv','www.thechosen.tv'],
+    'distributor':['www.primevideo.com','tv.apple.com'],
+    'official-episode':['watch.thechosen.tv'],
     'official-roundtable':['watch.thechosen.tv'],
     'scripture':['bible.usccb.org'],
-    'jewish-text':['www.sefaria.org','sugya.org','www.jtsa.edu','www.cambridge.org','searcharchives.bl.uk','schechter.edu','www.deadseascrolls.org.il','brill.com'],
+    'jewish-text':['www.sefaria.org','sugya.org'],
+    'historical-study':['www.jtsa.edu','www.cambridge.org','searcharchives.bl.uk','schechter.edu','www.deadseascrolls.org.il','brill.com'],
     'catholic-teaching':['www.vatican.va'],
   }
   for(const [id,source] of Object.entries(sources)){

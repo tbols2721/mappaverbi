@@ -30,7 +30,7 @@ const discussionKey = (s,n) => key('s'+s+'e'+n+'-discussion')
 const sources = {
   [key('s5-directory')]:source('The Chosen · Season 5 episode and Bible Roundtable directory',s5directory,'official-catalog'),
   [key('s6-release')]:source('The Chosen · Season 6 distribution schedule (updated Dec 16, 2026)','https://www.thechosen.tv/en-us/explore/where-to-watch-season-6','official-catalog'),
-  [key('s6-prime')]:source('Prime Video · Season 6 six-episode catalog',prime6,'official-catalog'),
+  [key('s6-prime')]:source('Prime Video · Season 6 six-episode catalog',prime6,'distributor'),
   [key('dayenu-discussion')]:source('The Chosen · Women’s Dayenu Discussion (official extra listing)',watch+'episode/it-would-have-been-enough-womens-dayenu-discussion','official-catalog'),
   [key('pesachim-5-7')]:source('Mishnah Pesachim 5:7 · Temple Hallel','https://www.sefaria.org/Mishnah_Pesachim.5.7','jewish-text'),
   [key('pesachim-10')]:source('Mishnah Pesachim 10:3–7 · Passover meal','https://www.sefaria.org/Mishnah_Pesachim.10.3-7','jewish-text'),
@@ -39,19 +39,19 @@ const sources = {
   [key('ketubot-7b')]:source('Babylonian Talmud Ketubot 7b–8a · Betrothal and wedding blessings','https://www.sefaria.org/Ketubot.7b-8a','jewish-text'),
   [key('maavar-yabok')]:source('Ma’avar Yabok, Siftei Renanot 43 (1626) · Sabbath blessing practice','https://sugya.org/he/book/maavar-yabbok/123','jewish-text'),
   [key('rashi-gen-48')]:source('Rashi on Genesis 48:20 · Medieval family blessing commentary','https://www.sefaria.org/Rashi_on_Genesis.48.20','jewish-text'),
-  [key('dayenu-jts')]:source('Jewish Theological Seminary · Passover Reader 5785, Dayyenu discussion','https://www.jtsa.edu/wp-content/uploads/2025/03/The-Seders-Call-JTS-Passover-Reader-5785.pdf#page=15','jewish-text'),
-  [key('dayenu-finkelstein')]:source('Louis Finkelstein (1943) · Passover Haggadah textual study','https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/premaccabean-documents-in-the-passover-haggadah/042275E5FAE437D6FA6E28DC7303126A','jewish-text'),
-  [key('dayenu-ms')]:source('British Library · Seder Rav Amram Gaon, Add MS 26978 (later manuscript tradition)','https://searcharchives.bl.uk/catalog/032-003369741','jewish-text'),
+  [key('dayenu-jts')]:source('Jewish Theological Seminary · Passover Reader 5785, Dayyenu discussion','https://www.jtsa.edu/wp-content/uploads/2025/03/The-Seders-Call-JTS-Passover-Reader-5785.pdf#page=15','historical-study'),
+  [key('dayenu-finkelstein')]:source('Louis Finkelstein (1943) · Passover Haggadah textual study','https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/premaccabean-documents-in-the-passover-haggadah/042275E5FAE437D6FA6E28DC7303126A','historical-study'),
+  [key('dayenu-ms')]:source('British Library · Seder Rav Amram Gaon, Add MS 26978 (later manuscript tradition)','https://searcharchives.bl.uk/catalog/032-003369741','historical-study'),
   [key('pesachim-114b')]:source('Babylonian Talmud Pesachim 114b–115a · Bitter herbs and blessing','https://www.sefaria.org/Pesachim.114b-115a','jewish-text'),
   [key('plague-drops')]:source('Rema, Shulchan Arukh Orach Chayim 473:7 · Wine drops','https://www.sefaria.org/Shulchan_Arukh%2C_Orach_Chayim.473.7?with=SEFARIA+COMMUNITY+TRANSLATION','jewish-text'),
-  [key('plague-research')]:source('David Golinkin · Historical study of sixteen wine drops (Schechter Institutes)','https://schechter.edu/why-do-we-spill-16-drops-of-wine-while-reciting-the-ten-plagues-during-the-seder-responsa-in-a-moment-volume-10-issue-no-6-april-2016/','jewish-text'),
+  [key('plague-research')]:source('David Golinkin · Historical study of sixteen wine drops (Schechter Institutes)','https://schechter.edu/why-do-we-spill-16-drops-of-wine-while-reciting-the-ten-plagues-during-the-seder-responsa-in-a-moment-volume-10-issue-no-6-april-2016/','historical-study'),
   [key('berakhot-6-1')]:source('Mishnah Berakhot 6:1 · Bread and wine blessings','https://www.sefaria.org/Mishnah_Berakhot.6.1?with=Bartenura','jewish-text'),
   [key('berakhot-40b')]:source('Babylonian Talmud Berakhot 40b:10–11 · Blessing formulas','https://www.sefaria.org/Berakhot.40b.10-11','jewish-text'),
   [key('berakhot-1-4')]:source('Mishnah Berakhot 1:4 · Evening Shema blessings','https://www.sefaria.org/Mishnah_Berakhot.1.4','jewish-text'),
   [key('berakhot-4b')]:source('Babylonian Talmud Berakhot 4b · Hashkiveinu and bedside Shema','https://www.sefaria.org/Berakhot.4b','jewish-text'),
   [key('shevuot-15b')]:source('Babylonian Talmud Shevuot 15b · Psalm 91 in protective prayer','https://www.sefaria.org/Shevuot.15b?lang2=en&with=Rashba','jewish-text'),
-  [key('11q11')]:source('Israel Antiquities Authority · 11Q11 manuscript archive photograph','https://www.deadseascrolls.org.il/explore-the-archive/image/B-280831?locale=en_US','jewish-text'),
-  [key('11q11-study')]:source('Mika S. Pajunen · Textual analysis of Qumran Psalm 91','https://brill.com/previewpdf/book/edcoll/9789047442479/Bej.9789004165823.i-756_040.xml#page=1','jewish-text'),
+  [key('11q11')]:source('Israel Antiquities Authority · 11Q11 manuscript archive photograph','https://www.deadseascrolls.org.il/explore-the-archive/image/B-280831?locale=en_US','historical-study'),
+  [key('11q11-study')]:source('Mika S. Pajunen · Textual analysis of Qumran Psalm 91','https://brill.com/previewpdf/book/edcoll/9789047442479/Bej.9789004165823.i-756_040.xml#page=1','historical-study'),
   [key('ccc-583-586')]:source('Catechism §§583–586 · Jesus and the Temple','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/article_4/paragraph_1_jesus_and_israel.html','catholic-teaching'),
   [key('ccc-597-618')]:source('Catechism §§597–618 · Passion, responsibility and sacrifice','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/article_4/paragraph_2_jesus_died_crucified.html','catholic-teaching'),
   [key('ccc-2746')]:source('Catechism §§2746–2751 · Prayer of Jesus’ hour','https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_3.index.html','catholic-teaching'),
@@ -69,7 +69,7 @@ for(let i=0;i<8;i++){
   sources[discussionKey(5,i+1)]=source('The Chosen · Bible Roundtable S5 E'+(i+1)+(s5roundtables[i]===s5directory?' (season directory)':''),s5roundtables[i],'official-roundtable')
 }
 for(let i=0;i<6;i++){
-  sources[episodeKey(6,i+1)]=source('Apple TV · S6 E'+(i+1)+' · '+s6titles[i]+' (episode catalog)',s6pages[i],'official-episode')
+  sources[episodeKey(6,i+1)]=source('Apple TV · S6 E'+(i+1)+' · '+s6titles[i]+' (episode catalog)',s6pages[i],'distributor')
   sources[discussionKey(6,i+1)]=source('The Chosen · Aftershow S6 E'+(i+1)+' (season directory; Bible Roundtable not verified)',s6directory,'official-catalog')
 }
 const bibleBooks = {
