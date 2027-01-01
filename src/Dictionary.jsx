@@ -5,6 +5,8 @@ import {versions} from './scripture.js'
 import {Chart} from './Atlas.jsx'
 import {maccabeanAtlasTarget} from './atlasOtEvents.js'
 import {useDictionary} from './AnnotatedVerse.jsx'
+import {exactParts} from './dictionaryDisplay.js'
+import {groupIdentityParts,entityPresentation,entityPassages,entitySources} from './entityPresentation.js'
 import './dictionary.css'
 
 const kinds={all:'People and places',person:'People',place:'Places'}
@@ -41,15 +43,23 @@ function EntryMap({entry}){
     {geo.url&&<Source href={geo.url}>Geographic source record</Source>}
   </section>
 }
-function Detail({entry,service,onList,preview}){
+function Detail({entry,service,onList,preview,originHit,originVerse}){
   const {db,open,amend}=useApp()
   const edition=entry.edition
   const diplomaticAtlas=maccabeanAtlasTarget(entry)
+  const presentation=entityPresentation(originHit,entry,{includeGeneralProfile:true})
+  const suggested=entityPassages(entry,db,edition,originVerse,preview?3:12)
+  const sourceLinks=entitySources(entry,40)
   return <article className="dictionary-detail">
+    <span className="overline">{entry.kind==='person'?'Person':'Place'} · {entry.sourceType}{originHit&&db.get(originVerse)?' · '+db.get(originVerse).ref+' ('+edition.toUpperCase()+')':''}</span>
+    <h3>{presentation.title}</h3>
+    {presentation.contextPending&&<p className="small">General identity profile. This occurrence’s contextual relevance is not yet researched.</p>}
+    {presentation.reviewed?<><p className="entity-identity">{presentation.description}</p>{presentation.context.map(text=><p className="entity-context" key={text}>{text}</p>)}</>:<p className="entity-unresearched"><strong>Profile not yet researched.</strong> This is a source-indexed identity. The verified references below let you read the relevant biblical passages directly.</p>}
+    {presentation.why.length>0&&<div className="entity-why"><strong>Why here?</strong>{presentation.why.map(text=><p key={text}>{text}</p>)}</div>}
+    {suggested.length>0&&<section className="entity-suggested"><h4>{presentation.reviewed?'Related Scripture':'Indexed passages to explore'}</h4>{suggested.map(r=><button className="dictionary-result" key={r.id} onClick={()=>open('study',{verse:r.id,edition,linked:true})}><BookOpen size={18}/><span><strong>{r.label}</strong><small>{r.detail||(entry.profile?'Profile reference':'Verified indexed occurrence')} · {edition.toUpperCase()}</small></span><ChevronRight size={17}/></button>)}</section>}
+    {entry.profile?.passages?.some(r=>!r.available)&&<section><h4>Unavailable in this edition</h4>{entry.profile.passages.filter(r=>!r.available).map(r=><p key={r.id} className="small">{r.label} · {r.id} (no substitute verse inferred)</p>)}</section>}
+    {!preview&&presentation.limit&&<p className="small">{presentation.limit}</p>}
     <div className="actions"><button className="pill" onClick={onList}>Browse People &amp; Places</button>{preview&&<button className="pill" onClick={()=>amend({preview:false,dictionaryRefOffset:0})}>Full entry</button>}</div>
-    <span className="overline">{entry.kind==='person'?'Person':'Place'} · {entry.sourceType}</span>
-    <h3>{entry.title}</h3>
-    <p>{entry.description}</p>
     {entry.id==='person-step-d069d5144b4de0fe7fcb0dd1'&&<button className="pill" onClick={()=>open('atlas',{layer:'john-baptist',studyEdition:edition})}><MapPin size={17}/>John the Baptist atlas</button>}
     {diplomaticAtlas&&<button className="pill" onClick={()=>open('atlas',diplomaticAtlas)}><MapPin size={17}/>Maccabean diplomacy atlas</button>}
     {!!entry.anchor&&<p className="small">Identity anchor: {entry.anchor}</p>}
@@ -63,14 +73,14 @@ function Detail({entry,service,onList,preview}){
       })}
     </section>}
     <section className="dictionary-source-list"><h4>Sources and provenance</h4>
-      {entry.sources.map(s=><div key={s.id}><Source href={s.url}>{s.label}</Source><small>{s.license}</small></div>)}
+      {sourceLinks.map(s=><div key={s.id}><Source href={s.url}>{s.label}</Source><small>{s.license}</small></div>)}
       <p className="small">Source links open only when selected. The catalogue does not assert additional identities or biographies.</p>
     </section>
-    <section className="dictionary-references"><h4>Scripture references · {entry.referenceTotal}</h4>
+    <details className="dictionary-references" open={!entry.profile||!preview}><summary>Source-index references · {entry.referenceTotal}</summary>
       <label>Reference edition<select aria-label="Dictionary reference edition" value={edition} onChange={e=>amend({studyEdition:e.target.value,dictionaryRefOffset:0})}>
         {Object.entries(versions).map(([key,label])=><option key={key} value={key}>{typeof label==='string'?label:label.label||key.toUpperCase()}</option>)}
       </select></label>
-      <p className="small">Select a verified passage to study it. Unverified or unavailable references remain source labels, not inferred links.</p>
+      <p className="small">These are raw source-index references, distinct from the curated profile links above. Select a verified passage to study it. Unresolved source segments, unavailable references and ambiguous matches remain source labels, not inferred links.</p>
       {entry.references.map((r,i)=><div className="dictionary-reference" key={r.sourceScheme+':'+r.sourceRef+':'+i}>
         {r.available&&r.verseId&&db.get(r.verseId)?.[edition]?<button className="dictionary-result" onClick={()=>open('study',{verse:r.verseId,edition,linked:true})}>
           <BookOpen size={18}/><span><strong>{r.label}</strong><small>{reasons[r.status]}{r.surface?' · '+r.surface:''}</small></span><ChevronRight size={17}/>
@@ -79,10 +89,10 @@ function Detail({entry,service,onList,preview}){
       </div>)}
       <Pagination offset={entry.referenceOffset} limit={entry.referenceLimit} total={entry.referenceTotal}
         label="Scripture reference pages" change={offset=>amend({dictionaryRefOffset:offset})}/>
-    </section>
+    </details>
   </article>
 }
-export function Dictionary({entityId,studyEdition,preview=false,dictionaryQuery='',dictionaryKind='all',dictionaryOffset=0,dictionaryRefOffset=0}){
+export function Dictionary({entityId,studyEdition,preview=false,dictionaryQuery='',dictionaryKind='all',dictionaryOffset=0,dictionaryRefOffset=0,originVerse,originEdition,originStart,originEnd}){
   const {db,lang,open,amend,back,stack}=useApp()
   const {service,failed}=useDictionary()
   const query=typeof dictionaryQuery==='string'?dictionaryQuery.slice(0,120):''
@@ -90,10 +100,14 @@ export function Dictionary({entityId,studyEdition,preview=false,dictionaryQuery=
   const edition=Object.hasOwn(versions,studyEdition)?studyEdition:lang
   const result=useMemo(()=>service?.lookup(query,{kind,limit:30,offset:dictionaryOffset}),[service,query,kind,dictionaryOffset])
   const entry=useMemo(()=>entityId&&service?.entry(entityId,db,edition,{limit:preview?4:40,offset:dictionaryRefOffset}),[entityId,service,db,edition,preview,dictionaryRefOffset])
+  const originHit=useMemo(()=>{
+    if(!service||!entityId||originEdition!==edition||typeof db.get(originVerse)?.[edition]!=='string')return null
+    try{return groupIdentityParts(exactParts(db.get(originVerse)[edition],service.annotationsForVerse(db,originVerse,edition)))?.find(p=>p.hit?.entityId===entityId&&p.hit.start===originStart&&p.hit.end===originEnd)?.hit||null}catch{return null}
+  },[service,entityId,db,edition,originVerse,originEdition,originStart,originEnd])
   const onList=()=>stack.at(-2)?.name==='dictionary'&&!stack.at(-2).entityId?back():amend({entityId:null,preview:false,dictionaryRefOffset:0})
   return <Sheet title="People & Places" wide={!preview}>
     {!service?<p className="dictionary-loading" role="status">{failed?'Dictionary unavailable. The Bible text is unchanged.':'Loading offline dictionary…'}</p>:
-      entry?<Detail entry={entry} service={service} onList={onList} preview={preview}/>:
+      entry?<Detail entry={entry} service={service} onList={onList} preview={preview} originHit={originHit} originVerse={originHit?originVerse:null}/>:
       <div className="dictionary-directory">
         <h3><Search size={21}/>Find a biblical person or place</h3>
         <p>{service.entities.length.toLocaleString('en-US')} source-indexed identities. Includes the STEP 66-book scope and selected reviewed Catholic additions; not a complete 73-book dictionary.</p>
