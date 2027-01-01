@@ -66,6 +66,14 @@ async function run(){
     return page
   }
 
+  // Android's IME may consume a tap while hiding the keyboard and move
+  // the modal target. Inspect only a bounded synthetic-emulator boolean;
+  // do not dump IME logs, input text or arbitrary device state.
+  async function imeShown(){
+    const text=await shell('dumpsys input_method')
+    const match=text.match(/\bmInputShown=(true|false)\b/)
+    return match?match[1]==='true':null
+  }
   let page=await open('cold launch','Psalm 22:2')
   const btn=(name,scope=page)=>scope.getByRole('button',{name,exact:typeof name==='string'})
   const sheet=page.getByRole('dialog')
@@ -92,7 +100,8 @@ async function run(){
             activeTag:document.activeElement?.tagName,
             viewportHeight:window.innerHeight,
             visualViewportHeight:window.visualViewport?.height,
-            noteSaved,bookmarkSaved
+            noteSaved,bookmarkSaved,
+            noteEvents:window.__syntheticNoteEvents||null,noteGeometry:window.__syntheticNoteGeometry||null
           }
         }),
         new Promise((_,reject)=>{const timer=setTimeout(()=>reject(new Error('diagnostic timeout')),2000);timer.unref()})
@@ -113,7 +122,46 @@ async function run(){
       const note=sheet.getByRole('textbox')
       await note.fill('Synthetic offline mobile note')
       assert.equal(await note.inputValue(),'Synthetic offline mobile note')
-      await btn('Save note',sheet).click()
+      // Finish the native keyboard edit as a user would. Only use Back
+      // when the emulator actually reports its IME open; never dismiss the
+      // Note dialog by guessing. Keep the filled value and require a stable,
+      // fully visible, hit-testable Save control before the single real tap.
+      const save=btn('Save note',sheet)
+      await page.evaluate(()=>{
+        const events={pointerdown:0,pointerup:0,click:0,noteBlur:0,resizes:0}
+        window.__syntheticNoteEvents=events
+        for(const type of ['pointerdown','pointerup','click'])document.addEventListener(type,e=>{
+          if(e.target instanceof Element&&e.target.closest('button')?.textContent?.trim()==='Save note')events[type]=Math.min(9,events[type]+1)
+        },true)
+        document.addEventListener('blur',e=>{if(e.target instanceof HTMLTextAreaElement)events.noteBlur=Math.min(9,events.noteBlur+1)},true)
+        window.visualViewport?.addEventListener('resize',()=>{events.resizes=Math.min(99,events.resizes+1)})
+      })
+      const keyboard=await imeShown()
+      console.log('[android] synthetic Note initial IME shown: '+String(keyboard))
+      if(keyboard===true){
+        await shell('input keyevent 4')
+        const deadline=Date.now()+5000
+        let hidden=false
+        do{hidden=(await imeShown())===false;if(hidden)break;await new Promise(resolve=>setTimeout(resolve,150))}while(Date.now()<deadline)
+        assert.ok(hidden,'Native IME must be dismissed before Save')
+        await sheet.waitFor({state:'visible',timeout:2000})
+        assert.equal(await note.inputValue(),'Synthetic offline mobile note')
+      }
+      await save.scrollIntoViewIfNeeded()
+      const geometry=await page.waitForFunction(()=>{
+        const dialog=document.querySelector('dialog[open]')
+        const el=[...(dialog?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()==='Save note')
+        if(!el||el.disabled)return false
+        const r=el.getBoundingClientRect(),v=window.visualViewport
+        const top=v?.offsetTop||0,left=v?.offsetLeft||0,h=v?.height||innerHeight,w=v?.width||innerWidth
+        const hit=el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        const value={x:r.x,y:r.y,width:r.width,height:r.height,visualTop:top,visualHeight:h,hit}
+        const prior=window.__syntheticNoteGeometry;window.__syntheticNoteGeometry=value
+        return r.width>0&&r.height>0&&r.top>=top-1&&r.bottom<=top+h+1&&r.left>=left-1&&r.right<=left+w+1&&hit&&
+          prior&&Object.keys(value).every(k=>value[k]===prior[k])?value:false
+      },null,{timeout:5000})
+      console.log('[android] synthetic Note stable Save geometry: '+JSON.stringify(await geometry.jsonValue()))
+      await save.click()
       // Require the actual state update and modal dismissal before interacting
       // with the reader. If either fails, do not click through the dialog.
       await page.waitForFunction(()=>{
