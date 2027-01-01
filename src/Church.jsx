@@ -2,7 +2,11 @@ import { useLayoutEffect,useRef } from 'react'
 import { BookOpen, ChevronLeft, ChevronRight, MapPin, ScrollText, Landmark, UsersRound } from 'lucide-react'
 import { useApp, Sheet, Choice, Refs, Source, Row } from './ui.jsx'
 import { Dropdown } from './Dropdown.jsx'
-import { catalog, category, entryByID, sectionNames, directory } from './church.js'
+import { catalog, category, entryByID, sectionNames, directory, documentFor } from './church.js'
+import { churchDocuments } from './churchDocuments.js'
+import { ChurchDocumentReader, LocalDocuments, DocumentLink } from './ChurchDocuments.jsx'
+import { fatherStudies } from './fatherStudies.js'
+import { FatherStudy } from './FatherStudy.jsx'
 import { Chart } from './Atlas.jsx'
 import { layers, places } from './places.js'
 import links from './links.json'
@@ -19,20 +23,29 @@ function entries(group){
 }
 const options=Object.fromEntries(Object.keys(category).map(g=>[g,entries(g)]))
 
-function Reading({entry:e}){
+function Reading({entry:e,group}){
   const {open}=useApp()
   return <>
     {e.id==='leo'&&<Row icon={ScrollText} title="Study the Tome in full" sub="Six sections with Scripture, commentary and footnotes" onClick={()=>open('tome')}/>}
     {e.id==='peter'&&<><h3>Letters in the Bible</h3><Refs ids={['1Pet.1.1','2Pet.1.1']}/></>}
-    <h3>{e.issue?'Council documents':'Writings and historical testimony'}</h3>
-    <p className="small">Select a title to open the document. Reading notes describe the author and the evidence when attribution is uncertain.</p>
+    <LocalDocuments entry={e} group={group}/>
+    <h3>{e.issue?'Related source editions':'Writings and historical testimony'}</h3>
+    <p className="small">These additional links open external source editions. Reading notes describe the attribution when it is uncertain.</p>
     {e.works?.map(([title,url,note])=><article className="doc" key={title}>
       <Source href={url}>{title}</Source><p>{note}</p>
     </article>)}
-    {e.page&&<article className="doc"><Source href={'https://www.newadvent.org/fathers/'+e.page+'.htm'}>{e.name} · Acts and decrees</Source><p>{e.read}</p></article>}
+    {e.page&&<article className="doc"><Source href={'https://www.newadvent.org/fathers/'+e.page+'.htm'}>{e.name} · Surviving documents and historical collection</Source><p>{e.read}</p></article>}
     {e.vatican&&<Source href={e.vatican}>Holy See · {e.name}</Source>}
   </>
 }
+function EntryReferences({entry:e}){
+  const entries=[...(e.sources||[e.source].filter(Boolean)),...(e.article?[['Catholic Encyclopedia · Historical biography',e.article]]:[]),...(e.number?[['Holy See · List of pontiffs',directory]]:[])]
+  if(!entries.length)return null
+  return <details className="father-card-sources"><summary>Context and source references ({entries.length})</summary>
+    {entries.map(([label,url])=><Source key={url+label} href={url}>{label}</Source>)}
+  </details>
+}
+
 function Relatives({entry:e}){
   const {open}=useApp()
   const related=e.related||catalog.councils.filter(c=>c.related.includes(e.id)).map(c=>c.id)
@@ -67,7 +80,7 @@ function MapView({entry:e,group}){
   </div>
 }
 
-export function Church({group='popes',subject,tab='life'}){
+export function Church({group='popes',subject,tab='life',document,section}){
   const {open,amend}=useApp()
   const items=catalog[group]
   const index=Math.max(0,items.findIndex(x=>x.id===subject)),e=items[index]
@@ -76,9 +89,12 @@ export function Church({group='popes',subject,tab='life'}){
   const tabs=short?{life:'Directory',map:'Map'}:e.issue?councilViews:sectionNames
   const current=Object.hasOwn(tabs,tab)?tab:'life'
   const top=useRef(null)
-  useLayoutEffect(()=>{top.current.parentElement.scrollTop=0},[group,e.id,current])
+  const doc=documentFor(group,e.id,document)
+  const profile=group==='fathers'?fatherStudies[e.id]:null
+  useLayoutEffect(()=>{if(top.current)top.current.parentElement.scrollTop=0},[group,e.id,current])
   const select=id=>amend({subject:id,place:null,tab:current})
   const sources=e.sources||[e.source].filter(Boolean)
+  if(doc)return <ChurchDocumentReader doc={doc} section={section} group={group}/>
   return <Sheet title="Fathers, popes and councils" wide>
     <div className="church" ref={top}>
       <Choice label="Collection" value={group} options={category} change={g=>amend({group:g,subject:catalog[g][0].id,place:null,tab:'life'})}/>
@@ -93,23 +109,28 @@ export function Church({group='popes',subject,tab='life'}){
         <h3>{title}</h3>
       </div>
       <Choice label="Church study section" value={current} options={tabs} change={tab=>amend({tab})}/>
-      {current==='life'&&!short&&<div className="people-columns">
-        <div><p>{e.bio}</p><Refs ids={e.refs}/>
+      {profile&&<FatherStudy entry={e} profile={profile} tab={current}/>}
+      {profile&&current==='life'&&<Row icon={BookOpen} title="Read the sources" sub="Writings and historical testimony" onClick={()=>amend({tab:'writings'})}/>}
+      {current==='life'&&!short&&!profile&&<div className="people-columns">
+        <div><p>{e.bio}</p><EntryReferences entry={e}/><Refs ids={e.refs}/>
           <Row icon={BookOpen} title={e.issue?'Council documents':'Read the sources'} sub={e.read||e.works?.[0]?.[0]} onClick={()=>amend({tab:'writings'})}/>
         </div>
-        <div className="records"><h3>{e.issue?'Decision':'Church disputes'}</h3><p>{e.debate}</p>
+        <div className="records"><h3>{e.issue?'Decision':'Church disputes'}</h3><p>{e.debate}</p><EntryReferences entry={e}/>
         <button className="link" onClick={()=>amend({tab:'debate'})}>Explore the council context</button></div>
       </div>}
       {current==='life'&&short&&<><p>This entry records pontificate {e.number} in the Holy See’s sequence. Follow the archive links below for further reading.</p>
         <Source href={e.vatican}>Open {e.name} in the Vatican archive</Source></>}
-      {current==='writings'&&<Reading entry={e}/>}
-      {current==='debate'&&<><h3>{e.issue||'Doctrine and controversy'}</h3><p>{e.debate}</p>
+      {current==='writings'&&!profile&&<Reading entry={e} group={group}/>}
+      {current==='debate'&&!profile&&<><h3>{e.issue||'Doctrine and controversy'}</h3><p>{e.debate}</p>
         {e.council&&<><h3>Councils and reception</h3><p>{e.council}</p></>}
-        <Refs ids={e.refs}/></>}
-      {current==='empire'&&<><h3>In the Roman Empire</h3><p>{e.empire}</p>
+        <EntryReferences entry={e}/><Refs ids={e.refs}/></>}
+      {current==='empire'&&!profile&&<><h3>In the Roman Empire</h3><p>{e.empire}</p><EntryReferences entry={e}/>
         <Row icon={Landmark} title="Rome and the early Church" sub="Timeline from Augustus to the fifth century" onClick={()=>open('history')}/>
         <div className="sources"><Source href={links.met}>Roman Empire</Source><Source href={links.byz}>Eastern Roman Empire</Source></div></>}
-      {current==='map'&&<MapView entry={e} group={group}/>}
+      {current==='map'&&!profile&&<MapView entry={e} group={group}/>}
+      {e.issue&&['life','debate'].includes(current)&&<section className="church-source-list"><h3>Historical documents</h3>
+      {churchDocuments.filter(doc=>doc.ownerId===e.id&&['creed','definition','decree'].includes(doc.category)).map(doc=><DocumentLink key={doc.id} doc={doc} group={group}/>)}
+      <Row icon={ScrollText} title="See all council documents" onClick={()=>amend({tab:'writings'})}/></section>}
       <Relatives entry={e}/>
       <div className="sources">
         {e.article&&<Source href={e.article}>Catholic Encyclopedia · Historical biography</Source>}

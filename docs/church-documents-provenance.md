@@ -101,3 +101,25 @@ The offline unit test fixes the digest of the selected normalized text and
 section locators, checks all document counts and stable IDs, and verifies
 explicit excerpt distinctions and edition attribution. It requires neither
 network access nor the source XML files.
+
+## Application access and citations
+
+Open Church → Councils → Acts to read the bundled documents, or Church →
+Church Fathers → Ignatius of Antioch → Writings for the seven letters.
+A document has a self-contained reading view with the selected section,
+previous/next controls and a section selector. The visible excerpt indicator
+and edition details distinguish the historical printed translation from the
+original council's full proceedings. Copy citation includes the exact
+section ID, edition, print and transcription locators, section's first
+printed page link, and stable application link. For example:
+
+`#church/councils/nicaea/writings/council-nicaea-canons/canon-06`
+
+Old Church deep links remain valid. Unknown or cross-owner document IDs do
+not open another collection's document. Unknown section IDs resolve to the
+first valid section. The selected text is bundled and does not require a
+network request; opening an external citation is a separate user action.
+
+The expanded Father study cards label textual witness, historical context,
+later testimony and areas of uncertainty; sources are linked at each card.
+Optional reading questions are separate from source assertions.
