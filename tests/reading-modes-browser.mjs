@@ -51,6 +51,12 @@ export async function checkReadingModes(browser,url){
   await b('Select John 3:17',pane(1)).click()
   assert.equal(await pane(2).locator('.research-pane-head small').textContent(),'John 3:16 · DRC')
   assert.match(await desk.getByRole('heading',{level:1}).textContent(),/John 3:17/)
+  await b('Atlas',desk).click()
+  const map=page.getByRole('dialog',{name:'Historical atlas'})
+  await map.waitFor();await b('Close',map).click()
+  assert.match(await desk.getByRole('heading',{level:1}).textContent(),/John 3:17/)
+  assert.equal(await pane(2).locator('.research-pane-head small').textContent(),'John 3:16 · DRC')
+
   await b('Pinned',pane(2)).click()
   assert.equal(await pane(2).locator('.research-pane-head small').textContent(),'John 3:17 · DRC')
   const splitter=desk.getByRole('separator').first(),before=Number(await splitter.getAttribute('aria-valuenow'))

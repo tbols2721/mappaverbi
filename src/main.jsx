@@ -81,7 +81,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
 
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
   const back=()=>{if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
-  const dismiss=()=>{if(panel?.name==='study'&&mode==='study'&&readingMode==='study'){setReadingMode('read');return}views.current.clear();setStack([])}
+  const dismiss=()=>{if(panel?.name==='study'&&mode==='study'&&readingMode==='study'){setReadingMode('read');return}views.current.clear();if(isResearch&&researchRoot){setStack([researchRoot]);return}setStack([])}
   useLayoutEffect(()=>{
     if(!panel)return
     const saved=views.current.get(panel._viewId)
@@ -91,6 +91,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const address=addressFor(stack,id,lang)
   function setReadingMode(value){
     const next=validReadingMode(value)
+    if(next===mode&&next===readingMode&&(next==='research'||next==='read'&&!panel||next==='study'&&panel?.name==='study'))return
     if(next==='research'&&!researchAvailable)return
     const current=stack.findLast(item=>item.name==='study')
     const verse=current?.verse||id,edition=current?.edition||lang
@@ -146,9 +147,11 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const go=useCallback((target,edition=lang)=>{
     if (!target?.[edition]) return
     stop()
-    views.current.clear();setStack([]);setPresentation(null)
+    views.current.clear()
+    if(isResearch&&researchRoot){setStack([{...researchRoot,verse:target.id,edition,view:'guide',from:undefined,to:undefined}]);return}
+    setStack([]);setPresentation(null)
     update({id:target.id,lang:edition})
-  },[lang,stop,update])
+  },[lang,stop,update,isResearch,researchRoot])
 
   useEffect(()=>{
     if (!toast) return

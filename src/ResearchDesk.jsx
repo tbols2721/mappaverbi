@@ -116,7 +116,7 @@ export default function ResearchDesk({anchor,navigate}){
    const lines=['# Mappa Verbi research notes','','Passage: '+active.ref+' ('+versions[anchor.edition]+')','', '## Open pane references']
    for(const pane of layout.panes){const {ref,approx}=actualRef(db,pane,anchor);if(ref)lines.push('- '+paneTypes[pane.type]+': '+db.get(ref.id).ref+' ('+ref.edition.toUpperCase()+')'+(approx?' — suggested parallel':'')+(pane.follow?' — following':' — pinned'))}
    const refs=new Map()
-   for(const a of paneRoot.current?.querySelectorAll('a.source[href]')||[]){try{const url=new URL(a.href);if(url.protocol==='https:'&&refs.size<150)refs.set(url.href,a.textContent.trim().slice(0,240))}catch{}}
+   for(const a of paneRoot.current?.querySelectorAll('a.source[href]')||[]){if(!a.getClientRects().length)continue;try{const url=new URL(a.href);if(url.protocol==='https:'&&refs.size<150)refs.set(url.href,a.textContent.trim().slice(0,240))}catch{}}
    lines.push('','## Visible source citations',...Array.from(refs,([url,title])=>'- '+title+': '+url),'','## Personal note',s.notes[anchor.id]?.text||'No personal note for this passage.','','Source links are not a comprehensive bibliography. Suggested parallels are not verified alignments.')
    try{await download('mappaverbi-research-'+active.id+'.md',new Blob([lines.join('\n')+'\n'],{type:'text/markdown;charset=utf-8'}));tell('Research notes exported.')}catch{tell('Could not export research notes.')}
  }
