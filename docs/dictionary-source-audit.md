@@ -8,7 +8,7 @@ The bundled Douay–Rheims, Clementine Vulgate and CPDV contain 73 books;
 the bundled KJV and WEB contain 66. The imported STEP proper-name source
 covers the 66-book canon, **not the seven additional Catholic books or all
 Catholic portions of Esther and Daniel**. A separate reviewed Catholic subset
-adds 52 local identities and 15 reference extensions to existing STEP IDs.
+adds 56 local identities and 16 reference extensions to existing STEP IDs.
 The dictionary must not claim complete Catholic named-entity coverage.
 
 ## Pinned source inputs and reuse
@@ -102,12 +102,12 @@ records per-book actual occurrences, verified selected-edition status,
 source-reference counts, map coverage and unresolved source keys. The raw
 source count is not a measure of the fraction of every possible Biblical name.
 
-The selected Catholic subset adds 52 identities (47 persons, 5 places) and
-15 extensions to existing STEP source identities, including 103 named or
+The selected Catholic subset adds 56 identities (51 persons, 5 places) and
+16 extensions to existing STEP source identities, including 120 named or
 contextual source anchors across Tobit, Judith, Wisdom, Sirach, Baruch,
 1–2 Maccabees, and additions to Esther and Daniel. The source-only curation
-was reviewed against each of the three bundled Catholic editions: 228
-exact named occurrences and 81 contextual references. KJV and WEB entries
+was reviewed against each of the three bundled Catholic editions: 270
+exact named occurrences and 90 contextual references. KJV and WEB entries
 are explicitly unavailable. See [Catholic subset provenance](dictionary-deuterocanonical-provenance.md).
 Remaining names, uncertain identifications and occurrence mappings still
 need separate curation and validation. Helpful historical discovery sources

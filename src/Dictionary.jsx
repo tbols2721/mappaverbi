@@ -3,6 +3,7 @@ import {BookOpen,ChevronLeft,ChevronRight,MapPin,Search} from 'lucide-react'
 import {Sheet,Source,useApp} from './ui.jsx'
 import {versions} from './scripture.js'
 import {Chart} from './Atlas.jsx'
+import {maccabeanAtlasTarget} from './atlasOtEvents.js'
 import {useDictionary} from './AnnotatedVerse.jsx'
 import './dictionary.css'
 
@@ -43,12 +44,14 @@ function EntryMap({entry}){
 function Detail({entry,service,onList,preview}){
   const {db,open,amend}=useApp()
   const edition=entry.edition
+  const diplomaticAtlas=maccabeanAtlasTarget(entry)
   return <article className="dictionary-detail">
     <div className="actions"><button className="pill" onClick={onList}>Browse People &amp; Places</button>{preview&&<button className="pill" onClick={()=>amend({preview:false,dictionaryRefOffset:0})}>Full entry</button>}</div>
     <span className="overline">{entry.kind==='person'?'Person':'Place'} · {entry.sourceType}</span>
     <h3>{entry.title}</h3>
     <p>{entry.description}</p>
     {entry.id==='person-step-d069d5144b4de0fe7fcb0dd1'&&<button className="pill" onClick={()=>open('atlas',{layer:'john-baptist',studyEdition:edition})}><MapPin size={17}/>John the Baptist atlas</button>}
+    {diplomaticAtlas&&<button className="pill" onClick={()=>open('atlas',diplomaticAtlas)}><MapPin size={17}/>Maccabean diplomacy atlas</button>}
     {!!entry.anchor&&<p className="small">Identity anchor: {entry.anchor}</p>}
     {!!entry.aliases.length&&<p className="small">Name forms: {entry.aliases.join(', ')}</p>}
     <EntryMap key={entry.id} entry={entry}/>

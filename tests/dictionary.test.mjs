@@ -198,10 +198,10 @@ test('Geography requires explicit source crosswalk and conservative open-license
   assert.equal(points,data.coverage.geography.approximatePoints)
 })
 
-test('Selected Catholic records extend exact existing identities and provide 228 reviewed direct plus 81 contextual edition references',()=>{
-  assert.equal(dictionary.entities.length,4112)
-  assert.equal(dictionary.coverage.curatedCatholic.entities,52)
-  assert.equal(dictionary.coverage.curatedCatholic.existingIdentityExtensions,15)
+test('Selected Catholic records extend exact existing identities and provide 270 reviewed direct plus 90 contextual edition references',()=>{
+  assert.equal(dictionary.entities.length,4116)
+  assert.equal(dictionary.coverage.curatedCatholic.entities,56)
+  assert.equal(dictionary.coverage.curatedCatholic.existingIdentityExtensions,16)
   assert.equal(dictionary.lookup('Tobit').entries[0].id,'person-dc-tobit')
   assert.ok(dictionary.lookup('Tobias').entries.some(e=>e.id==='person-dc-tobit'))
   assert.ok(dictionary.lookup('Tobias').entries.some(e=>e.id==='person-dc-tobias'))
@@ -236,9 +236,30 @@ test('Selected Catholic records extend exact existing identities and provide 228
       context++
     }
   }
-  assert.equal(verified,228)
-  assert.equal(context,81)
+  assert.equal(verified,270)
+  assert.equal(context,90)
   const tobit=visible('Tob.1.1','cpdv')
   assert.ok(tobit.some(a=>a.entityId==='person-dc-tobit'))
   assert.equal(visible('Tob.1.1','kjv').length,0)
+})
+
+test('Native Maccabean spans link distinct envoys and existing cities, never naming an ambiguous father or repeated Rome',()=>{
+  for(const e of ['drc','vul','cpdv']){
+    const first=visible('1Macc.8.17',e)
+    assert.deepEqual(new Set(ids(first)),new Set(['person-dc-eupolemus-envoy','person-dc-jason-eleazar-envoy','place-step-df3c546e2b748c610f4f92a3']))
+    const pair=visible('1Macc.12.16',e)
+    assert.deepEqual(new Set(ids(pair)),new Set(['person-dc-numenius-antiochus-envoy','person-dc-antipater-jason-envoy']))
+    assert.ok(!ids(visible('1Macc.14.24',e)).includes('place-step-df3c546e2b748c610f4f92a3'))
+    assert.ok(ids(visible('1Macc.14.24',e)).includes('person-dc-numenius-antiochus-envoy'))
+    assert.ok(ids(visible('1Macc.8.22',e)).includes('place-step-dd9d8721dd5f0fafd19c3ef6'))
+    assert.ok(!ids(visible('2Macc.4.7',e)).includes('person-dc-jason-eleazar-envoy'))
+    assert.ok(!ids(visible('2Macc.2.24',e)).includes('person-dc-jason-eleazar-envoy'))
+  }
+  for(const e of ['kjv','web']){
+    assert.deepEqual(visible('1Macc.8.17',e),[])
+    assert.deepEqual(visible('1Macc.12.16',e),[])
+  }
+  assert.ok(dictionary.lookup('Jason').entries.some(e=>e.id==='person-dc-jason-eleazar-envoy'))
+  assert.ok(dictionary.lookup('Jason').entries.some(e=>e.id==='person-dc-jason-cyrene'))
+  assert.ok(dictionary.lookup('Jason').entries.some(e=>e.id==='person-dc-jason-high-priest'))
 })

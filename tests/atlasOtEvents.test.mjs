@@ -4,7 +4,7 @@ import {loadCorpus} from '../cli/reader.mjs'
 import {places} from '../src/places.js'
 import {exodusPlaces} from '../src/atlasStudy.js'
 import {versions} from '../src/scripture.js'
-import {otEventPlaces,otEventGroups,otEvents,otEventEvidenceLabels,referenceForOtEvent} from '../src/atlasOtEvents.js'
+import {otEventPlaces,otEventGroups,otEvents,otEventEvidenceLabels,referenceForOtEvent,maccabeanAtlasTarget} from '../src/atlasOtEvents.js'
 
 const db=loadCorpus()
 const existing={...places,...exodusPlaces}
@@ -13,7 +13,7 @@ const groupIds=otEventGroups.map(g=>g.id)
 const sourceKinds=new Set(['scripture','geography','archaeology','external-record','historical-study','material-context'])
 
 test('small chronological event catalog has stable identifiers and explicit source labels',()=>{
-  assert.equal(otEvents.length,16)
+  assert.equal(otEvents.length,17)
   assert.equal(new Set(otEvents.map(e=>e.id)).size,otEvents.length)
   assert.equal(new Set(groupIds).size,groupIds.length)
   assert.deepEqual([...new Set(otEvents.map(e=>e.group))],groupIds)
@@ -81,5 +81,24 @@ test('every selected verse exists in exact editions, omitted Maccabees rows cann
     }
     assert.equal(referenceForOtEvent(event,'unknown'),null)
   }
-  assert.equal(omitted,4)
+  assert.equal(omitted,6)
+})
+
+test('Maccabean diplomacy is a Republican-era narrative, exact Catholic references only, contextual city anchors and explicit dictionary route',()=>{
+  const event=otEvents.find(e=>e.id==='maccabean-diplomacy')
+  assert.equal(event.evidence,'biblical-narrative')
+  assert.match(event.period,/Roman Republic/)
+  assert.deepEqual(event.anchors.map(a=>[a.place,a.kind]),[['Rome','context'],['Jerusalem','context']])
+  assert.ok(!Object.hasOwn(otEventPlaces,'Rome')&&!Object.hasOwn(otEventPlaces,'Jerusalem'))
+  assert.match(event.uncertainty,/not mapped/)
+  assert.match(event.uncertainty,/travel route/)
+  for(const edition of ['drc','vul','cpdv']){
+    const target=maccabeanAtlasTarget({id:'person-dc-jason-eleazar-envoy',edition})
+    assert.deepEqual(target,{layer:'ot-events',otEvent:event.id,studyEdition:edition,place:'Rome'})
+    assert.equal(referenceForOtEvent(event,edition),'1Macc.8.17')
+    assert.equal(maccabeanAtlasTarget({id:'place-step-dd9d8721dd5f0fafd19c3ef6',edition}).place,'Jerusalem')
+  }
+  for(const edition of ['kjv','web','unknown'])assert.equal(maccabeanAtlasTarget({id:'person-dc-jason-eleazar-envoy',edition}),null)
+  for(const id of ['person-dc-jason-cyrene','person-dc-jason-high-priest','__proto__','toString'])assert.equal(maccabeanAtlasTarget({id,edition:'drc'}),null)
+  assert.equal(maccabeanAtlasTarget(null),null)
 })

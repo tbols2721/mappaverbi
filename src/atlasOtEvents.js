@@ -114,6 +114,12 @@ export const otEvents=[
     'First Maccabees describes an unsuccessful encounter involving Joseph and Azariah near Jamnia.',
     'The town is a geographic reference for this literary account, not an independently verified battlefield or route.',
     [bible('1 Maccabees 5','1maccabees/5')],true),
+  event('maccabean-diplomacy','maccabees','Second century BCE · Roman Republic','Maccabean embassies and Roman alliance','1Macc.8.17','biblical-narrative',[
+    at('Rome','context','City named as the embassy destination. The marker is general city context, not the meeting place or an envoy’s location.'),
+    at('Jerusalem','context','City named as the destination of the written reply in 8:22 and the assembly in 14:19. The marker does not identify an ancient building.')],
+    'First Maccabees names Eupolemus and Jason as Judas’s envoys to Rome (8:17–22). Later correspondence names Numenius and Antipater and discusses renewing ties with Rome and Sparta (12:1–23; 14:16–24). This is the setting of the Roman Republic, before imperial rule.',
+    'The narrative transmits accounts of diplomacy and copies of correspondence; these sources do not independently establish the survival of the original tablets, exact meeting place, or travel route. The two city markers are general orientation only. Sparta is named in the text but not mapped in this study.',
+    [bible('1 Maccabees 8, embassy and treaty','1maccabees/8'),bible('1 Maccabees 12, correspondence','1maccabees/12'),bible('1 Maccabees 14, renewed alliance','1maccabees/14'),source('UNESCO · Historic Centre of Rome, Republican city context','https://whc.unesco.org/en/list/91/','geography'),source('UNESCO · Old City of Jerusalem, geographic orientation','https://whc.unesco.org/en/list/148/','geography')],true),
 ]
 
 export const otEventEvidenceLabels={
@@ -123,4 +129,19 @@ export const otEventEvidenceLabels={
 }
 export function referenceForOtEvent(event,edition){
   return Object.hasOwn(event.editions,edition)?event.editions[edition]:null
+}
+
+// Explicit dictionary-to-atlas relation; no name matching, person coordinates,
+// or fallback to a different Scripture edition.
+const diplomaticAtlasPlaces=Object.freeze({
+  'person-dc-eupolemus-envoy':'Rome',
+  'person-dc-jason-eleazar-envoy':'Rome',
+  'person-dc-numenius-antiochus-envoy':'Rome',
+  'person-dc-antipater-jason-envoy':'Rome',
+  'place-step-df3c546e2b748c610f4f92a3':'Rome',
+  'place-step-dd9d8721dd5f0fafd19c3ef6':'Jerusalem'
+})
+export function maccabeanAtlasTarget(entry){
+  if(!entry||!Object.hasOwn(diplomaticAtlasPlaces,entry.id)||!['drc','vul','cpdv'].includes(entry.edition))return null
+  return {layer:'ot-events',otEvent:'maccabean-diplomacy',studyEdition:entry.edition,place:diplomaticAtlasPlaces[entry.id]}
 }

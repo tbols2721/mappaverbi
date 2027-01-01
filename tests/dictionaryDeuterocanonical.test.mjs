@@ -5,10 +5,10 @@ import {curatedEntities,curatedReferenceExtensions} from '../src/dictionaryDeute
 const corpus=loadCorpus()
 const all=[...curatedEntities,...curatedReferenceExtensions]
 test('Catholic named-entity additions have stable identities, source citations and scoped book coverage',()=>{
-  assert.equal(curatedEntities.length,52)
-  assert.equal(curatedEntities.filter(x=>x.kind==='person').length,47)
+  assert.equal(curatedEntities.length,56)
+  assert.equal(curatedEntities.filter(x=>x.kind==='person').length,51)
   assert.equal(curatedEntities.filter(x=>x.kind==='place').length,5)
-  assert.equal(curatedReferenceExtensions.length,15)
+  assert.equal(curatedReferenceExtensions.length,16)
   assert.equal(new Set(all.map(x=>x.id)).size,all.length)
   assert.equal(new Set(curatedEntities.map(x=>x.sourceKey)).size,curatedEntities.length)
   for(const x of curatedEntities){
@@ -68,8 +68,8 @@ test('Every selected reference is actual native Catholic edition text, with exac
       }
     }
   }
-  assert.equal(direct,228)
-  assert.equal(context,81)
+  assert.equal(direct,270)
+  assert.equal(context,90)
 })
 test('Homonyms, alternate forms and unnamed/ambiguous identities fail closed',()=>{
   const lookup=id=>curatedEntities.find(x=>x.id===id)
@@ -83,4 +83,22 @@ test('Homonyms, alternate forms and unnamed/ambiguous identities fail closed',()
   const jamnia=curatedReferenceExtensions.find(x=>x.id==='place-step-d18b0677286df679e978482e')
   assert.ok(jamnia.sources.some(s=>s.id==='tel-yavneh'&&s.license==='link-only'))
   assert.equal(jamnia.references[0].sourceRef,'2Macc.12.40')
+})
+
+test('Maccabean diplomacy distinguishes four envoys, exact city forms and the ambiguous Rome occurrence',()=>{
+  const envoyIds=['person-dc-eupolemus-envoy','person-dc-jason-eleazar-envoy','person-dc-numenius-antiochus-envoy','person-dc-antipater-jason-envoy']
+  const envoys=envoyIds.map(id=>curatedEntities.find(e=>e.id===id))
+  assert.ok(envoys.every(e=>e?.kind==='person'&&!e.geography))
+  assert.match(envoys[0].description,/Jacob.*Accos/)
+  assert.match(envoys[1].description,/does not establish an identity with Antipater/)
+  assert.match(envoys[2].description,/does not establish a Seleucid royal identity/)
+  const rome=curatedReferenceExtensions.find(e=>e.id==='place-step-df3c546e2b748c610f4f92a3')
+  const jerusalem=curatedReferenceExtensions.find(e=>e.id==='place-step-dd9d8721dd5f0fafd19c3ef6')
+  assert.equal(rome.references.find(r=>r.sourceRef==='1Macc.14.24').kind,'context')
+  assert.equal(rome.references.find(r=>r.sourceRef==='1Macc.14.16').editions.vul.surface,'Romæ')
+  assert.ok(jerusalem.references.some(r=>r.sourceRef==='Bar.1.2'))
+  assert.ok(jerusalem.references.some(r=>r.sourceRef==='1Macc.8.22'))
+  assert.ok(rome.sources.some(s=>s.id==='unesco-rome-context'&&s.license==='link-only'))
+  assert.ok(jerusalem.sources.some(s=>s.id==='unesco-jerusalem-context'&&s.license==='link-only'))
+  assert.ok(!curatedEntities.some(e=>e.name==='Sparta'||e.name==='Rome'||e.name==='Jerusalem'))
 })

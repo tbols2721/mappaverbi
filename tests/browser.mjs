@@ -17,7 +17,7 @@ import { checkDictionary } from './dictionary-browser.mjs'
 import {checkPerspectivesShell,checkComparativeExpansion} from './perspectives-shell-browser.mjs'
 import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
-import { checkDictionaryInline } from './dictionary-inline-browser.mjs'
+import { checkDictionaryInline,checkMaccabeanDiplomacy } from './dictionary-inline-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
@@ -518,6 +518,7 @@ try{
   await checkPrivacySupport(browser,url)
   await checkDictionary(browser,url)
   await checkDictionaryInline(browser,url)
+  await checkMaccabeanDiplomacy(browser,url)
   await checkRomanContext(browser,url)
   await checkBaptistAtlas(browser,url)
   if(!published)await checkPerspectivesShell(browser,url)
