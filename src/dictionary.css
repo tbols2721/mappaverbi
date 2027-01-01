@@ -34,3 +34,16 @@ button.dictionary-name:hover{background:var(--tint,#e1ebdf);color:var(--ink,#142
 .dictionary-loading{padding:16px}
 .dictionary-map .pill{justify-self:start}
 @media(max-width:650px){.dictionary-filters{grid-template-columns:1fr}.dictionary-detail,.dictionary-directory{gap:12px}.dictionary-pages .pill{font-size:12px}}
+/* Identity and relevant Scripture lead the entry, not catalogue controls. */
+.dictionary-detail .entity-unresearched{padding:.6rem .7rem;border-inline-start:3px solid var(--muted);background:var(--wash);border-radius:5px}
+.dictionary-detail .entity-why{display:grid;gap:.35rem}
+.dictionary-detail .entity-why strong{font:650 .85rem/1.4 system-ui;color:var(--muted)}
+.dictionary-detail .entity-suggested{gap:.4rem}
+.dictionary-detail .entity-suggested h4{font-size:1.05rem}
+.dictionary-detail .actions .pill,.dictionary-source-list .source,.dictionary-pages .pill,.dictionary-references select{min-height:48px;min-width:48px}
+.dictionary-tooltip{font-size:.875rem;max-height:min(200px,45dvh)}
+.dictionary-detail .entity-identity,.dictionary-detail .entity-context{font-size:1rem;line-height:1.5}
+dialog:has(.dictionary-detail) .sheet-head .icon{width:48px;height:48px;min-width:48px;min-height:48px}
+.dictionary-detail .dictionary-references{border-top:1px solid var(--line);padding-top:8px}
+.dictionary-detail .dictionary-references>summary{min-height:48px;display:flex;align-items:center;font:600 .95rem/1.35 system-ui;color:var(--accent)}
+.dictionary-detail .dictionary-references[open]>:not(summary){margin-top:8px}

@@ -2,6 +2,7 @@ import {Fragment,useEffect,useId,useMemo,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {loadDictionary} from './dictionary.js'
 import {exactParts} from './dictionaryDisplay.js'
+import {groupIdentityParts,entityPresentation} from './entityPresentation.js'
 import {useApp} from './ui.jsx'
 import './dictionary.css'
 
@@ -22,9 +23,10 @@ export function useDictionary(enabled=true){
   return enabled?(loaded?{service:loaded}:state):{}
 }
 
-function NamedOccurrence({hit,edition}){
+function NamedOccurrence({hit,edition,verseId}){
   const {open}=useApp(),id=useId()
   const [position,setPosition]=useState(null)
+  const presentation=entityPresentation(hit,null)
   function show(event){
     // Mouse hover and keyboard focus are independent of the touch action.
     if(event.type==='pointerenter'&&event.pointerType==='touch')return
@@ -52,12 +54,12 @@ function NamedOccurrence({hit,edition}){
       onClick={event=>{
         event.stopPropagation();hide()
         if(window.getSelection()?.toString())return
-        open('dictionary',{entityId:hit.entityId,studyEdition:edition,preview:true})
+        open('dictionary',{entityId:hit.entityId,studyEdition:edition,preview:true,originVerse:verseId,originEdition:edition,originStart:hit.start,originEnd:hit.end})
       }}>{hit.surface}</button>
     {position&&createPortal(<div role="tooltip" id={id} className="dictionary-tooltip"
       style={{left:position.left,top:position.below?position.bottom:position.top,width:position.width,
         transform:position.below?'none':'translateY(-100%)'}}>
-      <strong>{hit.title} <span>· {hit.kind}</span></strong><div>{hit.description}</div>
+      <strong>{presentation.title} <span>· {hit.kind}</span></strong><div>{presentation.reviewed?presentation.description:'Profile not yet researched. This name is indexed in the selected verse.'}</div>{presentation.context.slice(0,1).map(t=><div key={t}>{t}</div>)}{presentation.why.length>0&&<div>{presentation.why[0]}</div>}
       <small>Open for references and sources.</small>
     </div>,position.root)}
   </>
@@ -66,11 +68,11 @@ export function AnnotatedVerse({verseId,edition,text,enabled=false}){
   const {db}=useApp(),{service}=useDictionary(enabled)
   const parts=useMemo(()=>{
     if(!enabled||!service||db.get(verseId)?.[edition]!==text)return null
-    try{return exactParts(text,service.annotationsForVerse(db,verseId,edition))}
+    try{return groupIdentityParts(exactParts(text,service.annotationsForVerse(db,verseId,edition)))}
     catch{return null}
   },[enabled,service,db,verseId,edition,text])
   if(!parts)return text
   return parts.map((part,index)=>part.hit
-    ?<NamedOccurrence key={verseId+':'+edition+':'+part.hit.start} hit={part.hit} edition={edition}/>
+    ?<NamedOccurrence key={verseId+':'+edition+':'+part.hit.start} hit={part.hit} edition={edition} verseId={verseId}/>
     :<Fragment key={index}>{part.text}</Fragment>)
 }

@@ -48,3 +48,30 @@
 /* Bound the source card and every flex child at 200% text and narrow widths. */
 .read-note-popover .read-popover-head small,.read-note-popover .read-popover-sources a,.read-note-popover .pill{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .read-note-popover .read-popover-head button{flex-shrink:0}
+
+/* The name itself is the control. No superscript glyph, artificial width or
+   negative margins can displace a comma, colon, or adjacent title. Inline
+   Scripture targets retain natural typography; the pinned card actions use
+   a full 48px touch target. Text can still be selected/copied exactly. */
+.read-marker{display:inline;position:static;vertical-align:baseline;line-height:inherit;min-width:0;min-height:0;max-width:100%;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline dotted;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.14em;text-align:inherit;user-select:text;white-space:normal;background:transparent;border:0;border-radius:2px}
+.read-marker:before{content:none}
+.read-marker:hover{background:var(--tint);color:var(--ink)}
+.read-marker:active{transform:none}
+.read-occurrence,.read-occurrence.long{white-space:normal}
+.read-note-popover{padding:.8rem 1rem}
+.read-note-popover .read-popover-head button{min-width:48px;height:48px}
+.read-note-popover .read-popover-sources a,.read-note-popover .pill,.read-note-popover .entity-passage{min-height:48px;min-width:48px}
+.entity-unresearched{padding:.6rem .7rem;border-inline-start:3px solid var(--muted);background:var(--wash);border-radius:5px}
+.entity-why{display:grid;gap:.25rem;padding:.5rem 0}
+.entity-why strong,.entity-passages h3{font:650 .82rem/1.4 system-ui;color:var(--muted);margin:0}
+.read-note-popover .entity-why p{margin:0}
+.entity-passages{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.3rem 0}
+.entity-passages h3{width:100%}
+.entity-passage{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:8px;color:var(--accent);padding:.35rem .6rem;font:600 .85rem/1.3 system-ui;white-space:normal;overflow-wrap:anywhere}
+.entity-context{font-size:.95rem}
+.read-popover-provenance{font-size:.75rem;margin-top:.45rem}
+.read-note-popover .read-popover-head{position:sticky;top:0;z-index:1;background:var(--paper)}
+.entity-passage{display:inline-grid;gap:.15rem;text-align:left;align-content:center}
+.entity-passage small{font-size:.75rem;font-weight:400;color:var(--muted)}
+.read-popover-footer{position:sticky;bottom:0;background:var(--paper);z-index:1;padding:.45rem 0 .1rem;border-top:1px solid var(--line)}
+.read-popover-footer .pill{width:100%;margin:0}
