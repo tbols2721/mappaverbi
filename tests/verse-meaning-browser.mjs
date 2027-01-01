@@ -9,7 +9,7 @@ export async function checkVerseMeaning(url,browser){
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.url()))
   await p.goto(url+'#Ps.24.15/drc')
   await p.getByRole('button',{name:'Psalm 24:15',exact:true}).waitFor()
-  assert.ok(!requests.some(x=>/\/VerseMeaningCard-|\/psalms-|\/matthew(?:[0-9]+(?:genealogy)?)?-/.test(x)))
+  assert.ok(!requests.some(x=>/\/VerseMeaningCard-|\/psalms-|\/matthew(?:[0-9]+(?:genealogy)?)?-|\/mark[0-9]+-/.test(x)))
   await p.getByRole('button',{name:'Study',exact:true}).tap()
   const dialog=p.getByRole('dialog'),guide=dialog.getByRole('region',{name:'What this verse means'})
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'psalm25-15')
@@ -84,6 +84,50 @@ export async function checkVerseMeaning(url,browser){
    assert.match(await guide.textContent(),claim)
    assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
   }
+  await p.goto(url+'#Mark.1.1/drc')
+  await p.getByRole('button',{name:'Mark 1:1',exact:true}).waitFor()
+  assert.ok(!requests.some(x=>/\/mark[0-9]+-/.test(x)),'Read must not fetch Mark guide shards')
+  const markCases=[
+   ['Mark.1.1','drc','mark1-1',/good news|gospel/i],
+   ['Mark.4.40','drc','mark4-40',/no separate native 4:41/],
+   ['Mark.4.41','kjv','mark4-41',/disciples respond with awe/],
+   ['Mark.8.39','drc','mark8-39',/kingdom coming in power/],
+   ['Mark.9.1','kjv','mark8-39',/kingdom coming in power/],
+   ['Mark.9.1','cpdv','mark9-2',/transfigured/],
+   ['Mark.9.2','web','mark9-2',/transfigured/],
+   ['Mark.14.24','drc','mark14-24',/blood of covenant/],
+   ['Mark.15.28','web','mark15-28',/NABRE/],
+   ['Mark.16.8','drc','mark16-8',/abrupt stopping point/],
+   ['Mark.16.9','kjv','mark16-9',/traditional longer ending/],
+   ['Mark.16.18','cpdv','mark16-18',/Do not handle dangerous animals/],
+   ['Mark.16.19','web','mark16-19',/traditional longer ending/]
+  ]
+  for(const [ref,edition,id,claim] of markCases){
+   await p.goto(url+'#study/'+ref+'/'+edition+'/guide')
+   await guide.waitFor()
+   assert.equal(await guide.getAttribute('data-verse-guide'),id)
+   assert.match(await guide.textContent(),claim)
+   assert.match(await guide.textContent(),new RegExp(ref.replace(/\./g,'[ .:]')+' · '+edition.toUpperCase()))
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
+  }
+  await guide.getByText('Compare named readings (2)',{exact:true}).tap()
+  await guide.getByLabel('Choose a source').selectOption('0')
+  await guide.getByText(/Irenaeus explicitly cites/).waitFor()
+  const markSource=guide.getByRole('link',{name:/Irenaeus/})
+  assert.equal(await markSource.getAttribute('href'),'https://www.newadvent.org/fathers/0103310.htm')
+  assert.equal(await markSource.getAttribute('rel'),'noopener noreferrer')
+  for(const view of [{width:320,height:640},{width:393,height:852},{width:852,height:393}]){
+   await p.setViewportSize(view)
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Mark guide overflow at 200%')
+   await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'))
+  }
+  await p.setViewportSize({width:393,height:852})
+  await guide.getByRole('heading').scrollIntoViewIfNeeded()
+  await p.screenshot({path:'test-results/mark-verse-meaning-mobile.png',animations:'disabled'})
+  await dialog.getByRole('group',{name:'Reading mode'}).getByRole('button',{name:'Deep study',exact:true}).tap()
+  await guide.waitFor()
+  assert.equal(await guide.getAttribute('data-verse-guide'),'mark16-19')
   await p.goto(url+'#study/Matt.1.25/web/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'matthew1-25')
   assert.match(await guide.textContent(),/does not, by itself, prove or disprove/)
@@ -137,6 +181,10 @@ export async function checkVerseMeaning(url,browser){
   await p.reload()
   await guide.waitFor()
   assert.equal(await guide.getAttribute('data-verse-guide'),'matthew1-23')
+  // The offline cache must support a Mark shard not previously navigated to.
+  await p.goto(url+'#study/Mark.16.19/drc/guide')
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'mark16-19')
+  assert.match(await guide.textContent(),/traditional longer ending/)
  }finally{await cached.close()}
  const research=await browser.newContext({viewport:{width:1440,height:920},serviceWorkers:'block',reducedMotion:'reduce'})
  const researchErrors=[],researchExternal=[]
@@ -176,7 +224,20 @@ export async function checkVerseMeaning(url,browser){
   await guide(evidence).waitFor()
   assert.match(await guide(evidence).textContent(),/Matthew 1:23 · KJV/)
   await guide(resource).waitFor();assert.equal(await guide(desk).count(),2) // distinct native edition, not duplication
-  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Mark 1:1')
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Mark 9:1')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor()
+  assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'mark8-39')
+  assert.match(await guide(evidence).textContent(),/Mark 9:1 · KJV/)
+  await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('drc')
+  await evidence.getByText(/Suggested parallels are not evidence mappings/).waitFor()
+  assert.equal(await guide(evidence).count(),0)
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Mark 9:1')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor()
+  assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'mark9-2')
+  assert.match(await guide(evidence).textContent(),/Mark 9:1 · DRC/)
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Luke 1:1')
   await evidence.getByRole('button',{name:'Go',exact:true}).click()
   await evidence.getByText(/expanded phrase-by-phrase explanation has not yet/).waitFor()
   assert.equal(await guide(evidence).count(),0)

@@ -42,6 +42,32 @@ const laterChapter=(chapter,length,reviewed)=>Array.from({length},(_,i)=>{
   return [e,'Matt.'+chapter+'.'+native]
  })),status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed,publication:null}
 })
+// Mark semantic units and their explicit native-edition differences.
+// The reviewed intake manifests (docs/markN-anchors.json) are the test oracle:
+// compare every ref, not just the aggregate count or a same-number lookup.
+const markLengths=[45,28,35,41,43,56,37,39,49,52,33,44,37,72,47,20]
+const markReviews=[
+ '1f38725e3b64162fde5ffbd711458fe258f6911d','1f38725e3b64162fde5ffbd711458fe258f6911d','1f38725e3b64162fde5ffbd711458fe258f6911d','1f38725e3b64162fde5ffbd711458fe258f6911d',
+ 'fed43bad747fc71fdef5ca3bd75546cf0226992c','d803bd6c4592b8821dbc4c9379825f222c686e27','45dfa7a68decc91fbf1351243fbf77dcd16cf54b','45dfa7a68decc91fbf1351243fbf77dcd16cf54b',
+ 'ee23c860a8848490736b9dd37e87b745ca6aa174','66d6c9ce09ac302fb333916b1979d3b14575b9c5','d90ec9daa98248fff9e4566ebbcbba568d77afff','4c56ecc14569d879534c89114117d32e3959bb6f',
+ 'a95c874d20d212a12ac2b685054b5687a66f80a9','850461bf4a89ae4a5f9d51f6fe33bd758ff3b434','ba0dd5221816298b84eb213ee83fc4178ed79f8d','0416bb7120f51592e61b31ac1589664987c612ec'
+]
+const markChapter=(chapter,length,artifact)=>{
+ const reviewed=chapterReview(artifact,'Mark '+chapter+' exact source locators, original editorial claims, native edition mapping and interpretation limits.')
+ return Array.from({length},(_,i)=>{
+  const n=i+1+(chapter===9?1:0)
+  return {id:'mark'+chapter+'-'+n,book:'Mark',shard:'mark'+chapter,
+   refs:Object.fromEntries(meaningEditions.map(e=>{
+    const latin=latinEditions.has(e)
+    // Mark4:40 combines two semantic clauses in the Latin family.
+    if(chapter===4&&n===41&&latin)return [e,null]
+    // The kingdom saying ends Latin chapter8 but opens English chapter9.
+    if(chapter===8&&n===39&&!latin)return [e,'Mark.9.1']
+    if(chapter===9&&latin)return [e,'Mark.9.'+(n-1)]
+    return [e,'Mark.'+chapter+'.'+n]
+   })),status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed,publication:null}
+ })
+}
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -54,7 +80,8 @@ export const verseMeaningManifest=frozen([
  ...laterChapter(17,27,discipleshipReview),...laterChapter(18,35,discipleshipReview),...laterChapter(19,30,discipleshipReview),
  ...laterChapter(20,34,jerusalemReview),...laterChapter(21,46,jerusalemReview),...laterChapter(22,46,jerusalemReview),
  ...laterChapter(23,39,discourseReview),...laterChapter(24,51,discourseReview),...laterChapter(25,46,discourseReview),
- ...laterChapter(26,75,passionReview),...laterChapter(27,66,passionReview),...laterChapter(28,20,passionReview)
+ ...laterChapter(26,75,passionReview),...laterChapter(27,66,passionReview),...laterChapter(28,20,passionReview),
+ ...markLengths.flatMap((length,i)=>markChapter(i+1,length,markReviews[i]))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -94,7 +121,11 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  matthew18:()=>import('./verseMeaning/matthew18.js'),matthew19:()=>import('./verseMeaning/matthew19.js'),matthew20:()=>import('./verseMeaning/matthew20.js'),
  matthew21:()=>import('./verseMeaning/matthew21.js'),matthew22:()=>import('./verseMeaning/matthew22.js'),matthew23:()=>import('./verseMeaning/matthew23.js'),
  matthew24:()=>import('./verseMeaning/matthew24.js'),matthew25:()=>import('./verseMeaning/matthew25.js'),
- matthew26:()=>import('./verseMeaning/matthew26.js'),matthew27:()=>import('./verseMeaning/matthew27.js'),matthew28:()=>import('./verseMeaning/matthew28.js')}
+ matthew26:()=>import('./verseMeaning/matthew26.js'),matthew27:()=>import('./verseMeaning/matthew27.js'),matthew28:()=>import('./verseMeaning/matthew28.js'),
+ mark1:()=>import('./verseMeaning/mark1.js'),mark2:()=>import('./verseMeaning/mark2.js'),mark3:()=>import('./verseMeaning/mark3.js'),mark4:()=>import('./verseMeaning/mark4.js'),
+ mark5:()=>import('./verseMeaning/mark5.js'),mark6:()=>import('./verseMeaning/mark6.js'),mark7:()=>import('./verseMeaning/mark7.js'),mark8:()=>import('./verseMeaning/mark8.js'),
+ mark9:()=>import('./verseMeaning/mark9.js'),mark10:()=>import('./verseMeaning/mark10.js'),mark11:()=>import('./verseMeaning/mark11.js'),mark12:()=>import('./verseMeaning/mark12.js'),
+ mark13:()=>import('./verseMeaning/mark13.js'),mark14:()=>import('./verseMeaning/mark14.js'),mark15:()=>import('./verseMeaning/mark15.js'),mark16:()=>import('./verseMeaning/mark16.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

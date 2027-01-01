@@ -1,0 +1,1814 @@
+{
+  "status": "source-checked",
+  "profiles": [
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "label": "Jesus Christ",
+      "summary": "The central figure of Mark, introduced as the Messiah and Son of God. He comes from Nazareth to receive John’s baptism and begins preaching in Galilee.",
+      "importance": "Mark presents him through proclamation, teaching, healing and calling followers, rather than a genealogy.",
+      "refs": [
+        "Mark 1:1,9–11,14–17,21–45"
+      ],
+      "limits": "These are Gospel claims; no exact birth date or archaeological proof of the narrated events is established here."
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "label": "John the Baptist",
+      "summary": "A wilderness preacher who calls people to repentance and baptizes at the Jordan. He distinguishes his ministry from the coming one’s.",
+      "importance": "Mark presents John as preparatory herald; his arrest precedes Jesus’ Galilean preaching. Josephus separately describes his ethical exhortation and execution by Antipas.",
+      "refs": [
+        "Mark 1:2–14; 6:17–29",
+        "Josephus, Antiquities 18.5.2 §§116–119 https://penelope.uchicago.edu/Josephus/ant-18.html"
+      ],
+      "limits": "Not John son of Zebedee; Josephus does not attest Jesus’ baptism."
+    },
+    {
+      "id": "person-step-538c7cd892e906d4948b8a8b",
+      "label": "Isaiah",
+      "summary": "Prophetic figure associated with the Book of Isaiah. The opening of Mark uses the road-in-the-wilderness language of Isaiah 40:3.",
+      "importance": "The Gospel frames John through earlier Scripture. The quotation also draws on other passages.",
+      "refs": [
+        "Mark 1:2–3",
+        "Isaiah 40:1–5 https://bible.usccb.org/bible/isaiah/40"
+      ],
+      "limits": "Only DRC/VUL/CPDV name Isaiah at Mark 1:2; KJV/WEB say prophets. Not a claim that the complete combined quotation comes from Isaiah."
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "label": "Simon Peter",
+      "summary": "A Galilean fisherman and brother of Andrew, called by Jesus. Mark later identifies him by the name Peter.",
+      "importance": "One of the first followers; his household provides the domestic setting after the synagogue scene.",
+      "refs": [
+        "Mark 1:16–18,29–31,36; 3:16"
+      ],
+      "limits": "Do not mistake other people named Simon for Peter. No precise house site established."
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "label": "Andrew",
+      "summary": "Simon Peter’s brother and fellow fisherman. Jesus calls both while they are working.",
+      "importance": "He is among the first followers and is named with Simon in the household scene.",
+      "refs": [
+        "Mark 1:16–18,29; 3:18"
+      ],
+      "limits": "No account of his later travels or death is established in these verses."
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "label": "James son of Zebedee",
+      "summary": "A fisherman, son of Zebedee and brother of John, called while preparing fishing nets.",
+      "importance": "He and his brother respond to Jesus immediately and are later included among the Twelve.",
+      "refs": [
+        "Mark 1:19–20,29; 3:17"
+      ],
+      "limits": "Distinct from James son of Alphaeus (3:18) and other people named James."
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "label": "John son of Zebedee",
+      "summary": "Brother of James and son of Zebedee; one of the first followers called beside the lake.",
+      "importance": "He accompanies Jesus to Simon and Andrew’s house and is later included among the Twelve.",
+      "refs": [
+        "Mark 1:19–20,29; 3:17"
+      ],
+      "limits": "Not John the Baptist; Mark does not identify this John as the author of a Gospel."
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "label": "Zebedee",
+      "summary": "Father of James and John, left with hired workers in the boat when they follow Jesus.",
+      "importance": "The household and hired labor details distinguish this call from that of Simon and Andrew.",
+      "refs": [
+        "Mark 1:19–20"
+      ],
+      "limits": "Mark does not report his opinion about the call."
+    },
+    {
+      "id": "person-step-91a753e263fa8640ac8af942",
+      "label": "Simon’s mother-in-law",
+      "summary": "An unnamed woman in Simon and Andrew’s household. Mark reports that Jesus raises her and her fever leaves.",
+      "importance": "The scene moves from the public synagogue to a particular household and its needs.",
+      "refs": [
+        "Mark 1:29–31"
+      ],
+      "limits": "Contextual reference only: no personal name, modern diagnosis or assumption about her motives."
+    },
+    {
+      "id": "person-step-c6cdfea6fdc8952d6850abf3",
+      "label": "Moses",
+      "summary": "The lawgiver named when Jesus directs the cleansed man to the prescribed offering.",
+      "importance": "The healing narrative ends with an instruction rooted in Israel’s Torah and ritual procedure.",
+      "refs": [
+        "Mark 1:44",
+        "Leviticus 14:2–32 https://bible.usccb.org/bible/leviticus/14"
+      ],
+      "limits": "Not a claim that a modern diagnosis or specific surviving Temple record is established."
+    },
+    {
+      "id": "place-step-12c43a87ff58460a6e7955c1",
+      "label": "Judea",
+      "summary": "A region named as the origin of people going to John’s baptism.",
+      "importance": "The opening draws people from populated areas into the Jordan wilderness.",
+      "refs": [
+        "Mark 1:5"
+      ],
+      "limits": "The verse does not delineate a precise political boundary or census."
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "label": "Jordan River",
+      "summary": "The river named as the setting for John’s baptism of the crowds and of Jesus.",
+      "importance": "It connects John’s preparatory ministry with Jesus’ introduction.",
+      "refs": [
+        "Mark 1:5,9"
+      ],
+      "limits": "The narrative does not specify a verified baptism coordinate."
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "label": "Nazareth",
+      "summary": "The place in Galilee from which Jesus comes to John.",
+      "importance": "The name identifies Jesus’ origin in Mark’s opening, and the designation recurs in the synagogue confrontation.",
+      "refs": [
+        "Mark 1:9,24"
+      ],
+      "limits": "WEB and VUL use a Nazarene demonym in 1:24; not a separate direct place-name span."
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "label": "Galilee",
+      "summary": "The northern regional setting of Jesus’ early ministry in Mark.",
+      "importance": "Jesus arrives from Nazareth, proclaims in Galilee and travels through its synagogues.",
+      "refs": [
+        "Mark 1:9,14,28,39"
+      ],
+      "limits": "Distinct from the Sea of Galilee name in 1:16; no precise regional boundary is implied."
+    },
+    {
+      "id": "place-step-c3fd66fb6870f43cc875e931",
+      "label": "Sea of Galilee",
+      "summary": "The lake beside which Jesus calls his first followers in this narrative.",
+      "importance": "Fishing supplies the image of their new calling.",
+      "refs": [
+        "Mark 1:16"
+      ],
+      "limits": "Do not split the lake’s name into a region identity or infer an exact call location."
+    },
+    {
+      "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+      "label": "Jerusalem",
+      "summary": "The city from which people go to John in the opening narrative.",
+      "importance": "The movement from Jerusalem to the Jordan situates John’s proclamation within wider Jewish life.",
+      "refs": [
+        "Mark 1:5"
+      ],
+      "limits": "VUL uses an inhabitant designation here, not a literal city name; no direct span in that edition."
+    },
+    {
+      "id": "place-step-e9e3d4ca133be6e7084667cc",
+      "label": "Capernaum",
+      "summary": "A Galilean town named as the setting of Jesus’ synagogue teaching and authority scene.",
+      "importance": "The household and public healing episodes follow in the narrative.",
+      "refs": [
+        "Mark 1:21–34"
+      ],
+      "limits": "No identification of a particular extant synagogue or house is proven by the text."
+    }
+  ],
+  "spans": [
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.1",
+      "surface": "Jesus",
+      "start": 31,
+      "end": 36,
+      "nativeSha256": "63d5dc14bb7d8066dd6ab5b6281011a8fdc26f6690088c1a931585ba73392242"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.1",
+      "surface": "Jesu",
+      "start": 18,
+      "end": 22,
+      "nativeSha256": "54ef50fdaf201a70368c568b525f66afdcad7d88248005f07d53310ac0484c5b"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.1",
+      "surface": "Jesus",
+      "start": 31,
+      "end": 36,
+      "nativeSha256": "70a1acba112bcef68f18bd587845710f6ba1c979e80e260b133aadd83eedeb40"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.1",
+      "surface": "Jesus",
+      "start": 31,
+      "end": 36,
+      "nativeSha256": "1f22b0b06fde69359e55356ce5ff57f2b8df0385a96b9641c6f5ac6d48d68ead"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "web",
+      "verse": "Mark.1.1",
+      "surface": "Jesus",
+      "start": 34,
+      "end": 39,
+      "nativeSha256": "7e7188d4eb409cb7d81ed56ca1d4b4f18bc8db71ab296e521dc5f164687289c6"
+    },
+    {
+      "id": "person-step-538c7cd892e906d4948b8a8b",
+      "edition": "drc",
+      "verse": "Mark.1.2",
+      "surface": "Isaias",
+      "start": 20,
+      "end": 26,
+      "nativeSha256": "27f968b137ec69e8412f7bbb23db0ee6e11f423424fc7ff8493ca755c9d1306e"
+    },
+    {
+      "id": "person-step-538c7cd892e906d4948b8a8b",
+      "edition": "vul",
+      "verse": "Mark.1.2",
+      "surface": "Isaia",
+      "start": 22,
+      "end": 27,
+      "nativeSha256": "1ee5893761d580303434ebefed4b8adf6656d6adf11a2f94e46a7afbcce8233b"
+    },
+    {
+      "id": "person-step-538c7cd892e906d4948b8a8b",
+      "edition": "cpdv",
+      "verse": "Mark.1.2",
+      "surface": "Isaiah",
+      "start": 38,
+      "end": 44,
+      "nativeSha256": "303d33b98fb46e2faa02e056e6cc6cf10501adb36c316a29b2c0a4ef443d8f12"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "drc",
+      "verse": "Mark.1.4",
+      "surface": "John",
+      "start": 0,
+      "end": 4,
+      "nativeSha256": "5e93461711d4c9928b8ebebded571ac95f693f5bd2e4a124c87f657239796b3b"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "vul",
+      "verse": "Mark.1.4",
+      "surface": "Joannes",
+      "start": 5,
+      "end": 12,
+      "nativeSha256": "413d4827eeea899f4712edcfd16559617bd584479f4c5b550ca6a3874c23e8d0"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "cpdv",
+      "verse": "Mark.1.4",
+      "surface": "John",
+      "start": 0,
+      "end": 4,
+      "nativeSha256": "cee381c97ef684645eb040a25e1ca6f2d6efdeefcb907922ab319b284926231d"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "kjv",
+      "verse": "Mark.1.4",
+      "surface": "John",
+      "start": 0,
+      "end": 4,
+      "nativeSha256": "15ba87bc3290be822c5d9848adce41684b8a954d498538f44f47556ab44a1ba7"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "web",
+      "verse": "Mark.1.4",
+      "surface": "John",
+      "start": 0,
+      "end": 4,
+      "nativeSha256": "1abee6ecb5656a009344091401d641043861e705537c3689f6c3206e09d1976f"
+    },
+    {
+      "id": "place-step-12c43a87ff58460a6e7955c1",
+      "edition": "drc",
+      "verse": "Mark.1.5",
+      "surface": "Judea",
+      "start": 45,
+      "end": 50,
+      "nativeSha256": "a8618547eaf2a7064a03456d1a395188d4e8d8c51e4670b7d553f7f56edbc434"
+    },
+    {
+      "id": "place-step-12c43a87ff58460a6e7955c1",
+      "edition": "vul",
+      "verse": "Mark.1.5",
+      "surface": "Judææ",
+      "start": 29,
+      "end": 34,
+      "nativeSha256": "9596b2c232796fd26f04a4d83be1a5fa7ce360899c436a22b4962a21b3706bb6"
+    },
+    {
+      "id": "place-step-12c43a87ff58460a6e7955c1",
+      "edition": "cpdv",
+      "verse": "Mark.1.5",
+      "surface": "Judea",
+      "start": 44,
+      "end": 49,
+      "nativeSha256": "cc5ae31198ca8a7aa9bcc8e146242f57eca3b35fac474485712fc8b0666817c7"
+    },
+    {
+      "id": "place-step-12c43a87ff58460a6e7955c1",
+      "edition": "kjv",
+      "verse": "Mark.1.5",
+      "surface": "Judaea",
+      "start": 44,
+      "end": 50,
+      "nativeSha256": "34fee536441ddd7746be9f5086b9b16d4be963268493948c4ca67daf1c9b6226"
+    },
+    {
+      "id": "place-step-12c43a87ff58460a6e7955c1",
+      "edition": "web",
+      "verse": "Mark.1.5",
+      "surface": "Judea",
+      "start": 19,
+      "end": 24,
+      "nativeSha256": "387095e728b2ddfc6aa3702a5409fada92cdae56dc904164014733930e2c0ca0"
+    },
+    {
+      "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+      "edition": "drc",
+      "verse": "Mark.1.5",
+      "surface": "Jerusalem",
+      "start": 67,
+      "end": 76,
+      "nativeSha256": "a8618547eaf2a7064a03456d1a395188d4e8d8c51e4670b7d553f7f56edbc434"
+    },
+    {
+      "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+      "edition": "cpdv",
+      "verse": "Mark.1.5",
+      "surface": "Jerusalem",
+      "start": 67,
+      "end": 76,
+      "nativeSha256": "cc5ae31198ca8a7aa9bcc8e146242f57eca3b35fac474485712fc8b0666817c7"
+    },
+    {
+      "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+      "edition": "kjv",
+      "verse": "Mark.1.5",
+      "surface": "Jerusalem",
+      "start": 64,
+      "end": 73,
+      "nativeSha256": "34fee536441ddd7746be9f5086b9b16d4be963268493948c4ca67daf1c9b6226"
+    },
+    {
+      "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+      "edition": "web",
+      "verse": "Mark.1.5",
+      "surface": "Jerusalem",
+      "start": 42,
+      "end": 51,
+      "nativeSha256": "387095e728b2ddfc6aa3702a5409fada92cdae56dc904164014733930e2c0ca0"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "drc",
+      "verse": "Mark.1.5",
+      "surface": "Jordan",
+      "start": 118,
+      "end": 124,
+      "nativeSha256": "a8618547eaf2a7064a03456d1a395188d4e8d8c51e4670b7d553f7f56edbc434"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "vul",
+      "verse": "Mark.1.5",
+      "surface": "Jordanis",
+      "start": 96,
+      "end": 104,
+      "nativeSha256": "9596b2c232796fd26f04a4d83be1a5fa7ce360899c436a22b4962a21b3706bb6"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "cpdv",
+      "verse": "Mark.1.5",
+      "surface": "Jordan",
+      "start": 121,
+      "end": 127,
+      "nativeSha256": "cc5ae31198ca8a7aa9bcc8e146242f57eca3b35fac474485712fc8b0666817c7"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "kjv",
+      "verse": "Mark.1.5",
+      "surface": "Jordan",
+      "start": 120,
+      "end": 126,
+      "nativeSha256": "34fee536441ddd7746be9f5086b9b16d4be963268493948c4ca67daf1c9b6226"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "web",
+      "verse": "Mark.1.5",
+      "surface": "Jordan",
+      "start": 102,
+      "end": 108,
+      "nativeSha256": "387095e728b2ddfc6aa3702a5409fada92cdae56dc904164014733930e2c0ca0"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "drc",
+      "verse": "Mark.1.6",
+      "surface": "John",
+      "start": 4,
+      "end": 8,
+      "nativeSha256": "60439fcc4ae1fe35c82205135a2ea1d8a047461eb6e47279f9798bd92c8ac1fa"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "vul",
+      "verse": "Mark.1.6",
+      "surface": "Joannes",
+      "start": 8,
+      "end": 15,
+      "nativeSha256": "fee09c21494038d6b44f54a7976fc435c4c1a9475f700402419e2687c83386de"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "cpdv",
+      "verse": "Mark.1.6",
+      "surface": "John",
+      "start": 4,
+      "end": 8,
+      "nativeSha256": "0feac5668ceb4e786c688c2084f6cc8b99f455a45f29dbb978c451da5125013d"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "kjv",
+      "verse": "Mark.1.6",
+      "surface": "John",
+      "start": 4,
+      "end": 8,
+      "nativeSha256": "315d8c3e9f1a2b85a1db279498f35dbdbf126f4729f860e4ead3467aa42e7841"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "web",
+      "verse": "Mark.1.6",
+      "surface": "John",
+      "start": 0,
+      "end": 4,
+      "nativeSha256": "3a31a1c80b23b4d08429cd25634c70d1eb901e4327f6ada8653d30b6ed3413ee"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.9",
+      "surface": "Jesus",
+      "start": 36,
+      "end": 41,
+      "nativeSha256": "130a48fa5994936216ba5abda97a0d832dd6f0ece061c7d43bcb706f793a11c2"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.9",
+      "surface": "Jesus",
+      "start": 37,
+      "end": 42,
+      "nativeSha256": "b2d4afd1a668704894a18d370510700f12899a6e2f5546ca54dcc6211bf7f93b"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.9",
+      "surface": "Jesus",
+      "start": 37,
+      "end": 42,
+      "nativeSha256": "28b8e6244d89baf3c24e4f13b15d40ae337b6620a7f28fcac423641144457a09"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.9",
+      "surface": "Jesus",
+      "start": 40,
+      "end": 45,
+      "nativeSha256": "6f5686cc7807a1e5124bd1fcd81cc408e1627032041fee51d71f7861f1ae556b"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "web",
+      "verse": "Mark.1.9",
+      "surface": "Jesus",
+      "start": 15,
+      "end": 20,
+      "nativeSha256": "5b3a3f8530b6a94ed1cebf8b9e23374a5b1a5d8ad9fb812e745af2266d272643"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "drc",
+      "verse": "Mark.1.9",
+      "surface": "Nazareth",
+      "start": 52,
+      "end": 60,
+      "nativeSha256": "130a48fa5994936216ba5abda97a0d832dd6f0ece061c7d43bcb706f793a11c2"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "vul",
+      "verse": "Mark.1.9",
+      "surface": "Nazareth",
+      "start": 45,
+      "end": 53,
+      "nativeSha256": "b2d4afd1a668704894a18d370510700f12899a6e2f5546ca54dcc6211bf7f93b"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "cpdv",
+      "verse": "Mark.1.9",
+      "surface": "Nazareth",
+      "start": 56,
+      "end": 64,
+      "nativeSha256": "28b8e6244d89baf3c24e4f13b15d40ae337b6620a7f28fcac423641144457a09"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "kjv",
+      "verse": "Mark.1.9",
+      "surface": "Nazareth",
+      "start": 56,
+      "end": 64,
+      "nativeSha256": "6f5686cc7807a1e5124bd1fcd81cc408e1627032041fee51d71f7861f1ae556b"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "web",
+      "verse": "Mark.1.9",
+      "surface": "Nazareth",
+      "start": 31,
+      "end": 39,
+      "nativeSha256": "5b3a3f8530b6a94ed1cebf8b9e23374a5b1a5d8ad9fb812e745af2266d272643"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "drc",
+      "verse": "Mark.1.9",
+      "surface": "Galilee",
+      "start": 64,
+      "end": 71,
+      "nativeSha256": "130a48fa5994936216ba5abda97a0d832dd6f0ece061c7d43bcb706f793a11c2"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "vul",
+      "verse": "Mark.1.9",
+      "surface": "Galilææ",
+      "start": 54,
+      "end": 61,
+      "nativeSha256": "b2d4afd1a668704894a18d370510700f12899a6e2f5546ca54dcc6211bf7f93b"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "cpdv",
+      "verse": "Mark.1.9",
+      "surface": "Galilee",
+      "start": 68,
+      "end": 75,
+      "nativeSha256": "28b8e6244d89baf3c24e4f13b15d40ae337b6620a7f28fcac423641144457a09"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "kjv",
+      "verse": "Mark.1.9",
+      "surface": "Galilee",
+      "start": 68,
+      "end": 75,
+      "nativeSha256": "6f5686cc7807a1e5124bd1fcd81cc408e1627032041fee51d71f7861f1ae556b"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "web",
+      "verse": "Mark.1.9",
+      "surface": "Galilee",
+      "start": 43,
+      "end": 50,
+      "nativeSha256": "5b3a3f8530b6a94ed1cebf8b9e23374a5b1a5d8ad9fb812e745af2266d272643"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "drc",
+      "verse": "Mark.1.9",
+      "surface": "John",
+      "start": 92,
+      "end": 96,
+      "nativeSha256": "130a48fa5994936216ba5abda97a0d832dd6f0ece061c7d43bcb706f793a11c2"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "vul",
+      "verse": "Mark.1.9",
+      "surface": "Joanne",
+      "start": 83,
+      "end": 89,
+      "nativeSha256": "b2d4afd1a668704894a18d370510700f12899a6e2f5546ca54dcc6211bf7f93b"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "cpdv",
+      "verse": "Mark.1.9",
+      "surface": "John",
+      "start": 100,
+      "end": 104,
+      "nativeSha256": "28b8e6244d89baf3c24e4f13b15d40ae337b6620a7f28fcac423641144457a09"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "kjv",
+      "verse": "Mark.1.9",
+      "surface": "John",
+      "start": 97,
+      "end": 101,
+      "nativeSha256": "6f5686cc7807a1e5124bd1fcd81cc408e1627032041fee51d71f7861f1ae556b"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "web",
+      "verse": "Mark.1.9",
+      "surface": "John",
+      "start": 72,
+      "end": 76,
+      "nativeSha256": "5b3a3f8530b6a94ed1cebf8b9e23374a5b1a5d8ad9fb812e745af2266d272643"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "drc",
+      "verse": "Mark.1.9",
+      "surface": "Jordan",
+      "start": 100,
+      "end": 106,
+      "nativeSha256": "130a48fa5994936216ba5abda97a0d832dd6f0ece061c7d43bcb706f793a11c2"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "vul",
+      "verse": "Mark.1.9",
+      "surface": "Jordane",
+      "start": 93,
+      "end": 100,
+      "nativeSha256": "b2d4afd1a668704894a18d370510700f12899a6e2f5546ca54dcc6211bf7f93b"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "cpdv",
+      "verse": "Mark.1.9",
+      "surface": "Jordan",
+      "start": 112,
+      "end": 118,
+      "nativeSha256": "28b8e6244d89baf3c24e4f13b15d40ae337b6620a7f28fcac423641144457a09"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "kjv",
+      "verse": "Mark.1.9",
+      "surface": "Jordan",
+      "start": 105,
+      "end": 111,
+      "nativeSha256": "6f5686cc7807a1e5124bd1fcd81cc408e1627032041fee51d71f7861f1ae556b"
+    },
+    {
+      "id": "place-step-14bbdaa92dc5e6dc0912a16c",
+      "edition": "web",
+      "verse": "Mark.1.9",
+      "surface": "Jordan",
+      "start": 84,
+      "end": 90,
+      "nativeSha256": "5b3a3f8530b6a94ed1cebf8b9e23374a5b1a5d8ad9fb812e745af2266d272643"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "drc",
+      "verse": "Mark.1.14",
+      "surface": "John",
+      "start": 15,
+      "end": 19,
+      "nativeSha256": "bcd675c3417a3ce5c135d221c7964b51eede9741fc33ccd40120cbabe0ce326d"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "vul",
+      "verse": "Mark.1.14",
+      "surface": "Joannes",
+      "start": 28,
+      "end": 35,
+      "nativeSha256": "94a3751799ad8a953a45c278901e00ec904ad9c5f1de83eb4bf80f8c9b5a0ec7"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "cpdv",
+      "verse": "Mark.1.14",
+      "surface": "John",
+      "start": 12,
+      "end": 16,
+      "nativeSha256": "0d95accbae7d0c58692863bb2dfd80b7939015ca32a83e0ac3b1e3ec9182e882"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "kjv",
+      "verse": "Mark.1.14",
+      "surface": "John",
+      "start": 15,
+      "end": 19,
+      "nativeSha256": "13b3c878330a47187c7277cfa9f20c6c8496dcbb460b67d2d6ba3541db8c733b"
+    },
+    {
+      "id": "person-step-d069d5144b4de0fe7fcb0dd1",
+      "edition": "web",
+      "verse": "Mark.1.14",
+      "surface": "John",
+      "start": 10,
+      "end": 14,
+      "nativeSha256": "9b771d8925e98aed74f7d3349d02958c70e295144e37da7615cdc864f81030f2"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.14",
+      "surface": "Jesus",
+      "start": 38,
+      "end": 43,
+      "nativeSha256": "bcd675c3417a3ce5c135d221c7964b51eede9741fc33ccd40120cbabe0ce326d"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.14",
+      "surface": "Jesus",
+      "start": 43,
+      "end": 48,
+      "nativeSha256": "94a3751799ad8a953a45c278901e00ec904ad9c5f1de83eb4bf80f8c9b5a0ec7"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.14",
+      "surface": "Jesus",
+      "start": 34,
+      "end": 39,
+      "nativeSha256": "0d95accbae7d0c58692863bb2dfd80b7939015ca32a83e0ac3b1e3ec9182e882"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.14",
+      "surface": "Jesus",
+      "start": 39,
+      "end": 44,
+      "nativeSha256": "13b3c878330a47187c7277cfa9f20c6c8496dcbb460b67d2d6ba3541db8c733b"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "web",
+      "verse": "Mark.1.14",
+      "surface": "Jesus",
+      "start": 39,
+      "end": 44,
+      "nativeSha256": "9b771d8925e98aed74f7d3349d02958c70e295144e37da7615cdc864f81030f2"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "drc",
+      "verse": "Mark.1.14",
+      "surface": "Galilee",
+      "start": 52,
+      "end": 59,
+      "nativeSha256": "bcd675c3417a3ce5c135d221c7964b51eede9741fc33ccd40120cbabe0ce326d"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "vul",
+      "verse": "Mark.1.14",
+      "surface": "Galilæam",
+      "start": 52,
+      "end": 60,
+      "nativeSha256": "94a3751799ad8a953a45c278901e00ec904ad9c5f1de83eb4bf80f8c9b5a0ec7"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "cpdv",
+      "verse": "Mark.1.14",
+      "surface": "Galilee",
+      "start": 50,
+      "end": 57,
+      "nativeSha256": "0d95accbae7d0c58692863bb2dfd80b7939015ca32a83e0ac3b1e3ec9182e882"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "kjv",
+      "verse": "Mark.1.14",
+      "surface": "Galilee",
+      "start": 55,
+      "end": 62,
+      "nativeSha256": "13b3c878330a47187c7277cfa9f20c6c8496dcbb460b67d2d6ba3541db8c733b"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "web",
+      "verse": "Mark.1.14",
+      "surface": "Galilee",
+      "start": 55,
+      "end": 62,
+      "nativeSha256": "9b771d8925e98aed74f7d3349d02958c70e295144e37da7615cdc864f81030f2"
+    },
+    {
+      "id": "place-step-c3fd66fb6870f43cc875e931",
+      "edition": "drc",
+      "verse": "Mark.1.16",
+      "surface": "sea of Galilee",
+      "start": 19,
+      "end": 33,
+      "nativeSha256": "b76d307b6316fdd89b0c5847a0abacb9f21fe7f5b578a7626b4ee3f645a989fb"
+    },
+    {
+      "id": "place-step-c3fd66fb6870f43cc875e931",
+      "edition": "vul",
+      "verse": "Mark.1.16",
+      "surface": "mare Galilææ",
+      "start": 20,
+      "end": 32,
+      "nativeSha256": "3d4339169869e58b3e897d2f5cac9cc6e09ca9fecb75e6e25e192254ced9ac94"
+    },
+    {
+      "id": "place-step-c3fd66fb6870f43cc875e931",
+      "edition": "cpdv",
+      "verse": "Mark.1.16",
+      "surface": "Sea of Galilee",
+      "start": 32,
+      "end": 46,
+      "nativeSha256": "9a935669c63bfe641156f1bebf463c9140df786975b53d87cfa27ab4f5f8c117"
+    },
+    {
+      "id": "place-step-c3fd66fb6870f43cc875e931",
+      "edition": "kjv",
+      "verse": "Mark.1.16",
+      "surface": "sea of Galilee",
+      "start": 24,
+      "end": 38,
+      "nativeSha256": "f74db907dc73b8eed137394653be729c1f8446b3b3f1a6b8a175c28cf5e57fb1"
+    },
+    {
+      "id": "place-step-c3fd66fb6870f43cc875e931",
+      "edition": "web",
+      "verse": "Mark.1.16",
+      "surface": "sea of Galilee",
+      "start": 21,
+      "end": 35,
+      "nativeSha256": "7ba7a46008f5c1a9f5c3c7eb6c08676e21dbfd7514b2acd6ae4fd79d9265f167"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "drc",
+      "verse": "Mark.1.16",
+      "surface": "Simon",
+      "start": 42,
+      "end": 47,
+      "nativeSha256": "b76d307b6316fdd89b0c5847a0abacb9f21fe7f5b578a7626b4ee3f645a989fb"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "vul",
+      "verse": "Mark.1.16",
+      "surface": "Simonem",
+      "start": 40,
+      "end": 47,
+      "nativeSha256": "3d4339169869e58b3e897d2f5cac9cc6e09ca9fecb75e6e25e192254ced9ac94"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "cpdv",
+      "verse": "Mark.1.16",
+      "surface": "Simon",
+      "start": 55,
+      "end": 60,
+      "nativeSha256": "9a935669c63bfe641156f1bebf463c9140df786975b53d87cfa27ab4f5f8c117"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "kjv",
+      "verse": "Mark.1.16",
+      "surface": "Simon",
+      "start": 47,
+      "end": 52,
+      "nativeSha256": "f74db907dc73b8eed137394653be729c1f8446b3b3f1a6b8a175c28cf5e57fb1"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "web",
+      "verse": "Mark.1.16",
+      "surface": "Simon",
+      "start": 44,
+      "end": 49,
+      "nativeSha256": "7ba7a46008f5c1a9f5c3c7eb6c08676e21dbfd7514b2acd6ae4fd79d9265f167"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "web",
+      "verse": "Mark.1.16",
+      "surface": "Simon",
+      "start": 77,
+      "end": 82,
+      "nativeSha256": "7ba7a46008f5c1a9f5c3c7eb6c08676e21dbfd7514b2acd6ae4fd79d9265f167"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "drc",
+      "verse": "Mark.1.16",
+      "surface": "Andrew",
+      "start": 52,
+      "end": 58,
+      "nativeSha256": "b76d307b6316fdd89b0c5847a0abacb9f21fe7f5b578a7626b4ee3f645a989fb"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "vul",
+      "verse": "Mark.1.16",
+      "surface": "Andream",
+      "start": 52,
+      "end": 59,
+      "nativeSha256": "3d4339169869e58b3e897d2f5cac9cc6e09ca9fecb75e6e25e192254ced9ac94"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "cpdv",
+      "verse": "Mark.1.16",
+      "surface": "Andrew",
+      "start": 77,
+      "end": 83,
+      "nativeSha256": "9a935669c63bfe641156f1bebf463c9140df786975b53d87cfa27ab4f5f8c117"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "kjv",
+      "verse": "Mark.1.16",
+      "surface": "Andrew",
+      "start": 57,
+      "end": 63,
+      "nativeSha256": "f74db907dc73b8eed137394653be729c1f8446b3b3f1a6b8a175c28cf5e57fb1"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "web",
+      "verse": "Mark.1.16",
+      "surface": "Andrew",
+      "start": 54,
+      "end": 60,
+      "nativeSha256": "7ba7a46008f5c1a9f5c3c7eb6c08676e21dbfd7514b2acd6ae4fd79d9265f167"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.17",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "3e4f67b786ed66314fdd5c3edc4027d309a4f1c3ac96189732496ff2444da30c"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.17",
+      "surface": "Jesus",
+      "start": 13,
+      "end": 18,
+      "nativeSha256": "31f78c14c6926abb5530e4fe6ffd59e0aea645314f5459c7ab2316212d1ca3d2"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.17",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "9717038c067595e1b3e43c304133c0e19549cfdc849ed3762d96446f4d7332bc"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.17",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "05cbca815f16dfe22dad8630530dbcdf45e5ef9bb0eed60d7b40a96dd9a40378"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "web",
+      "verse": "Mark.1.17",
+      "surface": "Jesus",
+      "start": 0,
+      "end": 5,
+      "nativeSha256": "3f42040b20acbd50d8baaefd1556e5806d057e17151be705d4c85bb71fca6d89"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "drc",
+      "verse": "Mark.1.19",
+      "surface": "James",
+      "start": 50,
+      "end": 55,
+      "nativeSha256": "657f2ae11aa2b39edb1b260f8cda56bb5c41b3e3ed9bab79eff242e538815f26"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "vul",
+      "verse": "Mark.1.19",
+      "surface": "Jacobum",
+      "start": 35,
+      "end": 42,
+      "nativeSha256": "ad557bbc7997b2a928c4f4c54fca2e50491a089c4e68628412fdf2b4b36fae5b"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "cpdv",
+      "verse": "Mark.1.19",
+      "surface": "James",
+      "start": 51,
+      "end": 56,
+      "nativeSha256": "3cbae5d6d337aae4ba061e0b85d2a356a747864dd8b77ad62110bca737c78f5d"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "kjv",
+      "verse": "Mark.1.19",
+      "surface": "James",
+      "start": 53,
+      "end": 58,
+      "nativeSha256": "2bcbd2f9b2a140706c8fab5c6eeb2ccc3bf298aa1803f3af17a9362cc6a229c7"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "web",
+      "verse": "Mark.1.19",
+      "surface": "James",
+      "start": 45,
+      "end": 50,
+      "nativeSha256": "68b32d02e0a5f0adfd2969fc180f3002eac77e239a8d2b245738d956d64bf90b"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "drc",
+      "verse": "Mark.1.19",
+      "surface": "Zebedee",
+      "start": 67,
+      "end": 74,
+      "nativeSha256": "657f2ae11aa2b39edb1b260f8cda56bb5c41b3e3ed9bab79eff242e538815f26"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "vul",
+      "verse": "Mark.1.19",
+      "surface": "Zebedæi",
+      "start": 43,
+      "end": 50,
+      "nativeSha256": "ad557bbc7997b2a928c4f4c54fca2e50491a089c4e68628412fdf2b4b36fae5b"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "cpdv",
+      "verse": "Mark.1.19",
+      "surface": "Zebedee",
+      "start": 60,
+      "end": 67,
+      "nativeSha256": "3cbae5d6d337aae4ba061e0b85d2a356a747864dd8b77ad62110bca737c78f5d"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "kjv",
+      "verse": "Mark.1.19",
+      "surface": "Zebedee",
+      "start": 70,
+      "end": 77,
+      "nativeSha256": "2bcbd2f9b2a140706c8fab5c6eeb2ccc3bf298aa1803f3af17a9362cc6a229c7"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "web",
+      "verse": "Mark.1.19",
+      "surface": "Zebedee",
+      "start": 62,
+      "end": 69,
+      "nativeSha256": "68b32d02e0a5f0adfd2969fc180f3002eac77e239a8d2b245738d956d64bf90b"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "drc",
+      "verse": "Mark.1.19",
+      "surface": "John",
+      "start": 79,
+      "end": 83,
+      "nativeSha256": "657f2ae11aa2b39edb1b260f8cda56bb5c41b3e3ed9bab79eff242e538815f26"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "vul",
+      "verse": "Mark.1.19",
+      "surface": "Joannem",
+      "start": 55,
+      "end": 62,
+      "nativeSha256": "ad557bbc7997b2a928c4f4c54fca2e50491a089c4e68628412fdf2b4b36fae5b"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "cpdv",
+      "verse": "Mark.1.19",
+      "surface": "John",
+      "start": 84,
+      "end": 88,
+      "nativeSha256": "3cbae5d6d337aae4ba061e0b85d2a356a747864dd8b77ad62110bca737c78f5d"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "kjv",
+      "verse": "Mark.1.19",
+      "surface": "John",
+      "start": 83,
+      "end": 87,
+      "nativeSha256": "2bcbd2f9b2a140706c8fab5c6eeb2ccc3bf298aa1803f3af17a9362cc6a229c7"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "web",
+      "verse": "Mark.1.19",
+      "surface": "John",
+      "start": 75,
+      "end": 79,
+      "nativeSha256": "68b32d02e0a5f0adfd2969fc180f3002eac77e239a8d2b245738d956d64bf90b"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "drc",
+      "verse": "Mark.1.20",
+      "surface": "Zebedee",
+      "start": 55,
+      "end": 62,
+      "nativeSha256": "e27c6783a5801ef12a02bf1a262906fbdbdb5bb1d7acf7a052ac8f8a9cb639c3"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "vul",
+      "verse": "Mark.1.20",
+      "surface": "Zebedæo",
+      "start": 46,
+      "end": 53,
+      "nativeSha256": "93aeab1af5a336f4cc26cce28faca21c823ca99371cc6651c7d6f58d5755be71"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "cpdv",
+      "verse": "Mark.1.20",
+      "surface": "Zebedee",
+      "start": 64,
+      "end": 71,
+      "nativeSha256": "c1edd0ae40dabcef747417a79f12a7ddeb9cf08c4a59fa52a3c9bc6fd1a4ab58"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "kjv",
+      "verse": "Mark.1.20",
+      "surface": "Zebedee",
+      "start": 59,
+      "end": 66,
+      "nativeSha256": "cff50556182004592c6531c8ebdebf2e1f923218440b72bdb83af71c126f80d3"
+    },
+    {
+      "id": "person-step-73073a21ae8b70b1f57a8916",
+      "edition": "web",
+      "verse": "Mark.1.20",
+      "surface": "Zebedee",
+      "start": 56,
+      "end": 63,
+      "nativeSha256": "b65ec3c9abd2b8bd3078921b7aad8bf23ffa1e3dfa9e93b4572d7f453c7d0b78"
+    },
+    {
+      "id": "place-step-e9e3d4ca133be6e7084667cc",
+      "edition": "drc",
+      "verse": "Mark.1.21",
+      "surface": "Capharnaum",
+      "start": 22,
+      "end": 32,
+      "nativeSha256": "a7a581a728fc92efd34052cfb9a10db3f241024494f2c791de829b3105242e60"
+    },
+    {
+      "id": "place-step-e9e3d4ca133be6e7084667cc",
+      "edition": "vul",
+      "verse": "Mark.1.21",
+      "surface": "Capharnaum",
+      "start": 16,
+      "end": 26,
+      "nativeSha256": "074d19d24df036bb5d521956cba08f5fba0505fcc0b2f7ee9cc7aa7dbaad4c56"
+    },
+    {
+      "id": "place-step-e9e3d4ca133be6e7084667cc",
+      "edition": "cpdv",
+      "verse": "Mark.1.21",
+      "surface": "Capernaum",
+      "start": 22,
+      "end": 31,
+      "nativeSha256": "3528e7f287f0b2af90e17b3e32944e1409adee070dbf13fca672544b1e15584c"
+    },
+    {
+      "id": "place-step-e9e3d4ca133be6e7084667cc",
+      "edition": "kjv",
+      "verse": "Mark.1.21",
+      "surface": "Capernaum",
+      "start": 19,
+      "end": 28,
+      "nativeSha256": "7e48573250738e8ea697dee8d1224de2d534d223403bfed16e7e24f1973c93ad"
+    },
+    {
+      "id": "place-step-e9e3d4ca133be6e7084667cc",
+      "edition": "web",
+      "verse": "Mark.1.21",
+      "surface": "Capernaum",
+      "start": 15,
+      "end": 24,
+      "nativeSha256": "c83441b6d5d75b8bb9bf50d31f63748ad9563a6b9d2958421ffae71c421595ea"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.24",
+      "surface": "Jesus",
+      "start": 38,
+      "end": 43,
+      "nativeSha256": "82c514d3d660cf655048291630722e84239f7f612b0fef474eb82b8fa9edacd0"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.24",
+      "surface": "Jesu",
+      "start": 28,
+      "end": 32,
+      "nativeSha256": "4a8376a00c30933ec8738fe5ea32af447491195ff56431f52483c2cc9c3a3162"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.24",
+      "surface": "Jesus",
+      "start": 29,
+      "end": 34,
+      "nativeSha256": "6249c0ccd0094c50a893c29bbf74580310a4ffb8c5d49adaca93c10417c57321"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.24",
+      "surface": "Jesus",
+      "start": 57,
+      "end": 62,
+      "nativeSha256": "68a8bdb585f394a4265a3eec001bad01a37d6f66d4b21686e74bf825c905ef84"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "web",
+      "verse": "Mark.1.24",
+      "surface": "Jesus",
+      "start": 45,
+      "end": 50,
+      "nativeSha256": "2cec4ffe9e4f76c44833860c46ad01df4966fe48fa3a387ed0ff163187600ca3"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "drc",
+      "verse": "Mark.1.24",
+      "surface": "Nazareth",
+      "start": 47,
+      "end": 55,
+      "nativeSha256": "82c514d3d660cf655048291630722e84239f7f612b0fef474eb82b8fa9edacd0"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "cpdv",
+      "verse": "Mark.1.24",
+      "surface": "Nazareth",
+      "start": 38,
+      "end": 46,
+      "nativeSha256": "6249c0ccd0094c50a893c29bbf74580310a4ffb8c5d49adaca93c10417c57321"
+    },
+    {
+      "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+      "edition": "kjv",
+      "verse": "Mark.1.24",
+      "surface": "Nazareth",
+      "start": 66,
+      "end": 74,
+      "nativeSha256": "68a8bdb585f394a4265a3eec001bad01a37d6f66d4b21686e74bf825c905ef84"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.25",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "03fdf6c595188faa6c6f115e4e80239689e73f6aba37d81824ba1e38a1923647"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.25",
+      "surface": "Jesus",
+      "start": 21,
+      "end": 26,
+      "nativeSha256": "9836d4c8f7d9b4df4864a11b4a0eb34a845283185936c62fa5e6fb12aa252fbe"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.25",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "03e10a010d0b6bcb2f66cd1db5da7106d3099e9e0d275ac08b7fba154b52bbd0"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.25",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "de3ad7e8950924fabd9978ba9afef28a491f173cb0f0b518adcc5911762b2bc4"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "web",
+      "verse": "Mark.1.25",
+      "surface": "Jesus",
+      "start": 0,
+      "end": 5,
+      "nativeSha256": "6c8b937b5fbe92c9b5b96ff82fdfcaea9e7c8e193bceeada69d7d917a55a7b40"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "drc",
+      "verse": "Mark.1.28",
+      "surface": "Galilee",
+      "start": 65,
+      "end": 72,
+      "nativeSha256": "fbc2bf5cd6e12b0e4b10f046f4c346fb41ad4bf9ef4d829e1711b367b6c3f7ee"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "vul",
+      "verse": "Mark.1.28",
+      "surface": "Galilææ",
+      "start": 49,
+      "end": 56,
+      "nativeSha256": "596885f5b9076eeb5c53834e580b464fcda49f2c923a72a70c277d3dfa33b5ed"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "cpdv",
+      "verse": "Mark.1.28",
+      "surface": "Galilee",
+      "start": 63,
+      "end": 70,
+      "nativeSha256": "258324a7126ea8266ae473d8e4d262e610b6f2f9605002db20db265e92fdb5d2"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "kjv",
+      "verse": "Mark.1.28",
+      "surface": "Galilee",
+      "start": 77,
+      "end": 84,
+      "nativeSha256": "fcfa6dd37ed6d1a5a1d06645d36dba60a478251ecec70f8e1208848bcf6f88f0"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "web",
+      "verse": "Mark.1.28",
+      "surface": "Galilee",
+      "start": 73,
+      "end": 80,
+      "nativeSha256": "7e15ecabdbaca8b921644af59c526cc1df64408b6522024acad25757933be50e"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "drc",
+      "verse": "Mark.1.29",
+      "surface": "Simon",
+      "start": 71,
+      "end": 76,
+      "nativeSha256": "918090e74ae068dd0d300bdb51bf029dbd4dd706cdcf99b541ed31365977807d"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "vul",
+      "verse": "Mark.1.29",
+      "surface": "Simonis",
+      "start": 55,
+      "end": 62,
+      "nativeSha256": "d0b650e8365b4511b60d17b14fc6a599bc09c5074c8d750a9b8516c3bedc391c"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "cpdv",
+      "verse": "Mark.1.29",
+      "surface": "Simon",
+      "start": 73,
+      "end": 78,
+      "nativeSha256": "2720b88ea63bce0d1385eb5ab4e6acefaf5abc0a4bf2cee2ad3eb1957b6d96f4"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "kjv",
+      "verse": "Mark.1.29",
+      "surface": "Simon",
+      "start": 88,
+      "end": 93,
+      "nativeSha256": "cf46c078005e6010d65b0ae55e43a5043feac07dec264050d98ab14e5c444720"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "web",
+      "verse": "Mark.1.29",
+      "surface": "Simon",
+      "start": 82,
+      "end": 87,
+      "nativeSha256": "643e543fefe43cdbb9454a4049186acd5c43f1e3c90007d9f86c3b5d628d6d5d"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "drc",
+      "verse": "Mark.1.29",
+      "surface": "Andrew",
+      "start": 81,
+      "end": 87,
+      "nativeSha256": "918090e74ae068dd0d300bdb51bf029dbd4dd706cdcf99b541ed31365977807d"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "vul",
+      "verse": "Mark.1.29",
+      "surface": "Andreæ",
+      "start": 66,
+      "end": 72,
+      "nativeSha256": "d0b650e8365b4511b60d17b14fc6a599bc09c5074c8d750a9b8516c3bedc391c"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "cpdv",
+      "verse": "Mark.1.29",
+      "surface": "Andrew",
+      "start": 83,
+      "end": 89,
+      "nativeSha256": "2720b88ea63bce0d1385eb5ab4e6acefaf5abc0a4bf2cee2ad3eb1957b6d96f4"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "kjv",
+      "verse": "Mark.1.29",
+      "surface": "Andrew",
+      "start": 98,
+      "end": 104,
+      "nativeSha256": "cf46c078005e6010d65b0ae55e43a5043feac07dec264050d98ab14e5c444720"
+    },
+    {
+      "id": "person-step-40e93ea387135070cad60f5b",
+      "edition": "web",
+      "verse": "Mark.1.29",
+      "surface": "Andrew",
+      "start": 92,
+      "end": 98,
+      "nativeSha256": "643e543fefe43cdbb9454a4049186acd5c43f1e3c90007d9f86c3b5d628d6d5d"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "drc",
+      "verse": "Mark.1.29",
+      "surface": "James",
+      "start": 94,
+      "end": 99,
+      "nativeSha256": "918090e74ae068dd0d300bdb51bf029dbd4dd706cdcf99b541ed31365977807d"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "vul",
+      "verse": "Mark.1.29",
+      "surface": "Jacobo",
+      "start": 78,
+      "end": 84,
+      "nativeSha256": "d0b650e8365b4511b60d17b14fc6a599bc09c5074c8d750a9b8516c3bedc391c"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "cpdv",
+      "verse": "Mark.1.29",
+      "surface": "James",
+      "start": 96,
+      "end": 101,
+      "nativeSha256": "2720b88ea63bce0d1385eb5ab4e6acefaf5abc0a4bf2cee2ad3eb1957b6d96f4"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "kjv",
+      "verse": "Mark.1.29",
+      "surface": "James",
+      "start": 111,
+      "end": 116,
+      "nativeSha256": "cf46c078005e6010d65b0ae55e43a5043feac07dec264050d98ab14e5c444720"
+    },
+    {
+      "id": "person-step-3c5969f14e9e74d4c32a9556",
+      "edition": "web",
+      "verse": "Mark.1.29",
+      "surface": "James",
+      "start": 105,
+      "end": 110,
+      "nativeSha256": "643e543fefe43cdbb9454a4049186acd5c43f1e3c90007d9f86c3b5d628d6d5d"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "drc",
+      "verse": "Mark.1.29",
+      "surface": "John",
+      "start": 104,
+      "end": 108,
+      "nativeSha256": "918090e74ae068dd0d300bdb51bf029dbd4dd706cdcf99b541ed31365977807d"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "vul",
+      "verse": "Mark.1.29",
+      "surface": "Joanne",
+      "start": 88,
+      "end": 94,
+      "nativeSha256": "d0b650e8365b4511b60d17b14fc6a599bc09c5074c8d750a9b8516c3bedc391c"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "cpdv",
+      "verse": "Mark.1.29",
+      "surface": "John",
+      "start": 106,
+      "end": 110,
+      "nativeSha256": "2720b88ea63bce0d1385eb5ab4e6acefaf5abc0a4bf2cee2ad3eb1957b6d96f4"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "kjv",
+      "verse": "Mark.1.29",
+      "surface": "John",
+      "start": 121,
+      "end": 125,
+      "nativeSha256": "cf46c078005e6010d65b0ae55e43a5043feac07dec264050d98ab14e5c444720"
+    },
+    {
+      "id": "person-step-4b7891151261c239a7aadd8e",
+      "edition": "web",
+      "verse": "Mark.1.29",
+      "surface": "John",
+      "start": 115,
+      "end": 119,
+      "nativeSha256": "643e543fefe43cdbb9454a4049186acd5c43f1e3c90007d9f86c3b5d628d6d5d"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "drc",
+      "verse": "Mark.1.30",
+      "surface": "Simon",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "6d8a39b7dfb0d848f4cac00e9e8562b34cb65b01f4a6f2570f5c1af87d8b6805"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "vul",
+      "verse": "Mark.1.30",
+      "surface": "Simonis",
+      "start": 24,
+      "end": 31,
+      "nativeSha256": "e4a4dba7278bff3fe24f7cd885327f8e35ebbfc4aacd50cb64f7abd0800d2470"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "cpdv",
+      "verse": "Mark.1.30",
+      "surface": "Simon",
+      "start": 25,
+      "end": 30,
+      "nativeSha256": "0de4a96aeeb05e3010c559d0cc609275d5ad3cd0a34930568daa403755cce7f9"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "kjv",
+      "verse": "Mark.1.30",
+      "surface": "Simon",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "f3ea95020c856ddd7dbe32880f8a44379d5249c329e23aea455bcefa3fe79949"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "web",
+      "verse": "Mark.1.30",
+      "surface": "Simon",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "39a4f46516de5aac916efd893caf83c5af1d873e76f43bb2eeb3313c354ec29b"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "drc",
+      "verse": "Mark.1.36",
+      "surface": "Simon",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "1b7934807cbfaefc5ff630f5c8feafef2ccc546f58f0e58fbbc45746f06d9bee"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "vul",
+      "verse": "Mark.1.36",
+      "surface": "Simon",
+      "start": 22,
+      "end": 27,
+      "nativeSha256": "54882b423107b18b64b66cf72f66740aaf404bcb796964a5d46346aecd2e9403"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "cpdv",
+      "verse": "Mark.1.36",
+      "surface": "Simon",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "97e4135e08f6d85323b77da85764f7d54d23b6c5a809f17eca1c9214d5a77421"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "kjv",
+      "verse": "Mark.1.36",
+      "surface": "Simon",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "1b7934807cbfaefc5ff630f5c8feafef2ccc546f58f0e58fbbc45746f06d9bee"
+    },
+    {
+      "id": "person-step-85d9ea56672b7bae98facee8",
+      "edition": "web",
+      "verse": "Mark.1.36",
+      "surface": "Simon",
+      "start": 0,
+      "end": 5,
+      "nativeSha256": "f7b1b0f437ba84d9330823d771ec606ac25d7ae6aeaf81d376b903f8c2dd9df7"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "drc",
+      "verse": "Mark.1.39",
+      "surface": "Galilee",
+      "start": 52,
+      "end": 59,
+      "nativeSha256": "87affa90a12cdc3630c0172f69646e8ef04393b569cc76fadaabb07532111c08"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "vul",
+      "verse": "Mark.1.39",
+      "surface": "Galilæa",
+      "start": 49,
+      "end": 56,
+      "nativeSha256": "34dcd3943aa0c9ea16f9cf346993dd497f8ca1e2d1d5a0631582c7ee4ef41efe"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "cpdv",
+      "verse": "Mark.1.39",
+      "surface": "Galilee",
+      "start": 63,
+      "end": 70,
+      "nativeSha256": "5c96627d0b62f1269f989210161b9eb2321e1ab3920e260cb1645c28c5b81374"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "kjv",
+      "verse": "Mark.1.39",
+      "surface": "Galilee",
+      "start": 51,
+      "end": 58,
+      "nativeSha256": "f310e531272d111ba76301df72da3dfce845b5e8d6fe197cf0533fe88f69ee59"
+    },
+    {
+      "id": "place-step-b5a8b9e5f226d97d9a573366",
+      "edition": "web",
+      "verse": "Mark.1.39",
+      "surface": "Galilee",
+      "start": 45,
+      "end": 52,
+      "nativeSha256": "1f89888027ce7cf6a1ba75942d17db3b4939558868fd258c9359beb35ba344ca"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "drc",
+      "verse": "Mark.1.41",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "8c8409d70e6bed75f7dbddbaef1df98550db638ad5c3c887bdc375f18e7f19f8"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "vul",
+      "verse": "Mark.1.41",
+      "surface": "Jesus",
+      "start": 0,
+      "end": 5,
+      "nativeSha256": "042ba1649d401a765a02e5739c85dfe3b12f9364de8d1134ed2c7640e9948556"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "cpdv",
+      "verse": "Mark.1.41",
+      "surface": "Jesus",
+      "start": 5,
+      "end": 10,
+      "nativeSha256": "7a89cd51a6e06e7c52bc971a8e79a1e5a7283b3835ecfd75dd042593c818e8f7"
+    },
+    {
+      "id": "person-step-c3bf99855080c4f3ec093537",
+      "edition": "kjv",
+      "verse": "Mark.1.41",
+      "surface": "Jesus",
+      "start": 4,
+      "end": 9,
+      "nativeSha256": "e238e0b95076d8fb1c98080533ef6da9c6e9db68ed0fec26de3ed6b82b962ea0"
+    },
+    {
+      "id": "person-step-c6cdfea6fdc8952d6850abf3",
+      "edition": "drc",
+      "verse": "Mark.1.44",
+      "surface": "Moses",
+      "start": 127,
+      "end": 132,
+      "nativeSha256": "cd76b8034153caac9331e6af5e40e01e22559028734b78782ff6c80a8f15e2dc"
+    },
+    {
+      "id": "person-step-c6cdfea6fdc8952d6850abf3",
+      "edition": "vul",
+      "verse": "Mark.1.44",
+      "surface": "Moyses",
+      "start": 119,
+      "end": 125,
+      "nativeSha256": "fe9fe1a08f094b8a621817a2f81a8b0b4daa2cbe89d3299555eeeed927e6d11f"
+    },
+    {
+      "id": "person-step-c6cdfea6fdc8952d6850abf3",
+      "edition": "cpdv",
+      "verse": "Mark.1.44",
+      "surface": "Moses",
+      "start": 138,
+      "end": 143,
+      "nativeSha256": "aaa43f087a3c1cc4e5a33f5b431f1457b87a0389d97145ccecf571b04b1c0df9"
+    },
+    {
+      "id": "person-step-c6cdfea6fdc8952d6850abf3",
+      "edition": "kjv",
+      "verse": "Mark.1.44",
+      "surface": "Moses",
+      "start": 144,
+      "end": 149,
+      "nativeSha256": "d656ef58ee4859c123025b384c216d5befff79a32ae3261d5a4176b8c36848ab"
+    },
+    {
+      "id": "person-step-c6cdfea6fdc8952d6850abf3",
+      "edition": "web",
+      "verse": "Mark.1.44",
+      "surface": "Moses",
+      "start": 136,
+      "end": 141,
+      "nativeSha256": "5b2085ee9c8e50aaab2df16539a28e06aad14083f88ebabd497d9f2e8027b4a3"
+    }
+  ],
+  "contextOnly": [
+    {
+      "id": "person-step-91a753e263fa8640ac8af942",
+      "verse": "Mark.1.30",
+      "editions": [
+        "drc",
+        "vul",
+        "cpdv",
+        "kjv",
+        "web"
+      ],
+      "reason": "Unnamed relationship; intentionally no named-entity span."
+    }
+  ]
+}

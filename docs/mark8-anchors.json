@@ -1,0 +1,665 @@
+[
+  {
+    "id": "mark8-1",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.1",
+      "vul": "Mark.8.1",
+      "cpdv": "Mark.8.1",
+      "kjv": "Mark.8.1",
+      "web": "Mark.8.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-2",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.2",
+      "vul": "Mark.8.2",
+      "cpdv": "Mark.8.2",
+      "kjv": "Mark.8.2",
+      "web": "Mark.8.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-3",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.3",
+      "vul": "Mark.8.3",
+      "cpdv": "Mark.8.3",
+      "kjv": "Mark.8.3",
+      "web": "Mark.8.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-4",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.4",
+      "vul": "Mark.8.4",
+      "cpdv": "Mark.8.4",
+      "kjv": "Mark.8.4",
+      "web": "Mark.8.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-5",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.5",
+      "vul": "Mark.8.5",
+      "cpdv": "Mark.8.5",
+      "kjv": "Mark.8.5",
+      "web": "Mark.8.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-6",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.6",
+      "vul": "Mark.8.6",
+      "cpdv": "Mark.8.6",
+      "kjv": "Mark.8.6",
+      "web": "Mark.8.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-7",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.7",
+      "vul": "Mark.8.7",
+      "cpdv": "Mark.8.7",
+      "kjv": "Mark.8.7",
+      "web": "Mark.8.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-8",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.8",
+      "vul": "Mark.8.8",
+      "cpdv": "Mark.8.8",
+      "kjv": "Mark.8.8",
+      "web": "Mark.8.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-9",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.9",
+      "vul": "Mark.8.9",
+      "cpdv": "Mark.8.9",
+      "kjv": "Mark.8.9",
+      "web": "Mark.8.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-10",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.10",
+      "vul": "Mark.8.10",
+      "cpdv": "Mark.8.10",
+      "kjv": "Mark.8.10",
+      "web": "Mark.8.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-11",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.11",
+      "vul": "Mark.8.11",
+      "cpdv": "Mark.8.11",
+      "kjv": "Mark.8.11",
+      "web": "Mark.8.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-12",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.12",
+      "vul": "Mark.8.12",
+      "cpdv": "Mark.8.12",
+      "kjv": "Mark.8.12",
+      "web": "Mark.8.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-13",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.13",
+      "vul": "Mark.8.13",
+      "cpdv": "Mark.8.13",
+      "kjv": "Mark.8.13",
+      "web": "Mark.8.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-14",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.14",
+      "vul": "Mark.8.14",
+      "cpdv": "Mark.8.14",
+      "kjv": "Mark.8.14",
+      "web": "Mark.8.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-15",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.15",
+      "vul": "Mark.8.15",
+      "cpdv": "Mark.8.15",
+      "kjv": "Mark.8.15",
+      "web": "Mark.8.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-16",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.16",
+      "vul": "Mark.8.16",
+      "cpdv": "Mark.8.16",
+      "kjv": "Mark.8.16",
+      "web": "Mark.8.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-17",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.17",
+      "vul": "Mark.8.17",
+      "cpdv": "Mark.8.17",
+      "kjv": "Mark.8.17",
+      "web": "Mark.8.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-18",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.18",
+      "vul": "Mark.8.18",
+      "cpdv": "Mark.8.18",
+      "kjv": "Mark.8.18",
+      "web": "Mark.8.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-19",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.19",
+      "vul": "Mark.8.19",
+      "cpdv": "Mark.8.19",
+      "kjv": "Mark.8.19",
+      "web": "Mark.8.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-20",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.20",
+      "vul": "Mark.8.20",
+      "cpdv": "Mark.8.20",
+      "kjv": "Mark.8.20",
+      "web": "Mark.8.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-21",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.21",
+      "vul": "Mark.8.21",
+      "cpdv": "Mark.8.21",
+      "kjv": "Mark.8.21",
+      "web": "Mark.8.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-22",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.22",
+      "vul": "Mark.8.22",
+      "cpdv": "Mark.8.22",
+      "kjv": "Mark.8.22",
+      "web": "Mark.8.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-23",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.23",
+      "vul": "Mark.8.23",
+      "cpdv": "Mark.8.23",
+      "kjv": "Mark.8.23",
+      "web": "Mark.8.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-24",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.24",
+      "vul": "Mark.8.24",
+      "cpdv": "Mark.8.24",
+      "kjv": "Mark.8.24",
+      "web": "Mark.8.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-25",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.25",
+      "vul": "Mark.8.25",
+      "cpdv": "Mark.8.25",
+      "kjv": "Mark.8.25",
+      "web": "Mark.8.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-26",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.26",
+      "vul": "Mark.8.26",
+      "cpdv": "Mark.8.26",
+      "kjv": "Mark.8.26",
+      "web": "Mark.8.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-27",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.27",
+      "vul": "Mark.8.27",
+      "cpdv": "Mark.8.27",
+      "kjv": "Mark.8.27",
+      "web": "Mark.8.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-28",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.28",
+      "vul": "Mark.8.28",
+      "cpdv": "Mark.8.28",
+      "kjv": "Mark.8.28",
+      "web": "Mark.8.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-29",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.29",
+      "vul": "Mark.8.29",
+      "cpdv": "Mark.8.29",
+      "kjv": "Mark.8.29",
+      "web": "Mark.8.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-30",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.30",
+      "vul": "Mark.8.30",
+      "cpdv": "Mark.8.30",
+      "kjv": "Mark.8.30",
+      "web": "Mark.8.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-31",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.31",
+      "vul": "Mark.8.31",
+      "cpdv": "Mark.8.31",
+      "kjv": "Mark.8.31",
+      "web": "Mark.8.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-32",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.32",
+      "vul": "Mark.8.32",
+      "cpdv": "Mark.8.32",
+      "kjv": "Mark.8.32",
+      "web": "Mark.8.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-33",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.33",
+      "vul": "Mark.8.33",
+      "cpdv": "Mark.8.33",
+      "kjv": "Mark.8.33",
+      "web": "Mark.8.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-34",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.34",
+      "vul": "Mark.8.34",
+      "cpdv": "Mark.8.34",
+      "kjv": "Mark.8.34",
+      "web": "Mark.8.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-35",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.35",
+      "vul": "Mark.8.35",
+      "cpdv": "Mark.8.35",
+      "kjv": "Mark.8.35",
+      "web": "Mark.8.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-36",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.36",
+      "vul": "Mark.8.36",
+      "cpdv": "Mark.8.36",
+      "kjv": "Mark.8.36",
+      "web": "Mark.8.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-37",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.37",
+      "vul": "Mark.8.37",
+      "cpdv": "Mark.8.37",
+      "kjv": "Mark.8.37",
+      "web": "Mark.8.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-38",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.38",
+      "vul": "Mark.8.38",
+      "cpdv": "Mark.8.38",
+      "kjv": "Mark.8.38",
+      "web": "Mark.8.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark8-39",
+    "book": "Mark",
+    "shard": "mark8",
+    "refs": {
+      "drc": "Mark.8.39",
+      "vul": "Mark.8.39",
+      "cpdv": "Mark.8.39",
+      "kjv": "Mark.9.1",
+      "web": "Mark.9.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]
