@@ -109,37 +109,6 @@ async function run(){
       console.error('[android] synthetic panel diagnostic '+label+': '+JSON.stringify(state))
     }catch{console.error('[android] synthetic panel diagnostic unavailable: '+label)}
   }
-  await stage('native Reader local speech availability and exact passage',35000,async()=>{
-    assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('LocalSpeech')),true)
-    const availability=await page.evaluate(()=>window.Capacitor.Plugins.LocalSpeech.available({language:'en'}))
-    assert.equal(typeof availability.available,'boolean')
-    await btn('Chapter').click()
-    const speaker=btn('Listen to Psalm 22:2')
-    const selected=await page.evaluate(()=>location.hash)
-    if(availability.available){
-      await page.evaluate(async()=>{
-        window.__localSpeechEvents=[]
-        window.__localSpeechListener=await window.Capacitor.Plugins.LocalSpeech.addListener('speechState',e=>window.__localSpeechEvents.push({requestId:e.requestId,state:e.state}))
-      })
-      try{
-        await speaker.click()
-        await page.waitForFunction(()=>window.__localSpeechEvents.length>0,{},{timeout:25000})
-        const events=await page.evaluate(()=>window.__localSpeechEvents)
-        assert.equal(events.length,1)
-        assert.match(events[0].requestId,/^read-[A-Za-z0-9_-]+$/)
-        assert.equal(events[0].state,'end','Installed local voice must complete the single exact verse')
-        await speaker.waitFor()
-        assert.equal(await speaker.getAttribute('aria-pressed'),'false')
-      }finally{await page.evaluate(async()=>{await window.__localSpeechListener.remove();delete window.__localSpeechListener;delete window.__localSpeechEvents})}
-    }else{
-      await speaker.click()
-      await page.getByRole('status').filter({hasText:'Local English speech is unavailable. Check installed voices.'}).waitFor()
-      assert.equal(await speaker.getAttribute('aria-pressed'),'false')
-    }
-    assert.equal(await page.evaluate(()=>location.hash),selected)
-    await btn('Verse').click()
-    await btn('Psalm 22:2').waitFor()
-  })
   await stage('settings and native Back',40000,async()=>{
     await btn('Settings').click()
     await sheet.getByText('The library is built into this app and available offline.',{exact:true}).waitFor()

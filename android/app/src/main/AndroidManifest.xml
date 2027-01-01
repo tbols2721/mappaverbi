@@ -36,13 +36,6 @@
         </provider>
     </application>
 
-    <!-- Android 11+ package visibility for the platform TTS service; no permission grant. -->
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
-    </queries>
-
     <!-- Permissions -->
 
 </manifest>
