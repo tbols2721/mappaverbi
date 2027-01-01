@@ -82,10 +82,19 @@ test('clean fixture writes exactly expected files, preserves guide and refuses u
     assert.equal(run('--write').status,0)
     assert.deepEqual(readFileSync(join(out,'manifest.json')),existing)
     assert.ok(!readdirSync(out,{recursive:true}).some(name=>String(name).includes('.mappaverbi-archive-')))
+    const readme=join(out,'README.md')
+    writeFileSync(readme,original)
     writeFileSync(join(out,'unexpected.txt'),original)
-    failure(run('--write'),/Unrecognized managed archive file/)
+    // Native directory traversal order is unspecified; a full valid inventory
+    // may reach the hard entry limit before inspecting the extra file. Both
+    // fail closed during preflight, before any replacement or staging.
+    const rejection=/Unrecognized managed archive file|Archive entry count exceeds expected file set/
+    failure(run('--write'),rejection)
+    failure(run('--check'),rejection)
     assert.deepEqual(readFileSync(join(out,'manifest.json')),existing)
+    assert.equal(readFileSync(readme,'utf8'),original)
     assert.equal(readFileSync(join(out,'unexpected.txt'),'utf8'),original)
+    assert.ok(!readdirSync(out,{recursive:true}).some(name=>String(name).includes('.mappaverbi-archive-')))
   })
 })
 
