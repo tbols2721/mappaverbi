@@ -20,8 +20,9 @@ Interactive use needs a terminal; without one, the default command prints help.
 
 ## Keyboard commands
 
-Type a command and press Enter. There is no saved command history or reading
-position.
+Type a command and press Enter. Backspace removes the last character. Invalid
+control sequences reject the entire command; cursor-key escape sequences are not
+supported. There is no saved command history or reading position.
 
 | Command | Action |
 | --- | --- |

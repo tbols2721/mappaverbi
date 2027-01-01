@@ -1,5 +1,5 @@
 // Offline terminal adapter. The web/mobile corpus and numbering logic remain authoritative.
-import { readFileSync } from 'node:fs'
+import { constants, openSync, fstatSync, readSync, closeSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { buildIndex, parts, versions, initialId, words } from '../src/scripture.js'
 import { coordinates, notesAt, parseSpan } from '../src/verseStudy.js'
@@ -49,7 +49,23 @@ export function searchLimit(value = '20') {
 function file(path) {
   if (!/^(?:public\/NOTICES\.txt|src\/cross\.bin|public\/text\/(?:0|[1-9][0-9]?)\.gz|public\/study\/(?:challoner-0|haydock-[0-9]+|language-[0-9]+)\.gz)$/.test(path))
     throw new ReaderError('Unexpected bundled asset path.')
-  return readFileSync(new URL('../' + path, import.meta.url))
+  return readBoundedAsset(new URL('../' + path, import.meta.url))
+}
+export function readBoundedAsset(path) {
+  const fd = openSync(path,constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+  try {
+    const info = fstatSync(fd)
+    if (!info.isFile() || info.size > MAX_ASSET) throw new ReaderError('Bundled asset exceeds size limit.')
+    const bytes=Buffer.alloc(info.size+1)
+    let used=0
+    while(used<bytes.length){
+      const count=readSync(fd,bytes,used,bytes.length-used,null)
+      if (!count) break
+      used+=count
+    }
+    if (used!==info.size) throw new ReaderError('Bundled asset size changed.')
+    return bytes.subarray(0,used)
+  } finally {closeSync(fd)}
 }
 function packed(path) {
   return JSON.parse(gunzipSync(file('public/' + path + '.gz'), {maxOutputLength:MAX_ASSET}))

@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
-import {mkdtempSync,readdirSync,rmSync} from 'node:fs'
+import {mkdtempSync,readdirSync,rmSync,writeFileSync,truncateSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {createReader,loadCorpus,safeText} from '../cli/reader.mjs'
+import {createReader,loadCorpus,safeText,readBoundedAsset} from '../cli/reader.mjs'
 
 const entry=fileURLToPath(new URL('../cli/mappaverbi.mjs',import.meta.url))
 const db=loadCorpus()
@@ -128,13 +128,13 @@ master, slave = pty.openpty()
 env = dict(os.environ, HOME=os.getcwd(), XDG_CONFIG_HOME=os.getcwd(), XDG_STATE_HOME=os.getcwd(), TERM="xterm")
 proc = subprocess.Popen([node, entry, "interactive"], stdin=slave, stdout=slave, stderr=slave, env=env)
 os.close(slave)
-def wait_prompt():
+def wait_prompt(needle=b""):
     data = bytearray()
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
         if select.select([master], [], [], 0.25)[0]:
             data.extend(os.read(master, 65536))
-            if b"mappaverbi>" in data:
+            if data.endswith(b"mappaverbi> ") and needle in data:
                 return bytes(data)
     raise AssertionError("terminal prompt did not appear")
 def issue(command):
@@ -148,6 +148,17 @@ try:
     assert b"Psalm 23:2" in issue("p")
     assert b"Matches:" in issue("/shepherd")
     assert b"Unknown command" in issue("!touch synthetic-shell-test")
+    for raw in ("g John 3:16\u009b2J", "g John 3:16\u202e"):
+        result = issue(raw)
+        assert b"Invalid command" in result
+        assert "\u009b".encode() not in result and "\u202e".encode() not in result
+        assert b"John 3:16  " not in result
+    result = issue("g John 3:16" + "a"*600)
+    assert b"Invalid command" in result and b"a"*512 not in result
+    assert b"Psalm 23:3" in issue("n")
+    os.write(master, b"g John 3:1x\x7f6\n")
+    assert b"John 3:16  " in wait_prompt(b"John 3:16  ")
+
     os.write(master, b"q\n")
     assert proc.wait(timeout=10) == 0
     assert not os.path.exists("synthetic-shell-test")
@@ -162,5 +173,17 @@ finally:
     assert.ifError(result.error)
     assert.equal(result.status,0,result.stderr)
     assert.deepEqual(readdirSync(cwd),[])
+  }finally{rmSync(cwd,{recursive:true,force:true})}
+})
+
+test('fixed asset read rejects oversized and nonregular input before allocation',()=>{
+  const cwd=mkdtempSync(join(tmpdir(),'mappaverbi-asset-bound-'))
+  try{
+    const file=join(cwd,'synthetic')
+    writeFileSync(file,'safe')
+    assert.equal(readBoundedAsset(file).toString(),'safe')
+    truncateSync(file,8*1024*1024+1)
+    assert.throws(()=>readBoundedAsset(file),/size limit/)
+    assert.throws(()=>readBoundedAsset(cwd),/size limit/)
   }finally{rmSync(cwd,{recursive:true,force:true})}
 })

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
-import { createInterface } from 'node:readline'
+import { StringDecoder } from 'node:string_decoder'
 import { createReader, editionCode, searchLimit, ReaderError, safeRecord } from './reader.mjs'
 
 const HELP = `MappaVerbi — offline terminal reader
@@ -64,9 +64,9 @@ function error(err) {
 const aliases={g:'read',n:'next',j:'next',p:'prev',k:'prev',nc:'next-chapter',pc:'prev-chapter',
   c:'chapter',e:'edition',x:'refs',s:'guide',h:'help','?':'help',q:'quit',exit:'quit'}
 
-async function interactive(reader) {
+async function interactive(edition,limit) {
   if (!process.stdin.isTTY || !process.stdout.isTTY) throw new ReaderError('Interactive mode requires a terminal. Use the scriptable commands for pipes.')
-  const rl=createInterface({input:process.stdin,output:process.stdout,terminal:true,historySize:0})
+  let reader
   const run=async line=>{
     if(line.length>512 || /[\p{Cc}\p{Cf}\p{Cs}]/u.test(line))throw new ReaderError('Invalid command or command too long.')
     let command,arg
@@ -83,17 +83,51 @@ async function interactive(reader) {
     publish(await reader.execute(command,arg))
     return true
   }
+  // Raw mode avoids the kernel/readline echo of untrusted pasted control
+  // characters. Explicitly echo only accepted characters. Backspace erases the
+  // last code point; no escape sequences from input reach the terminal.
+  const decoder=new StringDecoder('utf8')
+  const prompt='mappaverbi> '
+  let buffer='', rejected=false, previousCR=false
+  const reset=()=>{buffer='';rejected=false}
+  const reject=()=>{buffer='';rejected=true}
+  const oldRaw=process.stdin.isRaw
+  process.stdin.setRawMode(true)
   try {
+    reader=createReader(edition,limit)
     process.stdout.write('MappaVerbi — offline terminal reader. Press h for help, q to quit.\n')
     publish(await reader.execute('read'))
-    rl.setPrompt('mappaverbi> ')
-    rl.prompt()
-    rl.on('SIGINT',()=>rl.close())
-    for await(const line of rl){
-      try{if(!await run(line))break}catch(err){error(err)}
-      rl.prompt()
+    process.stdout.write(prompt)
+    for await(const block of process.stdin){
+      for(const char of decoder.write(block)){
+        // Ctrl-C / Ctrl-D are explicit exits; no pasted data is echoed.
+        if(char==='\x03'||char==='\x04'){process.stdout.write('\n');return}
+        if(char==='\n'&&previousCR){previousCR=false;continue}
+        previousCR=char==='\r'
+        if(char==='\n'||char==='\r'){
+          process.stdout.write('\n')
+          try{
+            if(rejected)throw new ReaderError('Invalid command or command too long.')
+            if(!await run(buffer))return
+          }catch(err){error(err)}
+          reset()
+          process.stdout.write(prompt)
+          continue
+        }
+        if(rejected)continue
+        if(char==='\x7f'||char==='\x08'){
+          if(buffer){buffer=Array.from(buffer).slice(0,-1).join('');process.stdout.write('\r\x1b[2K'+prompt+buffer)}
+          continue
+        }
+        if(/[\p{Cc}\p{Cf}\p{Cs}\uFFFD]/u.test(char)||buffer.length+char.length>512){reject();continue}
+        buffer+=char
+        process.stdout.write(char)
+      }
     }
-  } finally {rl.close()}
+  } finally {
+    process.stdin.setRawMode(oldRaw)
+    process.stdin.pause()
+  }
 }
 
 async function main() {
@@ -114,9 +148,8 @@ async function main() {
     throw new ReaderError('Unknown command. Use --help.')
   if(['read','chapter','search','refs','guide'].includes(action)&&!rest.length)
     throw new ReaderError('Supply a reference or query. Use --help.')
-  const reader=createReader(edition,limit)
-  if(action==='interactive')await interactive(reader)
-  else publish(await reader.execute(action,rest.join(' ')),values.json)
+  if(action==='interactive')await interactive(edition,limit)
+  else publish(await createReader(edition,limit).execute(action,rest.join(' ')),values.json)
 }
 
 process.stdout.on('error',err=>{if(err.code==='EPIPE')process.exit(0);else process.exit(1)})
