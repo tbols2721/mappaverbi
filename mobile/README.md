@@ -35,9 +35,9 @@ availability and voices depend on the device WebView and OS.
 
 - Node.js 22+ and the committed npm lockfile; Capacitor core/CLI/Android/iOS
   are pinned to 8.7.2 (MIT). Capacitor plugins are also exact pins.
-- Android: JDK 21, Android SDK 36 and build-tools 36.0.0. The Gradle wrapper
+- Android: JDK 21, Android SDK 36 and AGP-compatible build tools. The Gradle wrapper
   is checksum-pinned; Android requires a current WebView supporting ES2022 and
-  `DecompressionStream`. CI uses a fresh Android 36 emulator.
+  `DecompressionStream`. CI uses a fresh Android 15/API 35 emulator.
 - iOS: macOS with Xcode 26+, iOS 17+ target; SPM rather than CocoaPods.
 
 ```sh
