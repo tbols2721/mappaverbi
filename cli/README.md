@@ -115,3 +115,16 @@ prayer was spoken. Suggested biblical context, Jewish prayer history and Catholi
 interpretation are labeled separately. Each study card includes references,
 sources and an original study question. No video files, playback, downloads,
 network calls, new corpus, or saved watch/reading history.
+
+
+## Historical evidence
+
+Run `npm run cli -- history list`, `npm run cli -- history list disputed-artifact`,
+`npm run cli -- history search Pilate`, or
+`npm run cli -- --edition kjv history josephus-james`. Add `--json` for structured
+output. The interactive command `he` opens the same local catalogue. The
+result identifies the evidence date, type, what it supports, limitations,
+related Scripture and source URLs. Source links are printed only, never
+opened or fetched. No study state is written. Historical testimony, material
+context and denominational claims are distinct; the catalogue does not claim
+to prove miracles or theological truth.

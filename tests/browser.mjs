@@ -6,6 +6,7 @@ import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
+import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
@@ -469,6 +470,7 @@ try{
   await checkBrandCompatibility(browser,url)
   await checkInterfaces(browser,url)
   await checkStudyAlong(browser,url)
+  await checkHistoricalEvidence(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')

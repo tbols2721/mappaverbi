@@ -47,7 +47,7 @@ export async function checkHistoricalEvidence(browser,url){
     await button('Jerusalem',dialog).click()
     const atlas=page.getByRole('dialog',{name:'Historical atlas',exact:true})
     await atlas.waitFor()
-    await atlas.getByText('Jerusalem',{exact:true}).first().waitFor()
+    await atlas.getByRole('heading',{name:'Jerusalem',exact:true}).waitFor()
     await button('Back',atlas).click()
     await dialog.getByRole('heading',{name:'Josephus on James'}).waitFor()
     await button('All evidence',dialog).click()
@@ -57,9 +57,13 @@ export async function checkHistoricalEvidence(browser,url){
     await dialog.getByText('No matching evidence. Try another term or category.').waitFor()
     await page.goto(url+'#learn/history/nazareth-inscription')
     await dialog.getByRole('heading',{name:'The so-called Nazareth Inscription',exact:true}).waitFor()
-    for(const width of [393,844]){
-      await page.setViewportSize({width,height:852})
-      assert.ok(await dialog.locator('.scroll').evaluate(node=>node.scrollWidth<=node.clientWidth+1))
+    for(const [width,height] of [[393,852],[844,390]]){
+      await page.setViewportSize({width,height})
+      for(const mode of ['Emerald','Crimson','Classic']){
+        await button(mode,dialog.getByRole('group',{name:'Interface'})).click()
+        assert.equal(await page.locator('.app').getAttribute('data-interface'),mode.toLowerCase())
+        assert.ok(await dialog.locator('.scroll').evaluate(node=>node.scrollWidth<=node.clientWidth+1))
+      }
     }
     await page.waitForFunction(()=>navigator.serviceWorker?.controller!=null)
     await context.setOffline(true)

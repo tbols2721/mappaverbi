@@ -5,7 +5,7 @@ export const historicalEvidenceById=id=>typeof id==='string'&&id.length<=80?hist
 // One bounded, offline search contract for browser and terminal; only literal
 // text comparison, never dynamic regex, external requests or HTML.
 export function findHistoricalEvidence(category='all',query=''){
-  if(category!=='all'&&!Object.hasOwn(historicalEvidenceCategories,category))return []
+  if(typeof category!=='string'||(category!=='all'&&!Object.hasOwn(historicalEvidenceCategories,category)))return []
   if(typeof query!=='string'||query.length>120)return []
   const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   return historicalEvidenceCards.filter(card=>{
