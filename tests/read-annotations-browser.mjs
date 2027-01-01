@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict'
+import {loadCorpus} from '../cli/reader.mjs'
+const db=loadCorpus(),id='Gen.33.19',person='person-shechem-gen33-19',place='place-shechem-gen12-6'
+export async function checkReadAnnotations(browser,url){
+ for(const [width,height,touch] of [[360,800,true],[393,852,true],[1440,920,false]]){
+  const ctx=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'}),page=await ctx.newPage(),foreign=[],errors=[]
+  const button=(name,within=page)=>within.getByRole('button',{name,exact:true}),dialog=page.getByRole('dialog',{name:/Annotation:/}),marker=()=>page.locator('h1.verse .read-marker[data-entity-id="'+person+'"]')
+  page.on('pageerror',e=>errors.push(e.message));ctx.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(url).origin)foreign.push(r.url())})
+  await ctx.route('**/*',r=>/^https?:/.test(r.request().url())&&new URL(r.request().url()).origin!==new URL(url).origin?r.abort():r.continue())
+  try{
+   await page.goto(url+'#'+id+'/cpdv');await marker().waitFor();const selected=page.locator('h1.verse')
+   assert.equal(await selected.textContent(),db.get(id).cpdv)
+   if(!touch){await marker().hover();await page.getByRole('tooltip').getByText(/Son of Hamor/).waitFor();await marker().press('Escape');await page.getByRole('tooltip').waitFor({state:'hidden'});await marker().press('Enter')}else await marker().tap()
+   await dialog.getByText(/Son of Hamor/).waitFor();assert.match(await dialog.innerText(),/Genesis 33:19 · CPDV/);assert.equal(await dialog.getByRole('link').first().getAttribute('rel'),'noopener noreferrer');const box=await dialog.boundingBox();assert.ok(box&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1)
+   await page.locator('.read-note-scrim').click({position:{x:1,y:1}});await dialog.waitFor({state:'hidden'});assert.match(page.url(),/#Gen\.33\.19\/cpdv$/)
+   if(!touch)assert.ok(await marker().evaluate(e=>e===document.activeElement))
+   // Ordinary text selection never activates an annotation or study.
+   await selected.evaluate(e=>{let r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r)})
+   await marker().evaluate(e=>e.click());assert.equal(await dialog.count(),0);await page.evaluate(()=>getSelection().removeAllRanges())
+   await button('Chapter').click();const ch=page.getByRole('region',{name:'Genesis 33 · CPDV'});await ch.waitFor();assert.ok(await ch.evaluate(e=>e.clientHeight>=180&&e.scrollHeight>e.clientHeight));assert.equal(await ch.locator('[data-selected=true] span').first().textContent(),db.get(id).cpdv)
+   const cm=ch.locator('[data-selected=true] .read-marker[data-entity-id="'+person+'"]');await cm.click();await dialog.waitFor();const before=await ch.evaluate(e=>e.scrollTop);await button('Close annotation',dialog).click();await dialog.waitFor({state:'hidden'});assert.equal(await ch.evaluate(e=>e.scrollTop),before)
+   await button('Verse').click();await marker().waitFor();assert.match(page.url(),/#Gen\.33\.19\/cpdv$/)
+   await button('Names & places').click();await marker().waitFor({state:'hidden'});assert.equal(await selected.textContent(),db.get(id).cpdv);await button('Names & places').click();await marker().waitFor()
+   // Real 200% text size, no horizontal overflow in chapter or popover.
+   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await button('Chapter').click();await ch.waitFor();assert.ok(await ch.evaluate(e=>e.scrollWidth<=e.clientWidth+2));await ch.locator('[data-selected=true] .read-marker').first().click();await dialog.waitFor();assert.ok(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+2));await button('Close annotation',dialog).click();await page.evaluate(()=>document.documentElement.style.fontSize='')
+   await button('Verse').click();await marker().waitFor();await page.waitForFunction(()=>navigator.serviceWorker?.controller!=null);await ctx.setOffline(true);await page.reload();await marker().waitFor();await marker().click();await dialog.waitFor();await button('Close annotation',dialog).click()
+   await page.goto(url+'#Gen.33.18/web');const city=page.locator('h1.verse .read-marker[data-entity-id="'+place+'"]');await city.waitFor();await city.click();await dialog.getByText(/Shechem/).last().waitFor();await button('Close annotation',dialog).click();assert.equal(await page.locator('h1.verse').textContent(),db.get('Gen.33.18').web)
+   await page.goto(url+'#Ps.23.3/drc');await page.locator('h1.verse').waitFor();assert.equal(await page.locator('h1.verse').textContent(),db.get('Ps.23.3').drc);assert.equal(await page.locator('h1.verse .read-marker').count(),0)
+   assert.deepEqual(foreign,[]);assert.deepEqual(errors,[])
+  }finally{await ctx.close()}
+ }
+ console.log('Read annotations: exact text, touch/hover/keyboard, outside dismissal, chapter scroll, 200% text, offline, person/place and unmapped Psalm passed.')
+}

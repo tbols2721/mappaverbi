@@ -84,7 +84,9 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const Panel=isResearch&&panel?._researchRoot?null:panels[panel?.name]
 
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
-  const back=()=>{if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
+  const readerDismiss=useRef(null)
+  const closeReaderPopover=()=>readerDismiss.current?.()===true
+  const back=()=>{if(closeReaderPopover())return;if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
   const dismiss=()=>{if(panel?.name==='study'&&['study','deep'].includes(mode)&&mode===readingMode){setReadingMode('read');return}views.current.clear();if(isResearch&&researchRoot){setStack([researchRoot]);return}setStack([])}
   useLayoutEffect(()=>{
     if(!panel)return
@@ -221,9 +223,10 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
       if (e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return
       if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]'))return
       if (e.key==='/') {e.preventDefault();open('search')}
-      if (e.key==='Escape') {if(inlineStudy)back();else stop();return}
+      if (e.key==='Escape') {if(closeReaderPopover()){e.preventDefault();return}if(inlineStudy)back();else stop();return}
       if(inlineStudy)return // The study workspace owns its verse navigation.
       if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
+        if(e.target instanceof Element&&e.target.closest('.read-chapter-flow,.read-note-popover'))return
         if (e.target.closest('.verse') && e.target.scrollHeight>e.target.clientHeight) return
         e.preventDefault()
         go(db.step(row,lang,['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))
@@ -236,7 +239,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   // nested Back transitions; read only the latest committed panel state.
   const nativeBackState=useRef({back,atRoot:!panel})
   useLayoutEffect(()=>{nativeBackState.current={back,atRoot:!panel}})
-  useEffect(()=>handleAndroidBack(()=>nativeBackState.current),[])
+  useEffect(()=>handleAndroidBack(()=>({...nativeBackState.current,atRoot:nativeBackState.current.atRoot&&!readerDismiss.current})),[])
   function listen(at=row) {
     if (speaking) return stop()
     if (!window.speechSynthesis) return tell('Speech is unavailable in this browser.')
@@ -272,7 +275,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     }
     speak(at)
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss}
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}
