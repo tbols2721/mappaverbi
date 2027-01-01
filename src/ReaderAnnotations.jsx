@@ -25,7 +25,7 @@ export function useReaderAnnotations(enabled,edition){
  const [active,setActive]=useState(null),state=useRef(null),ignoreFocus=useRef(null),restoreTrigger=useRef(null)
  const set=value=>{state.current=value;setActive(value)}
  function close(restore=false){const prior=state.current;if(!prior)return false;if(restore)restoreTrigger.current=prior.trigger;set(null);return true}
- useLayoutEffect(()=>{if(active||!restoreTrigger.current)return;const trigger=restoreTrigger.current;restoreTrigger.current=null;if(trigger.isConnected&&!panel){ignoreFocus.current=trigger;trigger.focus({preventScroll:true});ignoreFocus.current=null}},[active,panel])
+ useLayoutEffect(()=>{if(active||panel||!restoreTrigger.current)return;const trigger=restoreTrigger.current;restoreTrigger.current=null;if(trigger.isConnected){ignoreFocus.current=trigger;trigger.focus({preventScroll:true});ignoreFocus.current=null}},[active,panel])
  useLayoutEffect(()=>{if(!active)return;readerDismiss.current=()=>close(true);return()=>{readerDismiss.current=null}},[active,readerDismiss])
  useEffect(()=>{close()},[edition,enabled,panel])
  function onMarker(trigger,hit,row,pinned){
