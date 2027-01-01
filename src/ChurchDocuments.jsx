@@ -1,9 +1,10 @@
-import {useLayoutEffect,useRef} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {BookOpen,ChevronLeft,ChevronRight,Copy,ScrollText} from 'lucide-react'
 import {useApp,Sheet,Source,Row} from './ui.jsx'
 import {Dropdown} from './Dropdown.jsx'
-import {churchDocuments,churchDocumentEditions} from './churchDocuments.js'
+import {churchDocuments,churchDocumentEditions} from './churchDocumentIndex.js'
 import {churchPath} from './church.js'
+import {loadChurchDocument} from './churchDocumentLoader.js'
 import {copyText,shareAddress} from './mobile.js'
 import './church-documents.css'
 
@@ -32,6 +33,15 @@ export function ChurchDocumentReader({doc,section,group}){
   const {amend,back,stack,tell}=useApp()
   const index=Math.max(0,doc.sections.findIndex(s=>s.id===section)), selected=doc.sections[index]
   const edition=churchDocumentEditions[doc.editionId]
+  const [loaded,setLoaded]=useState(null)
+  const [failed,setFailed]=useState(false)
+  useEffect(()=>{
+    let cancelled=false
+    setFailed(false)
+    loadChurchDocument(doc.id).then(text=>{if(!cancelled)setLoaded(text)}).catch(()=>{if(!cancelled)setFailed(true)})
+    return ()=>{cancelled=true}
+  },[doc.id])
+  const body=loaded?.id===doc.id?loaded.sections.find(item=>item.id===selected.id)?.text:null
   const top=useRef(null)
   useLayoutEffect(()=>{if(top.current)top.current.parentElement.scrollTop=0},[doc.id,selected.id])
   const navigate=section=>amend({section})
@@ -63,11 +73,11 @@ export function ChurchDocumentReader({doc,section,group}){
           items={doc.sections.map(s=>({value:s.id,label:s.title,keywords:s.locator}))} change={navigate}/>
         <button className="icon" aria-label="Next section" disabled={index===doc.sections.length-1} onClick={()=>navigate(doc.sections[index+1].id)}><ChevronRight/></button>
       </div>}
-      <article className="church-document-text" aria-label="Historical source text">
+      {body?<article className="church-document-text" aria-label="Historical source text">
         <div className="church-section-meta"><span>Section {index+1} of {doc.sections.length}</span><span>{selected.locator.split(';')[0]}</span></div>
         <h4>{selected.title==='Text'?'Document text':selected.title}</h4>
-        {selected.text.split('\n\n').map((p,i)=><p key={i}>{p}</p>)}
-      </article>
+        {body.split('\n\n').map((p,i)=><p key={i}>{p}</p>)}
+      </article>:<p role="status">{failed?'Local historical text unavailable in this copy. Reopen the document or consult the cited printed edition when online.':'Opening local historical text…'}</p>}
       <div className="church-document-footer">
         <Source href={sectionSource(doc,selected)}>Original printed edition · {selected.locator.split(';')[0]}</Source>
         <button className="pill" onClick={citation}><Copy size={16}/>Copy citation</button>

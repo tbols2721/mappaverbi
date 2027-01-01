@@ -94,4 +94,42 @@ export async function checkChurchReader(browser,url){
     await dialog.getByRole('heading',{name:'Chalcedon',exact:true}).waitFor()
   }finally{await mobile.close()}
   console.log('Church: real council/father document reading, exact citations, legacy route, nested Back scroll, offline and responsive mobile passed.')
+  await checkChurchLazyBoundary(browser,url)
+}
+
+async function checkChurchLazyBoundary(browser,url){
+  // The live runtime module request must be absent on cold Scripture and Church
+  // list views. SW is deliberately blocked only in this diagnostic context so
+  // precaching does not obscure module hydration; offline coverage above is retained.
+  const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1280,height:850}})
+  const page=await context.newPage(),requested=[],errors=[]
+  page.on('request',r=>{if(/\/assets\/churchDocuments-[^/]+\.js(?:\?|$)/.test(r.url()))requested.push(r.url())})
+  page.on('pageerror',e=>errors.push(e.message))
+  try{
+    await page.goto(url+'#Ps.22.2/drc')
+    await page.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()
+    assert.equal(requested.length,0,'Reader must not hydrate historical document text')
+    await page.goto(url+'#church/councils/nicaea/writings')
+    await page.getByRole('heading',{name:'Nicaea I',exact:true}).waitFor()
+    assert.equal(requested.length,0,'Document index must not hydrate full historical text')
+    await page.getByRole('button',{name:/Twenty canons of Nicaea/}).click()
+    await page.getByRole('article',{name:'Historical source text'}).waitFor()
+    assert.equal(requested.length,1,'Opening a historical document hydrates the local text chunk')
+    assert.deepEqual(errors,[])
+  }finally{await context.close()}
+
+  const broken=await browser.newContext({serviceWorkers:'block',viewport:{width:393,height:852}})
+  const failing=await broken.newPage(),faults=[]
+  failing.on('pageerror',e=>faults.push(e.message))
+  try{
+    await failing.route('**/assets/churchDocuments-*.js',r=>r.fulfill({status:503,body:'Unavailable'}))
+    await failing.goto(url+'#church/councils/nicaea/writings/council-nicaea-canons/canon-06')
+    await failing.getByRole('status').getByText(/Local historical text unavailable/).waitFor()
+    await failing.getByRole('button',{name:'Return to documents',exact:true}).click()
+    await failing.getByRole('heading',{name:'Nicaea I',exact:true}).waitFor()
+    await failing.getByRole('button',{name:'Close',exact:true}).click()
+    await failing.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()
+    assert.deepEqual(faults,[])
+  }finally{await broken.close()}
+  console.log('Church document runtime lazy boundary and graceful local chunk failure passed.')
 }

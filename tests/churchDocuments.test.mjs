@@ -82,3 +82,14 @@ test('offline anthology exact reviewed text digest and bounded size',()=>{
   assert.ok(Buffer.byteLength(JSON.stringify(churchDocuments))<400000);
   assert.equal(createHash('sha256').update(JSON.stringify(canonical)).digest('hex'),'23aabedffc6fc8732540a979022f16e98b89e5f107051ab04cef8a20fa858793');
 });
+
+test('small synchronous index is exact derived metadata and text loads only by known document',async()=>{
+  const index=await import('../src/churchDocumentIndex.js')
+  const {loadChurchDocument}=await import('../src/churchDocumentLoader.js')
+  const expected=churchDocuments.map(doc=>({...doc,sections:doc.sections.map(({text,...meta})=>meta)}))
+  assert.deepEqual(index.churchDocuments,expected)
+  assert.deepEqual(index.churchDocumentEditions,churchDocumentEditions)
+  for(const doc of churchDocuments)assert.equal(await loadChurchDocument(doc.id),doc)
+  await assert.rejects(loadChurchDocument('../unknown'))
+  await assert.rejects(loadChurchDocument('__proto__'))
+})

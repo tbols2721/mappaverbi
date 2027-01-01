@@ -3,7 +3,7 @@ import { BookOpen, ChevronLeft, ChevronRight, MapPin, ScrollText, Landmark, User
 import { useApp, Sheet, Choice, Refs, Source, Row } from './ui.jsx'
 import { Dropdown } from './Dropdown.jsx'
 import { catalog, category, entryByID, sectionNames, directory, documentFor } from './church.js'
-import { churchDocuments } from './churchDocuments.js'
+import { churchDocuments } from './churchDocumentIndex.js'
 import { ChurchDocumentReader, LocalDocuments, DocumentLink } from './ChurchDocuments.jsx'
 import { fatherStudies } from './fatherStudies.js'
 import { FatherStudy } from './FatherStudy.jsx'

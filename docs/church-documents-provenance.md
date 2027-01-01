@@ -123,3 +123,20 @@ network request; opening an external citation is a separate user action.
 The expanded Father study cards label textual witness, historical context,
 later testimony and areas of uncertainty; sources are linked at each card.
 Optional reading questions are separate from source assertions.
+
+### Offline reader loading boundary
+
+The original audited `src/churchDocuments.js` is preserved byte-for-byte,
+including the archival source SHA-256. A generated metadata-only index retains
+all document/section identifiers, titles, editions and printed locators but
+omits the section text. It supports synchronous route validation and catalog
+navigation. Run `node scripts/church-document-index.mjs --check` to verify the
+index or use the explicit `--write` option after reviewing source changes.
+
+Only opening a historical document hydrates the bundled text module, using
+an exact known document identifier and validated section metadata. A failed
+local module load leaves the reader usable and displays a source-unavailable
+notice. The full offline service-worker cache and the native app bundles
+still include the text module; this is a runtime optimization, not a reduction
+in the initial offline archive download. The repository-only foundational
+archive remains outside app assets.
