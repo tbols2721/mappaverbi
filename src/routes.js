@@ -3,6 +3,7 @@ import { versions } from './scripture.js'
 import { profileHash, profilePath } from './people/index.js'
 import { churchHash, churchPath } from './church.js'
 import {findStudyAlongEpisode,episodeToken,prayerGlossary} from './studyAlongCatalog.js'
+import {historicalEvidenceCards} from './historicalEvidenceData.js'
 
 export function inPage(db,hash){
   const [section,verse,edition,view,span]=hash.slice(1).split('/')
@@ -22,7 +23,7 @@ export function inPage(db,hash){
       if(!selected||selected.season===1)return {name:'studyAlong',episode:selected?.episode??1}
       return {name:'studyAlong',season:selected.season,episode:selected.episode}
     }
-    if(verse==='history')return {name:'historicalEvidence',...(edition?{cardId:edition}:{})}
+    if(verse==='history')return {name:'historicalEvidence',...(historicalEvidenceCards.some(card=>card.id===edition)?{cardId:edition}:{})}
     const p=courseById.get(verse)
     const n=Number(edition)
     if(!p)return {name:'paths'}
