@@ -24,6 +24,17 @@ const revC=createHash('sha256').update(revB+'synthetic-next').digest('hex').slic
 const workerB=await readFile(b.get('sw.js'),'utf8')
 const alternate=(rev)=>workerB.replace('const revision='+JSON.stringify(revB),'const revision='+JSON.stringify(rev))
 const workerC=alternate(revC)
+// A verified A-shaped worker can fail its activation marker write and still
+// become the browser's actual active worker. D and E are worker-only
+// synthetic successors using B's real artifact bytes.
+const revX=createHash('sha256').update(revA+'activation-marker-failure').digest('hex').slice(0,16)
+const revD=createHash('sha256').update(revB+'after-marker-failure').digest('hex').slice(0,16)
+const revE=createHash('sha256').update(revB+'later-clean-activation').digest('hex').slice(0,16)
+const activationWrite='await cache.put(activated,new Response(revision))'
+const originalA=await readFile(a.get('sw.js'),'utf8')
+assert.ok(originalA.includes(activationWrite))
+const workerX=originalA.replace('const revision='+JSON.stringify(revA),'const revision='+JSON.stringify(revX)).replace(activationWrite,'throw new Error("synthetic activation marker failure")')
+const workerD=alternate(revD),workerE=alternate(revE)
 const faulty={
  'manifest-failure':{needle:'await cache.put(manifest,',replacement:'throw new Error("synthetic manifest write failure"); await cache.put(manifest,'},
  'skip-failure':{needle:'await self.skipWaiting()',replacement:'throw new Error("synthetic skipWaiting failure")'},
@@ -44,18 +55,18 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const server=createServer(async(req,res)=>{
  const match=/^\/mappaverbi\/(.*)$/.exec(new URL(req.url,'http://127.0.0.1').pathname)
  const key=match?.[1]||'index.html'
- const file=match&&(stage==='A'||(stage==='stale-index'&&key==='index.html')||(stage==='stale-release'&&key==='release.json')?a:b).get(key)
+ const file=match&&((stage==='A'||stage==='activation-marker')||(stage==='stale-index'&&key==='index.html')||(stage==='stale-release'&&key==='release.json')?a:b).get(key)
  const ok=file&&!(stage==='partial-B'&&key===scriptB)
  if(['index.html','release.json','sw.js','text/0.gz',scriptB,archiveA].includes(key))events.push({stage,key,status:ok?(stage==='redirected-hashed'&&key===scriptB?302:200):404})
  if(!ok){res.writeHead(404,{'Cache-Control':'no-store'}).end();return}
  try {
    if(stage==='redirected-hashed'&&key===scriptB){res.writeHead(302,{Location:base+'release.json','Cache-Control':'no-store'}).end();return}
    if(stage==='complete-B'&&key===scriptB&&holdComplete){notifyHeld();await holdComplete}
-   let data=key==='sw.js'?(stage==='C'?workerC:faulty[stage]?.worker??await readFile(file)):await readFile(file)
+   let data=key==='sw.js'?(stage==='C'?workerC:stage==='activation-marker'?workerX:stage==='D'?workerD:stage==='E'?workerE:faulty[stage]?.worker??await readFile(file)):await readFile(file)
    if(stage==='wrong-hashed'&&key===scriptB){data=Buffer.from(data);data[0]^=1}
    if(stage==='wrong-size'&&key===scriptB)data=Buffer.concat([data,Buffer.from(' ')])
    const headers={'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':'no-store'}
-   if(key.endsWith('.gz')&&['complete-B','wrong-decoded','C'].includes(stage)){
+   if(key.endsWith('.gz')&&['complete-B','wrong-decoded','C','D','E'].includes(stage)){
      headers['Content-Encoding']='gzip'
      if(stage==='wrong-decoded'&&key==='text/0.gz'){
        const decoded=gunzipSync(data,{maxOutputLength:16*1024*1024})
@@ -143,7 +154,7 @@ try{
  console.log('controller events',await p.evaluate(()=>window.__controlEvents),'banner count',await p.locator('.release-banner').count())
  const keys=await p.evaluate(()=>caches.keys());console.log('complete B active caches',keys.map(x=>x.split(':').at(-1)))
  assert.ok(keys.includes('mappaverbi:'+base+':v2:'+revB))
- assert.ok(keys.includes('mappaverbi:'+base+':v2:'+revA));for(const name of [otherScope,legacy,outside,future])assert.ok(keys.includes(name),'preserve '+name);assert.ok(!keys.includes(stale));assert.ok(!keys.includes('mappaverbi:'+base+':v2:'+faulty['orphan-failure'].rev))
+ assert.ok(keys.includes('mappaverbi:'+base+':v2:'+revA));for(const name of [otherScope,legacy,outside,future])assert.ok(keys.includes(name),'preserve '+name);assert.ok(!keys.includes(stale));assert.ok(keys.includes('mappaverbi:'+base+':v2:'+faulty['orphan-failure'].rev),'one verified ambiguous generation retained')
  assert.equal(await p.locator('.release-banner').count(),1,'first-install tab sees later update')
  await assertState(p)
  // Real original A lazy module request, initiated by normal archive UI.
@@ -188,10 +199,55 @@ try{
  const third=await p.evaluate(()=>caches.keys())
  assert.ok(third.includes('mappaverbi:'+base+':v2:'+revC))
  assert.ok(third.includes('mappaverbi:'+base+':v2:'+revB))
- assert.ok(!third.includes('mappaverbi:'+base+':v2:'+revA),'only one prior release retained');assert.ok(!third.includes(future),'future orphan is now older and evicted')
+ assert.ok(!third.includes('mappaverbi:'+base+':v2:'+revA),'only one prior release retained');assert.ok(!third.includes(future),'future orphan is now older and evicted');assert.ok(!third.includes('mappaverbi:'+base+':v2:'+faulty['orphan-failure'].rev),'older ambiguous cache evicted after a marked release')
  for(const name of [otherScope,legacy,outside])assert.ok(third.includes(name))
  assert.equal(await p.evaluate(path=>fetch(path).then(r=>r.status),base+archiveA),404)
  console.log('One previous generation, unrelated cache retention and exact hashed allowlist verified')
+ // An actual Chromium activation can succeed despite rejection of its
+ // activation event. X has verified A bytes but no activation marker.
+ stage='activation-marker'
+ await installAttempt(p)
+ await p.waitForFunction(()=>window.__workerStates?.includes('activated'),undefined,{timeout:30000})
+ const x='mappaverbi:'+base+':v2:'+revX
+ const xInfo=await p.evaluate(async ([key,base])=>{
+   const cache=await caches.open(key)
+   return {manifest:!!await cache.match(base+'.mappaverbi-precache-manifest'),activated:!!await cache.match(base+'.mappaverbi-activated-revision')}
+ },[x,base])
+ assert.deepEqual(xInfo,{manifest:true,activated:false})
+ const r=await context.newPage();r.on('pageerror',e=>pageErrors.push(e.name))
+ await r.goto(base+route);await loaded(r);await assertState(r)
+ assert.equal((await r.evaluate(()=>fetch('./release.json').then(r=>r.json()))).source,markerA.source)
+ await r.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated')
+ // D claims the actual X tab. Its A-only archive has not been loaded in
+ // this tab and is absent from D. The marked C and verified unmarked X
+ // must both survive so X can still read its exact archive chunk.
+ stage='D';await installAttempt(r)
+ await r.waitForFunction(()=>window.__workerStates?.includes('activated'),undefined,{timeout:30000})
+ await r.getByRole('button',{name:'New edition ready · Reload',exact:true}).waitFor()
+ const d='mappaverbi:'+base+':v2:'+revD,c='mappaverbi:'+base+':v2:'+revC
+ const retained=await r.evaluate(()=>caches.keys())
+ for(const key of [d,x,c,otherScope,legacy,outside])assert.ok(retained.includes(key),'retains '+key)
+ assert.equal(retained.filter(key=>key.startsWith('mappaverbi:'+base+':v2:')).length,3)
+ await r.getByRole('button',{name:'Bible',exact:true}).click()
+ await r.getByRole('button',{name:/^Guided studies/}).click()
+ await r.getByRole('button',{name:/^Historical documents/}).click()
+ await r.getByRole('dialog',{name:'Historical documents',exact:true}).locator('.archive-row').first().waitFor()
+ await r.getByRole('button',{name:/Jewish Antiquities, Book XVIII/}).click()
+ await r.getByRole('region',{name:'Historical source text'}).locator('.archive-text').waitFor()
+ assert.ok(!events.some(event=>event.stage==='D'&&event.key===archiveA&&event.status===404))
+ await r.getByRole('dialog',{name:'Historical documents',exact:true}).getByRole('button',{name:'Close',exact:true}).click()
+ await Promise.all([r.waitForEvent('domcontentloaded'),r.getByRole('button',{name:'New edition ready · Reload',exact:true}).click()])
+ await loaded(r);await assertState(r)
+ assert.equal((await r.evaluate(()=>fetch('./release.json').then(r=>r.json()))).source,markerB.source)
+ // After a later marked activation the ambiguity is older, so it cannot
+ // accumulate forever; only the most recent marked predecessor is kept.
+ stage='E';await installAttempt(r)
+ await r.waitForFunction(()=>window.__workerStates?.includes('activated'),undefined,{timeout:30000})
+ const last=await r.evaluate(()=>caches.keys())
+ const e='mappaverbi:'+base+':v2:'+revE
+ assert.deepEqual(last.filter(key=>key.startsWith('mappaverbi:'+base+':v2:')).sort(),[d,e].sort())
+ for(const key of [otherScope,legacy,outside])assert.ok(last.includes(key))
+ console.log('Actual activation-marker rejection, still-active X, old X lazy archive and bounded later eviction passed')
  console.log(JSON.stringify({partialReader,archiveLoaded,archiveMissing,events,external:external.length}))
  assert.equal(external.length,0)
  assert.deepEqual(pageErrors,[])

@@ -18,24 +18,49 @@ async function earlierCaches(){
   const keys=await caches.keys(), ownIndex=keys.indexOf(name)
   return ownIndex<0?[]:keys.slice(0,ownIndex).reverse()
 }
-async function previousCacheName(){
+async function readManifest(cache){
+  const response=await cache.match(manifest)
+  if(!response)return null
+  try{
+    const paths=await response.json()
+    if(!Array.isArray(paths)||paths.length>8192||!paths.includes(index)||!paths.includes(release)||new Set(paths).size!==paths.length)return null
+    if(!paths.every(path=>{
+      if(typeof path!=='string'||!path.startsWith(scope))return false
+      const parsed=new URL(path)
+      return parsed.href===path&&parsed.origin===origin&&!parsed.search&&!parsed.hash
+    }))return null
+    return paths
+  }catch{return null}
+}
+async function previousCacheNames(){
   const earlier=await earlierCaches()
+  let marked=null, uncertain=null
   for(const key of earlier){
     if(!isFixed(key))continue
     const cache=await caches.open(key)
+    if(!await readManifest(cache)||!await cache.match(index)||!await cache.match(release))continue
     const marker=await cache.match(activated)
-    if(marker&&await marker.text()===key.slice(fixedPrefix.length)&&
-      await cache.match(manifest)&&await cache.match(index)&&await cache.match(release))return key
+    if(marker&&await marker.text()===key.slice(fixedPrefix.length)){
+      marked=key
+      break
+    }
+    // A rejected activate event can still leave a worker active in Chromium.
+    // Installation's verified manifest alone cannot distinguish that case
+    // from a failed cleanup after skipWaiting. Preserve at most the newest
+    // ambiguous verified generation *newer* than the marked predecessor.
+    if(!uncertain)uncertain=key
   }
-  // Only the old, unversioned worker format lacks an activation record. It
-  // already removed other same-scope caches on activation and wrote no runtime
-  // fetches into its preload cache. Never apply this exception to a v2 cache.
-  for(const key of earlier){
-    if(!isLegacy(key))continue
-    const cache=await caches.open(key)
-    if(await cache.match(index)&&await cache.match(release))return key
+  if(!marked){
+    // Only the old unversioned worker format lacks an activation record.
+    // It removed other same-scope caches on activation and wrote no runtime
+    // fetches into its preload cache. Never apply this exception to v2.
+    for(const key of earlier){
+      if(!isLegacy(key))continue
+      const cache=await caches.open(key)
+      if(await cache.match(index)&&await cache.match(release)){marked=key;break}
+    }
   }
-  return null
+  return [marked,uncertain].filter(Boolean)
 }
 function priorAsset(url){
   return url.origin===origin && !url.search &&
@@ -45,13 +70,9 @@ function priorAsset(url){
 async function priorResponse(cacheName,key){
   if(!cacheName)return null
   const cache=await caches.open(cacheName)
-  const recorded=await cache.match(manifest)
-  if(recorded){
-    try{
-      const paths=await recorded.json()
-      if(!Array.isArray(paths)||!paths.includes(key))return null
-    }catch{return null}
-  }else if(!isLegacy(cacheName))return null
+  const paths=await readManifest(cache)
+  if(paths){if(!paths.includes(key))return null}
+  else if(!isLegacy(cacheName))return null
   return await cache.match(key)
 }
 async function verifyCached(cache,path){
@@ -94,8 +115,8 @@ self.addEventListener('activate',event=>{
     // Installation success is not proof of activation. A future worker uses
     // this separate record, and a failure here must not evict the old cache.
     await cache.put(activated,new Response(revision))
-    const previous=await previousCacheName()
-    const own=(await earlierCaches()).filter(k=>k.startsWith(prefix)&&k!==previous)
+    const previous=await previousCacheNames()
+    const own=(await earlierCaches()).filter(k=>k.startsWith(prefix)&&!previous.includes(k))
     await Promise.all(own.map(k=>caches.delete(k)))
     await self.clients.claim()
   })())
@@ -111,8 +132,11 @@ self.addEventListener('fetch',event=>{
     // Never search other scopes or serve previous fixed-name resources.
     if(event.request.mode==='navigate'||!priorAsset(url))return
     event.respondWith((async()=>{
-      const previous=await previousCacheName()
-      return (await priorResponse(previous,key))||fetch(event.request)
+      for(const previous of await previousCacheNames()){
+        const cached=await priorResponse(previous,key)
+        if(cached)return cached
+      }
+      return fetch(event.request)
     })())
     return
   }
