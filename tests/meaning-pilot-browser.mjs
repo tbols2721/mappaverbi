@@ -10,7 +10,7 @@ export async function checkMeaningPilot(url,browser){
   assert.ok(!requests.some(x=>/\/MeaningCard-/.test(x)),'Read must not load the meaning data module')
   const start=Date.now()
   await p.getByRole('button',{name:'Study',exact:true}).click()
-  await p.getByText('AI-assisted TL;DR',{exact:true}).waitFor()
+  await p.getByRole('dialog').getByRole('region',{name:'Source-choice study'}).getByText('AI-assisted TL;DR',{exact:true}).waitFor()
   assert.ok(requests.some(x=>/\/MeaningCard-/.test(x)),'explicit Study loads the lazy source module')
   console.log('Local first pilot Study render ms (not a device benchmark)',Date.now()-start)
  }finally{await clean.close()}
