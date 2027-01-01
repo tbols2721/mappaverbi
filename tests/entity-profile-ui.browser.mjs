@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright'
+import {mkdir} from 'node:fs/promises'
 import {loadCorpus} from '../cli/reader.mjs'
 import {loadDictionary} from '../src/dictionary.js'
 import {exactParts} from '../src/dictionaryDisplay.js'
 import {groupIdentityParts,entityPresentation,entityPassages} from '../src/entityPresentation.js'
-const db=loadCorpus(),service=await loadDictionary(),u=process.env.ENTITY_URL||'http://127.0.0.1:4195/'
 const jesus='person-step-c3bf99855080c4f3ec093537',david='person-step-9a228b4f1e01022d029b8489',abraham='person-step-b0aa2d7a3f65aa38e4251fd1'
 const assertText=(text,pattern)=>assert.match(text,pattern)
-const b=await chromium.launch()
-const snapshots='test-results/entity-ui/'
-try{
+// Use the existing browser runner's isolated browser and canonical URL.
+export async function checkEntityProfileUI(b,u){
+ const db=loadCorpus(),service=await loadDictionary()
+ const snapshots='test-results/entity-ui/'
+ await mkdir(snapshots,{recursive:true})
  for(const edition of ['drc','vul','cpdv','kjv','web']){
   const c=await b.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'}),p=await c.newPage(),foreign=[],errors=[]
   p.on('request',r=>{if(!r.url().startsWith(u))foreign.push(r.url())});p.on('pageerror',e=>errors.push(e.message))
@@ -124,4 +125,4 @@ try{
  await p.close()
  }
  console.log('Real educational profile/context/citation, exact grouped names (five editions), fallback, 48px actions, 200%, focus, chapter scroll and exact reference Back passed.')
-}finally{await b.close()}
+}

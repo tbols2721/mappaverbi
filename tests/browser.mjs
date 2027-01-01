@@ -7,6 +7,7 @@ import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
 import {checkParchment} from './parchment-browser.mjs'
 import {checkReadAnnotations} from './read-annotations-browser.mjs'
+import {checkEntityProfileUI} from './entity-profile-ui.browser.mjs'
 import {checkChapterReader} from './chapter-reader-browser.mjs'
 import {checkMeaningPilot} from './meaning-pilot-browser.mjs'
 import {checkVerseMeaning} from './verse-meaning-browser.mjs'
@@ -537,6 +538,7 @@ try{
   await checkRoadAtlas(browser,url)
   await checkParchment(browser,url)
   await checkReadAnnotations(browser,url)
+  await checkEntityProfileUI(browser,url)
   if(!published)await checkChapterReader(browser,url)
   await checkDictionaryInline(browser,url)
   await checkMaccabeanDiplomacy(browser,url)
