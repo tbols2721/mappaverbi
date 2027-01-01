@@ -14,3 +14,39 @@ The STEP/OpenBible identity catalogue remains an index, not a complete researche
 ## Publication and review
 
 Source-checked editorial pilot, not a complete dictionary or independent scholarly/owner approval. Do not equate number of indexed identities, exact inline occurrences and reviewed editorial profiles. No changes to the raw imported identity data, license or Scripture corpus. The small audited occurrence file includes exact existing chapter text solely to check drift, under the same bundled edition provenance; it does not replace or change reader text. Repeated names are linked only where individual offsets and identities have been explicitly verified in that verse. Run `node scripts/build-matthew1-mentions.mjs --check` to verify deterministic regeneration from the existing corpus. Outside Matthew 1, global ambiguity rules are unchanged. Separate independent editorial review and real mobile UI acceptance are required before publication. Add profiles incrementally by stable identity, source coverage, exact native passage, scope limitation, and meaningful readable explanation, not generic text.
+
+## Matthew 2–28: narrowly reviewed context corrections
+
+An independent native-row audit found source-index collisions. The following
+specific identity/verse pairs are suppressed across the five editions; the
+general source resolver and unrelated identities remain unchanged.
+
+- Jacob/Israel the patriarch is **not** the collective people, land or tribes
+  in Matt 2:6,20–21; 8:10; 9:33; 10:6,23; 15:24,31; 19:28; 27:9,42.
+  Genuine Jacob at Matt 8:11 and 22:32 remains linked.
+- Zebulun and Naphtali person records are not territorial labels at Matt
+  4:13,15. No new geographic location has been inferred.
+- Matt 23:35 names the father of Zechariah as Barachiah; 2 Chronicles 24:20
+  names a different father, Jehoiada. Both conflicting identity candidates
+  are withheld in that verse rather than harmonized or reassigned. See
+  [Matthew 23](https://bible.usccb.org/bible/matthew/23) and
+  [Chronicles 24](https://bible.usccb.org/bible/2chronicles/24).
+- Mizpah is not established as Arimathea in Matt 27:57; no guessed map pin.
+- Magadan place is not the title of Mary Magdalene in Matt 27:56,61; 28:1.
+  Its separate place occurrence, e.g. Matt 15:39 in CPDV, remains linked.
+  Mary Magdalene’s full name is now exactly bound in those three passages in
+  all five native editions (15 individually checked spans), with a distinct
+  original profile and three key passages. [Matthew 27](https://bible.usccb.org/bible/matthew/27)
+  and [Matthew 28](https://bible.usccb.org/bible/matthew/28) identify her
+  successive narrative roles. The text does not identify her with any
+  unnamed sinful woman or establish a complete historical biography.
+
+These are 22 identity/verse pairs (110 edition checks), not a full review of
+the source index. The editorial profile count is now 49: 48 from Matthew 1
+and one Mary Magdalene profile. The independently audited 547 Matthew 1 spans
+and the additional 15 Mary Magdalene spans are not the 705 supporting
+reference rows in the first tranche. A rich verse-specific popup is limited
+to the reviewed contextual occurrences. Elsewhere, the existing index-only
+inline information remains; full dictionary profile data is labeled as
+identity context, never represented as evidence of a new verse-specific
+identification.

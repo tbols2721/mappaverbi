@@ -4,7 +4,7 @@
 import {versions,catholic} from './scripture.js'
 import {mappedID} from './numbering.js'
 import {reviewedEntities,reviewedMentions,suppressVerse,suppressEntity} from './dictionaryManual.js'
-import {dictionaryProfiles,profileOccurrence} from './dictionaryProfiles.js'
+import {dictionaryProfiles,allDictionaryProfiles,profileOccurrence} from './dictionaryProfiles.js'
 import {reviewedMatthewRows} from './dictionaryMatthewMentions.js'
 
 const bookCodes=Object.freeze(Object.fromEntries(
@@ -104,15 +104,16 @@ function metadata(entry,provenance,extension){
   const references=new Set(entry.readings.flatMap(r=>r.refs))
   const first=entry.sourceKey.split('@')[1]?.match(/^[1-4]?[A-Za-z]{2,8}\.\d+\.\d+[a-e]?/)?.[0]
   const firstLabel=first&&sourceReference(first)?.label
-  const profile=own(dictionaryProfiles,entry.id)?dictionaryProfiles[entry.id]:null
-  const description=profile?.description||reviewed?.description||(
+  const profile=own(allDictionaryProfiles,entry.id)?allDictionaryProfiles[entry.id]:null
+  const indexDescription=reviewed?.description||(
     (entry.name.startsWith('Unnamed person')?'Unnamed individual in the source index.':
     (entry.kind==='person'?'Person':'Place')+' record in the STEP Bible source index'+(firstLabel?' (identity anchor '+firstLabel+')':'')+'.')+
     ' See the source-labelled passages; no additional biography or identification is asserted.')
+  const description=profile?.description||indexDescription
   const sources=joinedSources(entry.geography?[provenance[0],provenance[1]]:[provenance[0]],extension?.sources||[],profile?curatedSources([...new Map([...profile.passages.map(r=>r.source),...(profile.extraSources||[])].map(s=>[s.id,s])).values()]):[])
   const geography=entry.geography&&Object.freeze({...entry.geography,
     ...(entry.geography.point?{point:freezeArray([...entry.geography.point]),coordinateSource:Object.freeze({...entry.geography.coordinateSource})}:{})})
-  return Object.freeze({id:entry.id,kind:entry.kind,name:entry.name,title:entry.name,aliases,description,
+  return Object.freeze({id:entry.id,kind:entry.kind,name:entry.name,title:entry.name,aliases,description,...(profile?{indexDescription}:{}),
     sourceKey:entry.sourceKey,sourceType:entry.sourceType,referenceCount:references.size+(extension?.references.length||0),
     ...(firstLabel?{anchor:firstLabel}:{}),sources,...(geography?{geography}:{}),
     related:freezeArray((reviewed?.related||[]).map(r=>Object.freeze({...r})))})
@@ -183,7 +184,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
       if(source?.sourceId)add(source.sourceId,{entityId:entry.id,kind:reading.kind,forms:reading.forms,source})
     }
   }
-  for(const [id,profile] of Object.entries(dictionaryProfiles)){
+  for(const [id,profile] of Object.entries(allDictionaryProfiles)){
     if(!rawById.has(id)||typeof profile.description!=='string'||!profile.description||profile.description.length>800||
       typeof profile.why!=='string'||!profile.why||profile.why.length>800||
       typeof profile.limit!=='string'||!profile.limit||profile.limit.length>1000||
@@ -247,7 +248,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
   function annotation(meta,span,sourceRefs,mapping,verseId){
     const profile=profileOccurrence(meta.id,verseId,span.surface)
     return Object.freeze({entityId:meta.id,kind:meta.kind,title:profile?.title||meta.title,name:meta.name,
-      ...(profile?{profile:Object.freeze({why:profile.why})}:{}),description:profile?.description||meta.description,start:span.start,end:span.end,surface:span.surface,
+      ...(profile?{profile:Object.freeze({why:profile.why})}:{}),description:profile?.description||meta.indexDescription||meta.description,start:span.start,end:span.end,surface:span.surface,
       sourceRefs:freezeArray([...sourceRefs].sort(sortText)),mapping})
   }
   function annotationsForVerse(db,id,edition){
@@ -367,7 +368,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
       // silently inferred inline link or edition fallback is provided.
       return Object.freeze({...base,status:kind!=='direct'?'contextual-source':source.suffix?'source-segment':found?'ambiguous':'surface-mismatch',candidateVerseId:row.id,label:row.ref})
     })
-    const curatedProfile=own(dictionaryProfiles,id)?dictionaryProfiles[id]:null
+    const curatedProfile=own(allDictionaryProfiles,id)?allDictionaryProfiles[id]:null
     const profile=curatedProfile?deepFreeze({
       description:curatedProfile.description,why:curatedProfile.why,limit:curatedProfile.limit,
       passages:curatedProfile.passages.map(r=>{
@@ -378,7 +379,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
     }):null
     return Object.freeze({...meta,...(profile?{profile}:{}),edition,references:freezeArray(references),referenceTotal:refList.length,referenceOffset:offset,referenceLimit:limit})
   }
-  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,editorialProfiles:{identities:Object.keys(dictionaryProfiles).length,exactMatthew1Rows:Object.keys(reviewedMatthewRows).length,exactMatthew1Spans:Object.values(reviewedMatthewRows).reduce((n,r)=>n+r[1].length,0),scope:'Selected source-checked Matthew 1 identities; not a complete reviewed biographical catalogue'},curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
+  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,editorialProfiles:{identities:Object.keys(allDictionaryProfiles).length,matthew1Identities:Object.keys(dictionaryProfiles).length,exactMatthew1Rows:Object.keys(reviewedMatthewRows).length,exactMatthew1Spans:Object.values(reviewedMatthewRows).reduce((n,r)=>n+r[1].length,0),scope:'Selected source-checked Matthew 1 identities and Mary Magdalene in Matthew 27–28; not a complete reviewed biographical catalogue'},curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
 }
 let promise
 export function loadDictionary(){

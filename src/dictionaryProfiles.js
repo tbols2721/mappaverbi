@@ -8,7 +8,7 @@ const verse=(id,label)=>{const [b,c]=id.split('.');return {id,label,source:{id:'
 const p=(id,description,why,refs,limit='The identification and relationships here describe the biblical accounts; they do not establish an independently verified personal biography.')=>['person-step-'+id,{description,why,passages:refs.map(([a,b])=>verse(a,b)),limit}]
 const gene=(id,description,why,refs)=>p(id,description,why,refs,'Matthew’s genealogy is the cited source for this relationship; no additional biography or identification with a similarly named person is established.')
 const profiles=[
- p('c3bf99855080c4f3ec093537','Jesus is the central person of the Gospels. Matthew identifies him as the Messiah, a descendant of David and Abraham, and narrates his birth to Mary and naming by Joseph.','Matthew opens by connecting Jesus with Israel’s covenant and royal lineage. Christ is a title meaning anointed one (Messiah), not a surname.',[['Matt.1.1','Genealogy and title'],['Matt.1.16','Birth to Mary'],['Matt.1.21','The name and its saving significance'],['John.1.41','Messiah and Christ explained']],'These are Matthew’s narrative and Christian religious claims. This profile does not present miraculous birth or theological identity as independently demonstrated historical facts.'),
+ p('c3bf99855080c4f3ec093537','Jesus is the central person of the Gospels. Matthew identifies him as the Messiah, a descendant of David and Abraham, and narrates his birth to Mary and naming by Joseph.','Matthew opens by connecting Jesus with Israel’s covenant and royal lineage.',[['Matt.1.1','Genealogy and title'],['Matt.1.16','Birth to Mary'],['Matt.1.21','The name and its saving significance'],['John.1.41','Messiah and Christ explained']],'These are Matthew’s narrative and Christian religious claims. This profile does not present miraculous birth or theological identity as independently demonstrated historical facts.'),
  p('9a228b4f1e01022d029b8489','David, son of Jesse, is the king of Israel and Judah described in Samuel. He is Solomon’s father. The biblical account connects his dynasty with a promise of enduring kingship.','Calling Jesus son of David in Matthew 1:1 evokes this royal descent and the promise associated with David’s house.',[['2Sam.7.12','Promise of an heir'],['2Sam.7.16','Promise concerning the dynasty'],['1Sam.16.13','David anointed'],['1Chr.3.5','Solomon, son of David and Bathsheba'],['Matt.1.6','David and Solomon in the genealogy']],'The ninth-century BCE Tel Dan inscription refers to the House of David according to the museum’s interpretation. It is evidence of a dynastic designation, not a verification of David’s individual life events or Matthew’s genealogy.'),
  p('b0aa2d7a3f65aa38e4251fd1','Abraham is the patriarch named in Genesis as the recipient of God’s covenant promises and the father of Isaac with Sarah. The narrative connects him with a promised blessing for other peoples.','Matthew’s genealogy begins with Abraham and connects Jesus to the ancestral covenant, before tracing the line through Isaac and Jacob.',[['Gen.12.3','Promise of blessing'],['Gen.17.19','Isaac and covenant'],['Gen.21.3','Isaac’s naming'],['Matt.1.2','Abraham and Isaac in Matthew']],'The cited biblical narratives describe Abraham’s covenant and family; independent archaeological identification of Abraham is not established here.'),
  p('81d904d94f4c3a27ae5717bd','Isaac is the son promised to Abraham and Sarah in Genesis and the father of Jacob and Esau. The covenant promise is repeated to him.','He is Matthew’s link from Abraham to Jacob in the ancestral line.',[['Gen.17.19','Promise of Isaac'],['Gen.26.3','Promise to Isaac'],['Matt.1.2','Isaac and Jacob']]),
@@ -60,9 +60,19 @@ const profiles=[
 const profilesById=Object.fromEntries(profiles)
 profilesById['person-step-9a228b4f1e01022d029b8489'].extraSources=[{id:'profile-tel-dan',label:'Jewish Museum: Tel Dan Stele',url:'https://thejewishmuseum.org/exhibitions/tel-dan-stele/',license:'link-only'}]
 export const dictionaryProfiles=freeze(profilesById)
+export const additionalDictionaryProfiles=freeze({
+ 'person-step-1feb8c22ec8d839a29d18d5a':{
+  description:'Mary Magdalene is identified in Matthew among women who followed Jesus from Galilee and witnessed his crucifixion. She also appears at his burial place and returns to the tomb in the following chapter.',
+  why:'Her repeated presence connects the death, burial and empty-tomb narratives in Matthew. She is distinct from other women called Mary.',
+  passages:[verse('Matt.27.56','Women at the crucifixion'),verse('Matt.27.61','Present at the burial place'),verse('Matt.28.1','Return to the tomb')],
+  contextVerses:['Matt.27.56','Matt.27.61','Matt.28.1'],
+  limit:'These are narrative roles in Matthew; the passages do not independently establish the exact site or complete biography. Matthew does not identify her with any unnamed sinful woman.'
+ }
+})
+export const allDictionaryProfiles=freeze({...dictionaryProfiles,...additionalDictionaryProfiles})
 export function profileOccurrence(id,verseId,surface){
- const profile=Object.hasOwn(dictionaryProfiles,id)?dictionaryProfiles[id]:null
- if(!profile)return null
+ const profile=Object.hasOwn(allDictionaryProfiles,id)?allDictionaryProfiles[id]:null
+ if(!profile||(!verseId.startsWith('Matt.1.')&&!profile.contextVerses?.includes(verseId)))return null
  // The already resolved STEP identity must be Jesus and the exact chapter
  // occurrence must be a separately attested title, never a global name match.
  if(id==='person-step-c3bf99855080c4f3ec093537'&&['Matt.1.1','Matt.1.16','Matt.1.17','Matt.1.18'].includes(verseId)&&['Christ','Christus','Christi','Christum'].includes(surface))
@@ -71,5 +81,5 @@ export function profileOccurrence(id,verseId,surface){
   return {title:'Amos (Amon in the royal line)',description:profile.description,why:profile.why}
  if(id==='person-step-c3bf99855080c4f3ec093537'&&verseId==='Matt.1.23'&&['Emmanuel','Immanuel'].includes(surface))
   return {title:'Emmanuel (title of Jesus)',description:'Matthew explains Emmanuel as God with us, quoting Isaiah. In this passage it expresses divine presence through Jesus, rather than replacing his personal name.',why:'Matthew 1:21 says Joseph is to name the child Jesus; 1:23 connects the birth account to the earlier prophetic text.'}
- return {title:null,description:profile.description,why:verseId.startsWith('Matt.1.')?profile.why:null}
+ return {title:null,description:profile.description,why:verseId.startsWith('Matt.1.')||profile.contextVerses?.includes(verseId)?profile.why:null}
 }

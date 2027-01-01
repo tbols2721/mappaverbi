@@ -11,7 +11,8 @@ test('Every named Matthew 1 source identity has a distinct source-backed profile
  assert.equal(expected.length,48)
  assert.deepEqual(Object.keys(dictionaryProfiles).sort(),expected)
  assert.equal(d.entities.length,4116)
- assert.equal(d.coverage.editorialProfiles.identities,48)
+ assert.equal(d.coverage.editorialProfiles.identities,49)
+ assert.equal(d.coverage.editorialProfiles.matthew1Identities,48)
  assert.equal(Object.values(dictionaryProfiles).length,48)
  for(const id of expected){
   const p=dictionaryProfiles[id]
@@ -76,7 +77,7 @@ test('Sparse late genealogy biographies and homonyms remain scoped, not invented
  const salathiel=dictionaryProfiles['person-step-c13fd11d1a0b50df643d2a7e']
  assert.match(salathiel.limit,/no harmonized biological pedigree/)
  const other=d.annotationsForVerse(db,'Matt.2.1','drc').find(h=>h.entityId===IDs.jesus)
- if(other)assert.equal(other.profile.why,null)
+ if(other){assert.equal(other.profile,undefined);assert.match(other.description,/STEP Bible source index/)}
 })
 
 test('Complete audited Matthew chapter has every named profile in each edition and exact frozen occurrences, including repeated people only here',()=>{
