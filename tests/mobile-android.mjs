@@ -50,6 +50,25 @@ try {
   await btn('Zoom in',sheet).click()
   await shell('input keyevent 4')
   await sheet.waitFor({state:'hidden'})
+  // Verify new reader/atlas interfaces in the installed offline WebView.
+  const interfaceMode=async(label,value)=>{
+    await btn(label,page.getByRole('banner')).click()
+    assert.equal(await page.locator('.app').getAttribute('data-interface'),value)
+  }
+  await interfaceMode('Emerald','emerald')
+  await btn('Atlas').click()
+  await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
+  const canvas=await sheet.locator('.atlas-map canvas').boundingBox()
+  assert.ok(canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
+  await btn('Exodus 14 · Crossing',sheet).click()
+  await btn('Connections',sheet).click()
+  await page.getByRole('region',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
+  await shell('input keyevent 4')
+  await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
+  await shell('input keyevent 4')
+  await sheet.waitFor({state:'hidden'})
+  await interfaceMode('Crimson','crimson')
+  await interfaceMode('Classic','classic')
   await btn('Share').click()
   await btn('Copy link',sheet).click()
   await sheet.getByText('Copied.',{exact:true}).waitFor()
@@ -67,7 +86,7 @@ try {
     const state=JSON.parse(localStorage.getItem('versevale:1'))
     return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
   }))
-  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, native back, clipboard and synthetic journal retained after force-stop.')
+  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop.')
 } finally {
   await device.close()
 }
