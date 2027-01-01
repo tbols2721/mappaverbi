@@ -31,21 +31,68 @@ Choose **Bible → Guided studies** or use the question below a related verse. T
 
 Each study ends with a question and feedback. The browser saves the current reading and completion status, and includes both in backups. **Copy link** shares the reading without personal notes or progress. Sources are in [the study data](src/guidedStudies.js).
 
-## Study Along: The Chosen, Season 1
+## Study Along: The Chosen
 
-In a build containing Study Along, open **Bible → Guided studies → The Chosen
-Study Along** for an independent Scripture companion covering eight Season 1
-episodes. The Episode 1 route is `#learn/chosen/1`; the published site may still
-be an earlier build until it is updated separately.
-Episode notes are collapsed by default to avoid spoilers. Each study distinguishes
-official related-reading metadata from suggested context and editorial
-historical or Catholic interpretation. Read canonical Scripture in any available
-bundled edition, compare passages, add a notebook entry, and explore the atlas.
-Official episode and discussion links open separately only when selected; no
-episode video, transcript, or third-party media is downloaded or embedded.
-Episode completion is stored on this device separately from the Bible journal
-backup. The terminal companion is read-only: `npm run cli -- study-along list`
-or `npm run cli -- study-along S1E1`. See [terminal commands](cli/README.md#study-along-the-chosen).
+Open **Bible → Guided studies → The Chosen Study Along** for an independent
+Scripture companion. The January 1, 2027 catalogue covers all 46 published
+numbered episodes in Seasons 1–6 (Season 6 has six), plus four published
+Christmas-special listings. It contains 209 original episode-study cards and
+59 independently researched prayer and practice glossary entries, with 500
+source records. Holy Night is a composite special, not a new numbered episode.
+Announced films are listed separately, not marked as published. See the
+[official Season 6 distribution schedule](https://www.thechosen.tv/en-us/explore/where-to-watch-season-6)
+and [official Christmas listings](https://watch.thechosen.tv/the-chosen-christmas).
+
+Choose a season or a special, an episode, and a bundled Scripture edition.
+[Season 1 episode 1](https://tbols2721.github.io/mappaverbi/#learn/chosen/1)
+retains its original address; [Season 6 episode 1](https://tbols2721.github.io/mappaverbi/#learn/chosen/S6E1)
+and [the prayer glossary](https://tbols2721.github.io/mappaverbi/#learn/chosen/prayers)
+have new addresses. Episode notes are collapsed initially to avoid spoilers.
+Official Related Scripture, editorial context, Jewish prayer practice and
+Catholic interpretation have distinct labels. Where an official episode's
+related-reading field or discussion could not be independently verified, the
+app identifies the gap rather than assuming one. Distributor and season
+directory links are distinguished from individual official episode and
+Roundtable links. Source dates refer to the catalogue review, not antiquity.
+
+The glossary separates biblical prayers and ancient witnesses from later
+recorded rabbinic or liturgical customs. It identifies what the dated source
+supports and what remains uncertain. It does not claim any exact prayer,
+scene, dialogue, speaker or tune from a series episode. Read from the bundled
+Scripture editions, compare the exact passage and study its context. Where
+verse numbering is different, the selected-edition range is used; absent
+verses are not replaced with another edition.
+
+Links to episode and discussion websites open separately only when selected;
+no video, transcript, third-party media or commercial guide text is embedded
+or downloaded. Completion remains stored on the device separately from
+journal backup. The terminal companion is read-only:
+
+```sh
+npm run cli -- study-along list
+npm run cli -- study-along list S6
+npm run cli -- study-along S6E1
+npm run cli -- study-along SPECIAL-1
+npm run cli -- study-along prayers
+```
+
+See [terminal commands](cli/README.md#study-along-the-chosen).
+
+## Historical evidence and reception
+
+Open [Historical evidence](https://tbols2721.github.io/mappaverbi/#learn/history)
+from Guided studies. Explore 57 original evidence cards across nine categories,
+with 79 link-only source records: canonical witnesses, Jewish and Roman
+writers, early Christian reception, archaeological objects, disputed claims,
+canon formation, legal context and Catholic teaching. Each card records a date,
+what the evidence establishes, its limitations, and sources, with links to
+related Scripture and Atlas locations when supported. A historical witness,
+theology and the dramatization have different evidentiary roles. Historical
+method does not itself demonstrate a miracle or theological truth.
+
+Read [the source audit](docs/historical-evidence-source-audit.md) for scope,
+selection, publication rights and unresolved historical questions. Third-party
+material is linked, not copied or republished.
 
 ## Study a passage
 

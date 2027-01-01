@@ -1,7 +1,7 @@
 // Run only on an isolated CI emulator; never attach to a user's phone.
 import assert from 'node:assert/strict'
 import {_android as android} from 'playwright'
-import {studyAlongEpisodes} from '../src/studyAlongData.js'
+import {studyAlongEpisodes,studyAlongSeasons,studyAlongSources,prayerGlossary} from '../src/studyAlongCatalog.js'
 import {studyAlongProgressKey} from '../src/studyAlongProgress.js'
 const id='io.github.tbols2721.mappaverbi'
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
@@ -30,7 +30,7 @@ async function stage(label,ms,action){
 const watchdog=setTimeout(()=>{
   console.error('[android] HARD TIMEOUT during '+current)
   process.exit(1)
-},240000)
+},330000)
 
 let device
 async function run(){
@@ -150,13 +150,38 @@ async function run(){
   })
   // Study Along acceptance uses the real installed offline reader and bounded
   // stages, preserving the baseline force-stop and cleanup checks above/below.
-  const along=page.getByRole('dialog',{name:'Study Along',exact:true})
-  const editions=along.getByRole('group',{name:'Study Along edition'})
-  await stage('Study Along real reader entry and episode selection',45000,async()=>{
-    await btn('Close',page.getByRole('dialog')).click()
+  let along=page.getByRole('dialog',{name:'Study Along',exact:true})
+  let editions=along.getByRole('group',{name:'Study Along edition'})
+  // Passive observation only: never activate an external source link.
+  const externalRequests=[]
+  const observeOffline=target=>target.on('request',request=>{
+    const url=new URL(request.url())
+    if(/^https?:$/.test(url.protocol)&&url.origin!=='https://localhost')externalRequests.push(url.origin)
+  })
+  observeOffline(page)
+  const episodeFor=(season,number)=>studyAlongEpisodes.find(e=>e.season===season&&e.episode===number)
+  async function chooseEpisode(season,number){
+    const target=episodeFor(season,number)
+    assert.ok(target,'Missing expected episode '+season+'/'+number)
+    await along.getByRole('combobox',{name:'Choose season'}).selectOption(String(season))
+    await along.getByRole('combobox',{name:'Choose episode'}).selectOption(String(number))
+    await along.getByRole('heading',{name:target.title,exact:true}).waitFor()
+    return target
+  }
+  async function enterStudyAlong(){
     await btn('Bible',page).click()
     await btn(/^Guided studies/,page.getByRole('dialog')).click()
     await btn(/The Chosen Study Along/,page.getByRole('dialog')).click()
+    await along.waitFor()
+  }
+  async function markStudied(){
+    await btn('Mark episode studied',along).click()
+    await btn('Mark unstudied',along).waitFor()
+    await along.getByText('Episode marked studied on this device.',{exact:true}).waitFor()
+  }
+  await stage('Study Along real reader entry and episode selection',45000,async()=>{
+    await btn('Close',page.getByRole('dialog')).click()
+    await enterStudyAlong()
     await along.getByRole('heading',{name:studyAlongEpisodes[0].title,exact:true}).waitFor()
     const episode=along.getByRole('combobox',{name:'Choose episode'})
     await episode.selectOption('7')
@@ -180,8 +205,7 @@ async function run(){
     assert.equal(await btn('KJV',editions).getAttribute('aria-pressed'),'true')
   })
   await stage('Study Along separate progress, re-entry and retained journal',35000,async()=>{
-    await btn('Mark episode studied',along).click()
-    await btn('Mark unstudied',along).waitFor()
+    await markStudied()
     assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),[studyAlongEpisodes[0].id])
     await shell('input keyevent 4')
     await along.waitFor({state:'hidden'})
@@ -192,7 +216,124 @@ async function run(){
       return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
     }))
   })
-  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along real entry, episode choice, spoiler control, local KJV reading, native Back, separate progress and journal preservation passed.')
+  let studiedIds
+  await stage('offline all-season selectors and source links',35000,async()=>{
+    // Inspect real native select options: published seasons plus specials,
+    // never an invented future Season 7 or announced movie as an episode.
+    const seasonValues=await along.getByRole('combobox',{name:'Choose season'}).locator('option').evaluateAll(options=>options.map(o=>Number(o.value)))
+    assert.deepEqual(seasonValues,[1,2,3,4,5,6,0])
+    const expectedSelect=studyAlongSeasons.map(s=>s.season)
+    assert.deepEqual(seasonValues,expectedSelect)
+    const s2=await chooseEpisode(2,2)
+    const episodeOptions=await along.getByRole('combobox',{name:'Choose episode'}).locator('option').count()
+    assert.equal(episodeOptions,8)
+    const s2Link=along.locator('.along-official-links').getByRole('link',{name:studyAlongSources[s2.episodeSource].label,exact:true})
+    assert.equal(await s2Link.getAttribute('href'),studyAlongSources[s2.episodeSource].url)
+    assert.equal(await s2Link.getAttribute('target'),'_blank')
+    assert.match(await s2Link.getAttribute('rel'),/noopener/)
+    assert.match(await s2Link.getAttribute('rel'),/noreferrer/)
+    await markStudied()
+    const s6=await chooseEpisode(6,3)
+    await markStudied()
+    const special=await chooseEpisode(0,1)
+    assert.equal(special.id,'chosen-special-shepherd')
+    assert.equal(await along.getByRole('combobox',{name:'Choose episode'}).locator('option').count(),4)
+    assert.equal(await along.locator('.along-official-links a').first().getAttribute('href'),studyAlongSources[special.episodeSource].url)
+    await markStudied()
+    studiedIds=[studyAlongEpisodes[0].id,s2.id,s6.id,special.id]
+    assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),studiedIds)
+  })
+  await stage('offline prayer library with real mapped Psalm in DRC and KJV',35000,async()=>{
+    await btn('Prayer library',along).click()
+    await along.getByRole('searchbox',{name:'Search prayers'}).fill('longing for God')
+    const entry=prayerGlossary.find(item=>item.id==='prayer-psalm-thirst')
+    assert.ok(entry)
+    await along.getByRole('combobox',{name:'Choose prayer'}).selectOption(entry.id)
+    await along.getByRole('heading',{name:entry.title,exact:true}).first().waitFor()
+    await along.getByText('Limits of the evidence',{exact:true}).waitFor()
+    await along.getByText('Occurrence in a particular show scene is not verified.',{exact:true}).waitFor()
+    await btn('DRC',editions).click()
+    const prayer=along.locator('.along-reading').first()
+    await prayer.getByText('Psalm 62:2–8',{exact:true}).waitFor()
+    await prayer.locator('summary').click()
+    assert.equal(await prayer.locator('.along-verse sup').first().innerText(),'Psalm 62:2')
+    assert.equal(await prayer.locator('.along-verse sup').last().innerText(),'Psalm 62:8')
+    await btn('KJV',editions).click()
+    await prayer.getByText('Psalm 63:1–7',{exact:true}).waitFor()
+    assert.equal(await prayer.locator('.along-verse sup').first().innerText(),'Psalm 63:1')
+    assert.equal(await prayer.locator('.along-verse sup').last().innerText(),'Psalm 63:7')
+    await prayer.getByRole('button',{name:'Study Psalm 63:1',exact:true}).click()
+    await page.getByRole('dialog',{name:'Bible study',exact:true}).waitFor()
+    await page.waitForFunction(()=>/^#study\/Ps\.63\.1\/kjv(?:\/|$)/.test(location.hash),undefined,{timeout:10000})
+    await shell('input keyevent 4')
+    await along.getByRole('heading',{name:entry.title,exact:true}).first().waitFor()
+    assert.equal(await btn('KJV',editions).getAttribute('aria-pressed'),'true')
+    // The Catholic-only reference must not quietly substitute another edition.
+    await along.getByRole('searchbox',{name:'Search prayers'}).fill('Hanukkah lamp blessings')
+    await along.getByRole('combobox',{name:'Choose prayer'}).selectOption(prayerGlossary.find(item=>item.title.startsWith('Hanukkah lamp blessings')).id)
+    const omitted=along.locator('.along-reading').filter({hasText:'1 Maccabees 4:52–59'})
+    await omitted.getByText(/There is no audited reference mapping for this edition/).waitFor()
+    assert.equal(await omitted.getByRole('button').count(),0)
+    await btn('DRC',editions).click()
+    await omitted.getByRole('button',{name:'Study 1 Maccabees 4:52',exact:true}).waitFor()
+  })
+  await stage('historical evidence and source limits offline',35000,async()=>{
+    await shell('input keyevent 4')
+    await along.waitFor({state:'hidden'})
+    await btn(/Historical evidence/,page.getByRole('dialog')).click()
+    const history=page.getByRole('dialog',{name:'Historical evidence',exact:true})
+    await history.getByRole('combobox',{name:'Evidence category'}).selectOption('external-witness')
+    await history.getByRole('searchbox',{name:'Search historical evidence'}).fill('josephus james')
+    await btn(/Josephus on James/,history).click()
+    await history.getByRole('heading',{name:'Josephus on James',exact:true}).waitFor()
+    await history.getByRole('heading',{name:'What the source establishes',exact:true}).waitFor()
+    await history.getByRole('heading',{name:'Limits and uncertainty',exact:true}).waitFor()
+    const link=history.getByRole('link',{name:'Josephus · Jewish Antiquities, book 20',exact:true})
+    assert.equal(await link.getAttribute('href'),'https://penelope.uchicago.edu/Josephus/ant-20.html')
+    assert.equal(await link.getAttribute('target'),'_blank')
+    assert.match(await link.getAttribute('rel'),/noopener/)
+    assert.match(await link.getAttribute('rel'),/noreferrer/)
+    await btn('Galatians 1:19',history).click()
+    await page.getByRole('dialog',{name:'Bible study',exact:true}).waitFor()
+    await shell('input keyevent 4')
+    await history.getByRole('heading',{name:'Josephus on James',exact:true}).waitFor()
+    await btn('All evidence',history).click()
+    assert.equal(await history.getByRole('searchbox',{name:'Search historical evidence'}).inputValue(),'josephus james')
+    assert.equal(await history.getByRole('combobox',{name:'Evidence category'}).inputValue(),'external-witness')
+  })
+  await stage('settled multi-season completion and local journal before restart',15000,async()=>{
+    assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),studiedIds)
+    assert.equal(new URL(page.url()).origin,'https://localhost')
+    assert.deepEqual(externalRequests,[],'No external requests during companion study')
+    // This preference uses async-on-disk WebView localStorage. The UI receipt
+    // confirms the storage API accepted the write; allow a bounded normal-use
+    // interval before killing the process. Do not claim immediate-kill durability.
+    await new Promise(resolve=>setTimeout(resolve,1500))
+  })
+  const progressPid=(await shell('pidof '+id)).trim()
+  assert.match(progressPid,/^\d+(?:\s+\d+)*$/)
+  await shell('am force-stop '+id)
+  assert.equal((await shell('pidof '+id)).trim(),'','app process did not stop')
+  page=await open('study-progress relaunch','2 Maccabees 12:46')
+  assert.notEqual((await shell('pidof '+id)).trim(),progressPid)
+  observeOffline(page)
+  along=page.getByRole('dialog',{name:'Study Along',exact:true})
+  editions=along.getByRole('group',{name:'Study Along edition'})
+  await stage('settled multi-season progress survives process restart',35000,async()=>{
+    await enterStudyAlong()
+    for(const [season,number] of [[1,1],[2,2],[6,3],[0,1]]){
+      await chooseEpisode(season,number)
+      await btn('Mark unstudied',along).waitFor()
+    }
+    assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),studiedIds)
+    assert.ok(await page.evaluate(()=>{
+      const state=JSON.parse(localStorage.getItem('versevale:1'))
+      return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
+    }))
+    assert.equal(new URL(page.url()).origin,'https://localhost')
+    assert.deepEqual(externalRequests,[],'No external requests during companion study')
+  })
+  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence and settled multi-season progress after force-stop passed.')
 }
 
 let failed=false

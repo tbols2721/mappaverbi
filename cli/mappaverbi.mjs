@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util'
 import { StringDecoder } from 'node:string_decoder'
 import { createReader, editionCode, searchLimit, ReaderError, safeRecord } from './reader.mjs'
 import { studyAlong, renderStudyAlong } from './studyAlong.mjs'
+import { history, renderHistory } from './history.mjs'
 
 const HELP = `MappaVerbi — offline terminal reader
 
@@ -16,8 +17,13 @@ Commands:
   guide John 3:16         available editorial and historical notes with sources
   editions                list editions (drc, vul, cpdv, kjv, web)
   sources                 display bundled attribution and license notices
-  study-along list        list Season 1 episodes of The Chosen
-  study-along S1E1        inspect an episode, passage references and study questions
+  study-along list [S3]   list episodes; use SPECIALS for Christmas specials
+  study-along S3E2        inspect an episode, passage references and study questions
+  study-along prayers     list prayer glossary entries
+  study-along prayer ID   inspect a prayer, historical evidence and Scripture
+  history list [CATEGORY] list historical evidence cards
+  history search WORDS    search the local historical evidence catalogue
+  history CARD-ID         inspect evidence, limitations and sources
   interactive             keyboard-driven reader (TTY only)
   help                    show commands
 
@@ -29,13 +35,15 @@ Interactive shortcuts (press Enter after command):
   e CODE                  switch edition at mapped verse
   /QUERY                  search
   x / refs, s / guide     current verse references or guide
-  sa / study-along [EP]   list Season 1 episodes or inspect an episode
+  sa / study-along [EP]   list episodes or inspect an episode or prayer
+  he / history [ARG]      list, search or inspect historical evidence
   h / ?, q                help / quit
 
 No accounts, network requests, saved reading positions, shell commands or web/mobile state changes.`
 
 function render(result) {
-  if(result.kind==='study-along-list'||result.kind==='study-along-episode')return renderStudyAlong(result)
+  if(['history-list','history-card'].includes(result.kind))return renderHistory(result)
+  if(['study-along-list','study-along-episode','study-along-prayers','study-along-prayer'].includes(result.kind))return renderStudyAlong(result)
   if(result.kind==='sources')return result.text
   if(result.kind==='editions')return result.editions.map(({code,name})=>code+'  '+name).join('\n')
   const title=result.edition_name ? result.edition_name+' ['+result.edition+']' : ''
@@ -67,7 +75,7 @@ function error(err) {
   process.stderr.write((err instanceof ReaderError ? err.message : 'Unable to read bundled Scripture or study data.')+'\n')
 }
 const aliases={g:'read',n:'next',j:'next',p:'prev',k:'prev',nc:'next-chapter',pc:'prev-chapter',
-  c:'chapter',e:'edition',x:'refs',s:'guide',sa:'study-along',h:'help','?':'help',q:'quit',exit:'quit'}
+  c:'chapter',e:'edition',x:'refs',s:'guide',sa:'study-along',he:'history',h:'help','?':'help',q:'quit',exit:'quit'}
 
 async function interactive(edition,limit) {
   if (!process.stdin.isTTY || !process.stdout.isTTY) throw new ReaderError('Interactive mode requires a terminal. Use the scriptable commands for pipes.')
@@ -85,7 +93,7 @@ async function interactive(edition,limit) {
     }
     if(command==='quit')return false
     if(command==='help'){process.stdout.write(HELP+'\n');return true}
-    publish(await (command==='study-along'?studyAlong(arg,(await reader.execute('edition')).edition):reader.execute(command,arg)))
+    publish(await (command==='history'?history(arg,(await reader.execute('edition')).edition):command==='study-along'?studyAlong(arg,(await reader.execute('edition')).edition):reader.execute(command,arg)))
     return true
   }
   // Raw mode avoids the kernel/readline echo of untrusted pasted control
@@ -149,12 +157,13 @@ async function main() {
   const edition=editionCode(values.edition??'drc'),limit=searchLimit(values.limit??'20')
   const action=command||'interactive'
   if(action==='interactive'&&(rest.length||values.json))throw new ReaderError('Interactive mode accepts no reference or JSON output.')
-  if(!['read','chapter','search','refs','guide','editions','sources','study-along','interactive'].includes(action))
+  if(!['read','chapter','search','refs','guide','editions','sources','study-along','history','interactive'].includes(action))
     throw new ReaderError('Unknown command. Use --help.')
   if(['read','chapter','search','refs','guide'].includes(action)&&!rest.length)
     throw new ReaderError('Supply a reference or query. Use --help.')
   if(action==='interactive')await interactive(edition,limit)
   else if(action==='study-along')publish(await studyAlong(rest.join(' '),edition),values.json)
+  else if(action==='history')publish(history(rest.join(' '),edition),values.json)
   else publish(await createReader(edition,limit).execute(action,rest.join(' ')),values.json)
 }
 
