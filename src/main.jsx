@@ -14,6 +14,7 @@ import { Atlas } from './Atlas.jsx'
 import { Apostles } from './Apostles.jsx'
 import { Church } from './Church.jsx'
 import { BibleStudy } from './BibleStudy.jsx'
+import { StudyAlong } from './StudyAlong.jsx'
 import { inPage, addressFor } from './routes.js'
 import './style.css'
 import './sheets.css'
@@ -24,7 +25,7 @@ import './paths.css'
 import './interface.css'
 import { readInterface, writeInterface, validInterface, getNativeInterfaceStore } from './interface.js'
 
-const panels={paths:Paths,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={paths:Paths,studyAlong:StudyAlong,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null

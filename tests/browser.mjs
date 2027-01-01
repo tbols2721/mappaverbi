@@ -4,6 +4,7 @@ import { preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
+import { checkStudyAlong } from './study-along-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
@@ -469,6 +470,7 @@ try{
   // The existing public release remains unchanged until explicitly deployed.
   // Test the new opt-in interfaces against the exact local production build.
   if(!published)await checkInterfaces(browser,url)
+  if(!published)await checkStudyAlong(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')
