@@ -18,14 +18,21 @@
 @media(max-width:600px){.read-marker{min-width:36px;min-height:36px;margin-inline:-9px -4px}.read-view-switch{gap:7px}.read-view-segments button{min-height:38px;min-width:65px}.read-chapter-row{font-size:calc(1.25rem*var(--scale,1))}}
 /* Keep the marker next to its exact name, never detached on a line of its own. */
 .read-occurrence{white-space:nowrap}
-.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reading{height:48%}
-.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-flow-links{top:67%}
-.app[data-mode=read][data-interface=classic]:is(.paper,.night) .reader:has(.read-view-switch) .reading{height:54%}
-.app[data-mode=read][data-interface=classic]:is(.paper,.night) .reader:has(.read-view-switch) .reader-flow-links{top:76%}
-.app[data-mode=read][data-interface=classic] .reader:has(.read-chapter-flow) .reading{height:64%}
+/* In Classic Read, keep the actual controls in flow. A short viewport may
+   scroll instead of placing contextual links over the verse pager. The
+   scenery remains the reader background; non-Read layouts are unchanged. */
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch){height:auto;min-height:100dvh;overflow:visible;padding-bottom:14px}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-header{flex-shrink:0}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reading{position:relative;top:auto;height:clamp(300px,48dvh,570px);flex-shrink:0;margin-top:clamp(4px,2dvh,18px)}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-flow-links{position:static;flex-shrink:0;margin:8px auto}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .pager{position:static;flex-shrink:0;margin-top:auto;padding:5px 10px}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-chapter-flow) .reading{height:clamp(390px,64dvh,680px)}
 .app[data-mode=read] .reader:has(.read-chapter-flow) .reader-flow-links{display:none}
 .app:not([data-interface=classic]) .read-chapter-flow{height:min(55dvh,620px);min-height:180px}
-@media(max-height:550px){.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reading{height:62%}.app[data-mode=read][data-interface=classic] .reader:has(.read-chapter-flow) .reading{height:66%}.read-view-switch{gap:4px}.read-view-segments button,.read-annotation-toggle{min-height:32px}}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+ .app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch){padding-bottom:calc(76px + max(0px,env(safe-area-inset-bottom) - 10px))}
+}
+@media(max-height:550px){.read-view-switch{gap:4px}.read-view-segments button,.read-annotation-toggle{min-height:32px}}
 .app[data-mode=read][data-interface=classic].valley .reader:has(.read-view-switch) .tools{background:color-mix(in srgb,var(--paper) 91%,transparent);border:1px solid var(--line);border-radius:16px;padding:3px 5px;color:var(--ink)}
 .read-view-switch button,.read-marker,.read-note-popover button,.reader:has(.read-view-switch) h1.verse{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.read-marker{min-width:32px;margin-inline:-7px -6px}}
@@ -33,3 +40,7 @@
 .read-occurrence.long{white-space:normal}
 
 @media(pointer:coarse){.read-view-segments button,.read-annotation-toggle{min-height:44px}}
+
+/* Bound the source card and every flex child at 200% text and narrow widths. */
+.read-note-popover .read-popover-head small,.read-note-popover .read-popover-sources a,.read-note-popover .pill{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.read-note-popover .read-popover-head button{flex-shrink:0}

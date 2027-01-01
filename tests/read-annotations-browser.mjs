@@ -2,6 +2,23 @@ import assert from 'node:assert/strict'
 import {loadCorpus} from '../cli/reader.mjs'
 const db=loadCorpus(),id='Gen.33.19',person='person-shechem-gen33-19',place='place-shechem-gen12-6'
 export async function checkReadAnnotations(browser,url){
+ // A short viewport exposed overlapping related paths and the real pager.
+ // Preserve the contextual link and the actual chapter action; do not force click.
+ for(const [width,height] of [[320,568],[393,640],[844,390]]){
+  const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage()
+  try{
+   await page.goto(url+'#2Macc.12.46/drc')
+   await page.getByRole('button',{name:'2 Maccabees 12:46',exact:true}).waitFor()
+   // On portrait, keep the actual contextual path reachable, not hidden.
+   if(height>width) await page.getByRole('button',{name:/Why pray for the dead/}).waitFor()
+   const chapter=page.getByRole('button',{name:'Read chapter',exact:true})
+   await chapter.scrollIntoViewIfNeeded()
+   const geometry=await chapter.evaluate(e=>{const r=e.getBoundingClientRect(),links=document.querySelector('.reader-flow-links'),a=links.getBoundingClientRect();return{hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),separated:!a.height||a.bottom<=r.top+1,viewport:[innerWidth,innerHeight],pager:[r.top,r.bottom],links:[a.top,a.bottom]}})
+   assert.ok(geometry.hit&&geometry.separated,JSON.stringify(geometry))
+   await chapter.click();await page.getByRole('dialog').getByRole('button',{name:'Mark chapter read',exact:true}).waitFor()
+   await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).click()
+  }finally{await ctx.close()}
+ }
  // A fresh persisted opt-out must keep the full dictionary out of Read startup.
  const optout=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'}),plain=await optout.newPage(),loads=[]
  try{
@@ -39,7 +56,7 @@ export async function checkReadAnnotations(browser,url){
    await button('Verse').click();await marker().waitFor();assert.match(page.url(),/#Gen\.33\.19\/cpdv$/)
    await button('Names & places').click();await marker().waitFor({state:'hidden'});assert.equal(await selected.textContent(),db.get(id).cpdv);await button('Names & places').click();await marker().waitFor()
    // Real 200% text size, no horizontal overflow in chapter or popover.
-   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await button('Chapter').click();await ch.waitFor();assert.ok(await ch.evaluate(e=>e.scrollWidth<=e.clientWidth+2));await ch.locator('[data-selected=true] .read-marker').first().click();await dialog.waitFor();assert.ok(await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return e.scrollWidth<=e.clientWidth+2&&r.top>=-1&&r.bottom<=innerHeight+1}));await button('Full dictionary entry',dialog).focus();assert.ok(await button('Full dictionary entry',dialog).evaluate(e=>{const r=e.getBoundingClientRect(),d=e.closest('[role=dialog]').getBoundingClientRect();return r.top>=d.top-1&&r.bottom<=d.bottom+1}));await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});await page.evaluate(()=>document.documentElement.style.fontSize='')
+   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await button('Chapter').click();await ch.waitFor();assert.ok(await ch.evaluate(e=>e.scrollWidth<=e.clientWidth+2));await ch.locator('[data-selected=true] .read-marker').first().click();await dialog.waitFor();const geometry=await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return{scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,top:r.top,bottom:r.bottom,height:innerHeight}});assert.ok(geometry.scrollWidth<=geometry.clientWidth+2&&geometry.top>=-1&&geometry.bottom<=geometry.height+1,JSON.stringify({width,height,...geometry}));await button('Full dictionary entry',dialog).focus();assert.ok(await button('Full dictionary entry',dialog).evaluate(e=>{const r=e.getBoundingClientRect(),d=e.closest('[role=dialog]').getBoundingClientRect();return r.top>=d.top-1&&r.bottom<=d.bottom+1}));await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});await page.evaluate(()=>document.documentElement.style.fontSize='')
    await button('Verse').click();await marker().waitFor();await page.waitForFunction(()=>navigator.serviceWorker?.controller!=null);await ctx.setOffline(true);await page.reload();await marker().waitFor();await marker().click();await dialog.waitFor();await button('Close annotation',dialog).click()
    await page.goto(url+'#Gen.33.18/web');const city=page.locator('h1.verse .read-marker[data-entity-id="'+place+'"]');await city.waitFor();await city.click();await dialog.getByText(/Shechem/).last().waitFor();await button('Close annotation',dialog).click();assert.equal(await page.locator('h1.verse').textContent(),db.get('Gen.33.18').web)
    await page.goto(url+'#Ps.23.3/drc');await page.locator('h1.verse').waitFor();assert.equal(await page.locator('h1.verse').textContent(),db.get('Ps.23.3').drc);assert.equal(await page.locator('h1.verse .read-marker').count(),0)

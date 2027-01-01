@@ -45,12 +45,18 @@ function AnnotationPopover({active,edition,service,close,onFull}){
  dismiss.current=close
  const entry=useMemo(()=>{try{return service?.entry(active.hit.entityId,db,edition,{limit:1})}catch{return null}},[service,active.hit.entityId,db,edition])
  useLayoutEffect(()=>{
-  function place(){const rect=active.trigger.getBoundingClientRect(),w=window.innerWidth,h=window.innerHeight,width=Math.min(340,w-24),height=Math.min(box.current?.offsetHeight||180,h-24)
+  function place(){const rect=active.trigger.getBoundingClientRect(),w=window.innerWidth,h=window.innerHeight,width=Math.min(340,w-24)
    const bottom=w<600||h<500
-   const next=bottom?{left:12,right:12,bottom:'max(12px, env(safe-area-inset-bottom))',maxHeight:'min(65dvh, 440px)'}:{left:Math.max(12,Math.min(rect.left-20,w-width-12)),top:Math.max(12,Math.min(rect.bottom+10+height<=h-12?rect.bottom+10:rect.top-height-10,h-height-12)),width,maxHeight:h-24}
+   // Anchor to available viewport space, not the previous content height.
+   // Font reflow may change card height after opening; CSS caps the scroll
+   // area immediately, so there is no intermediate out-of-viewport box.
+   const below=Math.max(0,h-12-Math.max(12,rect.bottom+10)),above=Math.max(0,Math.min(h-12,rect.top-10)-12)
+   const left=Math.max(12,Math.min(rect.left-20,w-width-12))
+   const desktop=below>=180&&below>=above?{left,top:Math.max(12,rect.bottom+10),width,maxHeight:below}:above>=180?{left,bottom:h-Math.min(h-12,rect.top-10),width,maxHeight:above}:{left,top:12,width,maxHeight:h-24}
+   const next=bottom?{left:12,right:12,bottom:'max(12px, env(safe-area-inset-bottom))',maxHeight:'min(65dvh, 440px)'}:desktop
    setPosition(old=>JSON.stringify(old)===JSON.stringify(next)?old:next)
   }
-  place();const observer=new ResizeObserver(place);if(box.current)observer.observe(box.current);window.addEventListener('resize',place);return()=>{observer.disconnect();window.removeEventListener('resize',place)}
+  place();window.addEventListener('resize',place);return()=>window.removeEventListener('resize',place)
  },[active])
  useEffect(()=>{if(!active.pinned)return;box.current?.querySelector('button')?.focus({preventScroll:true})},[active.pinned])
  useEffect(()=>{
