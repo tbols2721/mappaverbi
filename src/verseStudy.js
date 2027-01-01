@@ -65,7 +65,7 @@ export function notesAt(volume,point){
   const language=volume?.ling?.[m?.c]
   return {
     summary:historical?.replace("raiseth the window's son","raiseth the widow's son")||summaries[code+'.'+t?.c],
-    origin:historical?'Douay–Rheims · Chapter summary':'Versevale · Chapter summary',
+    origin:historical?'Douay–Rheims · Chapter summary':'Mappa Verbi · Chapter summary',
     challoner:challoner?.[t?.n]||[],haydock,links,
     phrases:language?.[m?.n]||[],introduction:language?.[0]?.[0]?.[1]
   }

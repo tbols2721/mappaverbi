@@ -147,3 +147,9 @@ test('each biography links Scripture, historical records, books and scholarship 
     }
   }
 })
+
+test('legacy Versevale schema 1 maps to identical content and progress after branding',()=>{
+  const legacy=JSON.parse(readFileSync('tests/fixtures/versevale-schema1.json','utf8'))
+  assert.deepEqual(restore(JSON.stringify(legacy),db),legacy)
+  assert.deepEqual(legacy.completed.map(i=>db.chapters[i].label),['Psalm 22','John 3'])
+})

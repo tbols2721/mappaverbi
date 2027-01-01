@@ -12,7 +12,7 @@ export const dateKey = (day = new Date()) => [day.getFullYear(),day.getMonth()+1
   .map(part => String(part).padStart(2,'0')).join('-')
 
 export function restore(raw, db) {
-  const fail = () => { throw new Error('This is not a valid Versevale backup.') }
+  const fail = () => { throw new Error('This is not a valid Mappa Verbi backup.') }
   if (typeof raw !== 'string' || raw.length > 4000000) fail()
   const s = JSON.parse(raw)
   const item = (id, lang) => Object.hasOwn(versions,lang) && !!db.get(id)?.[lang]
