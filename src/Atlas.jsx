@@ -9,6 +9,7 @@ import {otEventPlaces,otEventGroups,otEvents,otEventEvidenceLabels,referenceForO
 import {romanMapPeriods,romanMapPlaces,romanMapRegions,romanMapWaypoints,romanMapSources,romanMapConfidenceLabels} from './atlasRomanData.js'
 import {connectionsForPlace} from './studyConnections.js'
 import {ConnectionsList} from './RelatedStudy.jsx'
+import {PlaceReferences} from './PlaceReferences.jsx'
 import './atlas-desk.css'
 const places={...originalPlaces,...exodusPlaces,...otEventPlaces}
 const romanPlaces=Object.fromEntries(romanMapPlaces.map(p=>[p.name,[p.lon,p.lat,p.detail,p.verseIds[0]]]))
@@ -25,7 +26,7 @@ import { people } from './people/index.js'
 import {Chart as PhysicalChart} from './AtlasChart.jsx'
 export function Chart(props){return <PhysicalChart {...props} places={props.mapPlaces||places}/>}
 
-function StandardAtlasDesk({onJohn,studyEdition,place,layer,chapter:initialChapter, uncertainty:initialUncertainty=true,physicalDetail:initialDetail=true,otEvent:initialOtEvent,romanJourney:initialJourney,mapView:initialView}) {
+function StandardAtlasDesk({onJohn,onRoad,studyEdition,place,layer,chapter:initialChapter, uncertainty:initialUncertainty=true,physicalDetail:initialDetail=true,otEvent:initialOtEvent,romanJourney:initialJourney,mapView:initialView}) {
   const {open,db,lang:readerEdition,amend,panel}=useApp()
   const lang=Object.hasOwn(versions,studyEdition)?studyEdition:readerEdition
   const [key,group]=useState(()=>layers[layer]?layer:Object.keys(layers).find(k=>layers[k][1].includes(place))||'exodus')
@@ -58,6 +59,7 @@ function StandardAtlasDesk({onJohn,studyEdition,place,layer,chapter:initialChapt
   function rememberView(next){setView(next);save({mapView:next})}
   function changeLayer(k){
     if(k==='john-baptist'){onJohn();return}
+    if(k==='road-comparison'){onRoad();return}
     const c=k==='exodus'?19:'',n=k==='exodus'?'Sinai Peninsula':k==='ot-events'?otEvent.anchors[0].place:layers[k][1][0]
     group(k);setQuery('');setChapter(c);select(n);setRomanJourney('');resetView();save({layer:k,chapter:c,place:n,mapView:null,romanJourney:'',otEvent:otEvent.id})
   }
@@ -85,7 +87,7 @@ function StandardAtlasDesk({onJohn,studyEdition,place,layer,chapter:initialChapt
   return <div className="atlas-desk">
     <div className="atlas-toolbar">
       <label className="atlas-layer"><span>Map collection</span><select aria-label="Map collection" value={key} onChange={e=>changeLayer(e.target.value)}>
-        <optgroup label="Scripture and periods">{['exodus','ot-events',...romanMapPeriods.map(p=>'roman-'+p.id),'voyage','fathers','councils','leo'].map(k=><option key={k} value={k}>{k==='exodus'?'Pentateuch / Exodus':k.startsWith('roman-')?'Roman world · '+layers[k][0]:layers[k][0]}</option>)}<option value="john-baptist">John the Baptist</option></optgroup>
+        <optgroup label="Scripture and periods">{['exodus','ot-events',...romanMapPeriods.map(p=>'roman-'+p.id),'voyage','fathers','councils','leo'].map(k=><option key={k} value={k}>{k==='exodus'?'Pentateuch / Exodus':k.startsWith('roman-')?'Roman world · '+layers[k][0]:layers[k][0]}</option>)}<option value="john-baptist">John the Baptist</option><option value="road-comparison">Modern &amp; historical roads</option></optgroup>
         <optgroup label="Places and regions">{Object.entries(layers).filter(([k])=>!['exodus','ot-events','voyage','fathers','councils','leo',...romanMapPeriods.map(p=>'roman-'+p.id)].includes(k)).map(([k,[name]])=><option key={k} value={k}>{name}</option>)}</optgroup>
       </select></label>
       <label className="atlas-toggle"><input type="checkbox" checked={uncertainty} onChange={e=>{setUncertainty(e.target.checked);save({uncertainty:e.target.checked})}}/> Regional marker halos</label>
@@ -141,6 +143,7 @@ function StandardAtlasDesk({onJohn,studyEdition,place,layer,chapter:initialChapt
           {!study&&detail&&<small>{detail[1].toFixed(2)}° N · {detail[0].toFixed(2)}° E · Approximate display anchor</small>}
         </div>
         {canRead&&<div className="atlas-context-actions">
+          <small className="atlas-context-kicker">Featured source reference · {versions[edition]}</small>
           <Row icon={BookOpen} title="Read in context" onClick={()=>open('chapter',{start:ref,edition})}/>
           <Row icon={ArrowLeftRight} title="Compare editions" onClick={()=>open('compare',{start:ref,edition})}/>
           <Row icon={Network} title="Connections" onClick={()=>open('study',{verse:ref,edition,view:'links'})}/>
@@ -149,6 +152,7 @@ function StandardAtlasDesk({onJohn,studyEdition,place,layer,chapter:initialChapt
         {otStudy&&!ref&&<p className="small" role="status">The cited reading is not available in the selected edition. Change Scripture edition in the reader.</p>}
         {(romanPlace||Object.hasOwn(versions,studyEdition))&&reading&&!reading[lang]&&<p className="small" role="status">The cited reading is not available in the selected edition.</p>}
         <p className="atlas-caution"><Info size={20}/><span>{otStudy?.uncertainty||study?.uncertainty||'Approximate positions on modern geography. These markers do not establish exact ancient boundaries or journeys.'}</span></p>
+        {relatedPlace&&<PlaceReferences key={relatedPlace+':'+lang} db={db} place={relatedPlace} edition={lang} open={open}/>}
         {relatedPlace&&<details className="atlas-source-details" onToggle={e=>setShowPlaceConnections(e.currentTarget.open)}>
           <summary>Related study at this place</summary>
           {placeConnections&&Object.values(placeConnections.totals).some(Boolean)?<ConnectionsList data={placeConnections}/>:<p className="small">No additional study items are indexed for this exact place.</p>}
@@ -175,18 +179,21 @@ function StandardAtlasDesk({onJohn,studyEdition,place,layer,chapter:initialChapt
   </div>
 }
 const JohnAtlas=lazy(()=>import('./BaptistAtlas.jsx').catch(()=>({default:({onCollection})=><div className="atlas-desk"><p role="status">Local John the Baptist atlas could not load. Other maps remain available.</p><button className="pill" onClick={()=>onCollection('overview')}>Return to geographic overview</button></div>})))
-const collectionOptions=[['john-baptist','John the Baptist'],...Object.entries(layers).map(([id,[title]])=>[id,title])]
+const RoadAtlas=lazy(()=>import('./RoadAtlas.jsx').catch(()=>({default:({onCollection})=><div className="atlas-desk"><p role="status">Local road evidence unavailable. Other maps remain available.</p><button className="pill" onClick={()=>onCollection('overview')}>Return to geographic overview</button></div>})))
+const collectionOptions=[['road-comparison','Modern & historical roads'],['john-baptist','John the Baptist'],...Object.entries(layers).map(([id,[title]])=>[id,title])]
 export function AtlasDesk(props){
   const {amend,panel}=useApp()
-  const [john,setJohn]=useState(props.layer==='john-baptist')
+  const [special,setSpecial]=useState(['john-baptist','road-comparison'].includes(props.layer)?props.layer:null)
   const [returnLayer,setReturnLayer]=useState(null)
   function switchLayer(layer){
     if(!collectionOptions.some(([id])=>id===layer))return
-    setJohn(layer==='john-baptist');setReturnLayer(layer==='john-baptist'?null:layer)
+    const isSpecial=['john-baptist','road-comparison'].includes(layer)
+    setSpecial(isSpecial?layer:null);setReturnLayer(isSpecial?null:layer)
     if(panel?.name==='atlas')amend({layer,place:null,chapter:null,mapView:null,baptistEvent:null,baptistPlace:null,baptistVerse:null,baptistNotice:null})
   }
-  if(john)return <Suspense fallback={<div className="atlas-desk"><p role="status">Opening local John the Baptist atlas…</p></div>}><JohnAtlas {...props} collections={collectionOptions} onCollection={switchLayer}/></Suspense>
-  return <StandardAtlasDesk {...props} {...(returnLayer?{layer:returnLayer,place:null,chapter:undefined,mapView:null}:{})} onJohn={()=>switchLayer('john-baptist')}/>
+  if(special==='road-comparison')return <Suspense fallback={<div className="atlas-desk"><p role="status">Opening local road atlas…</p></div>}><RoadAtlas {...props} collections={collectionOptions} onCollection={switchLayer}/></Suspense>
+  if(special==='john-baptist')return <Suspense fallback={<div className="atlas-desk"><p role="status">Opening local John the Baptist atlas…</p></div>}><JohnAtlas {...props} collections={collectionOptions} onCollection={switchLayer}/></Suspense>
+  return <StandardAtlasDesk {...props} {...(returnLayer?{layer:returnLayer,place:null,chapter:undefined,mapView:null}:{})} onJohn={()=>switchLayer('john-baptist')} onRoad={()=>switchLayer('road-comparison')}/>
 }
 export function Atlas(props) {
   return <Sheet title="Historical atlas" wide><AtlasDesk {...props}/></Sheet>

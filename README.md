@@ -263,3 +263,4 @@ See [Read, Study, Deep study and Research](docs/reading-modes.md) for the mobile
 - [Compare edition order](docs/compare-edition-order.md)
 
 - [Optional book reading and exact resume anchors](docs/book-reading.md)
+- [Road atlas pilot and geographic data provenance](docs/road-atlas-pilot.md)

@@ -1,0 +1,16 @@
+.place-reference-index{min-width:0;display:grid;gap:7px;padding:10px 0;border-top:1px solid var(--line, #7774)}
+.place-reference-index h4,.place-reference-index h5,.place-reference-index h6,.place-reference-index p{margin:0;overflow-wrap:anywhere}
+.place-reference-index h5{margin:10px 0 4px;font-size:.86rem;font-weight:700}
+.place-reference-index h6{margin:8px 0 2px;font-size:.78rem;font-weight:650}
+.atlas-context .place-reference-index p{font:400 .875rem/1.45 system-ui}.atlas-context .place-reference-index .place-reference-count{font-size:.9rem}.place-reference-count strong{font-size:1.2rem}
+.place-reference-featured{padding:7px 0}
+.place-reference-index details{min-width:0;padding:0;border-top:1px solid var(--line, #7774)}
+.place-reference-index summary{min-height:48px;display:list-item;align-content:center;padding:7px 2px;white-space:normal;cursor:pointer;font-weight:650;overflow-wrap:anywhere}
+.place-reference-index details[open]>summary{margin-bottom:4px}
+.place-reference-index .place-reference-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;width:100%;min-height:48px;padding:8px 4px;text-align:left;white-space:normal;border:0;border-bottom:1px solid var(--line, #7774);background:transparent;color:inherit;cursor:pointer;line-height:1.3}
+.place-reference-index .place-reference-row span{display:grid;gap:2px;overflow-wrap:anywhere;min-width:0}
+.place-reference-index .place-reference-row small{display:block;opacity:.85;font-size:.75rem;line-height:1.35}
+.place-reference-index .place-reference-row:focus-visible,.place-reference-index summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.place-reference-index .sources .source{display:flex;align-items:center;min-height:48px}
+.place-reference-index .sources small{display:block;overflow-wrap:anywhere}
+.place-reference-gap{margin:4px 0;overflow-wrap:anywhere}

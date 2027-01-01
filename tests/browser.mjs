@@ -20,10 +20,12 @@ import { checkPrivacySupport } from './privacy-support-browser.mjs'
 import { checkDictionary } from './dictionary-browser.mjs'
 import {checkPerspectivesShell,checkComparativeExpansion} from './perspectives-shell-browser.mjs'
 import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
+import {checkPlaceReferences} from './place-references-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
 import {checkCompareOrder} from './compare-order-browser.mjs'
 import {checkBookReading} from './book-reading-browser.mjs'
 import {checkAtlasSafeArea} from './atlas-safe-area-browser.mjs'
+import {checkRoadAtlas} from './road-atlas-browser.mjs'
 import { checkDictionaryInline,checkMaccabeanDiplomacy } from './dictionary-inline-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
@@ -530,6 +532,7 @@ try{
   await checkCompareOrder(browser,url)
   await checkBookReading(browser,url)
   await checkAtlasSafeArea(browser,url)
+  await checkRoadAtlas(browser,url)
   await checkParchment(browser,url)
   await checkReadAnnotations(browser,url)
   if(!published)await checkChapterReader(browser,url)
@@ -537,6 +540,7 @@ try{
   await checkMaccabeanDiplomacy(browser,url)
   await checkRomanContext(browser,url)
   await checkBaptistAtlas(browser,url)
+  await checkPlaceReferences(browser,url)
   if(!published)await checkPerspectivesShell(browser,url)
   await checkComparativeExpansion(browser,url)
   assert.deepEqual(errors,[])
