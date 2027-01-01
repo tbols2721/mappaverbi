@@ -59,8 +59,9 @@ recorded in the repository. The pipeline verifies the exact checked main
 source, Android package and increasing version, offline permissions and
 bundled source marker, sole signer, checksum and release manifest. Each
 checked update has an immutable version; the highest code is latest. Old
-debug APKs cannot update to the new signing lineage. Export your data before
-changing it. See [release policy](../release/README.md). No iPhone install
+debug APKs cannot update to the new signing lineage. Export your journal backup before
+changing it; local Study Along completion and interface preferences are not in
+schema-1 backups and may be lost when switching signers. See [release policy](../release/README.md). No iPhone install
 package is published by this Android release workflow.
 
 ## Build an isolated debug version

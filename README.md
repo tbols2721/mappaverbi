@@ -13,8 +13,9 @@ tag. The highest Android version remains the stable latest download.
 
 An existing debug APK uses a different signing certificate and cannot be
 updated in place using the new release key. Export your existing Bible journal
-backup before changing signing lineage; do not uninstall the old app merely
-to test an update. Subsequent APKs signed by the same release identity can
+backup before changing signing lineage; device-local Study Along completion and
+interface preferences are not in that backup and can be lost. Do not uninstall
+the old app merely to test an update. Subsequent APKs signed by the same release identity can
 update in place. See [Android release policy](release/README.md).
 
 ## Name and data compatibility

@@ -83,7 +83,7 @@ else
     if [[ "$tag_exists" == true ]]; then extra+=(--verify-tag); fi
     gh release create "$tag" --repo "$REPO" --target "$COMMIT" --draft --latest=false "${extra[@]}" \
       --title "MappaVerbi Android $version" \
-      --notes "Signed Android APK from checked main source $COMMIT (versionCode $code). Update an existing installation only if its signing certificate matches. Old debug APKs use a different certificate; back up before changing signing lineage. No iPhone package is included."
+      --notes "Signed Android APK from checked main source $COMMIT (versionCode $code). Update an existing installation only if its signing certificate matches. Old debug APKs use a different certificate; back up the journal before changing signing lineage; device-local Study Along completion and interface preferences are not in that backup. No iPhone package is included."
   fi
   for asset in MappaVerbi.apk MappaVerbi.apk.sha256 release-metadata.json; do
     if [[ -f "$existing/$asset" ]]; then
