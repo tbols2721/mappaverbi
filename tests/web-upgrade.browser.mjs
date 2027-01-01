@@ -14,6 +14,8 @@ const scriptB=htmlB.match(/<script[^>]+src="(?:\.\/|\/mappaverbi\/)?(assets\/[^"
 assert.ok(scriptB&&b.has(scriptB)&&!a.has(scriptB),scriptB)
 const archiveA=[...a.keys()].find(k=>/^assets\/HistoricalArchive-.+\.js$/.test(k))
 assert.ok(archiveA&&!b.has(archiveA))
+const archiveB=[...b.keys()].find(k=>/^assets\/HistoricalArchive-.+\.js$/.test(k))
+assert.ok(archiveB&&!a.has(archiveB))
 const revision=async m=>(await readFile(m.get('sw.js'),'utf8')).match(/const revision="([^"]+)"/)[1]
 const revA=await revision(a),revB=await revision(b)
 const markerA=JSON.parse(await readFile(a.get('release.json'),'utf8')),markerB=JSON.parse(await readFile(b.get('release.json'),'utf8'))
@@ -57,7 +59,7 @@ const server=createServer(async(req,res)=>{
  const key=match?.[1]||'index.html'
  const file=match&&((stage==='A'||stage==='activation-marker')||(stage==='stale-index'&&key==='index.html')||(stage==='stale-release'&&key==='release.json')?a:b).get(key)
  const ok=file&&!(stage==='partial-B'&&key===scriptB)
- if(['index.html','release.json','sw.js','text/0.gz',scriptB,archiveA].includes(key))events.push({stage,key,status:ok?(stage==='redirected-hashed'&&key===scriptB?302:200):404})
+ if(['index.html','release.json','sw.js','text/0.gz',scriptB,archiveA,archiveB].includes(key))events.push({stage,key,status:ok?(stage==='redirected-hashed'&&key===scriptB?302:200):404})
  if(!ok){res.writeHead(404,{'Cache-Control':'no-store'}).end();return}
  try {
    if(stage==='redirected-hashed'&&key===scriptB){res.writeHead(302,{Location:base+'release.json','Cache-Control':'no-store'}).end();return}
@@ -248,6 +250,46 @@ try{
  assert.deepEqual(last.filter(key=>key.startsWith('mappaverbi:'+base+':v2:')).sort(),[d,e].sort())
  for(const key of [otherScope,legacy,outside])assert.ok(last.includes(key))
  console.log('Actual activation-marker rejection, still-active X, old X lazy archive and bounded later eviction passed')
+ // A separate fresh browser context reproduces the rollback boundary.
+ // Reinstalling the exact original revision A reuses A's existing cache
+ // position. B remains cached but is later in creation order, and is
+ // deliberately not eligible as a predecessor of A.
+ await context.close()
+ context=await browser.newContext({viewport:{width:1280,height:900}})
+ await context.route('**/*',r=>new URL(r.request().url()).origin!==origin&&/^https?:/.test(r.request().url())?(external.push(r.request().url()),r.abort()):r.continue())
+ stage='A'
+ const rollback=await context.newPage();rollback.on('pageerror',e=>pageErrors.push(e.name))
+ await rollback.goto(base+route);await loaded(rollback)
+ await rollback.getByRole('button',{name:'Note',exact:true}).click()
+ await rollback.getByRole('dialog').getByRole('textbox').fill(note)
+ await rollback.getByRole('button',{name:'Save note',exact:true}).click()
+ await rollback.getByRole('dialog').waitFor({state:'hidden'})
+ await rollback.waitForFunction(n=>JSON.parse(localStorage.getItem('versevale:1')||'null')?.notes?.['John.3.16']?.text===n,note)
+ await installed(rollback);await assertState(rollback)
+ stage='complete-B';await installAttempt(rollback)
+ await rollback.waitForFunction(()=>window.__workerStates?.includes('activated'),undefined,{timeout:30000})
+ await rollback.getByRole('button',{name:'New edition ready · Reload',exact:true}).waitFor()
+ await Promise.all([rollback.waitForEvent('domcontentloaded'),rollback.getByRole('button',{name:'New edition ready · Reload',exact:true}).click()])
+ await loaded(rollback);await assertState(rollback)
+ assert.equal((await rollback.evaluate(()=>fetch('./release.json').then(r=>r.json()))).source,markerB.source)
+ stage='A';await installAttempt(rollback)
+ await rollback.waitForFunction(()=>window.__workerStates?.includes('activated'),undefined,{timeout:30000})
+ await rollback.getByRole('button',{name:'New edition ready · Reload',exact:true}).waitFor()
+ const bCached=await rollback.evaluate(async ([cacheName,asset])=>(await (await caches.open(cacheName)).match(asset))?.ok===true,['mappaverbi:'+base+':v2:'+revB,base+archiveB])
+ assert.equal(bCached,true,'B-only lazy chunk remains in B cache')
+ assert.equal(await rollback.evaluate(url=>fetch(url).then(r=>r.status),base+archiveB),404,'same-revision rollback cannot use later B cache')
+ assert.ok(events.some(event=>event.stage==='A'&&event.key===archiveB&&event.status===404))
+ await assertState(rollback);assert.equal(new URL(rollback.url()).hash,route)
+ await Promise.all([rollback.waitForEvent('domcontentloaded'),rollback.getByRole('button',{name:'New edition ready · Reload',exact:true}).click()])
+ await loaded(rollback);await assertState(rollback);assert.equal(new URL(rollback.url()).hash,route)
+ assert.equal((await rollback.evaluate(()=>fetch('./release.json').then(r=>r.json()))).source,markerA.source)
+ await context.setOffline(true)
+ await rollback.reload();await loaded(rollback);await assertState(rollback)
+ await rollback.getByRole('button',{name:'Bible',exact:true}).click()
+ await rollback.getByRole('button',{name:/^Guided studies/}).click()
+ await rollback.getByRole('button',{name:/^Historical documents/}).click()
+ await rollback.getByRole('dialog',{name:'Historical documents',exact:true}).locator('.archive-row').first().waitFor()
+ console.log('Same-revision A → B → A rollback: B lazy asset cached but 404; explicit reload restored A, verse/edition/note and offline archive')
  console.log(JSON.stringify({partialReader,archiveLoaded,archiveMissing,events,external:external.length}))
  assert.equal(external.length,0)
  assert.deepEqual(pageErrors,[])
