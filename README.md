@@ -31,6 +31,22 @@ Choose **Bible → Guided studies** or use the question below a related verse. T
 
 Each study ends with a question and feedback. The browser saves the current reading and completion status, and includes both in backups. **Copy link** shares the reading without personal notes or progress. Sources are in [the study data](src/guidedStudies.js).
 
+## Study Along: The Chosen, Season 1
+
+In a build containing Study Along, open **Bible → Guided studies → The Chosen
+Study Along** for an independent Scripture companion covering eight Season 1
+episodes. The Episode 1 route is `#learn/chosen/1`; the published site may still
+be an earlier build until it is updated separately.
+Episode notes are collapsed by default to avoid spoilers. Each study distinguishes
+official related-reading metadata from suggested context and editorial
+historical or Catholic interpretation. Read canonical Scripture in any available
+bundled edition, compare passages, add a notebook entry, and explore the atlas.
+Official episode and discussion links open separately only when selected; no
+episode video, transcript, or third-party media is downloaded or embedded.
+Episode completion is stored on this device separately from the Bible journal
+backup. The terminal companion is read-only: `npm run cli -- study-along list`
+or `npm run cli -- study-along S1E1`. See [terminal commands](cli/README.md#study-along-the-chosen).
+
 ## Study a passage
 
 Tap the text of a verse or select **Study** in the reader, a chapter or search results. To study a range, search for `John 3:14–21`. Select any verse number to move through that passage. The address preserves your place, edition and study section.

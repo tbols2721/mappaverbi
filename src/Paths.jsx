@@ -40,6 +40,8 @@ function Directory(){
       <h3>Follow a question through Scripture</h3>
       <p>Read each passage, explore the places on the map and test your understanding. Your place is saved on this device.</p>
     </div>
+    <button className="study-trail along-invite" onClick={()=>open('studyAlong',{episode:1})}>
+      <Badge id="chosen"/><span><span className="overline">Independent companion · 8 episodes</span><strong>The Chosen Study Along</strong><span className="path-description">Season 1 Scripture and historical context</span></span><ChevronRight size={18}/></button>
     <input type="search" aria-label="Search guided studies" placeholder="Search by topic, Scripture or place" value={filter} onChange={e=>change(e.target.value)}/>
     <div className="path-catalog">
       {results.map(p=>{
