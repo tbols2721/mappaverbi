@@ -33,8 +33,10 @@ Each study ends with a question and feedback. The browser saves the current read
 
 ## Study Along: The Chosen, Season 1
 
-Open **Bible → Guided studies → The Chosen Study Along** for an independent
-Scripture companion covering eight Season 1 episodes. [Start at Episode 1](https://tbols2721.github.io/versevale/#learn/chosen/1).
+In a build containing Study Along, open **Bible → Guided studies → The Chosen
+Study Along** for an independent Scripture companion covering eight Season 1
+episodes. The Episode 1 route is `#learn/chosen/1`; the published site may still
+be an earlier build until it is updated separately.
 Episode notes are collapsed by default to avoid spoilers. Each study distinguishes
 official related-reading metadata from suggested context and editorial
 historical or Catholic interpretation. Read canonical Scripture in any available
