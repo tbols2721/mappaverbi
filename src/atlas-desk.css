@@ -63,7 +63,7 @@ dialog:has(.atlas-desk)>.sheet>.scroll{padding:0;flex:1;overflow:auto;background
 .atlas-next small{display:block}
 .atlas-desk :focus-visible{outline:3px solid #9b6129;outline-offset:2px}
 @media(max-width:1100px){.atlas-toolbar{grid-template-columns:minmax(180px,1fr) auto minmax(200px,1.2fr)}.atlas-toolbar>small,.atlas-layer>span{display:none}.atlas-spread{grid-template-columns:minmax(155px,18%) minmax(0,1fr) minmax(240px,30%)}.atlas-rail,.atlas-context{padding:16px 12px}.atlas-collections{grid-template-columns:1fr}.atlas-map-notes{grid-template-columns:1fr}}
-@media(max-width:760px){.atlas-toolbar{grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}.atlas-search{grid-column:1/-1}.atlas-toggle{font-size:12px;white-space:normal}.atlas-spread{display:flex;flex-direction:column}.atlas-rail{border-right:0;border-bottom:1px solid var(--atlas-border);padding:12px}.atlas-rail h3{font-size:21px;margin-bottom:8px}.atlas-rail h4{margin:8px 0 4px}.atlas-chapters,.atlas-places,.atlas-collections{display:flex;overflow-x:auto;gap:5px;padding:3px 3px 7px}.atlas-rail button{width:auto;flex:none;white-space:nowrap;border:1px solid var(--atlas-border);min-height:44px}.atlas-map .chart{min-height:320px;max-height:50dvh;aspect-ratio:auto;height:44dvh}.atlas-map-notes{grid-template-columns:1fr 1fr;gap:9px;padding:10px}.atlas-context{border-left:0;border-top:1px solid var(--atlas-border);padding:18px}.atlas-context h3{font-size:30px}.atlas-next{align-items:stretch;flex-direction:column;margin:9px 12px;gap:6px}.atlas-next button{border-left:0;border-top:1px solid var(--atlas-border);padding:12px 0}.atlas-next h3{font-size:22px}}
+@media(max-width:760px),(max-width:1000px) and (max-height:600px){.atlas-toolbar{grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}.atlas-search{grid-column:1/-1}.atlas-toggle{font-size:12px;white-space:normal}.atlas-spread{display:flex;flex-direction:column}.atlas-rail{border-right:0;border-bottom:1px solid var(--atlas-border);padding:12px}.atlas-rail h3{font-size:21px;margin-bottom:8px}.atlas-rail h4{margin:8px 0 4px}.atlas-chapters,.atlas-places,.atlas-collections{display:flex;overflow-x:auto;gap:5px;padding:3px 3px 7px}.atlas-rail button{width:auto;flex:none;white-space:nowrap;border:1px solid var(--atlas-border);min-height:44px}.atlas-map .chart{min-height:320px;max-height:50dvh;aspect-ratio:auto;height:44dvh}.atlas-map-notes{grid-template-columns:1fr 1fr;gap:9px;padding:10px}.atlas-context{border-left:0;border-top:1px solid var(--atlas-border);padding:18px}.atlas-context h3{font-size:30px}.atlas-next{align-items:stretch;flex-direction:column;margin:9px 12px;gap:6px}.atlas-next button{border-left:0;border-top:1px solid var(--atlas-border);padding:12px 0}.atlas-next h3{font-size:22px}}
 .atlas-desk{color-scheme:light}
 .atlas-rail{position:static;display:block;transform:none;left:auto}
 /* More specific than the shared .wide / mobile dialog rules loaded later. */
@@ -73,7 +73,7 @@ dialog.wide:has(.atlas-desk){position:fixed;inset:0;width:100%;height:100dvh;max
 .atlas-rail .atlas-places button,.atlas-rail .atlas-collections button{font-family:system-ui}
 .atlas-rail .atlas-places svg{width:17px}
 .atlas-rail .atlas-collections button{padding:8px 6px}
-@media(min-width:761px){
+@media(min-width:761px) and (min-height:900px){
   .atlas-desk{height:100%;min-height:0}
   .atlas-spread{min-height:0;overflow:hidden}
   .atlas-rail,.atlas-context{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -85,10 +85,21 @@ dialog.wide:has(.atlas-desk){position:fixed;inset:0;width:100%;height:100dvh;max
 .atlas-source-details{font-size:13px;margin:16px 0}
 .atlas-source-details summary{font-weight:600;cursor:pointer}
 .atlas-source-details .sources{border:0;margin:6px 0;padding:0}
-@media(max-width:760px){
+@media(max-width:760px),(max-width:1000px) and (max-height:600px){
  .atlas-desk .atlas-rail{background:var(--atlas-paper);color:var(--atlas-ink);border-top:0}
  .atlas-rail .atlas-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:5px}
  .atlas-rail .atlas-chapters button{display:flex;flex-direction:row;justify-content:flex-start;white-space:normal;width:100%;font-size:14px;padding:8px 5px;gap:5px}
  .atlas-rail .atlas-places button,.atlas-rail .atlas-collections button{flex:0 0 auto;flex-direction:row;font-size:12px}
  .atlas-rail .atlas-places button{padding:8px;min-height:44px}
+}
+
+/* On short desktops the outer sheet scrolls instead of compressing the
+   map to zero. A landscape phone stays in the stacked touch layout. */
+@media (min-width:761px) and (max-height:899px){
+ .atlas-spread{min-height:700px}
+ .atlas-map .chart{min-height:360px}
+}
+@media (max-width:760px),(max-width:1000px) and (max-height:600px){
+ .atlas-spread{min-height:0}
+ .atlas-map .chart{min-height:320px;max-height:none;flex:none;height:max(320px,44dvh)}
 }

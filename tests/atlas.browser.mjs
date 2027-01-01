@@ -7,8 +7,8 @@ const server=await preview({preview:{host:'127.0.0.1',port:4183,strictPort:false
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
 await mkdir('test-results',{recursive:true})
 try{
-  for(const [name,viewport] of [['desktop',{width:1487,height:1058}],['mobile',{width:393,height:852}]]){
-    const context=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile',deviceScaleFactor:1})
+  for(const [name,viewport] of [['desktop',{width:1487,height:1058}],['mobile',{width:393,height:852}],['desktop-small',{width:1024,height:768}],['landscape',{width:844,height:390}]]){
+    const context=await browser.newContext({viewport,isMobile:name==='mobile'||name==='landscape',hasTouch:name==='mobile'||name==='landscape',deviceScaleFactor:1})
     const page=await context.newPage(),errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     await page.goto(server.resolvedUrls.local[0])
@@ -18,6 +18,8 @@ try{
     await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
     const chart=sheet.locator('.atlas-map canvas')
     await chart.waitFor()
+    const chartBounds=await chart.boundingBox()
+    assert.ok(chartBounds.width>=200&&chartBounds.height>=300,JSON.stringify(chartBounds))
     const pixels=async()=>chart.evaluate(c=>c.toDataURL())
     const initial=await pixels()
     await sheet.getByRole('checkbox',{name:'Regional marker halos'}).uncheck()
@@ -31,6 +33,10 @@ try{
     assert.equal(Math.round(bounds.width),viewport.width)
     assert.equal(Math.round(bounds.height),viewport.height)
     await page.screenshot({path:'test-results/atlas-desk-'+name+'.png',animations:'disabled'})
+    if(name==='landscape'||name==='desktop-small'){
+      await chart.scrollIntoViewIfNeeded()
+      await page.screenshot({path:'test-results/atlas-desk-'+name+'-map.png',animations:'disabled'})
+    }
     await click('Exodus 14 · Crossing',sheet)
     await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
     await sheet.getByText('The crossing site and route are debated. No event marker or route is drawn.').waitFor()
