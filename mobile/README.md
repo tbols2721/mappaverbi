@@ -19,7 +19,8 @@ so the HTTP and cookie bridges cannot load; their native code remains bundled in
 the Capacitor runtime. Android tests check that both plugins are unavailable,
 without attempting a request. The Filesystem plugin still
 contains its deprecated download API; MappaVerbi does not invoke it, and uses
-only local cache file operations for user-initiated exports. The app does not make native network requests. This is not a guarantee of full
+only local cache file operations for user-initiated exports and one fixed
+app-private interface preference file. The app does not make native network requests. This is not a guarantee of full
 native network isolation: framework or plugin networking code still exists, and
 iOS does not expose an Android-style Internet permission.
 Android's application manifest omits the Internet permission, disallows cleartext
@@ -29,7 +30,13 @@ connections only to its own bundled origin. Source links can open the system
 browser on the user's action and require internet access there.
 
 Notes, reading position and progress use the same existing local WebView state
-schema in each app's separate sandbox. Existing web data is not copied
+schema in each app's separate sandbox. The interface choice is stored separately
+in a fixed app-private, non-cloud Library file; it contains only Classic,
+Emerald or Crimson (seven ASCII bytes in lowercase). The native reader shows
+the new selection only after the local write and read-back succeed. Missing or
+invalid content falls back to the existing localStorage preference or Classic.
+This does not change backup schema 1 or guarantee durability after power loss.
+Existing web data is not copied
 automatically. Use explicit backup import/export to move it. Native exports and
 PNG sharing use the OS share sheet and a dedicated private cache directory;
 the current file stays available to the chosen receiver until a future export

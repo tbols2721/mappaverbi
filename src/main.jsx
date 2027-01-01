@@ -22,7 +22,7 @@ import './rosary.css'
 import './study.css'
 import './paths.css'
 import './interface.css'
-import { readInterface, writeInterface, validInterface } from './interface.js'
+import { readInterface, writeInterface, validInterface, getNativeInterfaceStore } from './interface.js'
 
 const panels={paths:Paths,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
@@ -36,12 +36,22 @@ function loadState(db) {
   } catch { return {...defaults, temporary:true} }
 }
 
-function App({db}) {
+function App({db,nativeStore,initialInterface,isNative}) {
   const [s,set] = useState(()=>({...loadState(db),...fromHash(db)}))
-  const [interfaceMode,chooseInterface]=useState(()=>readInterface())
-  const setInterfaceMode=useCallback(value=>{const mode=validInterface(value);chooseInterface(mode);writeInterface(mode)},[])
+  const [interfaceMode,chooseInterface]=useState(initialInterface)
   const [stack,setStack]=useState(()=>[inPage(db,location.hash)].filter(Boolean))
   const [toast,tell]=useState('')
+  const setInterfaceMode=useCallback(value=>{
+    const mode=validInterface(value)
+    if(!isNative){
+      chooseInterface(mode);writeInterface(mode);return
+    }
+    if(!nativeStore){tell('Could not save interface preference. Try again.');return}
+    nativeStore.save(mode).then(saved=>{
+      if(saved)chooseInterface(mode)
+      else tell('Could not save interface preference. Try again.')
+    })
+  },[isNative,nativeStore])
   const [speaking,playing]=useState(false)
   const speech=useRef(null)
   const {id,lang}=s
@@ -175,8 +185,10 @@ function App({db}) {
 }
 
 const root=createRoot(document.getElementById('root'))
-loadBible().then(db=>{
-  root.render(<App db={db}/>)
+const isNative=nativePlatform()
+Promise.all([loadBible(),isNative?getNativeInterfaceStore().catch(()=>null):null]).then(async ([db,nativeStore])=>{
+  const initialInterface=nativeStore?await nativeStore.read():readInterface()
+  root.render(<App db={db} nativeStore={nativeStore} initialInterface={initialInterface} isNative={isNative}/>)
   if (import.meta.env.PROD && !nativePlatform() && 'serviceWorker' in navigator) {
     const versionAtLoad=navigator.serviceWorker.controller
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
