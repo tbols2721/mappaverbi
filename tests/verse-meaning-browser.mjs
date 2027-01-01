@@ -9,7 +9,7 @@ export async function checkVerseMeaning(url,browser){
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.url()))
   await p.goto(url+'#Ps.24.15/drc')
   await p.getByRole('button',{name:'Psalm 24:15',exact:true}).waitFor()
-  assert.ok(!requests.some(x=>/\/VerseMeaningCard-|\/psalms-|\/matthew(?:[0-9]+(?:genealogy)?)?-|\/mark[0-9]+-|\/luke[0-9]+-/.test(x)))
+  assert.ok(!requests.some(x=>/\/VerseMeaningCard-|\/psalms-|\/matthew(?:[0-9]+(?:genealogy)?)?-|\/mark[0-9]+-|\/luke[0-9]+-|\/john[0-9]+-/.test(x)))
   await p.getByRole('button',{name:'Study',exact:true}).tap()
   const dialog=p.getByRole('dialog'),guide=dialog.getByRole('region',{name:'What this verse means'})
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'psalm25-15')
@@ -181,6 +181,59 @@ export async function checkVerseMeaning(url,browser){
   await p.setViewportSize({width:393,height:852})
   await guide.getByRole('heading').scrollIntoViewIfNeeded()
   await p.screenshot({path:'test-results/luke-verse-meaning-mobile.png',animations:'disabled'})
+  // John owns every selectable native row, not the same numeral in every edition.
+  await p.goto(url+'#John.6.51/web')
+  await p.getByRole('button',{name:'John 6:51',exact:true}).waitFor()
+  assert.ok(!requests.some(x=>/\/john[0-9]+-/.test(x)),'Read must not request John guide shards')
+  const johnCases=[
+   ['John.6.51','web','john6-51',/same verse with the promise/],
+   ['John.6.52','drc','john6-52',/promise of lasting life/],
+   ['John.6.52','kjv','john6-53',/Catholic 53 corresponds/],
+   ['John.6.71','web','john6-72',/Judas/],
+   ['John.11.56','vul','john11-56',/include the leaders’ order/],
+   ['John.11.57','cpdv','john11-57',/separate row only/],
+   ['John.20.27','web','john20-27',/does not explicitly report/],
+   ['John.21.17','drc','john21-17',/Peter is distressed/]
+  ]
+  for(const [ref,edition,id,claim] of johnCases){
+   await p.goto(url+'#study/'+ref+'/'+edition+'/guide')
+   await guide.waitFor()
+   assert.equal(await guide.getAttribute('data-verse-guide'),id)
+   assert.match(await guide.textContent(),claim)
+   assert.match(await guide.textContent(),new RegExp(ref.replace(/\./g,'[ .:]')+' · '+edition.toUpperCase()))
+  }
+  await guide.getByText('Compare named readings (3)',{exact:true}).tap()
+  await guide.getByLabel('Choose a source').selectOption('1')
+  const vatican=guide.getByRole('link',{name:/First Vatican Council/})
+  await vatican.waitFor()
+  assert.match(await vatican.getAttribute('href'),/pastor-aeternus_it[.]html$/)
+  assert.equal(await vatican.getAttribute('rel'),'noopener noreferrer')
+  await guide.getByLabel('Choose a source').selectOption('2')
+  await guide.getByText(/disputes that the text grants/).waitFor()
+  for(const view of [{width:320,height:640},{width:393,height:852},{width:852,height:393}]){
+   await p.setViewportSize(view)
+   const para=guide.locator(':scope > p').first(), regular=await para.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+   assert.ok(Math.abs(await para.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))-regular*2)<.3)
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'John guide overflow at 200%')
+   await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'))
+  }
+  await p.setViewportSize({width:393,height:852})
+  await guide.getByRole('heading').scrollIntoViewIfNeeded()
+  await p.screenshot({path:'test-results/john-verse-meaning-mobile.png',animations:'disabled'})
+  // Absent native rows are disabled instead of being synthesized by the guide.
+  await p.goto(url+'#John.11.56/drc')
+  await p.getByRole('button',{name:'John 11:56',exact:true}).tap()
+  const johnPicker=p.getByRole('dialog',{name:'Choose a passage',exact:true}),johnVerse=johnPicker.getByRole('combobox',{name:'Verse',exact:true})
+  assert.ok(await johnVerse.locator('option[value="John.11.57"]').evaluate(option=>option.disabled))
+  await johnPicker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption('cpdv')
+  assert.equal(await johnVerse.locator('option[value="John.11.57"]').evaluate(option=>option.disabled),false)
+  await johnVerse.selectOption('John.11.57')
+  await johnPicker.getByRole('button',{name:'Read selected verse',exact:true}).tap()
+  await p.getByRole('button',{name:'John 11:57',exact:true}).waitFor()
+  assert.equal(new URL(p.url()).hash,'#John.11.57/cpdv')
+  await p.getByRole('button',{name:'Study',exact:true}).tap()
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'john11-57')
   await p.goto(url+'#study/Matt.1.25/web/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'matthew1-25')
   assert.match(await guide.textContent(),/does not, by itself, prove or disprove/)
@@ -241,6 +294,10 @@ export async function checkVerseMeaning(url,browser){
   await p.goto(url+'#study/Luke.24.51/web/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'luke24-51')
   assert.match(await guide.textContent(),/no forced chronology/)
+  // Previously unopened John shard remains available after cache install offline.
+  await p.goto(url+'#study/John.21.25/kjv/guide')
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'john21-25')
+  assert.match(await guide.textContent(),/KJV ends with Amen/)
  }finally{await cached.close()}
  const research=await browser.newContext({viewport:{width:1440,height:920},serviceWorkers:'block',reducedMotion:'reduce'})
  const researchErrors=[],researchExternal=[]
@@ -304,7 +361,18 @@ export async function checkVerseMeaning(url,browser){
   assert.ok(await evidence.getByRole('button',{name:'Go',exact:true}).isDisabled())
   assert.equal(await guide(evidence).count(),0)
   await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('drc')
-  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('John 1:1')
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('John 6:52')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor();assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'john6-52')
+  assert.match(await guide(evidence).textContent(),/John 6:52 · DRC/)
+  await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('kjv')
+  await evidence.getByText(/Suggested parallels are not evidence mappings/).waitFor()
+  assert.equal(await guide(evidence).count(),0)
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('John 6:52')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor();assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'john6-53')
+  assert.match(await guide(evidence).textContent(),/John 6:52 · KJV/)
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Acts 1:1')
   await evidence.getByRole('button',{name:'Go',exact:true}).click()
   await evidence.getByText(/expanded phrase-by-phrase explanation has not yet/).waitFor()
   assert.equal(await guide(evidence).count(),0)

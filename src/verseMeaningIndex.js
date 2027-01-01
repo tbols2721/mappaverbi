@@ -79,6 +79,23 @@ const lukeChapter=(chapter,length)=>Array.from({length},(_,i)=>{
  refs:Object.fromEntries(meaningEditions.map(e=>[e,chapter===17&&n===36&&e==='web'?null:'Luke.'+chapter+'.'+n])),
  status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed:lukeReview,publication:null}
 })
+// Exact John source review witness; the two split/merged boundaries below
+// preserve one guide per selectable native row rather than guessing same numbers.
+const johnLengths=[51,25,36,54,47,72,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25]
+const johnReview=chapterReview('d9f8ca61ec984cc65ea59d660fbd8aef32e2db9b','John 1–21 source-specific locators, original editorial meanings, semantic edition mapping and exact native row coverage with four explicit null mappings.')
+const johnChapter=(chapter,length)=>Array.from({length},(_,i)=>{
+ const n=i+1
+ return {id:'john'+chapter+'-'+n,book:'John',shard:'john'+chapter,
+ refs:Object.fromEntries(meaningEditions.map(e=>{
+  const latin=latinEditions.has(e)
+  // KJV/WEB 6:51 includes the separate Latin-family 6:52 promise.
+  if(chapter===6&&n===52&&!latin)return [e,null]
+  if(chapter===6&&n>=53&&!latin)return [e,'John.6.'+(n-1)]
+  // DRC/VUL end chapter 11 at 56, with both question and command.
+  if(chapter===11&&n===57&&(e==='drc'||e==='vul'))return [e,null]
+  return [e,'John.'+chapter+'.'+n]
+ })),status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed:johnReview,publication:null}
+})
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -93,7 +110,8 @@ export const verseMeaningManifest=frozen([
  ...laterChapter(23,39,discourseReview),...laterChapter(24,51,discourseReview),...laterChapter(25,46,discourseReview),
  ...laterChapter(26,75,passionReview),...laterChapter(27,66,passionReview),...laterChapter(28,20,passionReview),
  ...markLengths.flatMap((length,i)=>markChapter(i+1,length,markReviews[i])),
- ...lukeLengths.flatMap((length,i)=>lukeChapter(i+1,length))
+ ...lukeLengths.flatMap((length,i)=>lukeChapter(i+1,length)),
+ ...johnLengths.flatMap((length,i)=>johnChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -143,7 +161,13 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  luke9:()=>import('./verseMeaning/luke9.js'),luke10:()=>import('./verseMeaning/luke10.js'),luke11:()=>import('./verseMeaning/luke11.js'),luke12:()=>import('./verseMeaning/luke12.js'),
  luke13:()=>import('./verseMeaning/luke13.js'),luke14:()=>import('./verseMeaning/luke14.js'),luke15:()=>import('./verseMeaning/luke15.js'),luke16:()=>import('./verseMeaning/luke16.js'),
  luke17:()=>import('./verseMeaning/luke17.js'),luke18:()=>import('./verseMeaning/luke18.js'),luke19:()=>import('./verseMeaning/luke19.js'),luke20:()=>import('./verseMeaning/luke20.js'),
- luke21:()=>import('./verseMeaning/luke21.js'),luke22:()=>import('./verseMeaning/luke22.js'),luke23:()=>import('./verseMeaning/luke23.js'),luke24:()=>import('./verseMeaning/luke24.js')}
+ luke21:()=>import('./verseMeaning/luke21.js'),luke22:()=>import('./verseMeaning/luke22.js'),luke23:()=>import('./verseMeaning/luke23.js'),luke24:()=>import('./verseMeaning/luke24.js'),
+ john1:()=>import('./verseMeaning/john1.js'),john2:()=>import('./verseMeaning/john2.js'),john3:()=>import('./verseMeaning/john3.js'),john4:()=>import('./verseMeaning/john4.js'),
+ john5:()=>import('./verseMeaning/john5.js'),john6:()=>import('./verseMeaning/john6.js'),john7:()=>import('./verseMeaning/john7.js'),john8:()=>import('./verseMeaning/john8.js'),
+ john9:()=>import('./verseMeaning/john9.js'),john10:()=>import('./verseMeaning/john10.js'),john11:()=>import('./verseMeaning/john11.js'),john12:()=>import('./verseMeaning/john12.js'),
+ john13:()=>import('./verseMeaning/john13.js'),john14:()=>import('./verseMeaning/john14.js'),john15:()=>import('./verseMeaning/john15.js'),john16:()=>import('./verseMeaning/john16.js'),
+ john17:()=>import('./verseMeaning/john17.js'),john18:()=>import('./verseMeaning/john18.js'),john19:()=>import('./verseMeaning/john19.js'),john20:()=>import('./verseMeaning/john20.js'),
+ john21:()=>import('./verseMeaning/john21.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

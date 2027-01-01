@@ -21,6 +21,7 @@ test('Exact verse guide anchors resolve in actual editions; Psalm numbers are no
   for(let n=1;n<=25;n++)assert.equal(verseMeaningAt(db,'Matt.1.'+n,e)?.id,'matthew1-'+n)
   assert.equal(verseMeaningAt(db,'Mark.1.1',e)?.id,'mark1-1')
   assert.equal(verseMeaningAt(db,'Luke.1.1',e)?.id,'luke1-1')
+  assert.equal(verseMeaningAt(db,'John.1.1',e)?.id,'john1-1')
   assert.equal(verseMeaningAt(db,'2Macc.1.1',e),null)
  }
  for(const [ref,edition] of [['Ps.24.15','__proto__'],['Ps.24.15','Drc'],['Ps.24.15x','drc'],[null,'drc']])assert.equal(verseMeaningAt(db,ref,edition),null)
@@ -169,6 +170,7 @@ test('Matthew 9–28 exact reviewed native coverage, including combined petition
   assert.equal(verseMeaningAt(db,'Matt.28.20',e).id,'matthew28-20')
   assert.equal(verseMeaningAt(db,'Mark.1.1',e)?.id,'mark1-1')
   assert.equal(verseMeaningAt(db,'Luke.1.1',e)?.id,'luke1-1')
+  assert.equal(verseMeaningAt(db,'John.1.1',e)?.id,'john1-1')
  }
 })
 test('Mark complete exact native rows match independently reviewed intake and no guessed cross-chapter anchors',async()=>{
@@ -221,14 +223,15 @@ test('Coverage ledger is reproducible, exact native edition denominators and no 
  assert.deepEqual(x.availableChapters,[1334,1334,1334,1189,1189])
  assert.deepEqual(x.newTestamentAvailableChapters,[260,260,260,260,260])
  assert.equal(x.books.length,73);assert.equal(x.books.slice(46).length,27)
- const m=x.books.find(x=>x.book==='Matt'),mark=x.books.find(x=>x.book==='Mark'),luke=x.books.find(x=>x.book==='Luke')
+ const m=x.books.find(x=>x.book==='Matt'),mark=x.books.find(x=>x.book==='Mark'),luke=x.books.find(x=>x.book==='Luke'),john=x.books.find(x=>x.book==='John')
+ assert.equal(john.chapterCount,21)
  assert.equal(luke.chapterCount,24)
  assert.equal(mark.chapterCount,16)
  assert.equal(m.chapterCount,28)
  assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').length,1071)
- assert.equal(verseMeaningManifest.length,2903)
+ assert.equal(verseMeaningManifest.length,3783)
  assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5352)
- assert.equal(verseMeaningManifest.reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),14508)
+ assert.equal(verseMeaningManifest.reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),18904)
  for(const [i,e] of meaningEditions.entries()){
   assert.equal(m.totals[i][0],i<3?1070:1071)
   assert.equal(mark.totals[i][0],i<3?677:678)
@@ -241,11 +244,14 @@ test('Coverage ledger is reproducible, exact native edition denominators and no 
    assert.equal(m.totals[i][col],rows.filter(v=>v.book==='Matt').length)
    assert.equal(mark.totals[i][col],rows.filter(v=>v.book==='Mark').length)
    assert.equal(luke.totals[i][col],rows.filter(v=>v.book==='Luke').length)
+   assert.equal(john.totals[i][col],rows.filter(v=>v.book==='John').length)
    assert.equal(x.newTestamentTotals[i][col],rows.filter(v=>db.get(v.refs[e]).b>=46).length)
   }
   assert.equal(m.totals[i][6],i<3?1070:1071)
   assert.equal(m.totals[i][9],0)
-  assert.equal(x.totals[i][6],i<3?2901:i===4?2902:2903)
+  assert.deepEqual(john.totals[i][0],e==='cpdv'?880:879)
+  assert.equal(john.totals[i][6],john.totals[i][0]);assert.equal(john.totals[i][9],0)
+  assert.equal(x.totals[i][6],[3780,3780,3781,3782,3781][i])
   assert.equal(x.totals[i][7],0)
   assert.equal(x.totals[i][9],x.totals[i][0]-x.totals[i][5]-x.totals[i][6]-x.totals[i][7])
   for(const book of x.books)for(const row of book.chapters){
