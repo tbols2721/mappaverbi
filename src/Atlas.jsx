@@ -1,214 +1,122 @@
 import { Dropdown } from './Dropdown.jsx'
-import { useRef, useState, useLayoutEffect } from 'react'
-import { Plus, Minus, LocateFixed, ChevronLeft, ChevronRight, BookOpen, ArrowLeftRight, Network, Search, Info, MapPin, Layers } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronLeft, ChevronRight, BookOpen, ArrowLeftRight, Network, Search, Info, MapPin, Layers } from 'lucide-react'
 import { Sheet, useApp, Row, Refs, Source } from './ui.jsx'
 import { places as originalPlaces, layers as originalLayers } from './places.js'
 import { exodusPlaces, exodusLayer, exodusChapters } from './atlasStudy.js'
+import {otEventPlaces,otEventGroups,otEvents,otEventEvidenceLabels,referenceForOtEvent} from './atlasOtEvents.js'
+import {romanMapPeriods,romanMapPlaces,romanMapRegions,romanMapWaypoints,romanMapSources,romanMapConfidenceLabels} from './atlasRomanData.js'
 import './atlas-desk.css'
-const places={...originalPlaces,...exodusPlaces}
-const layers={exodus:exodusLayer,...originalLayers}
+const places={...originalPlaces,...exodusPlaces,...otEventPlaces}
+const romanPlaces=Object.fromEntries(romanMapPlaces.map(p=>[p.name,[p.lon,p.lat,p.detail,p.verseIds[0]]]))
+const overview=['Geographic overview',['Rome','Athens','Corinth','Ephesus','Antioch','Damascus','Jerusalem','Alexandria','Babylon','Nineveh'].filter(n=>places[n]),'General geographic orientation. These places span different periods and are not a map of the selected passage.']
+const layers={exodus:exodusLayer,...originalLayers,overview,
+  'ot-events':['Old Testament events',Object.keys(otEventPlaces),'Choose a dated or narrative event. Map anchors show geographical context, not event positions.'],
+  ...Object.fromEntries(romanMapPeriods.map(p=>['roman-'+p.id,[p.label,romanMapPlaces.filter(q=>q.periodIds.includes(p.id)).map(q=>q.name),p.summary]]))
+}
 import { events, saints } from './tradition.js'
-import coast from './coast.json'
 import links from './links.json'
 import { people } from './people/index.js'
 
-function mapFrame(names, w, h, regional=false) {
-  const xs=names.map(n=>places[n][0]), ys=names.map(n=>places[n][1])
-  const left=regional?30:Math.min(...xs),right=regional?36.4:Math.max(...xs),top=regional?33.25:Math.max(...ys),bottom=regional?26.9:Math.min(...ys)
-  const mid=(top+bottom)/2, ratio=Math.cos(mid*Math.PI/180)
-  return {x:(left+right)/2,y:mid,ratio,unit:Math.max(1,Math.min((w-88)/(Math.max(.025,right-left)*ratio),(h-112)/Math.max(.02,top-bottom)))}
-}
+// Keep existing import contract for the smaller Bible/apostle/church/path maps.
+import {Chart as PhysicalChart} from './AtlasChart.jsx'
+export function Chart(props){return <PhysicalChart {...props} places={props.mapPlaces||places}/>}
 
-export function Chart({names,active,select,route,kinds,desk=false,regional=false,uncertainty=true}) {
-  const ref=useRef(), drag=useRef(null)
-  const [size,resize]=useState([600,400]),[zoom,scale]=useState(1),[move,pan]=useState([0,0])
-  const [w,h]=size, {x,y,unit,ratio}=mapFrame(names,w,h,regional)
-  const sx=unit*zoom*ratio,sy=unit*zoom
-  const project=([lng,lat])=>[w/2+(lng-x-move[0])*sx,h/2+(y+move[1]-lat)*sy]
-  const points=names.map(n=>project(places[n]))
-  function bound(delta) {
-    const cap=(v,max)=>Math.min(max,Math.max(-max,v))
-    return [cap(delta[0],w/unit/ratio*.57),cap(delta[1],h/unit*.57)]
-  }
-  function center(z) {
-    scale(z)
-    pan(z===1||!places[active]?[0,0]:bound([places[active][0]-x,places[active][1]-y]))
-  }
-  useLayoutEffect(()=>{
-    const observer=new ResizeObserver(([entry])=>resize([entry.contentRect.width,entry.contentRect.height]))
-    observer.observe(ref.current)
-    return ()=>observer.disconnect()
-  },[])
-  useLayoutEffect(()=>{
-    if(zoom>1) center(zoom)
-  },[active])
-  useLayoutEffect(()=>{
-    const el=ref.current, r=Math.min(2,window.devicePixelRatio)
-    el.width=w*r
-    el.height=h*r
-    const ctx=el.getContext('2d')
-    ctx.scale(r,r)
-    ctx.fillStyle=desk?'#94bcc5':'#b9d7d4';ctx.fillRect(0,0,w,h)
-    const colors=desk?['#e8d8ae','#94bcc5']:['#f4e6c9','#b9d7d4']
-    coast.forEach((polys,j)=>{
-      ctx.beginPath()
-      for(const ring of polys) {
-        ctx.moveTo(...project(ring[0]))
-        for(let i=1;i<ring.length;i++)ctx.lineTo(...project(ring[i]))
-        ctx.closePath()
-      }
-      ctx.fillStyle=colors[j];ctx.fill('evenodd')
-      ctx.strokeStyle='#869e8a';ctx.lineWidth=.85;ctx.stroke()
-    })
-    if (desk && regional) {
-      // Labels annotate modern waters only, using the same geographic projection
-      // as the Natural Earth coastal geometry, not an ancient itinerary.
-      const waters=[['Mediterranean Sea',[32.1,32.45]],['Gulf of Suez',[33.05,28.65]],['Gulf of Aqaba',[34.62,28.9]],['Red Sea',[34.35,27.75]]]
-      ctx.font='italic 600 13px Georgia, serif';ctx.fillStyle='#143e56'
-      ctx.textAlign='center'
-      for (const [label,location] of waters) {
-        const [u,v]=project(location),half=ctx.measureText(label).width/2
-        if(u>half+5&&u<w-half-5&&v>16&&v<h-45&&points.every(([px,py])=>Math.hypot(px-u,py-v)>65))ctx.fillText(label,u,v)
-      }
-      ctx.textAlign='start'
-    }
-    // Approximate distances at the center latitude of this local projection.
-    const maxKm=(Math.min(w*.25,95)*111.2)/sy
-    const power=10**Math.floor(Math.log10(maxKm))
-    const km=[5,2,1].find(m=>m*power<=maxKm)*power
-    const bar=km*sy/111.2
-    ctx.fillStyle='#fff9eadb'
-    ctx.fillRect(7,h-39,Math.max(bar+13,63),32)
-    ctx.fillStyle='#143e36'
-    ctx.font='600 11px system-ui'
-    ctx.fillText(km>=1?Math.round(km)+' km':Math.round(km*1000)+' m',13,h-23)
-    ctx.fillRect(13,h-17,bar,2)
-    ctx.fillRect(13,h-21,2,6)
-    ctx.fillRect(11+bar,h-21,2,6)
-    if(route){
-      ctx.beginPath()
-      points.forEach(([u,v],i)=>i?ctx.lineTo(u,v):ctx.moveTo(u,v))
-      ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.strokeStyle='#79442c';ctx.stroke();ctx.setLineDash([])
-    }
-    if (desk && regional && uncertainty) {
-      for (const [u,v] of points) {
-        // Constant screen-space halo identifies a regional marker, not an error radius.
-        ctx.beginPath();ctx.arc(u,v,15,0,Math.PI*2)
-        ctx.setLineDash([3,4]);ctx.lineWidth=1.5;ctx.strokeStyle='#7b412b';ctx.stroke();ctx.setLineDash([])
-      }
-    }
-    const occupied=points.map(([u,v])=>[u-8,v-8,u+8,v+8])
-    occupied.push([0,h-42,112,h],[w-136,h-56,w,h])
-    const order=names.map((_,i)=>i).sort((a,b)=>Number(names[b]===active)-Number(names[a]===active))
-    for (const i of order) {
-      const name=names[i], [u,v]=points[i], chosen=name===active
-      ctx.font=(chosen?'bold 14':'600 12')+'px system-ui'
-      const labelWidth=ctx.measureText(name).width+9
-      for(const [dx,dy] of [[-labelWidth/2,-33],[-labelWidth/2,11],[12,-10],[-labelWidth-12,-10]]){
-        const a=Math.max(4,Math.min(w-labelWidth-4,u+dx)), b=v+dy
-        if (u<0||u>w||b<0||b+20>h||occupied.some(([l,t,r,d])=>a<r&&a+labelWidth>l&&b<d&&b+20>t))continue
-        occupied.push([a,b,a+labelWidth,b+20])
-        ctx.fillStyle=chosen?'#193f35':'#fff9eaed';ctx.beginPath();ctx.roundRect(a,b,labelWidth,20,5);ctx.fill()
-        ctx.fillStyle=chosen?'#fff9ea':'#1a3732';ctx.fillText(name,a+4.5,b+14)
-        break
-      }
-    }
-    order.reverse().forEach(i=>{
-      const chosen=names[i]===active
-      const [u,v]=points[i], kind=kinds?.[i],radius=chosen?8:6
-      ctx.beginPath()
-      if(kind==='Context')ctx.rect(u-radius,v-radius,2*radius,2*radius)
-      else if(kind==='Tradition'){
-        ctx.moveTo(u,v-radius-2);ctx.lineTo(u+radius+2,v)
-        ctx.lineTo(u,v+radius+2);ctx.lineTo(u-radius-2,v);ctx.closePath()
-      }else ctx.arc(u,v,radius,0,Math.PI*2)
-      ctx.fillStyle=chosen?'#a3441f':'#204f45';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fffaf0';ctx.stroke()
-    })
-  },[size,active,zoom,move,names,kinds,route,desk,regional,uncertainty])
-  function down(e) {
-    const canvas=ref.current
-    canvas.setPointerCapture(e.pointerId)
-    drag.current={x:e.clientX,y:e.clientY,origin:move}
-  }
-  function pointer(e,last) {
-    const start=drag.current
-    if (!start)return
-    const dx=e.clientX-start.x,dy=e.clientY-start.y
-    if (last)drag.current=null
-    if (Math.hypot(dx,dy)>5) {
-      pan(bound([start.origin[0]-dx/sx,start.origin[1]+dy/sy]))
-    } else if(last) {
-      const rect=ref.current.getBoundingClientRect()
-      const distances=points.map(([u,v])=>Math.hypot(e.clientX-rect.left-u,e.clientY-rect.top-v))
-      const d=Math.min(...distances)
-      if (d<25)select(names[distances.indexOf(d)])
-    }
-  }
-  return <div className="chart">
-    <canvas ref={ref} aria-label="Map of selected places. Choose any place using the list." role="img"
-      onPointerDown={down} onPointerMove={e=>pointer(e,false)} onPointerUp={e=>pointer(e,true)} onPointerCancel={()=>drag.current=null}/>
-    <div className="map-controls">
-      <button className="icon" aria-label="Zoom in" disabled={zoom>=32} onClick={()=>center(zoom*2)}><Plus/></button>
-      <button className="icon" aria-label="Zoom out" disabled={zoom<=1} onClick={()=>center(zoom/2)}><Minus/></button>
-      <button className="icon" aria-label="Reset map" onClick={()=>center(1)}><LocateFixed/></button>
-    </div>
-  </div>
-}
-export function AtlasDesk({place,layer,chapter:initialChapter, uncertainty:initialUncertainty=true}) {
+export function AtlasDesk({place,layer,chapter:initialChapter, uncertainty:initialUncertainty=true,physicalDetail:initialDetail=true,otEvent:initialOtEvent,romanJourney:initialJourney,mapView:initialView}) {
   const {open,db,lang,amend,panel}=useApp()
   const [key,group]=useState(()=>layers[layer]?layer:Object.keys(layers).find(k=>layers[k][1].includes(place))||'exodus')
-  const [chapter,setChapter]=useState(()=>initialChapter??(place?'':19)),[query,setQuery]=useState(''),[uncertainty,setUncertainty]=useState(initialUncertainty)
-  const [title,names,caption]=layers[key]
-  const [active,select]=useState(()=>names.includes(place)?place:key==='exodus'?(initialChapter===14?null:'Sinai Peninsula'):names[0])
+  const [chapter,setChapter]=useState(()=>initialChapter??(place?'':19)),[query,setQuery]=useState(''),[uncertainty,setUncertainty]=useState(initialUncertainty),[physicalDetail,setPhysicalDetail]=useState(initialDetail)
+  const [otEvent,setOtEvent]=useState(()=>otEvents.find(e=>e.id===initialOtEvent)||(key==='ot-events'&&place?otEvents.find(e=>e.anchors.some(a=>a.place===place)):null)||otEvents[0])
+  const [romanJourney,setRomanJourney]=useState(()=>romanMapWaypoints.find(e=>e.id===initialJourney)?.id||'')
+  const [view,setView]=useState(initialView&&Number.isFinite(initialView.x)&&Number.isFinite(initialView.y)&&Number.isFinite(initialView.zoom)?initialView:null)
+  const romanPeriod=romanMapPeriods.find(p=>'roman-'+p.id===key)
+  const otStudy=key==='ot-events'?otEvent:null
+  const journey=romanPeriod&&romanMapWaypoints.find(j=>j.periodId===romanPeriod.id&&j.id===romanJourney)
+  const [title,baseNames,caption]=layers[key]
+  const names=otStudy?otStudy.anchors.map(a=>a.place):journey?journey.stops.map(id=>romanMapPlaces.find(p=>p.id===id).name):baseNames
+  const mapPlaces=romanPeriod?romanPlaces:places
+  const [active,select]=useState(()=>names.includes(place)?place:romanPeriod&&names.includes(romanMapPlaces.find(p=>p.atlasKey===place)?.name)?romanMapPlaces.find(p=>p.atlasKey===place).name:key==='exodus'?(initialChapter===14?null:'Sinai Peninsula'):names[0])
   const study=key==='exodus'?exodusChapters.find(c=>c.chapter===chapter):null
-  const detail=places[active], ref=study?.verse||detail?.[3]
+  const romanPlace=romanPeriod&&romanMapPlaces.find(p=>p.name===active)
+  const detail=mapPlaces[active], ref=otStudy?referenceForOtEvent(otStudy,lang):study?.verse||detail?.[3]
+  const relatedPlace=romanPlace?.atlasKey||active
+  const contextLabels=romanPeriod?romanMapRegions.filter(r=>r.periodIds.includes(romanPeriod.id)):[]
+  const pinKinds=otStudy?otStudy.anchors.map(a=>a.kind==='site'?'Site':'Context'):romanPeriod?names.map(n=>romanMapPlaces.find(p=>p.name===n)?.confidence==='dated-representative'?'Site':'Context'):undefined
+  const extent=otStudy?null:romanPeriod&&romanPeriod.id!=='pauline'?[34.4,30.9,36.6,33.7]:null
+  const sourceRecords=otStudy?.sources||[...new Set([...(romanPeriod?.sourceIds||[]),...(romanPlace?.sourceIds||[]),...(journey?.sourceIds||[]),...contextLabels.flatMap(item=>item.sourceIds)])].map(id=>romanMapSources[id]).filter(Boolean)
   const index=names.indexOf(active)
   // Persist only navigational atlas arguments in the in-memory panel stack, so
   // Back from an edition comparison restores the selected map and chapter.
   function save(patch){if(panel?.name==='atlas')amend(patch)}
+  function resetView(){setView(null)}
+  function rememberView(next){setView(next);save({mapView:next})}
   function changeLayer(k){
-    const c=k==='exodus'?19:'', n=k==='exodus'?'Sinai Peninsula':layers[k][1][0]
-    group(k);setQuery('');setChapter(c);select(n);save({layer:k,chapter:c,place:n})
+    const c=k==='exodus'?19:'',n=k==='exodus'?'Sinai Peninsula':k==='ot-events'?otEvent.anchors[0].place:layers[k][1][0]
+    group(k);setQuery('');setChapter(c);select(n);setRomanJourney('');resetView();save({layer:k,chapter:c,place:n,mapView:null,romanJourney:'',otEvent:otEvent.id})
   }
   function choosePlace(name,k=key){setChapter('');select(name);setQuery('');save({layer:k,chapter:'',place:name})}
   function chooseChapter(c){setChapter(c.chapter);select(c.place||null);setQuery('');save({layer:key,chapter:c.chapter,place:c.place})}
-  const matches=query.trim()?Object.keys(places).filter(n=>n.toLowerCase().includes(query.trim().toLowerCase())):[]
-  function jumpPlace(n){
-    const next=names.includes(n)?key:Object.keys(layers).find(k=>layers[k][1].includes(n))
-    if(next){group(next);choosePlace(n,next)}
+  function chooseOt(event){setOtEvent(event);select(event.anchors[0].place);resetView();save({layer:key,otEvent:event.id,place:event.anchors[0].place,mapView:null})}
+  function chooseJourney(id){
+    const next=romanMapWaypoints.find(j=>j.id===id)
+    const name=next?romanMapPlaces.find(p=>p.id===next.stops[0]).name:baseNames[0]
+    setRomanJourney(id);select(name);resetView();save({romanJourney:id,place:name,mapView:null})
   }
-  const reading=db.get(ref), edition=reading?.[lang]?lang:'drc'
-  const related=study?.related|| (ref?[[ref,'Read the source passage']]:[])
+  const pool=romanPeriod?Object.keys(romanPlaces):Object.keys(places)
+  const matches=query.trim()?pool.filter(n=>n.toLowerCase().includes(query.trim().toLowerCase())):[]
+  function jumpPlace(n){
+    const next=names.includes(n)?key:romanPeriod?'roman-'+romanMapPlaces.find(p=>p.name===n)?.periodIds[0]:Object.keys(layers).find(k=>layers[k][1].includes(n))
+    if(next&&layers[next]){
+      group(next);setRomanJourney('');resetView();save({romanJourney:'',mapView:null})
+      if(next==='ot-events'&&!otStudy?.anchors.some(a=>a.place===n)){const event=otEvents.find(e=>e.anchors.some(a=>a.place===n));if(event){setOtEvent(event);save({otEvent:event.id})}}
+      choosePlace(n,next)
+    }
+  }
+  const reading=ref?db.get(ref):null, edition=reading?.[lang]?lang:'drc'
+  const related=study?.related|| (romanPlace?romanPlace.verseIds.map(id=>[id,'Related Scripture, which may span periods']):ref?[[ref,'Read the source passage']]:[])
+  const canRead=reading&&(!romanPeriod||reading[lang])
   return <div className="atlas-desk">
     <div className="atlas-toolbar">
       <label className="atlas-layer"><span>Map collection</span><select aria-label="Map collection" value={key} onChange={e=>changeLayer(e.target.value)}>
-        {Object.entries(layers).map(([k,[name]])=><option key={k} value={k}>{k==='exodus'?'Pentateuch / Exodus':name}</option>)}
+        <optgroup label="Scripture and periods">{['exodus','ot-events',...romanMapPeriods.map(p=>'roman-'+p.id),'voyage','fathers','councils','leo'].map(k=><option key={k} value={k}>{k==='exodus'?'Pentateuch / Exodus':k.startsWith('roman-')?'Roman world · '+layers[k][0]:layers[k][0]}</option>)}</optgroup>
+        <optgroup label="Places and regions">{Object.entries(layers).filter(([k])=>!['exodus','ot-events','voyage','fathers','councils','leo',...romanMapPeriods.map(p=>'roman-'+p.id)].includes(k)).map(([k,[name]])=><option key={k} value={k}>{name}</option>)}</optgroup>
       </select></label>
       <label className="atlas-toggle"><input type="checkbox" checked={uncertainty} onChange={e=>{setUncertainty(e.target.checked);save({uncertainty:e.target.checked})}}/> Regional marker halos</label>
-      <small>Modern coastlines · Offline map</small>
+      <label className="atlas-toggle"><input type="checkbox" checked={physicalDetail} onChange={e=>{setPhysicalDetail(e.target.checked);save({physicalDetail:e.target.checked})}}/> Terrain &amp; rivers</label>
       <div className="atlas-search"><Search size={19}/><input aria-label="Search places" type="search" placeholder="Search places" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&matches.length){e.preventDefault();jumpPlace(matches[0])}if(e.key==='Escape'&&query){e.preventDefault();e.stopPropagation();setQuery('')}}}/>
         {query.trim()&&<div className="atlas-results" aria-label="Place search results">{matches.length?matches.map(n=><button key={n} onClick={()=>jumpPlace(n)}>{n}</button>):<p role="status">No places found.</p>}</div>}
       </div>
     </div>
+    {key==='exodus'&&<div className="atlas-period-controls atlas-mobile-chapter"><label>Passage<select aria-label="Exodus passage" value={chapter||''} onChange={e=>{const next=exodusChapters.find(c=>c.chapter===Number(e.target.value));if(next)chooseChapter(next)}}><option value="">Choose a passage</option>{exodusChapters.map(c=><option key={c.chapter} value={c.chapter}>Exodus {c.chapter} · {c.label}</option>)}</select></label></div>}
+    {otStudy&&<div className="atlas-period-controls">
+      <label>Period<select aria-label="Old Testament period" value={otStudy.group} onChange={e=>chooseOt(otEvents.find(item=>item.group===e.target.value))}>{otEventGroups.map(g=><option value={g.id} key={g.id}>{g.label}</option>)}</select></label>
+      <label>Event<select aria-label="Old Testament event" value={otStudy.id} onChange={e=>chooseOt(otEvents.find(item=>item.id===e.target.value))}>{otEvents.filter(e=>e.group===otStudy.group).map(item=><option value={item.id} key={item.id}>{item.title}</option>)}</select></label>
+      <small>{otStudy.period}</small>
+    </div>}
+    {romanPeriod&&<div className="atlas-period-controls"><span><strong>{romanPeriod.label}</strong> · {romanPeriod.years}</span>
+      {romanPeriod.id==='pauline'&&<label>Selected journey<select aria-label="Selected journey" value={romanJourney} onChange={e=>chooseJourney(e.target.value)}><option value="">All period places</option>{romanMapWaypoints.filter(j=>j.periodId===romanPeriod.id).map(j=><option key={j.id} value={j.id}>{j.label}</option>)}</select></label>}
+    </div>}
     <div className="atlas-spread">
       <nav className="atlas-rail" aria-label="Map chapters and collections">
         <h3>{title} · Map atlas</h3>
         {key==='exodus'&&<div className="atlas-chapters">{exodusChapters.map(c=><button key={c.chapter} aria-pressed={chapter===c.chapter} onClick={()=>chooseChapter(c)}><span className="atlas-dot"/>Exodus {c.chapter} · {c.label}</button>)}</div>}
         <h4>Places</h4>
         <div className="atlas-places">{names.map(n=><button key={n} aria-pressed={!study&&active===n} onClick={()=>choosePlace(n)}><MapPin size={15}/>{n}</button>)}</div>
+        {journey&&<p className="small">Numbered selected stops; no mapped route.</p>}
         <h4>Other maps</h4>
         <div className="atlas-collections">{Object.entries(layers).filter(([k])=>k!==key).map(([k,[label]])=><button key={k} onClick={()=>changeLayer(k)}>{label}</button>)}</div>
       </nav>
       <main className="atlas-map">
-        <div className="atlas-map-title"><h3>{title}</h3><span>{key==='exodus'?'Regional view · no reconstructed route':'Selected places · modern geography'}</span></div>
-        <Chart key={key} names={names} active={active} select={choosePlace} route={key==='voyage'} desk regional={key==='exodus'} uncertainty={uncertainty}/>
+        <div className="atlas-map-title"><h3>{title}</h3><span>{key==='exodus'||otStudy?'Regional view · no reconstructed route':romanPeriod?'Dated context · no historical boundaries':'Selected places · modern geography'}</span></div>
+        <Chart key={key+(otStudy?.id||'')+(journey?.id||'')} mapPlaces={mapPlaces} names={names} active={active} select={choosePlace} details={physicalDetail} route={key==='voyage'||Boolean(journey)} desk regional={key==='exodus'} uncertainty={uncertainty} kinds={pinKinds} extent={extent} contextLabels={contextLabels} initialView={view} onViewChange={rememberView}/>
         <div className="atlas-map-notes">
-          <div className="atlas-legend"><h4>Legend</h4><span><i className="atlas-pin"/> {key==='exodus'?'Modern regional marker':'Selected place'}</span>
-            {key==='exodus'&&<span><i className="atlas-halo"/> Regional halo (not a distance)</span>}
-            {key==='voyage'&&<span><i className="atlas-dash"/> Narrative stops · schematic</span>}
+          <div className="atlas-legend"><h4>Legend</h4><span><i className="atlas-pin"/> {key==='exodus'||otStudy?'Contextual marker':'Selected place'}</span>
+            {(key==='exodus'||otStudy||romanPeriod)&&<span><i className="atlas-halo"/> Context or uncertain marker (not a radius)</span>}
+            {(key==='voyage'||journey)&&<span><i className="atlas-number">1</i> Narrative stops · not a route</span>}
             <span><i className="atlas-water"/> Modern water</span>
+            {physicalDetail&&<span><i className="atlas-relief"/> Modern terrain &amp; rivers</span>}
           </div>
-          <div><p>{caption}</p><small>Drag to pan. Zoom centers on the selected place. Distances are approximate.</small></div>
+          <div><p>{journey?journey.detail:otStudy?otStudy.summary:key==='voyage'?'Acts 27–28 · Numbered selected narrative stops. No route or precise wreck site is reconstructed.':caption}</p><small>Drag or use arrow keys to pan. Pinch, scroll or use + / − to zoom. Distances are approximate.</small></div>
         </div>
       </main>
       <aside className="atlas-context">
@@ -218,32 +126,39 @@ export function AtlasDesk({place,layer,chapter:initialChapter, uncertainty:initi
           <button className="icon" aria-label="Next place" disabled={index>=names.length-1} onClick={()=>choosePlace(names[index+1])}><ChevronRight/></button>
         </div>
         <div aria-live="polite">
-          <span className="atlas-context-kicker">{study?'Scripture · Exodus '+study.chapter:'Geographic context'}</span>
-          <h3>{study?study.title:active}</h3>
-          <p>{study?study.note:detail?.[2]}</p>
+          <span className="atlas-context-kicker">{otStudy?otEventEvidenceLabels[otStudy.evidence]:study?'Scripture · Exodus '+study.chapter:romanPeriod?romanPeriod.years:'Geographic context'}</span>
+          <h3>{otStudy?otStudy.title:study?study.title:active}</h3>
+          <p>{otStudy?otStudy.summary:study?study.note:detail?.[2]}</p>
+          {otStudy&&active&&<p className="small"><strong>{active}</strong> · {otStudy.anchors.find(a=>a.place===active)?.note}</p>}
+          {romanPlace&&<p className="small">{romanMapConfidenceLabels[romanPlace.confidence]} {romanPlace.pleiadesId&&' · Pleiades '+romanPlace.pleiadesId}</p>}
           {!study&&detail&&<small>{detail[1].toFixed(2)}° N · {detail[0].toFixed(2)}° E · Approximate display anchor</small>}
         </div>
-        {reading&&<div className="atlas-context-actions">
+        {canRead&&<div className="atlas-context-actions">
           <Row icon={BookOpen} title="Read in context" onClick={()=>open('chapter',{start:ref,edition})}/>
           <Row icon={ArrowLeftRight} title="Compare editions" onClick={()=>open('compare',{start:ref,edition})}/>
           <Row icon={Network} title="Connections" onClick={()=>open('study',{verse:ref,edition,view:'links'})}/>
           <Refs ids={[ref]}/>
         </div>}
-        <p className="atlas-caution"><Info size={20}/><span>{study?.uncertainty||'Approximate positions on modern geography. These markers do not establish exact ancient boundaries or journeys.'}</span></p>
-        {active&&people.some(p=>p.places.some(([name])=>name===active))&&<details><summary>Apostles and witnesses here</summary>
-          {people.map(p=>{const pin=p.places.find(([name])=>name===active);return pin&&<Row key={p.id} title={p.name} sub={pin[1]} onClick={()=>open('apostles',{person:p.id,view:'map',place:active})}/>})}
+        {otStudy&&!ref&&<p className="small" role="status">The cited reading is not available in the selected edition. Change Scripture edition in the reader.</p>}
+        {romanPlace&&reading&&!reading[lang]&&<p className="small" role="status">The cited reading is not available in the selected edition.</p>}
+        <p className="atlas-caution"><Info size={20}/><span>{otStudy?.uncertainty||study?.uncertainty||'Approximate positions on modern geography. These markers do not establish exact ancient boundaries or journeys.'}</span></p>
+        {relatedPlace&&people.some(p=>p.places.some(([name])=>name===relatedPlace))&&<details><summary>Apostles and witnesses here</summary>
+          {people.map(p=>{const pin=p.places.find(([name])=>name===relatedPlace);return pin&&<Row key={p.id} title={p.name} sub={pin[1]} onClick={()=>open('apostles',{person:p.id,view:'map',place:relatedPlace})}/>})}
         </details>}
-        {saints.filter(x=>x.place===active).map(x=><Row title={x.name} key={x.key} onClick={()=>open('saint',{person:x.key})}/>)}
-        {events.map((x,i)=>x.place===active&&<Row key={i} title={x.title} sub={x.date} onClick={()=>open('event',{index:i})}/>)}
+        {saints.filter(x=>x.place===relatedPlace).map(x=><Row title={x.name} key={x.key} onClick={()=>open('saint',{person:x.key})}/>)}
+        {events.map((x,i)=>x.place===relatedPlace&&<Row key={i} title={x.title} sub={x.date} onClick={()=>open('event',{index:i})}/>)}
         <details className="atlas-source-details"><summary>Sources and map credits</summary><div className="sources">
+          {sourceRecords.map((source,i)=><div key={source.url+i}><Source href={source.url}>{source.label}</Source>{source.creators&&<small>{source.creators.join('; ')} · CC BY 3.0</small>}</div>)}
+          {romanPeriod&&<Source href="https://creativecommons.org/licenses/by/3.0/">Pleiades coordinate attribution · CC BY 3.0</Source>}
+          <Source href="https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003">NASA SRTM GL1 · Local modern relief, via OpenTopography</Source>
           {study&&<Source href={study.source}>USCCB · Exodus {study.chapter}</Source>}
           {key==='voyage'&&<><Source href={links.paulsea}>Acts 27</Source><Source href={links.voyage}>Acts 28</Source></>}
-          <Source href="https://www.openbible.info/geo/">Biblical geography</Source><Source href={links.atlas}>Pleiades · Ancient places</Source><Source href="https://www.naturalearthdata.com/">Natural Earth · Land and lakes</Source><Source href={links.empire}>Roman history maps</Source>
+          <Source href="https://www.openbible.info/geo/">Biblical geography</Source><Source href={links.atlas}>Pleiades · Ancient places</Source><Source href="https://www.naturalearthdata.com/">Natural Earth · Modern physical map and shaded relief</Source><Source href={links.empire}>Roman history maps</Source>
         </div></details>
       </aside>
     </div>
     <section className="atlas-next" aria-label="What to study next"><h3><Layers size={22}/> What to study next</h3>
-      {related.filter(([id])=>db.get(id)).map(([id,label])=><button key={id} onClick={()=>open('passage',{id})}><BookOpen size={23}/><span><strong>{db.get(id).ref}</strong><small>{label}</small></span><ChevronRight size={18}/></button>)}
+      {related.filter(([id])=>db.get(id)?.[lang]).map(([id,label])=><button key={id} onClick={()=>open('study',{verse:id,edition:lang})}><BookOpen size={23}/><span><strong>{db.get(id).ref}</strong><small>{label}</small></span><ChevronRight size={18}/></button>)}
       {!related.length&&<small>Choose a place with a Scripture reference.</small>}
     </section>
   </div>

@@ -335,3 +335,9 @@ https://www.newadvent.org/fathers/
 https://www.newadvent.org/fathers/3816.htm
 https://www.vatican.va/
 https://bible.usccb.org/bible
+
+Offline physical map additions · Made with Natural Earth, public domain
+https://www.naturalearthdata.com/about/terms-of-use/
+Modern local relief: NASA SRTM GL1 v3, via OpenTopography
+https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003
+Exact source and derived asset checksums: maps/provenance.json
