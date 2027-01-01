@@ -1,6 +1,6 @@
 # Passage perspectives: source-checked pilot
 
-This pilot is deliberately small. It adds five clusters around 10 focus
+This pilot is deliberately small. It now contains eleven clusters around 26 focus
 ranges, not a full-Bible commentary. It has a source check and corpus
 validation, **not an independent theological or historical editorial sign-off**.
 Do not use the presence of a card to mean that all relevant views were
@@ -26,8 +26,7 @@ material and legal-context tracks remain separate.
 
 The source catalogue in `src/passagePerspectives.js` gives the precise
 locator, author or institution, date of original text, source genre,
-authority, checked date and direct link for each record. The following
-groups are independent.
+authority, checked date and direct link for each record. The initial five groups are independent. See the [comparative supplement](comparative-perspectives-supplement.md) for the six additional clusters, their source locators and validation limits.
 
 - **Sabbath:** Exodus 20:8–11, Deuteronomy 5:12–15, Mark 2:23–28.
   Torah work and grain provisions are distinguished from later Mishnah

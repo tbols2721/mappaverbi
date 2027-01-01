@@ -16,9 +16,9 @@ test('source-first five-layer pilot provides unique exact provenance and explici
   assert.equal(perspectiveCoverage.status,'source-checked-pilot')
   assert.equal(perspectiveCoverage.independentEditorialReview,false)
   assert.deepEqual(perspectiveCoverage.layers,['text','context','connections','perspectives','law'])
-  assert.equal(passagePerspectiveCards.length,5)
-  assert.equal(new Set(passagePerspectiveCards.map(c=>c.id)).size,5)
-  assert.equal(sourceIds.size,24)
+  assert.equal(passagePerspectiveCards.length,11)
+  assert.equal(new Set(passagePerspectiveCards.map(c=>c.id)).size,11)
+  assert.equal(sourceIds.size,48)
   for(const [id,s] of Object.entries(perspectiveSources)){
     keys(s,['label','author','tradition','date','genre','authority','locator','url','checked','rights'])
     assert.equal(s.checked,'2027-01-01')
@@ -110,4 +110,47 @@ test('later sources remain labelled, neither Judaism nor Protestantism is genera
   assert.match(calvin.limits,/not a denial of Christ’s death/)
   assert.ok(serpent.comparisons.some(c=>c.sourceIds.includes('calvin-john-3')&&c.sourceIds.includes('chrysostom-john-27')&&/differ/.test(c.summary)))
   assert.match(perspectiveCoverage.legalScope,/Roman law belongs in a separate/)
+})
+
+test('six additional clusters use distinct focus ranges, exact edition maps and source-specific authority',()=>{
+  const ids=['abraham-trust-justification','abraham-covenant-and-gentile-inclusion','sinai-and-new-covenant','atonement-and-reconciliation','prophet-like-moses','noah-covenant-and-baptism']
+  const counts=[225,150,175,140,80,85]
+  const total=ids.map((id,i)=>{
+    const c=perspectiveCard(id)
+    assert.ok(c)
+    let occurrences=0
+    for(const ref of c.references)for(const edition of editions){
+      const selected=resolvePerspectiveReference(db,ref,edition)
+      assert.ok(selected,id+' '+ref.id+' '+edition)
+      occurrences+=selected.verseIds.length
+    }
+    assert.equal(occurrences,counts[i])
+    // A Jewish source may interpret its own Hebrew Bible, never the NT.
+    const nt=/^(?:Matt|Mark|Luke|John|Acts|Rom|Heb|Jas|Gal|1Pet)\./
+    const byRef=new Map(c.references.map(r=>[r.id,r]))
+    for(const p of c.perspectives.filter(p=>/Jewish/.test(perspectiveSources[p.sourceId].tradition)))
+      assert.ok(p.refs.every(r=>!nt.test(byRef.get(r).startId)),id+' '+p.id)
+    return c.focus.length
+  })
+  assert.deepEqual(total,[3,3,3,3,2,2])
+  const covenant=perspectiveCard('sinai-and-new-covenant')
+  assert.match(covenant.context[0].limits,/Septuagint locator/)
+  assert.match(covenant.perspectives.find(p=>p.sourceId==='nostra-aetate-4').summary,/rejects collective guilt/)
+  assert.match(covenant.perspectives.find(p=>p.sourceId==='maimonides-torah-permanence').limits,/not a direct commentary/)
+  const atonement=perspectiveCard('atonement-and-reconciliation')
+  const homily=atonement.perspectives.find(p=>p.sourceId==='chrysostom-hebrews-15')
+  assert.deepEqual(homily.refs,['hebrews'])
+  assert.match(perspectiveSources[homily.sourceId].locator,/cross-reference to 9:24/)
+  assert.match(homily.limits,/not direct exposition of 9:25–28/)
+  const noah=perspectiveCard('noah-covenant-and-baptism')
+  assert.match(noah.perspectives.find(p=>p.sourceId==='sbc-bfm-7').summary,/immersion of a believer/)
+  assert.match(noah.perspectives.find(p=>p.sourceId==='westminster-28').summary,/children of believers/)
+  const abraham=perspectiveCard('abraham-trust-justification')
+  assert.match(abraham.perspectives.find(p=>p.sourceId==='joint-justification').limits,/not a resolution/)
+  for(const edition of editions){
+    assert.equal(perspectivesForVerse(db,'John.6.53',edition).status,'not-reviewed')
+    assert.ok(perspectivesForVerse(db,'Jer.31.31',edition).cards.some(x=>x.card.id===covenant.id))
+    assert.ok(perspectivesForVerse(db,'1Pet.3.21',edition).cards.some(x=>x.card.id===noah.id))
+    assert.ok(!perspectivesForVerse(db,'Rom.11.29',edition).cards.some(x=>x.card.id===covenant.id))
+  }
 })
