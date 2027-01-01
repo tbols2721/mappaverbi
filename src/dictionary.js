@@ -4,6 +4,7 @@
 import {versions,catholic} from './scripture.js'
 import {mappedID} from './numbering.js'
 import {reviewedEntities,reviewedMentions,suppressVerse,suppressEntity} from './dictionaryManual.js'
+import {dictionaryProfiles,profileOccurrence} from './dictionaryProfiles.js'
 
 const bookCodes=Object.freeze(Object.fromEntries(
   'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' ').map((key,i)=>[key,
@@ -102,11 +103,12 @@ function metadata(entry,provenance,extension){
   const references=new Set(entry.readings.flatMap(r=>r.refs))
   const first=entry.sourceKey.split('@')[1]?.match(/^[1-4]?[A-Za-z]{2,8}\.\d+\.\d+[a-e]?/)?.[0]
   const firstLabel=first&&sourceReference(first)?.label
-  const description=reviewed?.description||(
+  const profile=own(dictionaryProfiles,entry.id)?dictionaryProfiles[entry.id]:null
+  const description=profile?.description||reviewed?.description||(
     (entry.name.startsWith('Unnamed person')?'Unnamed individual in the source index.':
     (entry.kind==='person'?'Person':'Place')+' record in the STEP Bible source index'+(firstLabel?' (identity anchor '+firstLabel+')':'')+'.')+
     ' See the source-labelled passages; no additional biography or identification is asserted.')
-  const sources=joinedSources(entry.geography?[provenance[0],provenance[1]]:[provenance[0]],extension?.sources||[])
+  const sources=joinedSources(entry.geography?[provenance[0],provenance[1]]:[provenance[0]],extension?.sources||[],profile?curatedSources([...new Map([...profile.passages.map(r=>r.source),...(profile.extraSources||[])].map(s=>[s.id,s])).values()]):[])
   const geography=entry.geography&&Object.freeze({...entry.geography,
     ...(entry.geography.point?{point:freezeArray([...entry.geography.point]),coordinateSource:Object.freeze({...entry.geography.coordinateSource})}:{})})
   return Object.freeze({id:entry.id,kind:entry.kind,name:entry.name,title:entry.name,aliases,description,
@@ -180,6 +182,15 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
       if(source?.sourceId)add(source.sourceId,{entityId:entry.id,kind:reading.kind,forms:reading.forms,source})
     }
   }
+  for(const [id,profile] of Object.entries(dictionaryProfiles)){
+    if(!rawById.has(id)||typeof profile.description!=='string'||!profile.description||profile.description.length>800||
+      typeof profile.why!=='string'||!profile.why||profile.why.length>800||
+      typeof profile.limit!=='string'||!profile.limit||profile.limit.length>1000||
+      !Array.isArray(profile.passages)||!profile.passages.length||profile.passages.length>8||
+      new Set(profile.passages.map(r=>r.id)).size!==profile.passages.length||
+      profile.passages.some(r=>!validVerse(r.id)||typeof r.label!=='string'||!r.label||r.label.length>100))
+      throw new Error('Invalid editorial dictionary profile')
+  }
   for(const id of extensionById.keys())if(!rawById.has(id))throw new Error('Unknown canonical dictionary extension identity')
   for(const entity of curatedEntities){
     if(metaById.has(entity.id)||curatedById.has(entity.id))throw new Error('Duplicate curated dictionary identity')
@@ -220,9 +231,10 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
     const {limit,offset}=page(opts,30)
     return Object.freeze({entries:freezeArray(found.slice(offset,offset+limit).map(x=>x.entry)),total:found.length,limit,offset})
   }
-  function annotation(meta,span,sourceRefs,mapping){
-    return Object.freeze({entityId:meta.id,kind:meta.kind,title:meta.title,name:meta.name,
-      description:meta.description,start:span.start,end:span.end,surface:span.surface,
+  function annotation(meta,span,sourceRefs,mapping,verseId){
+    const profile=profileOccurrence(meta.id,verseId,span.surface)
+    return Object.freeze({entityId:meta.id,kind:meta.kind,title:profile?.title||meta.title,name:meta.name,
+      ...(profile?{profile:Object.freeze({why:profile.why})}:{}),description:profile?.description||meta.description,start:span.start,end:span.end,surface:span.surface,
       sourceRefs:freezeArray([...sourceRefs].sort(sortText)),mapping})
   }
   function annotationsForVerse(db,id,edition){
@@ -235,7 +247,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
       // Never fall back to guessed matching if a reviewed corpus row drifts.
       if(text.length===m.textLength&&Number.isInteger(m.start)&&Number.isInteger(m.end)&&m.start>=0&&m.end<=text.length&&m.start<m.end&&
         text.slice(m.start,m.end)===m.surface&&spansFor(text,m.surface).length===1){
-        fixedCandidates.push(annotation(metaById.get(m.entityId),m,new Set([m.sourceRef]),m.mapping||'reviewed-exact-occurrence'))
+        fixedCandidates.push(annotation(metaById.get(m.entityId),m,new Set([m.sourceRef]),m.mapping||'reviewed-exact-occurrence',id))
       }
     }
     // Conflicting reviewed occurrences must not introduce overlapping links.
@@ -281,7 +293,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
           blocked.some(p=>p.entityId!==entityId&&overlaps(p.span,span))||
           fixed.some(p=>overlaps(p,span)))continue
         if(text.slice(span.start,span.end)!==span.surface)continue
-        result.push(annotation(metaById.get(entityId),span,refs,'source-reference-and-unique-surface'))
+        result.push(annotation(metaById.get(entityId),span,refs,'source-reference-and-unique-surface',id))
       }
     }
     return freezeArray(result.sort((a,b)=>a.start-b.start||a.end-b.end))
@@ -331,9 +343,18 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
       // silently inferred inline link or edition fallback is provided.
       return Object.freeze({...base,status:kind!=='direct'?'contextual-source':source.suffix?'source-segment':found?'ambiguous':'surface-mismatch',candidateVerseId:row.id,label:row.ref})
     })
-    return Object.freeze({...meta,edition,references:freezeArray(references),referenceTotal:refList.length,referenceOffset:offset,referenceLimit:limit})
+    const curatedProfile=own(dictionaryProfiles,id)?dictionaryProfiles[id]:null
+    const profile=curatedProfile?deepFreeze({
+      description:curatedProfile.description,why:curatedProfile.why,limit:curatedProfile.limit,
+      passages:curatedProfile.passages.map(r=>{
+        const row=safeDb(db)?db.get(r.id):null
+        return {...r,available:present(row,edition),...(present(row,edition)?{verseId:row.id,reference:row.ref}:{})}
+      }),
+      sources:joinedSources(curatedProfile.passages.map(r=>r.source),curatedProfile.extraSources||[])
+    }):null
+    return Object.freeze({...meta,...(profile?{profile}:{}),edition,references:freezeArray(references),referenceTotal:refList.length,referenceOffset:offset,referenceLimit:limit})
   }
-  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
+  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,editorialProfiles:{identities:Object.keys(dictionaryProfiles).length,scope:'Selected source-checked Matthew 1 identities; not a complete reviewed biographical catalogue'},curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
 }
 let promise
 export function loadDictionary(){
