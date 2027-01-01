@@ -84,7 +84,7 @@ jobs:
           retention-days: 7
   ios:
     name: iPhone unsigned simulator build
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -94,6 +94,17 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Select installed Xcode 26
+        run: |
+          set -euo pipefail
+          xcode=$(python3 - <<'PYX'
+          import glob,re
+          apps=glob.glob('/Applications/Xcode_26*.app')
+          if not apps: raise SystemExit('Xcode 26 is unavailable on this runner')
+          print(max(apps,key=lambda p:tuple(map(int,re.findall(r'\d+',p)))))
+          PYX
+          )
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
       - run: npm run mobile:sync -- ios
       - name: Build for iOS simulator without signing
         run: |
