@@ -2,96 +2,154 @@
 import assert from 'node:assert/strict'
 import {_android as android} from 'playwright'
 const id='io.github.tbols2721.mappaverbi'
-const devices=await android.devices()
-assert.equal(devices.length,1,'Exactly one isolated emulator is required')
-const device=devices[0]
-assert.match(device.serial(),/^emulator-\d+$/,'Refuse physical devices')
-const shell=async command=>(await device.shell(command)).toString()
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
-await device.installApk(apk)
-await shell('svc wifi disable')
-await shell('svc data disable')
-await shell('cmd connectivity airplane-mode enable')
-assert.equal((await shell('settings get global airplane_mode_on')).trim(),'1')
-const open=async()=>{
-  await shell('am start -W -n '+id+'/.MainActivity')
-  const webview=await device.webView({pkg:id},{timeout:60000})
-  const page=await webview.page()
-  page.setDefaultTimeout(30000)
-  await page.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()
-  assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
-  // Inspect plugin registration only. Do not attempt a live HTTP request.
-  assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
-  assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorCookies')),false)
-  assert.equal(new URL(page.url()).origin,'https://localhost')
-  return page
+
+// Playwright Android discovery, ADB operations and CDP connection/cleanup can
+// hang below the usual locator timeout. Bound each stage and the entire test.
+// A timeout is a failure, never a successful skipped check.
+let current='initializing'
+async function stage(label,ms,action){
+  current=label
+  const start=Date.now()
+  console.log('[android] START '+label)
+  let timer
+  try{
+    const value=await Promise.race([
+      Promise.resolve().then(action),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timed out: '+label)),ms)})
+    ])
+    console.log('[android] PASS '+label+' ('+(Date.now()-start)+' ms)')
+    return value
+  }catch(error){
+    console.error('[android] FAIL '+label+': '+String(error))
+    throw error
+  }finally{clearTimeout(timer)}
 }
-try {
-  let page=await open()
+const watchdog=setTimeout(()=>{
+  console.error('[android] HARD TIMEOUT during '+current)
+  process.exit(1)
+},240000)
+
+let device
+async function run(){
+  const devices=await stage('enumerate isolated emulator',15000,()=>android.devices())
+  assert.equal(devices.length,1,'Exactly one isolated emulator is required')
+  assert.match(devices[0].serial(),/^emulator-\d+$/,'Refuse physical devices')
+  device=devices[0]
+  const shell=async command=>(await stage('ADB '+command,20000,()=>device.shell(command))).toString()
+  await stage('install exact debug APK',60000,()=>device.installApk(apk))
+  await stage('disable networking and verify airplane mode',45000,async()=>{
+    await shell('svc wifi disable')
+    await shell('svc data disable')
+    await shell('cmd connectivity airplane-mode enable')
+    assert.equal((await shell('settings get global airplane_mode_on')).trim(),'1')
+  })
+  async function open(label,reference){
+    await shell('am start -W -n '+id+'/.MainActivity')
+    const webview=await stage(label+' WebView discovery',65000,()=>device.webView({pkg:id},{timeout:60000}))
+    const page=await stage(label+' connect CDP page',30000,()=>webview.page())
+    page.setDefaultTimeout(30000)
+    await stage(label+' reader ready and native boundary',35000,async()=>{
+      await page.getByRole('button',{name:reference,exact:true}).waitFor()
+      assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
+      // Inspect plugin registration only. Do not attempt a live HTTP request.
+      assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
+      assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorCookies')),false)
+      assert.equal(new URL(page.url()).origin,'https://localhost')
+    })
+    return page
+  }
+
+  let page=await open('cold launch','Psalm 22:2')
   const btn=(name,scope=page)=>scope.getByRole('button',{name,exact:typeof name==='string'})
   const sheet=page.getByRole('dialog')
-  await btn('Settings').click()
-  await sheet.getByText('The library is built into this app and available offline.',{exact:true}).waitFor()
-  await shell('input keyevent 4')
-  await sheet.waitFor({state:'hidden'})
-  await btn('Save').click()
-  await btn('Note').click()
-  await sheet.getByRole('textbox').fill('Synthetic offline mobile note')
-  await btn('Save note',sheet).click()
-  await btn('Search Scripture').click()
-  await sheet.getByRole('searchbox').fill('2 Maccabees 12:46')
-  await btn(/^2 Maccabees 12:46/,sheet).click()
-  await btn('2 Maccabees 12:46').waitFor()
-  await btn('Read chapter').click()
-  await btn('Mark chapter read',sheet).waitFor()
-  await btn('Close',sheet).click()
-  await btn('Atlas').click()
-  await sheet.getByRole('img',{name:/Map of selected places/}).waitFor()
-  await btn('Zoom in',sheet).click()
-  await shell('input keyevent 4')
-  await sheet.waitFor({state:'hidden'})
+  await stage('settings and native Back',40000,async()=>{
+    await btn('Settings').click()
+    await sheet.getByText('The library is built into this app and available offline.',{exact:true}).waitFor()
+    await shell('input keyevent 4')
+    await sheet.waitFor({state:'hidden'})
+  })
+  await stage('synthetic journal note, verse search and chapter',45000,async()=>{
+    await btn('Save').click()
+    await btn('Note').click()
+    await sheet.getByRole('textbox').fill('Synthetic offline mobile note')
+    await btn('Save note',sheet).click()
+    await btn('Search Scripture').click()
+    await sheet.getByRole('searchbox').fill('2 Maccabees 12:46')
+    await btn(/^2 Maccabees 12:46/,sheet).click()
+    await btn('2 Maccabees 12:46').waitFor()
+    await btn('Read chapter').click()
+    await btn('Mark chapter read',sheet).waitFor()
+    await btn('Close',sheet).click()
+  })
+  await stage('Classic offline Atlas canvas and native Back',40000,async()=>{
+    await btn('Atlas').click()
+    await sheet.getByRole('img',{name:/Map of selected places/}).waitFor()
+    await btn('Zoom in',sheet).click()
+    await shell('input keyevent 4')
+    await sheet.waitFor({state:'hidden'})
+  })
   // Verify new reader/atlas interfaces in the installed offline WebView.
-  const interfaceMode=async(label,value)=>{
+  const interfaceMode=(label,value)=>stage('native mode acknowledged: '+label,20000,async()=>{
     await btn(label,page.getByRole('banner')).click()
     await page.waitForFunction(mode=>document.querySelector('.app')?.dataset.interface===mode,value,{timeout:10000})
-  }
+  })
   await interfaceMode('Emerald','emerald')
-  await btn('Atlas').click()
-  await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
-  const map=sheet.locator('.atlas-map canvas')
-  await map.waitFor({state:'visible'})
-  const canvas=await map.boundingBox()
-  assert.ok(canvas&&canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
-  await btn('Exodus 14 · Crossing',sheet).click()
-  await btn('Connections',sheet).click()
-  await page.getByRole('region',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
-  await shell('input keyevent 4')
-  await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
-  await shell('input keyevent 4')
-  await sheet.waitFor({state:'hidden'})
+  await stage('Emerald Atlas Exodus Connections and two native Backs',45000,async()=>{
+    await btn('Atlas').click()
+    await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
+    const map=sheet.locator('.atlas-map canvas')
+    await map.waitFor({state:'visible'})
+    const canvas=await map.boundingBox()
+    assert.ok(canvas&&canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
+    await btn('Exodus 14 · Crossing',sheet).click()
+    await btn('Connections',sheet).click()
+    await page.getByRole('region',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
+    await shell('input keyevent 4')
+    await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
+    await shell('input keyevent 4')
+    await sheet.waitFor({state:'hidden'})
+  })
   await interfaceMode('Crimson','crimson')
   await interfaceMode('Classic','classic')
-  await btn('Share').click()
-  await btn('Copy link',sheet).click()
-  await sheet.getByText('Copied.',{exact:true}).waitFor()
-  await btn('Close',sheet).click()
+  await stage('native clipboard share',35000,async()=>{
+    await btn('Share').click()
+    await btn('Copy link',sheet).click()
+    await sheet.getByText('Copied.',{exact:true}).waitFor()
+    await btn('Close',sheet).click()
+  })
   await interfaceMode('Crimson','crimson')
+  // No arbitrary delay: force-stop immediately after the acknowledged value.
   await shell('am force-stop '+id)
-  await shell('am start -W -n '+id+'/.MainActivity')
-  page=await (await device.webView({pkg:id},{timeout:60000})).page()
-  page.setDefaultTimeout(30000)
-  await btn('2 Maccabees 12:46',page).waitFor()
-  assert.equal(await page.locator('.app').getAttribute('data-interface'),'crimson')
+  page=await open('force-stop relaunch','2 Maccabees 12:46')
+  await stage('confirmed persisted Crimson after force-stop',15000,async()=>{
+    assert.equal(await page.locator('.app').getAttribute('data-interface'),'crimson')
+  })
   await interfaceMode('Classic','classic')
-  await btn('Journal',page).click()
-  const journal=page.getByRole('dialog')
-  await btn(/Notes \(/,journal).click()
-  await journal.getByText('Synthetic offline mobile note',{exact:true}).waitFor()
-  assert.ok(await page.evaluate(()=>{
-    const state=JSON.parse(localStorage.getItem('versevale:1'))
-    return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
-  }))
+  await stage('legacy synthetic journal and bookmark after force-stop',35000,async()=>{
+    await btn('Journal',page).click()
+    const journal=page.getByRole('dialog')
+    await btn(/Notes \(/,journal).click()
+    await journal.getByText('Synthetic offline mobile note',{exact:true}).waitFor()
+    assert.ok(await page.evaluate(()=>{
+      const state=JSON.parse(localStorage.getItem('versevale:1'))
+      return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
+    }))
+  })
   console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop.')
-} finally {
-  await device.close()
 }
+
+let failed=false
+try{await run()}catch(error){
+  failed=true
+  console.error('[android] acceptance failed:',error)
+}finally{
+  if(device){
+    try{await stage('close isolated emulator connection',15000,()=>device.close())}
+    catch(error){failed=true;console.error('[android] cleanup failed:',error)}
+  }
+  clearTimeout(watchdog)
+}
+// An unresolved transport or child connection must not keep CI alive after
+// the bounded cleanup. Exit only after every required assertion and cleanup.
+process.exit(failed?1:0)
