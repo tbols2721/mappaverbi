@@ -3,6 +3,7 @@ import {createServer} from 'node:http'
 import {readFile,readdir} from 'node:fs/promises'
 import {resolve,extname} from 'node:path'
 import {chromium} from 'playwright'
+import {verifyPublishedArtifact} from './published-artifact.mjs'
 
 // Disposable same-origin old/new mounts of the real production artifact.
 // The old mount uses the former service-worker prefix to model an installed
@@ -16,6 +17,7 @@ const worker=await readFile(files.get('sw.js'),'utf8')
 const legacyWorker=worker.replace("const prefix = 'mappaverbi:'+scope+':'","const prefix = 'versevale:'+scope+':'")
 assert.notEqual(legacyWorker,worker,'Expected the exact former cache-prefix simulation')
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.gz':'application/gzip','.bin':'application/octet-stream','.png':'image/png','.webp':'image/webp','.woff':'font/woff','.txt':'text/plain; charset=utf-8'}
+let corruptAsset=false,redirectWorker=false
 const server=createServer(async(req,res)=>{
   // Only serve exact paths in the generated inventory; never use a URL path
   // directly as a filesystem path.
@@ -23,7 +25,11 @@ const server=createServer(async(req,res)=>{
   const key=match?.[2]||'index.html',file=match&&files.get(key)
   if(!file){res.writeHead(404).end();return}
   try{
-    const data=match[1]==='versevale'&&key==='sw.js'?legacyWorker:await readFile(file)
+    if(match[1]==='mappaverbi'&&redirectWorker&&key==='sw.js'){
+      res.writeHead(302,{Location:'/versevale/sw.js'}).end();return
+    }
+    let data=match[1]==='versevale'&&key==='sw.js'?legacyWorker:await readFile(file)
+    if(match[1]==='mappaverbi'&&corruptAsset&&key==='NOTICES.txt')data=Buffer.concat([data,Buffer.from('test-only mismatch')])
     res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':'no-store'})
     res.end(data)
   }catch{res.writeHead(500).end()}
@@ -36,6 +42,18 @@ let browser
 try{
   browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
   const context=await browser.newContext({viewport:{width:1280,height:900}})
+  const marker=JSON.parse(await readFile(files.get('release.json'),'utf8'))
+  if(marker.source){
+    await verifyPublishedArtifact(context.request,next,marker.source)
+    corruptAsset=true
+    await assert.rejects(verifyPublishedArtifact(context.request,next,marker.source),/Published asset differs: NOTICES.txt/)
+    corruptAsset=false
+    redirectWorker=true
+    await assert.rejects(verifyPublishedArtifact(context.request,next,marker.source),/Unexpected published redirect: sw.js/)
+    redirectWorker=false
+  }else{
+    await assert.rejects(verifyPublishedArtifact(context.request,next,marker.source),/requires exact expected source SHA/)
+  }
   const page=await context.newPage(),errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   // Import the legacy fixture only at the former path. A new-path load must
