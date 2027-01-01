@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {loadCorpus} from '../cli/reader.mjs'
+const corpus=loadCorpus()
 export async function checkParchment(browser,url){
  for(const [width,height,mobile] of [[393,852,true],[1440,920,false]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block',reducedMotion:'reduce'}),page=await context.newPage(),requests=[],foreign=[],errors=[]
@@ -11,7 +13,18 @@ export async function checkParchment(browser,url){
    await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/paper-grain.png')))
    assert.equal(await reader.evaluate(e=>getComputedStyle(e).getPropertyValue('--muted').trim()),'#465748')
    await page.locator('h1.verse .read-marker').first().click();const note=page.getByRole('dialog',{name:/Annotation:/});await note.waitFor();assert.match(await texture(note),/paper-grain\.png/);await b('Close annotation',note).click()
-   await b('Chapter').click();const chapter=page.locator('.read-chapter-flow');await chapter.waitFor();assert.ok(await chapter.evaluate(e=>e.scrollWidth<=e.clientWidth+1));await b('Verse').click()
+   await b('Chapter').click();const chapter=page.locator('.read-chapter-flow');await chapter.waitFor()
+   const row=chapter.locator('[data-verse-id="Gen.33.19"]'),name=row.locator('.read-marker').first(),text=row.locator(':scope > span')
+   await name.waitFor();assert.equal(await text.textContent(),corpus.get('Gen.33.19').cpdv)
+   const measure=async()=>chapter.evaluate(e=>{
+     const outer=e.getBoundingClientRect(),bounds=[...e.querySelectorAll('.read-marker')].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {fits:r.left>=outer.left-1&&r.right<=outer.right+1,minWidth:s.minWidth,minHeight:s.minHeight,marginStart:s.marginInlineStart,marginEnd:s.marginInlineEnd}})
+     return {scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,bounds}
+   })
+   const verify=async()=>{const m=await measure();assert.ok(m.scrollWidth<=m.clientWidth+1,JSON.stringify({width,height,...m}));assert.ok(m.bounds.length&&m.bounds.every(b=>b.fits&&b.minWidth==='0px'&&b.minHeight==='0px'&&b.marginStart==='0px'&&b.marginEnd==='0px'),JSON.stringify({width,height,...m}))}
+   await verify()
+   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await verify();assert.equal(await text.textContent(),corpus.get('Gen.33.19').cpdv)
+   await name.focus();await page.keyboard.press('Enter');await note.waitFor();await b('Close annotation',note).click();assert.equal(await name.evaluate(e=>document.activeElement===e),true)
+   await page.evaluate(()=>document.documentElement.style.fontSize='');await b('Verse').click()
    await page.emulateMedia({contrast:'more'});assert.equal(await texture(reader),'none');await page.emulateMedia({contrast:'no-preference'});assert.match(await texture(reader),/paper-grain\.png/)
    await page.emulateMedia({forcedColors:'active'});assert.equal(await texture(reader),'none');await page.emulateMedia({forcedColors:'none'})
    await appearance('Night');assert.equal(await texture(reader),'none');await appearance('Valley');assert.match(await texture(reader),/(?:valley|portrait)\.webp/)

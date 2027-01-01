@@ -72,8 +72,11 @@
 @media(hover:hover){
   .app[data-mode=read] .reader.reader--chapter .chapter-gutter>button:hover{background:var(--wash);border-radius:6px}
 }
+/* Inline names are now the literal tap target, not an adjacent star.
+   Remove the old star's fixed box and negative margins, which could push
+   a name past the text column at a line end. Gutter/dock actions stay 48px. */
 .app[data-mode=read] .reader.reader--chapter .read-marker{
-  min-width:48px;min-height:48px;margin-inline:-8px -7px;
+  min-width:0;min-height:0;margin-inline:0;max-width:100%;overflow-wrap:anywhere;
 }
 .app[data-mode=read] .reader.reader--chapter .chapter-dock{
   display:flex;flex-direction:column;gap:0;width:100%;min-width:0;
