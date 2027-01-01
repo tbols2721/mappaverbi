@@ -55,6 +55,7 @@ function StudyDisclosure({id,title,initialOpen=false,children}){
 export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapPlace,embedded=false}){
   const {db,row,lang,open,amend,go,interfaceMode,panel,mode}=useApp()
   const workspace=false // Study is a single focused panel, regardless of theme.
+  const deep=mode==='deep'||embedded
   const [compareChoice,showCompare]=useState(null)
   const compareOpen=compareChoice??interfaceMode==='crimson'
   const v=db.get(verse)||row, version=edition||lang
@@ -161,7 +162,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
     </section>
   }
   useEffect(()=>{
-    if(embedded||mode!=='study')return
+    if(embedded||!['study','deep'].includes(mode))return
     function keys(e){
       if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable=true]'))return
       if(!top.current?.closest('dialog[open]'))return
@@ -202,6 +203,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <button className="pill" onClick={()=>open('note',{start:v.id,edition:version})}>Note</button>
       </div>
       <div className="flow-context-actions"><RelatedStudy verse={v.id} edition={version}/><StudyMapLink verse={v.id} edition={version}/></div>
+      {deep&&<p className="study-depth-note"><strong>Deep study</strong><span>Investigate the text, historical setting and different source perspectives. Editorial interpretation is separate from the historical record.</span></p>}
       <Choice label="Bible study section" options={options} value={group} change={view=>amend({view,verse:v.id,edition:version})}/>
       {workspace&&compareOpen&&<ComparedPassage connection={connection}/>}
       {volume?.failed&&<small role="alert">Some annotations could not load. Reconnect and reopen this study.</small>}
@@ -220,13 +222,15 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
             <button className="link" onClick={()=>choose(v,'setting')}>More history and sources</button></section>
           {!entry&&!named&&<section><h4>Catholic reading of {book.name}</h4><p>{reading}</p><Source href={source}>USCCB · Book context</Source></section>}
         </div>
-        <aside className="study-flow">
-          {!!(entry||named)&&<LanguageNotes notes={detail} point={point}/>}
-          {!!entry&&<Historical notes={detail} point={point} hay={hay}/>}
-          {linked&&traditional?.vul&&version!=='vul'&&<section><span className="overline">Clementine Vulgate</span><p className="quote" lang="la">{traditional.vul}</p></section>}
-        </aside>
+        {!!(entry||named||linked&&traditional?.vul&&version!=='vul')&&<aside className="study-flow study-depth-evidence">
+          <StudyDisclosure id="text-evidence" title="Language and historical commentary" initialOpen={deep}>
+            {!!(entry||named)&&<LanguageNotes notes={detail} point={point}/>}
+            {!!entry&&<Historical notes={detail} point={point} hay={hay}/>}
+            {linked&&traditional?.vul&&version!=='vul'&&<section><span className="overline">Clementine Vulgate</span><p className="quote" lang="la">{traditional.vul}</p></section>}
+          </StudyDisclosure>
+        </aside>}
       </div>
-      <StudyDisclosure id="context" title="Read in context" initialOpen={selected==='context'}><div className="guide-columns">
+      <StudyDisclosure id="context" title="Read in context" initialOpen={selected==='context'||deep}><div className="guide-columns">
         <InContext {...context} full/>
         <aside className="study-flow">
 
@@ -290,7 +294,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <Row icon={BookOpen} title="Catholic study paths"  sub="Study the sacraments, Mary, the Church and other topics with the Catechism" onClick={()=>open('topics')}/>
         <div className="sources"><Source href={archive}>Church Fathers · Works by author</Source><Source href={ccc}>Catechism · Interpreting Scripture</Source></div>
         </StudyDisclosure>
-      <StudyDisclosure id="fathers" title="Early Church sources and reception" initialOpen={selected==='fathers'}><Reception study={study} point={point} entry={entry} setting={setting} bookSource={source} verse={v} version={version} choose={choose}>
+      <StudyDisclosure id="fathers" title="Early Church sources and reception" initialOpen={selected==='fathers'||deep}><Reception study={study} point={point} entry={entry} setting={setting} bookSource={source} verse={v} version={version} choose={choose}>
         <Patristic v={traditional} modern={modern}/>
       </Reception></StudyDisclosure></>}
       </div>

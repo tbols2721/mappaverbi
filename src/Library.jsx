@@ -183,7 +183,7 @@ function Chapter({start,edition,namesEnabled,chapterNames,chapterCi}) {
   const selected=start?db.get(start):row,k=edition||lang
   const ci=db.chapters[chapterCi]?.rows.some(v=>v[k])?chapterCi:selected.ci,chapter=db.chapters[ci]
   const jump=value=>amend({chapterCi:value})
-  const names=chapterNames??namesEnabled??mode==='study'
+  const names=chapterNames??namesEnabled??['study','deep'].includes(mode)
   const focus=useRef(null)
   const done=s.completed.includes(ci)
   function nearby(d) {
@@ -195,7 +195,7 @@ function Chapter({start,edition,namesEnabled,chapterNames,chapterCi}) {
     focus.current?.scrollIntoView({block:'center'})
   },[ci])
   const lines=chapter.rows.filter(v=>v[k])
-  return <Sheet title={chapter.label+' · '+k.toUpperCase()}>
+  return <Sheet title={chapter.label+' · '+k.toUpperCase()} interfaceControl>
     <div className="actions"><button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:lines[0]).id,edition:k,from:lines[0].n,to:lines.at(-1).n})}><BookMarked/>Study this chapter</button><button className="pill" aria-pressed={names} onClick={()=>amend({chapterNames:!names})}>Names &amp; places</button></div>
     {lines.map((v,i)=>{
       const current=v===selected

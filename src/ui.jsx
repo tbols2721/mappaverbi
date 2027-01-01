@@ -8,11 +8,11 @@ export const useApp = () => useContext(AppContext)
 
 export function ModeSwitch(){
   const {mode,setReadingMode,researchAvailable,panel}=useApp()
-  const presented=mode!=='research'&&panel?.name==='study'?'study':mode
-  return <div className="mode-switch" role="group" aria-label="Reading mode">{Object.entries(readingModes).filter(([key])=>key!=='research'||researchAvailable).map(([key,label])=><button key={key} aria-pressed={presented===key} onClick={()=>setReadingMode(key)}>{label}</button>)}</div>
+  const presented=panel?.name==='chapter'?'read':mode==='read'&&panel?.name==='study'?'study':mode
+  return <div className="mode-switch" role="group" aria-label="Reading mode">{Object.entries(readingModes).filter(([key])=>key!=='research'||researchAvailable).map(([key,label])=><button key={key} aria-label={key==='deep'?'Deep study':label} title={key==='deep'?'Deep study · perspectives, history and source evidence':undefined} aria-pressed={presented===key} onClick={()=>setReadingMode(key)}>{label}</button>)}</div>
 }
 export function Sheet({title, children, wide=false, workspace=false, interfaceControl=false}) {
-  const {stack, back, dismiss, interfaceMode, setInterfaceMode,open} = useApp()
+  const {stack, back, dismiss, interfaceMode, setInterfaceMode,open,panel} = useApp()
   const dialog = useRef(null)
   useLayoutEffect(()=>{
     const el = dialog.current
@@ -28,7 +28,7 @@ export function Sheet({title, children, wide=false, workspace=false, interfaceCo
         <h2 id="title">{title}</h2>
         <button className="icon" aria-label="Close" onClick={dismiss}><X/></button>
       </div>
-      {interfaceControl&&!workspace&&<div className="sheet-interface">{title==='Bible study'&&<ModeSwitch/>}<button className="pill" onClick={()=>open('appearance')}>Reading appearance</button></div>}
+      {interfaceControl&&!workspace&&<div className="sheet-interface">{['study','chapter'].includes(panel?.name)&&<ModeSwitch/>}<button className="pill" onClick={()=>open('appearance')}>Reading appearance</button></div>}
       <div className="scroll">{children}</div>
     </div>
   if(workspace)return <section ref={dialog} className="workspace-sheet" role="region" aria-labelledby="title">{content}</section>

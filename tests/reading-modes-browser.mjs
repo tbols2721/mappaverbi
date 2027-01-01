@@ -6,6 +6,7 @@ import {key,defaults} from '../src/storage.js'
 export async function checkReadingModes(browser,url){
  const context=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,acceptDownloads:true,serviceWorkers:'block'})
  const page=await context.newPage(),errors=[],requests=[]
+ page.setDefaultTimeout(10000)
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()))
  page.setDefaultTimeout(10000)
  const app=page.locator('.app'),mode=()=>page.getByRole('group',{name:'Reading mode'})
@@ -19,7 +20,7 @@ export async function checkReadingModes(browser,url){
   await page.goto(url)
   await b('John 3:16').waitFor()
   assert.equal(await app.getAttribute('data-mode'),'read')
-  assert.equal(await mode().getByRole('button').count(),2)
+  assert.equal(await mode().getByRole('button').count(),3)
   assert.equal(requests.filter(x=>x.includes('ResearchDesk-')).length,0)
   await shot('01-mobile-read')
   const old=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
@@ -110,4 +111,65 @@ export async function checkReadingModes(browser,url){
   assert.deepEqual(requests.filter(u=>u.startsWith('https:')&&!u.startsWith(new URL(url).origin)),[])
   console.log('Reading modes: clean mobile, independent theme, related nested Back, exact/pinned workspace, keyboard+pointer resize, edition gaps, notes export, responsive and reload passed.')
  }finally{await context.close()}
+ await checkDeepStudy(browser,url)
+}
+
+// Depth changes keep the same panel identity and exact selected Scripture.
+// The service-worker diagnostic context distinguishes runtime hydration from precaching.
+export async function checkDeepStudy(browser,url){
+ const context=await browser.newContext({viewport:{width:360,height:800},hasTouch:true,serviceWorkers:'block'})
+ const page=await context.newPage(),errors=[],requests=[]
+ page.setDefaultTimeout(10000)
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()))
+ const app=page.locator('.app'),d=page.getByRole('dialog'),b=(label,scope=page)=>scope.getByRole('button',{name:label,exact:true})
+ const modes=scope=>scope.getByRole('group',{name:'Reading mode'})
+ const fit=async scope=>assert.ok(await scope.evaluate(el=>{const r=el.getBoundingClientRect();return el.scrollWidth<=el.clientWidth+1&&r.left>=-1&&r.right<=innerWidth+1}), 'mode switch must fit the viewport')
+ try{
+  await page.goto(url+'#John.3.16/kjv');await b('John 3:16').waitFor()
+  await fit(modes(page.getByRole('banner')))
+  assert.equal(await modes(page.getByRole('banner')).getByRole('button').count(),3)
+  assert.equal(requests.filter(x=>/\/(ResearchDesk|churchDocuments|dictionaryData)-/.test(x)).length,0)
+  await b('Study',modes(page.getByRole('banner'))).click()
+  await d.getByRole('heading',{name:'Bible study',exact:true}).waitFor()
+  const evidence=d.locator('details').filter({hasText:'Language and historical commentary'}).first()
+  await evidence.waitFor();assert.equal(await evidence.getAttribute('open'),null)
+  await b('Change study passage',d).click()
+  const jump=d.getByRole('searchbox',{name:'Verse or passage'})
+  await jump.fill('John 3:14–21');await jump.press('Enter');await b('Go to verse 16',d).click()
+  const range=page.url();assert.match(range,/#study\/John\.3\.16\/kjv\/guide\/14-21$/)
+  const scroll=d.locator('.scroll');await scroll.evaluate(e=>e.scrollTop=120)
+  const before=await scroll.evaluate(e=>e.scrollTop)
+  await b('Deep study',modes(d)).click()
+  assert.equal(await app.getAttribute('data-mode'),'deep');assert.equal(page.url(),range)
+  assert.ok(Math.abs(await scroll.evaluate(e=>e.scrollTop)-before)<3)
+  await d.getByText('Deep study',{exact:true}).waitFor()
+  await evidence.waitFor();assert.notEqual(await evidence.getAttribute('open'),null)
+  assert.equal(await d.getByRole('group',{name:'Bible study section'}).getByRole('button').count(),4)
+  await fit(modes(d))
+  await b('Sources',d).click();await d.getByText('Early Church sources and reception',{exact:true}).waitFor()
+  const sources=page.url();assert.match(sources,/\/texts\/14-21$/)
+  await b('Study',modes(d)).click();assert.equal(page.url(),sources)
+  await b('Deep study',modes(d)).focus();await page.keyboard.press('Enter');assert.equal(await app.getAttribute('data-mode'),'deep')
+  await b('Read',modes(d)).click();await b('John 3:16').waitFor();assert.equal(await app.getAttribute('data-mode'),'read')
+  await b('Study',modes(page.getByRole('banner'))).click();assert.equal(page.url(),sources,'Read→Study must preserve remembered range, verse and selected section')
+  await b('Read',modes(d)).click();await b('John 3:16').waitFor()
+  await b('Read chapter').click();await d.getByRole('heading',{name:'John 3 · KJV',exact:true}).waitFor()
+  await b('Deep study',modes(d)).click();assert.match(page.url(),/#study\/John\.3\.16\/kjv\/guide\/1-36$/)
+  await b('Read',modes(d)).click();await d.getByRole('heading',{name:'John 3 · KJV',exact:true}).waitFor()
+  await b('Study',modes(d)).click();assert.match(page.url(),/#study\/John\.3\.16\/kjv\/guide\/1-36$/)
+  for(const label of ['Deep study','Study','Deep study'])await b(label,modes(d)).click()
+  assert.equal(await app.getAttribute('data-mode'),'deep')
+  await page.setViewportSize({width:393,height:852});await fit(modes(d))
+  await page.setViewportSize({width:852,height:393});await fit(modes(d))
+  await page.setViewportSize({width:360,height:800});await page.evaluate(()=>document.documentElement.style.fontSize='200%');await fit(modes(d))
+  await page.reload();await d.getByRole('heading',{name:'Bible study',exact:true}).waitFor();assert.equal(await app.getAttribute('data-mode'),'deep');assert.match(page.url(),/#study\/John\.3\.16\/kjv\/guide\/1-36$/)
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),readingModeKey),'deep')
+  assert.deepEqual(errors,[]);assert.deepEqual(requests.filter(u=>/^https?:/.test(u)&&!u.startsWith(new URL(url).origin)),[])
+ }finally{await context.close()}
+ const offline=await browser.newContext({viewport:{width:393,height:852},hasTouch:true})
+ try{
+  const p=await offline.newPage();await p.goto(url+'#study/John.3.16/drc/reading/14-21');await p.getByRole('dialog').waitFor();await p.waitForFunction(()=>navigator.serviceWorker?.controller!=null)
+  await offline.setOffline(true);await p.reload();await p.getByRole('dialog').getByRole('button',{name:'Deep study'}).click();await p.getByText('Deep study',{exact:true}).waitFor();assert.match(p.url(),/\/reading\/14-21$/)
+ }finally{await offline.close()}
+ console.log('Deep study: compact Study, source disclosures, exact KJV range and chapter, keyboard, 360/393/landscape/200% text, repeated mode switching, reload and offline passed.')
 }

@@ -117,10 +117,10 @@ export function Reader() {
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
       <h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
-        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite"><AnnotatedVerse verseId={row.id} edition={lang} text={row[lang]} enabled={namesEnabled||mode==='study'}/></h1>
+        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite"><AnnotatedVerse verseId={row.id} edition={lang} text={row[lang]} enabled={namesEnabled||['study','deep'].includes(mode)}/></h1>
       <Actions/>
     </main>
-    {mode==='study'&&<ReaderCompanion/>}
+    {['study','deep'].includes(mode)&&<ReaderCompanion/>}
     <div className="reader-flow-links"><RelatedStudy verse={row.id} edition={lang} compact/><RelatedPaths compact verse={db.parallel(row,lang,'drc')}/></div>
     <footer className="pager">
       <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>

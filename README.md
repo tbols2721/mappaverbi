@@ -249,4 +249,4 @@ Pull requests and pushes run a checksum-verified, redacted Gitleaks scan of the 
 
 ### Reading modes
 
-See [Read, Study and Research](docs/reading-modes.md) for the mobile and desktop work areas, local preferences, and research-note export.
+See [Read, Study, Deep study and Research](docs/reading-modes.md) for the mobile and desktop work areas, local preferences, and research-note export.

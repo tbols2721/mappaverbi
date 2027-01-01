@@ -8,6 +8,8 @@ test('valid mode and narrow/native fallback preserve independent preferences',()
  const store=storage();store.setItem('versevale:1','legacy');store.setItem('mappaverbi:interface:1','crimson')
  assert.equal(readReadingMode(store),'read')
  assert.equal(validReadingMode('__proto__'),'read')
+ assert.equal(validReadingMode('deep'),'deep')
+ assert.equal(effectiveReadingMode('deep',false,true),'deep')
  assert.equal(writeReadingMode('research',store),true)
  assert.equal(readReadingMode(store),'research')
  assert.equal(effectiveReadingMode('research',false,false),'study')
@@ -25,12 +27,16 @@ test('native mode receipt is fixed, bounded, and verified before reporting succe
  assert.equal(await mode.save('study'),true)
  assert.equal(await mode.read(),'study')
  assert.equal(await mode.save('../other'),false)
- assert.deepEqual(paths,['mappaverbi-mode-v1.txt'])
+ assert.equal(await mode.save('deep'),true)
+ assert.equal(await mode.read(),'deep')
+ await Promise.all([mode.save('read'),mode.save('study'),mode.save('deep')])
+ assert.equal(await mode.read(),'deep')
+ assert.ok(paths.every(path=>path==='mappaverbi-mode-v1.txt'))
  data.set(paths[0],'not-valid-content')
- assert.equal(await mode.read(),'study') // local fallback
+ assert.equal(await mode.read(),'deep') // local fallback
  files.writeFile=async()=>{}
  assert.equal(await mode.save('read'),false)
- assert.equal(store.getItem(readingModeKey),'study')
+ assert.equal(store.getItem(readingModeKey),'deep')
 })
 test('bounded Research panes, exact available references, safe reset',()=>{
  const store=storage()

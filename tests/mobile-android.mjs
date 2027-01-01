@@ -53,7 +53,7 @@ async function run(){
     const page=await stage(label+' connect CDP page',30000,()=>webview.page())
     page.setDefaultTimeout(30000)
     await stage(label+' reader ready and native boundary',35000,async()=>{
-      if(expectedMode==='study'){await page.getByRole('dialog',{name:'Bible study'}).locator('.choose-reference').filter({hasText:reference}).waitFor()}else await page.getByRole('button',{name:reference,exact:true}).waitFor()
+      if(['study','deep'].includes(expectedMode)){await page.getByRole('dialog',{name:'Bible study'}).locator('.choose-reference').filter({hasText:reference}).waitFor()}else await page.getByRole('button',{name:reference,exact:true}).waitFor()
       assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
       // Inspect plugin registration only. Do not attempt a live HTTP request.
       assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
@@ -132,23 +132,25 @@ async function run(){
   const priorPid=(await shell('pidof '+id)).trim()
   assert.match(priorPid,/^\d+(?:\s+\d+)*$/)
   await interfaceMode('Crimson','crimson')
-  await stage('native Study mode acknowledged independently of Crimson',20000,async()=>{
+  await stage('native Study and Deep mode acknowledged independently of Crimson',20000,async()=>{
     const modes=page.getByRole('banner').getByRole('group',{name:'Reading mode'})
-    assert.equal(await modes.getByRole('button').count(),2)
+    assert.equal(await modes.getByRole('button').count(),3)
     await btn('Study',modes).click()
     await page.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='study',null,{timeout:10000})
     await page.getByRole('dialog',{name:'Bible study'}).waitFor()
+    await btn('Deep study',page.getByRole('dialog').getByRole('group',{name:'Reading mode'})).click()
+    await page.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='deep',null,{timeout:10000})
   })
   // No arbitrary delay: force-stop immediately after the acknowledged mode.
   await shell('am force-stop '+id)
   assert.equal((await shell('pidof '+id)).trim(),'','app process did not stop')
-  page=await open('force-stop relaunch','2 Maccabees 12:46','study')
+  page=await open('force-stop relaunch','2 Maccabees 12:46','deep')
   const relaunchedPid=(await shell('pidof '+id)).trim()
   assert.match(relaunchedPid,/^\d+(?:\s+\d+)*$/)
   assert.notEqual(relaunchedPid,priorPid,'app process was not relaunched')
   await stage('confirmed persisted Crimson after force-stop',15000,async()=>{
     assert.equal(await page.locator('.app').getAttribute('data-interface'),'crimson')
-    assert.equal(await page.locator('.app').getAttribute('data-mode'),'study')
+    assert.equal(await page.locator('.app').getAttribute('data-mode'),'deep')
     const study=page.getByRole('dialog',{name:'Bible study'})
     await btn('Read',study.getByRole('group',{name:'Reading mode'})).click()
     await page.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='read',null,{timeout:10000})

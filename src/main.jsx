@@ -52,12 +52,13 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const mode=effectiveReadingMode(readingMode,wide,isNative)
   const researchAvailable=wide&&!isNative
   const [presentation,setPresentation]=useState(null)
+  const modeRequest=useRef({sequence:0,pending:false})
   useEffect(()=>{const media=matchMedia('(min-width:1100px)');const changed=()=>setWide(media.matches);media.addEventListener('change',changed);return ()=>media.removeEventListener('change',changed)},[])
 
   const viewSequence=useRef(0)
   const views=useRef(new Map())
   const panelId=useCallback(panel=>({...panel,_viewId:++viewSequence.current}),[])
-  const [stack,setStack]=useState(()=>{const initial=inPage(db,location.hash);if(initial)return [panelId(initialMode==='research'&&initial.name==='study'?{...initial,_researchRoot:true}:initial)];return initialMode==='study'&&!location.hash?[panelId({name:'study',verse:s.id,edition:s.lang})]:[]})
+  const [stack,setStack]=useState(()=>{const initial=inPage(db,location.hash);if(initial)return [panelId(initialMode==='research'&&initial.name==='study'?{...initial,_researchRoot:true}:initial)];return ['study','deep'].includes(initialMode)&&!location.hash?[panelId({name:'study',verse:s.id,edition:s.lang})]:[]})
   const [toast,tell]=useState('')
   const setInterfaceMode=useCallback(value=>{
     const mode=validInterface(value)
@@ -82,7 +83,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
 
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
   const back=()=>{if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
-  const dismiss=()=>{if(panel?.name==='study'&&mode==='study'&&readingMode==='study'){setReadingMode('read');return}views.current.clear();if(isResearch&&researchRoot){setStack([researchRoot]);return}setStack([])}
+  const dismiss=()=>{if(panel?.name==='study'&&['study','deep'].includes(mode)&&mode===readingMode){setReadingMode('read');return}views.current.clear();if(isResearch&&researchRoot){setStack([researchRoot]);return}setStack([])}
   useLayoutEffect(()=>{
     if(!panel)return
     const saved=views.current.get(panel._viewId)
@@ -92,26 +93,43 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const address=addressFor(stack,id,lang)
   function setReadingMode(value){
     const next=validReadingMode(value)
-    if(next===mode&&next===readingMode&&(next==='research'||next==='read'&&!panel||next==='study'&&panel?.name==='study'))return
+    const owner=modeRequest.current
+    if(!owner.pending&&next===mode&&next===readingMode&&(next==='research'||next==='read'&&(!panel||panel.name==='chapter')||['study','deep'].includes(next)&&panel?.name==='study'))return
     if(next==='research'&&!researchAvailable)return
+    const sequence=++owner.sequence
+    owner.pending=true
     const current=stack.findLast(item=>item.name==='study')
-    const verse=current?.verse||id,edition=current?.edition||lang
+    const chapter=panel?.name==='chapter'?panel:null
+    const chapterStart=chapter&&(db.get(chapter.start)||row)
+    const chapterEdition=chapter?.edition||lang
+    const chapterRows=chapter&&db.chapters[chapter.chapterCi??chapterStart.ci]?.rows.filter(x=>x[chapterEdition])
+    const chapterVerse=chapterRows?.find(x=>x.id===chapterStart.id)||chapterRows?.[0]
+    const verse=chapterVerse?.id||current?.verse||id,edition=chapter?chapterEdition:current?.edition||lang
+    const remembered=presentation?.anchor?.verse===verse&&presentation.anchor.edition===edition?presentation.anchor:null
+    const span=chapter?(chapterRows?.length>1?{from:chapterRows[0].n,to:chapterRows.at(-1).n}:null):current||remembered
+    const anchor={name:'study',verse,edition,view:chapter?'guide':current?.view||remembered?.view||'guide',from:span?.from,to:span?.to}
     function apply(){
+      if(sequence!==owner.sequence)return
+      owner.pending=false
       chooseMode(next)
+      // Study depth changes the presentation, not the selected route or panel.
+      // Keeping the panel mounted also preserves its scroll, disclosures and Back stack.
+      if(['study','deep'].includes(mode)&&['study','deep'].includes(next)&&panel?.name==='study')return
       if(next==='read'){
-        if(db.get(verse)?.[edition])setPresentation({id:verse,lang:edition})
-        views.current.clear();setStack([])
-      }else if(next==='research'){
-        if(current){views.current.clear();setStack([panelId({...current,_researchRoot:true})])}
-        else setStack([panelId({name:'study',verse,edition,_researchRoot:true})])
-      }else{
+        if(db.get(verse)?.[edition])setPresentation({id:verse,lang:edition,anchor})
+        const selected=db.get(verse),lines=selected&&db.chapters[selected.ci].rows.filter(x=>x[edition])
         views.current.clear()
-        setStack([panelId({name:'study',verse,edition,view:current?.view||'guide',from:current?.from,to:current?.to})])
+        if(anchor.from&&lines?.length>1&&anchor.from===lines[0].n&&anchor.to===lines.at(-1).n)setStack([panelId({name:'chapter',start:verse,edition,chapterCi:selected.ci,namesEnabled:false})])
+        else setStack([])
+      }else if(next==='research'){
+        views.current.clear();setStack([panelId({...anchor,_researchRoot:true})])
+      }else{
+        views.current.clear();setStack([panelId(anchor)])
       }
     }
     if(!isNative){writeReadingMode(next);apply()}
-    else if(nativeModeStore)nativeModeStore.save(next).then(ok=>ok?apply():tell('Could not save reading mode. Try again.'))
-    else tell('Could not save reading mode. Try again.')
+    else if(nativeModeStore)nativeModeStore.save(next).then(ok=>{if(sequence!==owner.sequence)return;if(ok)apply();else{owner.pending=false;tell('Could not save reading mode. Try again.')}})
+    else{owner.pending=false;tell('Could not save reading mode. Try again.')}
   }
   function navigateResearch(next){
     if(!db.get(next.id)?.[next.edition])return

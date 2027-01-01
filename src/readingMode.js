@@ -1,6 +1,6 @@
 // Work mode is independent of appearance and the legacy Scripture/journal schema.
 export const readingModeKey='mappaverbi:mode:1'
-export const readingModes=Object.freeze({read:'Read',study:'Study',research:'Research'})
+export const readingModes=Object.freeze({read:'Read',study:'Study',deep:'Deep',research:'Research'})
 export const validReadingMode=value=>typeof value==='string'&&Object.hasOwn(readingModes,value)?value:'read'
 export function effectiveReadingMode(value,wide,isNative=false){
   const mode=validReadingMode(value)
@@ -16,7 +16,7 @@ const fixedPath='mappaverbi-mode-v1.txt'
 export function nativeReadingModeStore(files,directory,encoding,storage){
   const target={path:fixedPath,directory}
   let queue=Promise.resolve()
-  const known=v=>v==='read'||v==='study'||v==='research'
+  const known=v=>v==='read'||v==='study'||v==='deep'||v==='research'
   async function readFile(){
     try{
       const stat=await files.stat(target)

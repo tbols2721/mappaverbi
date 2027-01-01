@@ -1,4 +1,4 @@
-# Read, Study and Research
+# Read, Study, Deep study and Research
 
 Mappa Verbi uses one offline Scripture corpus and the same sources in all modes.
 The mode controls the work area; the Classic, Emerald and Crimson palettes
@@ -11,6 +11,12 @@ remain independent appearance preferences.
   Connections, History & map, and Sources. Source and interpretation labels have
   the same meaning as in the reader. Nested Back preserves the earlier card,
   selected tab, scroll and focus where possible.
+- **Deep study** keeps the same exact passage, edition, and four sections.
+  Evidence-rich reading opens the language/commentary and passage context
+  disclosures by default and makes the Early Church source record available in
+  Sources. Historical source witnesses, editorial interpretation and uncertainty
+  remain distinct. Use the same section controls, not a second row of tabs.
+  Switch depth in place; no new content is fetched from external services.
 - **Research** is available in a wide web browser (at least 1100 CSS pixels).
   The first two panes show Bible text and the existing study/source tools.
   Add a parallel Bible, another source pane, text search or notes, up to four
@@ -27,8 +33,8 @@ remain independent appearance preferences.
 
 Select Reading appearance to change the palette without changing mode. Research
 falls back to the Study presentation on a narrow screen without overwriting the
-stored Research preference. Android and iPhone use Read and Study; no third
-narrow tab, extra device permission, account, ads, telemetry or AI service is
+stored Research preference. Android and iPhone use Read, Study and Deep study; no extra device
+permission, account, ads, telemetry or AI service is
 required. The Scripture/Journals backup remains the same schema and key.
 
 The mode is a bounded local preference; native mode writes are verified by
