@@ -20,6 +20,8 @@ const open=async()=>{
   page.setDefaultTimeout(30000)
   await page.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()
   assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
+  // Inspect plugin registration only. Do not attempt a live HTTP request.
+  assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
   assert.equal(new URL(page.url()).origin,'https://localhost')
   return page
 }
