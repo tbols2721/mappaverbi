@@ -66,13 +66,27 @@ export async function shareNativeFile(filename, blob) {
     await Share.share({title:filename,files:[uri]})
   } finally {exporting=false}
 }
-export function handleAndroidBack(back, atRoot) {
-  if (Capacitor.getPlatform()!=='android') return ()=>{}
+// Register once for the mounted reader. A panel transition must not dispose
+// the listener while the native bridge is registering its replacement.
+export function registerAndroidBack(loadApp,currentState) {
   let disposed=false,handle
-  import('@capacitor/app').then(({App})=>App.addListener('backButton',()=>{
-    if (disposed)return
-    if (atRoot)App.minimizeApp().catch(()=>{})
-    else back()
-  })).then(listener=>{if(disposed)listener.remove();else handle=listener}).catch(()=>{})
-  return ()=>{disposed=true;handle?.remove()}
+  const remove=listener=>{try{Promise.resolve(listener?.remove()).catch(()=>{})}catch{}}
+  Promise.resolve().then(loadApp).then(({App})=>{
+    if(disposed)return null
+    return App.addListener('backButton',()=>{
+      if(disposed)return
+      const {back,atRoot}=currentState()
+      if(atRoot)App.minimizeApp().catch(()=>{})
+      else back()
+    })
+  }).then(listener=>{
+    if(!listener)return
+    if(disposed)remove(listener)
+    else handle=listener
+  }).catch(()=>{})
+  return ()=>{if(disposed)return;disposed=true;remove(handle)}
+}
+export function handleAndroidBack(currentState) {
+  if (Capacitor.getPlatform()!=='android') return ()=>{}
+  return registerAndroidBack(()=>import('@capacitor/app'),currentState)
 }
