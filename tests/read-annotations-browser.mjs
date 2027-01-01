@@ -19,6 +19,26 @@ export async function checkReadAnnotations(browser,url){
    await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).click()
   }finally{await ctx.close()}
  }
+ // The signed-upgrade fixture enters Journal from the saved Psalm on a
+ // short WebView. Verify the whole navigation target stays on screen, not
+ // merely that a partially clipped button is present in the DOM.
+ for(const [width,height] of [[320,640],[320,568],[393,852],[844,390]]){
+  const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage()
+  try{
+   await page.goto(url+'#Ps.22.2/drc')
+   await page.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()
+   await page.getByRole('button',{name:'Save',exact:true}).click()
+   await page.getByRole('button',{name:'Saved',exact:true}).waitFor()
+   const journal=page.getByRole('button',{name:'Journal',exact:true})
+   const geometry=await journal.evaluate(e=>{const r=e.getBoundingClientRect(),n=e.closest('nav').getBoundingClientRect(),reader=e.closest('.reader').getBoundingClientRect();return{hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),button:[r.top,r.bottom],nav:[n.top,n.bottom],readerBottom:reader.bottom,height:innerHeight}})
+   assert.ok(geometry.hit&&geometry.button[0]>=0&&geometry.button[1]<=height+1&&geometry.nav[1]<=height+1&&geometry.readerBottom<=geometry.nav[0]+1,JSON.stringify({width,height,...geometry}))
+   await journal.click()
+   const sheet=page.getByRole('dialog',{name:'Journal',exact:true})
+   await sheet.getByRole('button',{name:'Saved (1)',exact:true}).waitFor()
+   await sheet.getByRole('button',{name:'Close',exact:true}).click()
+   await sheet.waitFor({state:'hidden'});await page.getByRole('button',{name:'Saved',exact:true}).waitFor()
+  }finally{await ctx.close()}
+ }
  // A fresh persisted opt-out must keep the full dictionary out of Read startup.
  const optout=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'}),plain=await optout.newPage(),loads=[]
  try{

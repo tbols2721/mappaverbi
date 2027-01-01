@@ -30,7 +30,11 @@
 .app[data-mode=read] .reader:has(.read-chapter-flow) .reader-flow-links{display:none}
 .app:not([data-interface=classic]) .read-chapter-flow{height:min(55dvh,620px);min-height:180px}
 @media(max-width:940px),(max-aspect-ratio:1/1){
- .app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch){padding-bottom:calc(76px + max(0px,env(safe-area-inset-bottom) - 10px))}
+ /* Keep the bottom navigation visible while the reading content scrolls in
+    its own viewport above it, including on short native WebViews. */
+ .app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch){--read-nav-space:calc(76px + max(0px,env(safe-area-inset-bottom) - 10px));height:calc(100dvh - var(--read-nav-space));min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:0}
+ .app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-header nav.mode-navigation{position:fixed;bottom:0;left:0;right:auto;transform:none;width:100%;height:var(--read-nav-space);padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--paper);z-index:2}
+ .app[data-mode=read][data-interface=classic].valley .reader:has(.read-view-switch) .reader-header nav.mode-navigation{background:#002a26}
 }
 @media(max-height:550px){.read-view-switch{gap:4px}.read-view-segments button,.read-annotation-toggle{min-height:32px}}
 .app[data-mode=read][data-interface=classic].valley .reader:has(.read-view-switch) .tools{background:color-mix(in srgb,var(--paper) 91%,transparent);border:1px solid var(--line);border-radius:16px;padding:3px 5px;color:var(--ink)}
