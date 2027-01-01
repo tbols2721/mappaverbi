@@ -145,3 +145,7 @@ To rebuild the cross-reference table, download the [OpenBible TSV snapshot](http
 
 
 To rebuild study notes, first generate the Bible files. Use the revisions in [NOTICES](public/NOTICES.txt). Run `python3 scripts/challoner.py /path/to/8300.txt` with the ASCII text, `node scripts/haydock.mjs` and `python3 scripts/language.py`. The last two scripts can also read local source directories supplied as arguments. Run `node scripts/coverage.mjs` and `npm test` to verify the result.
+
+## CI security checks
+
+Pull requests and pushes run a checksum-verified, redacted Gitleaks scan of the tracked snapshot (not Git history), and CodeQL with a fail-closed high-severity/error gate. Third-party Actions are pinned to commit SHAs. The full npm lock is audited for high/critical advisories. Pull requests test local build and browser flows; the already-published public site check runs only on main.

@@ -2,6 +2,7 @@ name: Check Versevale
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,13 +13,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - name: Scan tracked snapshot for secrets (redacted)
+        run: bash .github/ci/secret-scan.sh
+      - name: Self-test static scanner gate
+        run: python3 .github/ci/test-sarif.py
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Audit all locked npm dependencies
+        run: npm audit --audit-level=high --registry=https://registry.npmjs.org
       - run: npm test
       - run: npm run build
       - name: Select the runner's Chrome installation
@@ -27,12 +34,38 @@ jobs:
           echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: npm run test:browser
       - name: Check the published release
-        if: github.repository == 'tbols2721/versevale'
+        if: github.repository_owner == 'tbols2721' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: npm run test:browser -- --published
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: versevale-previews
           path: test-results/*.png
           if-no-files-found: ignore
           retention-days: 7
+  static:
+    name: CodeQL source analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          tools: linked
+          queries: security-extended
+          config: |
+            paths:
+              - src
+              - scripts
+              - vite.config.js
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          output: ${{ runner.temp }}/codeql-results
+          upload: never
+          upload-database: false
+      - name: Reject high-severity or error-level findings
+        run: python3 .github/ci/check-sarif.py "$RUNNER_TEMP/codeql-results"
