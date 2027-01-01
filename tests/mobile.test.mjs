@@ -3,9 +3,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { addressForShare, compressedAsset, validExportName } from '../src/mobile.js'
 
-test('mobile share URLs retain the existing public web deep links',()=>{
+test('native and exact old official browser shares use the new canonical path with the same hash',()=>{
   for(const local of ['https://localhost/#Ps.22.2/drc','capacitor://localhost/#Ps.22.2/drc'])
-    assert.equal(addressForShare(local,'#apostles/paul',true),'https://tbols2721.github.io/versevale/#apostles/paul')
+    assert.equal(addressForShare(local,'#apostles/paul',true),'https://tbols2721.github.io/mappaverbi/#apostles/paul')
+  for(const legacy of ['https://tbols2721.github.io/versevale/#old','https://tbols2721.github.io/versevale?from=old#old'])
+    assert.equal(addressForShare(legacy,'#learn/chosen/8',false),'https://tbols2721.github.io/mappaverbi/#learn/chosen/8')
+  assert.equal(addressForShare('https://tbols2721.github.io/mappaverbi/#old','#learn/chosen/8',false),'https://tbols2721.github.io/mappaverbi/#learn/chosen/8')
   assert.equal(addressForShare('https://example.test/versevale/#old','#Ps.22.2/drc',false),'https://example.test/versevale/#Ps.22.2/drc')
 })
 test('native config is bundled-only and IDs agree',()=>{

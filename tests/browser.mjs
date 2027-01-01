@@ -2,15 +2,16 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
+import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
-// Exercise the same legacy project path locally, not just the server root.
-const server=published ? null : await preview({base:'/versevale/',preview:{host:'127.0.0.1',port:4173,strictPort:false}})
-const url=published ? 'https://tbols2721.github.io/versevale/' : server.resolvedUrls.local[0]
+// Exercise the canonical project path locally, not just the server root.
+const server=published ? null : await preview({base:'/mappaverbi/',preview:{host:'127.0.0.1',port:4173,strictPort:false}})
+const url=published ? 'https://tbols2721.github.io/mappaverbi/' : server.resolvedUrls.local[0]
 console.log('Testing',url)
 let browser
 try{
@@ -18,6 +19,7 @@ try{
   browser=await chromium.launch({executablePath:process.env.CHROME_PATH,
     args:['--use-gl=angle','--use-angle=swiftshader-webgl','--enable-unsafe-swiftshader']})
   const context=await browser.newContext({viewport:{width:1586,height:992}})
+  if(published)await verifyPublishedArtifact(context.request,url,process.env.MAPPAVERBI_BUILD_SOURCE)
   const page=await context.newPage()
   const errors=[]
   page.on('pageerror',err=>{errors.push(err.message);console.error(err.message)})
@@ -31,9 +33,7 @@ try{
   const heading=page.getByRole('heading',{level:1})
   await page.goto(url)
   await button('Psalm 22:2').waitFor()
-  // The main push also checks the independently published site, which may still
-  // show the old edition during rollout. Local candidate must use the new brand.
-  assert.match(await page.title(),published ? /Mappa Verbi|Versevale/ : /Mappa Verbi/)
+  assert.match(await page.title(),/Mappa Verbi/)
   assert.match(await heading.textContent(),/place of pasture/)
   await page.evaluate(()=>document.fonts.ready)
   await shot('reading')
@@ -466,11 +466,9 @@ try{
   await plain.getByText(/Hold the crucifix/).waitFor()
   await plain.close()
   console.log('3D Rosary selection, zoom, rotation, offline reload and no-WebGL guide passed.')
-  await checkBrandCompatibility(browser,url,published)
-  // The existing public release remains unchanged until explicitly deployed.
-  // Test the new opt-in interfaces against the exact local production build.
-  if(!published)await checkInterfaces(browser,url)
-  if(!published)await checkStudyAlong(browser,url)
+  await checkBrandCompatibility(browser,url)
+  await checkInterfaces(browser,url)
+  await checkStudyAlong(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')

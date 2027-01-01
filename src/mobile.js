@@ -1,10 +1,19 @@
 // Platform adapters only. The browser edition keeps its original behavior.
 import { Capacitor } from '@capacitor/core'
 export const nativePlatform = () => Capacitor.isNativePlatform()
-const publicBase = 'https://tbols2721.github.io/versevale/'
+export const publicBase = 'https://tbols2721.github.io/mappaverbi/'
+const legacyBase = 'https://tbols2721.github.io/versevale/'
 export const compressedAsset = (path,native=nativePlatform()) => path+(native?'.bin':'.gz')
 export function addressForShare(href,hash,isNative) {
-  return (isNative ? publicBase : href.split('#')[0]) + hash
+  if(isNative)return publicBase+hash
+  const current=href.split('#')[0]
+  // Only canonicalize the exact former project on its official origin.
+  // Local previews, mirrors and custom hosting retain their own origin.
+  try {
+    const url=new URL(current),old=new URL(legacyBase)
+    if(url.origin===old.origin&&(url.pathname===old.pathname||url.pathname===old.pathname.slice(0,-1)))return publicBase+hash
+  }catch{/* keep the existing share behavior for a nonstandard local address */}
+  return current+hash
 }
 export function shareAddress(hash=location.hash) {
   return addressForShare(location.href,hash,nativePlatform())

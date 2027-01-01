@@ -18,6 +18,8 @@ export default defineConfig({
       this.emitFile({type:'asset',fileName:'study/patristic.gz',source:gzipSync(readFileSync('data/patristic.json'),{level:9})})
     }
   }],
+  // The same checked build serves the new project path, local previews and
+  // the native WebView root. An absolute base would break those other targets.
   base: './',
   esbuild: { jsx: 'automatic' },
   build: {
