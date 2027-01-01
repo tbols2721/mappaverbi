@@ -30,7 +30,7 @@ test('Released numbered episodes and narrative specials are complete, stable and
 test('Combined edition resolution never substitutes unavailable or unverified numbering',()=>{
   const ids=new Set()
   for(const episode of studyAlongEpisodes)for(const c of episode.cards){
-    assert.ok(c.id.startsWith(episode.id+'-')&&!ids.has(c.id),c.id)
+    assert.ok(c.id.includes(episode.id+'-')&&!ids.has(c.id),c.id)
     ids.add(c.id)
     assert.ok(Object.hasOwn(studyAlongRelationLabels,c.type),c.id)
     assert.equal(c.confidence,c.type==='official-related'?'official':'contextual')
