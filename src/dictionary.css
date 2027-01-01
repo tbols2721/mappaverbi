@@ -1,0 +1,36 @@
+/* Preserve the exact verse text and its typography. Names are inline, not
+   extra navigation rows; the popup lives outside the text selection. */
+button.dictionary-name{display:inline;border:0;background:none;padding:0;margin:0;border-radius:2px;
+  color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;
+  text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.16em;
+  cursor:pointer;min-height:0;min-width:0;vertical-align:baseline;user-select:text}
+button.dictionary-name:not(:disabled):active{transform:none}
+button.dictionary-name:hover{background:var(--tint,#e1ebdf);color:var(--ink,#14271c)}
+.dictionary-tooltip{position:fixed;z-index:150;pointer-events:none;padding:12px;border-radius:10px;
+  border:1px solid var(--line,#ded9c7);background:var(--paper,#fffaef);color:var(--ink,#14271c);
+  box-shadow:0 8px 30px #0003;font:400 14px/1.45 system-ui,sans-serif;letter-spacing:normal;text-align:left;
+  max-height:min(170px,40dvh);overflow:hidden}
+.dictionary-tooltip strong,.dictionary-tooltip small{display:block}
+.dictionary-tooltip strong span,.dictionary-tooltip small{color:var(--muted,#526253)}
+.dictionary-directory,.dictionary-detail{max-width:860px;margin-inline:auto;display:grid;gap:16px}
+.dictionary-directory h3,.dictionary-detail h3,.dictionary-detail h4{display:flex;gap:8px;align-items:center;margin:0}
+.dictionary-detail section{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.dictionary-detail p,.dictionary-directory p{margin:0}
+.dictionary-detail>.pill{justify-self:start}
+.dictionary-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.dictionary-filters label,.dictionary-references label{display:grid;gap:5px;font-size:14px;color:var(--muted)}
+.dictionary-filters input,.dictionary-filters select,.dictionary-references select{min-width:0;width:100%;
+  min-height:44px;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);
+  color:var(--ink);font:inherit}
+.dictionary-result{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;
+  text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:48px}
+.dictionary-result span{flex:1;min-width:0}
+.dictionary-result strong,.dictionary-result small,.dictionary-reference small,.dictionary-source-list small{display:block;overflow-wrap:anywhere}
+.dictionary-result small,.dictionary-reference small,.dictionary-source-list small{color:var(--muted);font-size:.85em}
+.dictionary-result:hover{background:var(--wash)}
+.dictionary-reference{padding:8px 0;border-bottom:1px solid var(--line)}
+.dictionary-reference>small{margin-top:4px}
+.dictionary-pages{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:14px}
+.dictionary-loading{padding:16px}
+.dictionary-map .pill{justify-self:start}
+@media(max-width:650px){.dictionary-filters{grid-template-columns:1fr}.dictionary-detail,.dictionary-directory{gap:12px}.dictionary-pages .pill{font-size:12px}}

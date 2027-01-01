@@ -11,6 +11,7 @@ import { checkCleanFlow } from './clean-flow-browser.mjs'
 import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
 import { checkChurchReader } from './church-reader-browser.mjs'
 import { checkPrivacySupport } from './privacy-support-browser.mjs'
+import { checkDictionary } from './dictionary-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
@@ -505,6 +506,7 @@ try{
   await checkHistoricalEvidence(browser,url)
   await checkChurchReader(browser,url)
   await checkPrivacySupport(browser,url)
+  await checkDictionary(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')

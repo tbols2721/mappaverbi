@@ -1,0 +1,114 @@
+import {useMemo,useState} from 'react'
+import {BookOpen,ChevronLeft,ChevronRight,MapPin,Search} from 'lucide-react'
+import {Sheet,Source,useApp} from './ui.jsx'
+import {versions} from './scripture.js'
+import {Chart} from './Atlas.jsx'
+import {useDictionary} from './AnnotatedVerse.jsx'
+import './dictionary.css'
+
+const kinds={all:'People and places',person:'People',place:'Places'}
+const reasons={
+  'verified':'Verified named occurrence','contextual-verified-reference':'Verified contextual passage',
+  'unavailable':'Not available in selected edition','unverified-versification':'Verse numbering not verified',
+  'contextual-source':'Source context only; not linked','source-segment':'Source segment not verified',
+  'surface-mismatch':'Name form not verified in selected edition','ambiguous':'Ambiguous identity or occurrence',
+  'ambiguous-or-drifted':'Occurrence not verified','source-only':'Source reference only'
+}
+function Pagination({offset,limit,total,change,label}){
+  return total>limit?<div className="dictionary-pages" role="group" aria-label={label}>
+    <button className="pill" disabled={offset===0} onClick={()=>change(Math.max(0,offset-limit))}><ChevronLeft size={17}/>Previous</button>
+    <span>{offset+1}–{Math.min(offset+limit,total)} of {total}</span>
+    <button className="pill" disabled={offset+limit>=total} onClick={()=>change(offset+limit)}>Next<ChevronRight size={17}/></button>
+  </div>:null
+}
+function EntryMap({entry}){
+  const [show,setShow]=useState(false),geo=entry.geography
+  if(entry.kind!=='place')return null
+  const point=geo?.point
+  const valid=geo?.status==='approximate'&&Array.isArray(point)&&point.length===2&&point.every(Number.isFinite)&&
+    Math.abs(point[0])<=180&&Math.abs(point[1])<=90
+  if(!valid)return <section><h4>Location</h4><p className="small">No verified map anchor. The ancient location may be uncertain or absent from the indexed geography.</p></section>
+  const [lon,lat]=point,name=entry.title
+  const mapPlaces={[name]:[lon,lat,geo.modernName||'Approximate modern anchor',null]}
+  return <section className="dictionary-map"><h4><MapPin size={17}/>Approximate location</h4>
+    <p>{geo.modernName||'Modern display anchor'} · {lat.toFixed(4)}°, {lon.toFixed(4)}°</p>
+    <p className="small">Source-linked modern display anchor, not proof of an exact ancient site.</p>
+    <button type="button" className="pill" aria-expanded={show} onClick={()=>setShow(!show)}>{show?'Hide map':'Show offline map'}</button>
+    {show&&<Chart names={[name]} active={name} select={()=>{}} mapPlaces={mapPlaces}
+      extent={[Math.max(-180,lon-2),Math.max(-90,lat-2),Math.min(180,lon+2),Math.min(90,lat+2)]} details={false}/>}
+    {geo.coordinateSource?.url&&<Source href={geo.coordinateSource.url}>{geo.coordinateSource.label||'Coordinate source'}</Source>}
+    {geo.url&&<Source href={geo.url}>Geographic source record</Source>}
+  </section>
+}
+function Detail({entry,service,onList,preview}){
+  const {db,open,amend}=useApp()
+  const edition=entry.edition
+  return <article className="dictionary-detail">
+    <div className="actions"><button className="pill" onClick={onList}>Browse People &amp; Places</button>{preview&&<button className="pill" onClick={()=>amend({preview:false,dictionaryRefOffset:0})}>Full entry</button>}</div>
+    <span className="overline">{entry.kind==='person'?'Person':'Place'} · {entry.sourceType}</span>
+    <h3>{entry.title}</h3>
+    <p>{entry.description}</p>
+    {!!entry.anchor&&<p className="small">Identity anchor: {entry.anchor}</p>}
+    {!!entry.aliases.length&&<p className="small">Name forms: {entry.aliases.join(', ')}</p>}
+    <EntryMap key={entry.id} entry={entry}/>
+    {!!entry.related.length&&<section><h4>Related identities</h4>
+      {entry.related.map(r=>{
+        const related=service.entry(r.id,db,edition,{limit:1})
+        return related&&<button className="dictionary-result" key={r.id} onClick={()=>open('dictionary',{entityId:r.id,studyEdition:edition,preview:true})}>
+          <span><strong>{related.title} · {related.kind}</strong><small>{r.relation}</small></span><ChevronRight size={17}/></button>
+      })}
+    </section>}
+    <section className="dictionary-source-list"><h4>Sources and provenance</h4>
+      {entry.sources.map(s=><div key={s.id}><Source href={s.url}>{s.label}</Source><small>{s.license}</small></div>)}
+      <p className="small">Source links open only when selected. The catalogue does not assert additional identities or biographies.</p>
+    </section>
+    <section className="dictionary-references"><h4>Scripture references · {entry.referenceTotal}</h4>
+      <label>Reference edition<select aria-label="Dictionary reference edition" value={edition} onChange={e=>amend({studyEdition:e.target.value,dictionaryRefOffset:0})}>
+        {Object.entries(versions).map(([key,label])=><option key={key} value={key}>{typeof label==='string'?label:label.label||key.toUpperCase()}</option>)}
+      </select></label>
+      <p className="small">Select a verified passage to study it. Unverified or unavailable references remain source labels, not inferred links.</p>
+      {entry.references.map((r,i)=><div className="dictionary-reference" key={r.sourceScheme+':'+r.sourceRef+':'+i}>
+        {r.available&&r.verseId&&db.get(r.verseId)?.[edition]?<button className="dictionary-result" onClick={()=>open('study',{verse:r.verseId,edition,linked:true})}>
+          <BookOpen size={18}/><span><strong>{r.label}</strong><small>{reasons[r.status]}{r.surface?' · '+r.surface:''}</small></span><ChevronRight size={17}/>
+        </button>:<div><strong>{r.sourceLabel}</strong><small>{reasons[r.status]||'Not verified'}</small></div>}
+        <small>Source: {r.sourceScheme} · {r.sourceLabel}{r.sourceOriginal?' · '+r.sourceOriginal:''}</small>
+      </div>)}
+      <Pagination offset={entry.referenceOffset} limit={entry.referenceLimit} total={entry.referenceTotal}
+        label="Scripture reference pages" change={offset=>amend({dictionaryRefOffset:offset})}/>
+    </section>
+  </article>
+}
+export function Dictionary({entityId,studyEdition,preview=false,dictionaryQuery='',dictionaryKind='all',dictionaryOffset=0,dictionaryRefOffset=0}){
+  const {db,lang,open,amend,back,stack}=useApp()
+  const {service,failed}=useDictionary()
+  const query=typeof dictionaryQuery==='string'?dictionaryQuery.slice(0,120):''
+  const kind=Object.hasOwn(kinds,dictionaryKind)?dictionaryKind:'all'
+  const edition=Object.hasOwn(versions,studyEdition)?studyEdition:lang
+  const result=useMemo(()=>service?.lookup(query,{kind,limit:30,offset:dictionaryOffset}),[service,query,kind,dictionaryOffset])
+  const entry=useMemo(()=>entityId&&service?.entry(entityId,db,edition,{limit:preview?4:40,offset:dictionaryRefOffset}),[entityId,service,db,edition,preview,dictionaryRefOffset])
+  const onList=()=>stack.at(-2)?.name==='dictionary'&&!stack.at(-2).entityId?back():amend({entityId:null,preview:false,dictionaryRefOffset:0})
+  return <Sheet title="People & Places" wide={!preview}>
+    {!service?<p className="dictionary-loading" role="status">{failed?'Dictionary unavailable. The Bible text is unchanged.':'Loading offline dictionary…'}</p>:
+      entry?<Detail entry={entry} service={service} onList={onList} preview={preview}/>:
+      <div className="dictionary-directory">
+        <h3><Search size={21}/>Find a biblical person or place</h3>
+        <p>{service.entities.length.toLocaleString('en-US')} source-indexed identities. Includes the STEP 66-book scope and selected reviewed Catholic additions; not a complete 73-book dictionary.</p>
+        {entityId&&<p role="status">This dictionary identity is not available. Search the indexed names.</p>}
+        <div className="dictionary-filters">
+          <label>Name or alias<input aria-label="Search people and places" type="search" maxLength={120} value={query}
+            onChange={e=>amend({dictionaryQuery:e.target.value,dictionaryOffset:0,entityId:null})} placeholder="Hamor, Shechem, Jerusalem…"/></label>
+          <label>Identity type<select aria-label="Dictionary identity type" value={kind}
+            onChange={e=>amend({dictionaryKind:e.target.value,dictionaryOffset:0,entityId:null})}>
+            {Object.entries(kinds).map(([id,label])=><option value={id} key={id}>{label}</option>)}
+          </select></label>
+        </div>
+        <p role="status" className="small">{result.total} matching identities</p>
+        {result.entries.map(item=><button key={item.id} className="dictionary-result" data-entity-id={item.id}
+          onClick={()=>open('dictionary',{entityId:item.id,studyEdition:edition})}>
+          <span><strong>{item.title} · {item.kind}</strong><small>{item.anchor||item.sourceType}</small></span><ChevronRight size={17}/>
+        </button>)}
+        {!result.total&&<p>No matching indexed name. Try another name form.</p>}
+        <Pagination offset={result.offset} limit={result.limit} total={result.total} label="Dictionary pages" change={offset=>amend({dictionaryOffset:offset})}/>
+      </div>}
+  </Sheet>
+}

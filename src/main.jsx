@@ -17,6 +17,7 @@ import { Church } from './Church.jsx'
 import { BibleStudy } from './BibleStudy.jsx'
 import { StudyAlong } from './StudyAlong.jsx'
 import { HistoricalEvidence } from './HistoricalEvidence.jsx'
+import { Dictionary } from './Dictionary.jsx'
 import { inPage, addressFor } from './routes.js'
 import './style.css'
 import './sheets.css'
@@ -31,7 +32,7 @@ import './reading-mode.css'
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
 
 
-const panels={paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
