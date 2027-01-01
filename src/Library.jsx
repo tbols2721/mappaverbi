@@ -1,3 +1,4 @@
+import {pilotBook} from './MeaningEntry.jsx'
 import { parallelsFor } from './parallel.js'
 import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { parseSpan } from './verseStudy.js'
@@ -79,6 +80,7 @@ function Picker({pickBook,pickChapter,pickVerse,pickEdition,pickQuery=''}){
       <button className="primary" disabled={!available.length} onClick={openChapter}><BookOpen size={17}/>Read chapter</button>
       <button className="pill" disabled={!selected} onClick={()=>go(selected,edition)}>Read selected verse</button>
       <button className="pill" disabled={!selected} onClick={()=>open('study',{verse:selected.id,edition})}><BookMarked size={16}/>Study selected verse</button>
+      {!!available.length&&pilotBook(db,available[0].id)&&<button className="pill" onClick={()=>open('meaning',{verse:available[0].id,edition,level:'book'})}>About this book</button>}
     </div>
     <hr/>
     <label className="along-select-label">Find a reference<input type="search" value={q} maxLength={120} aria-label="Book or reference" placeholder="John 1:14 or John 3:1–21" onChange={e=>amend({pickQuery:e.target.value})} onKeyDown={e=>{if(e.key==='Enter')chooseHit()}}/></label>
@@ -196,7 +198,7 @@ function Chapter({start,edition,namesEnabled,chapterNames,chapterCi}) {
   },[ci])
   const lines=chapter.rows.filter(v=>v[k])
   return <Sheet title={chapter.label+' · '+k.toUpperCase()} interfaceControl>
-    <div className="actions"><button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:lines[0]).id,edition:k,from:lines[0].n,to:lines.at(-1).n})}><BookMarked/>Study this chapter</button><button className="pill" aria-pressed={names} onClick={()=>amend({chapterNames:!names})}>Names &amp; places</button></div>
+    <div className="actions"><button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:lines[0]).id,edition:k,from:lines[0].n,to:lines.at(-1).n})}><BookMarked/>Study this chapter</button>{pilotBook(db,lines[0]?.id)&&<><button className="pill" onClick={()=>open('meaning',{verse:lines[0].id,edition:k,level:'chapter'})}>Chapter overview</button><button className="pill" onClick={()=>open('meaning',{verse:lines[0].id,edition:k,level:'book'})}>About this book</button></>}<button className="pill" aria-pressed={names} onClick={()=>amend({chapterNames:!names})}>Names &amp; places</button></div>
     {lines.map((v,i)=>{
       const current=v===selected
       return <div className="chapter-verse" key={v.id}>{names?<div className={'line '+(current?'current':'')} lang={k==='vul'?'la':'en'} style={{fontSize:23*s.size}}><button ref={current||(!i&&ci!==selected.ci)?focus:null} className="verse-number-control" aria-label={'Read '+v.ref} onClick={()=>go(v,k)}>{v.n}</button><span><AnnotatedVerse verseId={v.id} edition={k} text={v[k]} enabled/></span></div>:<button ref={current||(!i&&ci!==selected.ci)?focus:null} key={v.id} lang={k==='vul'?'la':'en'} className={'line '+(current?'current':'')} style={{fontSize:23*s.size}} onClick={()=>go(v,k)}><sup>{v.n}</sup>{v[k]}</button>}

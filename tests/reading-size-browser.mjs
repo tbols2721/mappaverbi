@@ -10,7 +10,9 @@ export async function checkReadingSize(browser,url){
  const button=(scope,name)=>scope.getByRole('button',{name,exact:true}),modes=scope=>scope.getByRole('group',{name:'Reading mode'})
  const px=async loc=>loc.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
  const size=async(scope,label,close)=>{await button(scope,'Reading appearance').click();const a=page.getByRole('dialog',{name:'Reading appearance',exact:true});await button(a.getByRole('group',{name:'Size'}),label).click();await button(a,close).click()}
- const studyMetrics=async(scope)=>[await px(scope.locator('.study-verse')),await px(scope.locator('.verse-meaning>p')),await px(scope.locator('.verse-meaning>h3')),await px(scope.getByRole('group',{name:'Bible study section'}).getByRole('button').first())]
+ const meaningText=scope=>scope.locator('.meaning-summary p,.verse-meaning>p').filter({visible:true}).first()
+ const meaningHeading=scope=>scope.locator('.meaning-heading h3,.verse-meaning>h3').filter({visible:true}).first()
+ const studyMetrics=async(scope)=>[await px(scope.locator('.study-verse')),await px(meaningText(scope)),await px(meaningHeading(scope)),await px(scope.getByRole('group',{name:'Bible study section'}).getByRole('button').first())]
  const factor=(a,b,f)=>{for(let i=0;i<a.length-1;i++)assert.ok(Math.abs(b[i]-a[i]*f)<.2,`size ${a[i]} × ${f} != ${b[i]}`);assert.equal(a.at(-1),b.at(-1),'navigation control should retain default size')}
  const fit=async scope=>{assert.ok(await scope.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'horizontal overflow in reading area')}
  const body=()=>dialog.locator('.scroll')
@@ -21,7 +23,7 @@ export async function checkReadingSize(browser,url){
   await size(banner,'Extra large','Close');const readLarge=await px(page.locator('.verse'));assert.ok(readLarge>readRegular,`${readRegular}→${readLarge}`)
   await page.goto(url+'#John.3.16/kjv');await button(page,'John 3:16').waitFor()
   await button(modes(banner),'Study').click();await dialog.getByRole('heading',{name:'Bible study',exact:true}).waitFor()
-  await dialog.locator('.verse-meaning>p').waitFor();const large=await studyMetrics(dialog)
+  await meaningText(dialog).waitFor();const large=await studyMetrics(dialog)
   await size(dialog,'Regular','Back');const regular=await studyMetrics(dialog);factor(regular,large,1.45);console.log("Study size computed px",{regular,large,readRegular,readLarge})
   // Changing size through Settings returns to the same specific verse and section.
   await button(dialog,'Connections').click();await body().evaluate(e=>e.scrollTop=90);const prevScroll=await body().evaluate(e=>e.scrollTop),address=page.url()

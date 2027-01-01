@@ -1,3 +1,4 @@
+import MeaningEntry from './MeaningEntry.jsx'
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {BookOpen,ChevronLeft,ChevronRight,Search,MapPin,NotebookPen,Pin,Link2,Plus,X,Download,RotateCcw} from 'lucide-react'
 import {AppContext,useApp} from './ui.jsx'
@@ -62,7 +63,7 @@ function ReferenceControl({pane,result,choose,update,app}){
  {result.approx&&<small role="status">{current?'Suggested parallel; verify wording and verse numbering.':'No parallel is available in this edition.'}</small>}
  </div>
 }
-function ResearchPane({pane,anchor,patch,navigate,remove,app}){
+function ResearchPane({pane,anchor,patch,navigate,remove,app,otherEvidence=[]}){
  const result=actualRef(app.db,pane,anchor),ref=result.ref
  const [showReference,setShowReference]=useState(false)
  const choose=next=>{
@@ -74,8 +75,8 @@ function ResearchPane({pane,anchor,patch,navigate,remove,app}){
    if(pane.follow)patch({follow:false,anchor:ref||anchor,edition:pane.edition||ref?.edition||anchor.edition})
    else patch({follow:true,anchor:undefined,edition:pane.type==='compare'?pane.edition:undefined})
  }
- const localized=ref?{...app,row:app.db.get(ref.id),lang:ref.edition,panel:{name:'study',verse:ref.id,edition:ref.edition,from:ref.from,to:ref.to,view:pane.view||'texts',studyDisclosures:pane.studyDisclosures},
-   amend:value=>{const next=reference(app.db,value.verse||ref.id,value.edition||ref.edition);if(next&&(next.id!==ref.id||next.edition!==ref.edition))choose({...next,from:value.from,to:value.to});patch({view:value.view??pane.view,studyDisclosures:value.studyDisclosures??pane.studyDisclosures})},
+ const localized=ref?{...app,row:app.db.get(ref.id),lang:ref.edition,panel:{name:'study',verse:ref.id,edition:ref.edition,from:ref.from,to:ref.to,view:pane.view||'texts',studyDisclosures:pane.studyDisclosures,meaningSelection:pane.meaningSelection},
+   amend:value=>{const next=reference(app.db,value.verse||ref.id,value.edition||ref.edition);if(next&&(next.id!==ref.id||next.edition!==ref.edition))choose({...next,from:value.from,to:value.to});patch({view:value.view??pane.view,studyDisclosures:value.studyDisclosures??pane.studyDisclosures,meaningSelection:Object.hasOwn(value,'meaningSelection')?value.meaningSelection:pane.meaningSelection})},
    open:(name,args={})=>{if(name==='study'&&!args.overlay&&args.verse&&reference(app.db,args.verse,args.edition||ref.edition)){choose({id:args.verse,edition:args.edition||ref.edition,from:args.from,to:args.to});patch({view:args.view||'texts'});return}app.open(name,args)}
  }:app
  return <section className="research-pane" aria-label={paneTypes[pane.type]+' pane '+pane.id} data-pane-id={pane.id}>
@@ -86,7 +87,7 @@ function ResearchPane({pane,anchor,patch,navigate,remove,app}){
  {showReference&&<ReferenceControl pane={pane} result={result} choose={choose} update={patch} app={app}/>}
  {result.approx&&<div className="research-parallel-warning">Suggested edition alignment · verify numbering.</div>}
  <div className="research-scroll" tabIndex={0} aria-label={'Content for pane '+pane.id}>
- {pane.type==='bible'||pane.type==='compare'?<ReaderPane pane={pane} ref={ref} choose={choose} app={app}/>:pane.type==='resource'&&ref?<AppContext.Provider value={localized}><BibleStudy key={ref.id+'-'+ref.edition} verse={ref.id} edition={ref.edition} from={ref.from} to={ref.to} view={pane.view||'texts'} embedded/></AppContext.Provider>:pane.type==='search'?<SearchPane ref={ref} choose={choose} app={app}/>:pane.type==='notes'?<NotesPane ref={ref} app={app}/>:<p role="status">No verified reading in this edition. Choose a reference or edition.</p>}
+ {pane.type==='bible'||pane.type==='compare'?<ReaderPane pane={pane} ref={ref} choose={choose} app={app}/>:pane.type==='resource'&&ref?<AppContext.Provider value={localized}><BibleStudy key={ref.id+'-'+ref.edition} verse={ref.id} edition={ref.edition} from={ref.from} to={ref.to} view={pane.view||'texts'} meaningAllowed={!result.approx&&!otherEvidence.some(e=>e.id===ref.id&&e.edition===ref.edition)} embedded/></AppContext.Provider>:pane.type==='evidence'&&ref?<>{result.approx?<p role="status">Choose an exact reference in the selected edition to open an evidence trail. Suggested parallels are not evidence mappings.</p>:<MeaningEntry db={app.db} verse={ref.id} edition={ref.edition} research scale={app.s.size} selection={pane.meaningSelection} onChange={meaningSelection=>patch({meaningSelection})} onPassage={args=>app.open('study',{...args,overlay:true})}/>}</>:pane.type==='search'?<SearchPane ref={ref} choose={choose} app={app}/>:pane.type==='notes'?<NotesPane ref={ref} app={app}/>:<p role="status">No verified reading in this edition. Choose a reference or edition.</p>}
  </div></section>
 }
 function Splitter({layout,index,change,barRef}){
@@ -119,6 +120,12 @@ export default function ResearchDesk({anchor,navigate}){
    for(const pane of layout.panes){const {ref,approx}=actualRef(db,pane,anchor);if(ref)lines.push('- '+paneTypes[pane.type]+': '+db.get(ref.id).ref+' ('+ref.edition.toUpperCase()+')'+(approx?' — suggested parallel':'')+(pane.follow?' — following':' — pinned'))}
    const refs=new Map()
    for(const a of paneRoot.current?.querySelectorAll('a.source[href]')||[]){if(!a.getClientRects().length)continue;const url=citationUrl(a.href);if(url&&refs.size<150)refs.set(url,a.textContent.trim().slice(0,240))}
+   const evidence=new Map()
+   for(const node of paneRoot.current?.querySelectorAll('[data-evidence-claim]')||[]){
+     if(!node.getClientRects().length||evidence.size>=40)continue
+     evidence.set(node.dataset.evidenceClaim+' · '+node.dataset.evidenceEdition,node.dataset.evidenceReceipt?.slice(0,12000)||node.innerText.slice(0,6000))
+   }
+   if(evidence.size)lines.push('','## Visible editorial evidence (review status and cited basis)','',...Array.from(evidence,([id,body])=>literalNote(id+'\n'+body)))
    lines.push('','## Visible source citations',...Array.from(refs,([url,title])=>sourceCitation(title,url)).filter(Boolean),'','## Personal note','',literalNote(s.notes[anchor.id]?.text||'No personal note for this passage.'),'','Source links are not a comprehensive bibliography. Suggested parallels are not verified alignments.')
    try{await download('mappaverbi-research-'+active.id+'.md',new Blob([lines.join('\n')+'\n'],{type:'text/markdown;charset=utf-8'}));tell('Research notes exported.')}catch{tell('Could not export research notes.')}
  }
@@ -127,6 +134,6 @@ export default function ResearchDesk({anchor,navigate}){
  <div className="actions"><label className="research-label">Add workspace pane<select value={add} onChange={e=>setAdd(e.target.value)}>{Object.entries(paneTypes).filter(([type])=>type!=='bible').map(([type,label])=><option key={type} value={type}>{label}</option>)}</select></label><button className="pill" disabled={layout.panes.length>=4} onClick={()=>setLayout(old=>addResearchPane(old,add))}><Plus size={16}/>Add pane</button>
  <button className="pill" onClick={()=>open('atlas',{layer:'overview'})}><MapPin size={16}/>Atlas</button><button className="pill" onClick={()=>open('paths',{relatedVerse:anchor.id,relatedEdition:anchor.edition})}>Related research</button><button className="pill" onClick={()=>open('church')}>Church sources</button><button className="pill" onClick={()=>open('historicalArchive')}>Historical documents</button><button className="pill" onClick={exportNotes}><Download size={16}/>Export research notes</button><button className="pill" onClick={()=>setLayout(initialResearch())}><RotateCcw size={16}/>Reset layout</button></div></div>
  <div className="research-grid" ref={paneRoot} style={{gridTemplateColumns:layout.panes.map((p,i)=>(i?'8px ':'')+'minmax(225px,'+p.weight+'fr)').join(' ')}}>
- {layout.panes.flatMap((pane,index)=>[index?<Splitter key={'split-'+pane.id} layout={layout} index={index-1} change={setLayout} barRef={paneRoot}/>:null,<ResearchPane key={pane.id} pane={pane} anchor={anchor} patch={value=>patch(pane.id,value)} navigate={navigate} remove={index>0&&layout.panes.length>2?()=>setLayout(old=>removeResearchPane(old,pane.id)):null} app={app}/>])}
+ {layout.panes.flatMap((pane,index)=>[index?<Splitter key={'split-'+pane.id} layout={layout} index={index-1} change={setLayout} barRef={paneRoot}/>:null,<ResearchPane key={pane.id} pane={pane} anchor={anchor} patch={value=>patch(pane.id,value)} navigate={navigate} remove={index>0&&layout.panes.length>2?()=>setLayout(old=>removeResearchPane(old,pane.id)):null} otherEvidence={layout.panes.filter(p=>p.type==='evidence').map(p=>actualRef(db,p,anchor)).filter(r=>r.ref&&!r.approx).map(r=>r.ref)} app={app}/>])}
  </div></main>
 }

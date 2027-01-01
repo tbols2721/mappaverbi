@@ -5,6 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
+import {checkMeaningPilot} from './meaning-pilot-browser.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
 import {checkReadingSize} from './reading-size-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
@@ -94,6 +95,8 @@ try{
   await jump.fill('John 3:14–21')
   await jump.press('Enter')
   await button('Go to verse 16',sheet).click()
+  const legacyMeaning=sheet.getByText('Existing verse guide and commentary',{exact:true})
+  if(await legacyMeaning.count())await legacyMeaning.click()
   await sheet.getByText(/This is the world God loves/).waitFor()
   await studyDetail('Sources','Language and historical commentary')
   await sheet.getByText('Haydock’s commentary',{exact:true}).first().waitFor()
@@ -509,6 +512,7 @@ try{
   await checkBrandCompatibility(browser,url)
   await checkInterfaces(browser,url)
   if(!published)await checkReadingModes(browser,url)
+  await checkMeaningPilot(url,browser)
   if(!published)await checkReadingSize(browser,url)
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)

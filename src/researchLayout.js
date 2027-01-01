@@ -1,7 +1,7 @@
 import {versions} from './scripture.js'
 // Bounded, local-only pane layout. Journal and reading data remain in legacy storage.
 export const researchKey='mappaverbi:research-workspace:1'
-export const paneTypes=Object.freeze({bible:'Bible',resource:'Study & sources',compare:'Parallel Bible',search:'Search Scripture',notes:'Notes'})
+export const paneTypes=Object.freeze({bible:'Bible',resource:'Study & sources',evidence:'Evidence trail',compare:'Parallel Bible',search:'Search Scripture',notes:'Notes'})
 const types=Object.keys(paneTypes)
 const viewNames=['guide','context','reading','setting','links','texts','fathers']
 const knownEdition=e=>typeof e==='string'&&Object.hasOwn(versions,e)
