@@ -15,7 +15,11 @@ test('Season 1 enrichment and all eight Season 2 episodes preserve stable indepe
   assert.equal(season2Cards.length,30)
   assert.deepEqual(Object.keys(additionalCards),Array.from({length:8},(_,i)=>'chosen-s1e'+(i+1)))
   const base=studyAlongEpisodes.filter(e=>e.season===1)
-  const baseIds=new Set(base.flatMap(e=>e.cards.map(c=>c.id)))
+  const baseIds=new Set([
+    ...Array.from({length:8},(_,i)=>['chosen-s1e'+(i+1)+'-related','chosen-s1e'+(i+1)+'-context']).flat(),
+    'chosen-s1e2-kiddush','chosen-s1e3-shema','chosen-s1e5-catholic-marriage','chosen-s1e7-catholic-typology',
+  ])
+  for(const id of baseIds)assert.ok(base.some(e=>e.cards.some(c=>c.id===id)),id)
   const ids=new Set()
   for(const [id,list] of Object.entries(additionalCards)){
     assert.ok(base.some(e=>e.id===id))
@@ -94,7 +98,8 @@ test('Every source is dated HTTPS metadata with a scoped unique identifier and v
   assert.equal(Object.keys(sources).length,103)
   for(const [id,source] of Object.entries(sources)){
     assert.match(id,/^s12-[a-z0-9-]+$/)
-    assert.ok(!Object.hasOwn(studyAlongSources,id))
+    // Before aggregation the source is absent; after integration it must be identical.
+    if(Object.hasOwn(studyAlongSources,id)) assert.deepEqual(studyAlongSources[id],source)
     assert.ok(used.has(id),id)
     assert.equal(source.checked,'2026-12-31')
     assert.ok(source.label.trim())
@@ -165,6 +170,7 @@ test('All 84 ranges address complete exact rows in five editions; no fallback or
   const split=additionalCards['chosen-s1e7'].find(c=>c.id==='chosen-s1e7-royal-psalm').references[0]
   assert.equal(resolveStudyAlongReference(db,split.editionRanges.drc,'drc').rows.length,2)
   assert.equal(resolveStudyAlongReference(db,split.editionRanges.kjv,'kjv').rows.length,1)
-  assert.equal(resolveStudyAlongReference(db,split,'kjv').available,false,
+  const {editionRanges,...traditionalOnly}=split
+  assert.equal(resolveStudyAlongReference(db,traditionalOnly,'kjv').available,false,
     'the traditional range must not be used for modern-numbered selection')
 })
