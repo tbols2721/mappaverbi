@@ -29,11 +29,12 @@ import './interface.css'
 import { readInterface, writeInterface, validInterface, getNativeInterfaceStore } from './interface.js'
 import {readReadingMode,writeReadingMode,validReadingMode,effectiveReadingMode,getNativeReadingModeStore} from './readingMode.js'
 import './reading-mode.css'
+const MeaningPanel=lazy(()=>import('./MeaningPanel.jsx'))
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
 const HistoricalArchive=lazy(()=>import('./HistoricalArchive.jsx'))
 
 
-const panels={paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null

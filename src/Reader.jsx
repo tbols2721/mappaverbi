@@ -1,3 +1,4 @@
+import MeaningEntry,{pilotVerse} from './MeaningEntry.jsx'
 import { useRef, useLayoutEffect,useState } from 'react'
 import { Church, BookMarked, UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
 import { RelatedPaths } from './Paths.jsx'
@@ -42,13 +43,13 @@ export function ReaderHeader({namesEnabled=false,onNamesToggle}) {
   </header>
 }
 function ReaderCompanion(){
-  const {db,row,lang,open}=useApp()
+  const {db,row,lang,open,s}=useApp()
   const traditional=db.parallel(row,lang,'drc')
   const entry=guides[traditional?.id]
   const other=entry&&db.get(entry[1])
   return <aside className="reader-companion" aria-label="Study context">
     <span className="overline">Study context</span>
-    {entry?<><h2>What this verse means</h2><p>{entry[0]}</p>
+    {pilotVerse(row.id)?<MeaningEntry db={db} verse={row.id} edition={lang} scale={s.size} compact onPassage={args=>open('study',args)}/>:entry?<><h2>What this verse means</h2><p>{entry[0]}</p>
       {other?.drc&&<><hr/><span className="overline">Why these verses belong together</span>
         <h3>{other.ref}</h3><p className="quote">{other.drc}</p><p>{entry[2]}</p>
         <button className="pill" onClick={()=>open('study',{verse:other.id,edition:'drc'})}><Link2/>Study {other.ref}</button></>}</>:

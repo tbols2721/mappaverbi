@@ -1,3 +1,4 @@
+import MeaningEntry,{pilotBook,pilotVerse} from './MeaningEntry.jsx'
 import PerspectivesPanel from './PerspectivesPanel.jsx'
 import {archiveForPassage} from './historicalArchiveRoutes.js'
 import BaptistStudyEntry from './BaptistStudyEntry.jsx'
@@ -56,8 +57,8 @@ function StudyDisclosure({id,title,initialOpen=false,children}){
     if(event.currentTarget.open!==expanded)amend({studyDisclosures:{...panel?.studyDisclosures,[id]:event.currentTarget.open}})
   }}><summary>{title}</summary>{expanded&&children}</details>
 }
-export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapPlace,embedded=false}){
-  const {db,row,lang,open,amend,go,interfaceMode,panel,mode}=useApp()
+export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapPlace,embedded=false,meaningAllowed=true}){
+  const {db,row,lang,open,amend,go,interfaceMode,panel,mode,s}=useApp()
   const workspace=false // Study is a single focused panel, regardless of theme.
   const deep=mode==='deep'||embedded
   const [compareChoice,showCompare]=useState(null)
@@ -101,7 +102,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
   const hayRefs=detail.links.filter(id=>id!==entry?.[1])
   function choose(x,tab='guide'){
     const keep=span.range&&x.ci===v.ci&&x.n>=from&&x.n<=to
-    amend({verse:x.id,edition:version,view:tab,from:keep?from:undefined,to:keep?to:undefined,...(x.id!==v.id?{mapPlace:null,studyDisclosures:{}}:{}),...(['context','reading','fathers'].includes(tab)?{studyDisclosures:{...(x.id===v.id?panel?.studyDisclosures:{}),[tab]:true}}:{})})
+    amend({verse:x.id,edition:version,view:tab,from:keep?from:undefined,to:keep?to:undefined,...(x.id!==v.id?{mapPlace:null,studyDisclosures:{},meaningSelection:null}:{}),...(['context','reading','fathers'].includes(tab)?{studyDisclosures:{...(x.id===v.id?panel?.studyDisclosures:{}),[tab]:true}}:{})})
   }
   const context={v,version,passage:span,choose}
   const numberNote=version==='vul'&&traditional&&traditional!==v?
@@ -126,7 +127,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
   }
   function precise(){
     return entry?<section className="verse-meaning">
-      <span className="overline">Mappa Verbi · {traditional.ref}</span><h3>What this verse means</h3>
+      <span className="overline">Mappa Verbi · {traditional.ref}</span><h3>{meaningAllowed&&pilotVerse(v.id)?'Existing verse guide':'What this verse means'}</h3>
       <p>{entry[0]}</p><Source href={entry[4]}>{entry[3]}</Source>
     </section>:null
   }
@@ -136,6 +137,10 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
       <h4>{db.chapters[(traditional||v).ci].label}</h4><p>{detail.summary}</p>
     </section>:null
   }
+  const hasPilot=meaningAllowed&&pilotBook(db,v.id),exactPilot=hasPilot&&pilotVerse(v.id)
+  const meaning=()=> <MeaningEntry db={db} verse={v.id} edition={version} deep={deep} research={embedded} scale={s.size}
+    selection={panel?.meaningSelection} onChange={meaningSelection=>amend({meaningSelection})}
+    onPassage={args=>open('study',{...args,overlay:true})}/>
   function explanation(){
     if(entry)return precise()
     if(!volume)return <p role="status">Loading the annotations…</p>
@@ -215,7 +220,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
       <div key={v.id+'-'+group} className="notes-body">
       {group==='guide'&&<><div className="guide-columns">
         <div className="study-flow">
-          {explanation()}
+          {exactPilot?<>{meaning()}<StudyDisclosure id="legacy-meaning" title="Existing verse guide and commentary">{explanation()}</StudyDisclosure></>:<>{explanation()}{hasPilot&&<StudyDisclosure id="pilot-context" title="Source-choice book and chapter studies">{meaning()}</StudyDisclosure>}</>}
           <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>
           {note&&<section><span className="overline">Passage · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
@@ -290,6 +295,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <div className="sources"><Source href="https://www.openbible.info/labs/cross-references/">OpenBible · Cross-references, adapted and ranked</Source><Source href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Source></div>
       </>}
       {group==='texts'&&<>
+        {embedded&&hasPilot&&<StudyDisclosure id="meaning-source" title="Source-choice study and evidence">{meaning()}</StudyDisclosure>}
         <StudyDisclosure id="commentary" title="Commentary extracts and sources" initialOpen={selected!=='fathers'}>
         <Historical notes={detail} point={point} hay={hay}/>
         {!named&&!(panel?.studyDisclosures?.fathers??selected==='fathers')&&explanation()}
