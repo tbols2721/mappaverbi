@@ -22,6 +22,8 @@ import {checkPerspectivesShell,checkComparativeExpansion} from './perspectives-s
 import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
 import {checkCompareOrder} from './compare-order-browser.mjs'
+import {checkBookReading} from './book-reading-browser.mjs'
+import {checkAtlasSafeArea} from './atlas-safe-area-browser.mjs'
 import { checkDictionaryInline,checkMaccabeanDiplomacy } from './dictionary-inline-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
@@ -526,6 +528,8 @@ try{
   await checkPrivacySupport(browser,url)
   await checkDictionary(browser,url)
   await checkCompareOrder(browser,url)
+  await checkBookReading(browser,url)
+  await checkAtlasSafeArea(browser,url)
   await checkParchment(browser,url)
   await checkReadAnnotations(browser,url)
   if(!published)await checkChapterReader(browser,url)

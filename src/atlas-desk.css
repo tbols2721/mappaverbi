@@ -155,3 +155,27 @@ dialog.wide:has(.atlas-desk){position:fixed;inset:0;width:100%;height:100dvh;max
  .atlas-mobile-chapter label{flex-direction:row;align-items:center}
  .atlas-mobile-chapter select{flex:1}
 }
+
+/* The full-screen atlas replaces the ordinary sheet's own safe spacing.
+ * Capacitor 8 supplies --safe-area-inset-* on Android and WebKit/modern
+ * Android expose env(). Use the larger, never their sum; old WebViews
+ * whose native container already consumes insets report zero. */
+dialog.wide:has(.atlas-desk){
+ --atlas-safe-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+ --atlas-safe-right:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px));
+ --atlas-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));
+ --atlas-safe-left:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));
+}
+dialog.wide:has(.atlas-desk)>.sheet{padding-bottom:var(--atlas-safe-bottom)}
+dialog.wide:has(.atlas-desk)>.sheet>.sheet-head{
+ flex:none;min-height:calc(66px + var(--atlas-safe-top));
+ padding-top:calc(9px + var(--atlas-safe-top));
+ padding-right:calc(clamp(14px,2.5vw,36px) + var(--atlas-safe-right));
+ padding-left:calc(clamp(14px,2.5vw,36px) + var(--atlas-safe-left));
+}
+dialog.wide:has(.atlas-desk)>.sheet>.sheet-head h2{min-width:0;font-size:clamp(1.4375rem,2.2vw,2rem);overflow-wrap:anywhere}
+dialog.wide:has(.atlas-desk)>.sheet>.sheet-head>.icon{width:48px;height:48px;margin:0;flex:none}
+dialog.wide:has(.atlas-desk)>.sheet>.scroll{
+ min-height:0;padding-left:var(--atlas-safe-left);padding-right:var(--atlas-safe-right);
+}
+.atlas-map .map-controls .icon{min-width:48px;min-height:48px}

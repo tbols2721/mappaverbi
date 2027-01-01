@@ -19,6 +19,7 @@ function Bible() {
     <Row icon={BookMarked} title="Study this verse" sub={row.ref+' · History, Catholic interpretation and cross-references'} onClick={()=>open('study',{verse:row.id,edition:lang})}/>
     <Row icon={BookMarked} title="Guided studies" sub="Study library: Scripture, episodes, prayers and historical evidence" onClick={()=>open('paths')}/>
     <Row icon={BookOpen} title={row.ref} sub={'Open '+db.chapters[row.ci].label+' · '+lang.toUpperCase()} onClick={()=>open('chapter')}/>
+    <Row icon={BookOpen} title="Read a book" sub="Cover, optional introduction and page-by-page reading" onClick={()=>open('picker')}/>
     <Row icon={LibraryBig} title="Choose a passage" sub="Browse books, chapters and verses" onClick={()=>open('picker')}/>
     <Row icon={Languages} title="Bible editions" sub={versions[lang]} onClick={()=>open('version')}/>
     <Row icon={Search} title="Search Scripture" sub="Look up a reference, word or phrase" onClick={()=>open('search')}/>
@@ -67,7 +68,7 @@ function Picker({pickBook,pickChapter,pickVerse,pickEdition,pickQuery=''}){
   function openChapter(){if(available.length)open('chapter',{start:available[0].id,edition})}
   function chooseHit(){if(span&&span.edition===edition)openSpan(open,span);else if(hit?.[edition])go(hit,edition)}
   return <Sheet title="Choose a passage">
-    <div className="flow-hub-head"><span className="overline">Bible passage</span><h3>Read by chapter or verse</h3><p>Choose the edition and passage. Read the full chapter, or select one verse.</p></div>
+    <div className="flow-hub-head"><span className="overline">Bible passage</span><h3>Read by book, chapter or verse</h3><p>Choose the edition and passage. Open a book, read the full chapter, or select one verse.</p></div>
     <label className="along-select-label">Bible edition<select value={edition} onChange={e=>setEdition(e.target.value)}>{Object.entries(versions).map(([key,name])=><option key={key} value={key}>{key.toUpperCase()} · {name}</option>)}</select></label>
     <div className="picker-fields">
       <label>Book<select value={book.code} onChange={e=>setBook(e.target.value)}>
@@ -78,6 +79,7 @@ function Picker({pickBook,pickChapter,pickVerse,pickEdition,pickQuery=''}){
     </div>
     <p className="small" role="status">{available.length?chapter.label+' · '+available.length+' available verses in '+edition.toUpperCase():chapter.label+' is not available in '+edition.toUpperCase()+'. Choose another edition. No substitute will open automatically.'}</p>
     <div className="actions">
+      <button className="pill" disabled={!book.chapters.some(ch=>ch.rows.some(v=>v[edition]))} onClick={()=>open('bookReader',{bookCode:book.code,bookEdition:edition,bookAnchor:'cover'})}><BookOpen size={17}/>Open book</button>
       <button className="primary" disabled={!available.length} onClick={openChapter}><BookOpen size={17}/>Read chapter</button>
       <button className="pill" disabled={!selected} onClick={()=>go(selected,edition)}>Read selected verse</button>
       <button className="pill" disabled={!selected} onClick={()=>open('study',{verse:selected.id,edition})}><BookMarked size={16}/>Study selected verse</button>

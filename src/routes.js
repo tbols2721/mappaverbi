@@ -1,5 +1,6 @@
 import { courseById } from './guidedStudies.js'
 import { versions } from './scripture.js'
+import {exactBookVerse} from './bookReading.js'
 import { profileHash, profilePath } from './people/index.js'
 import { churchHash, churchPath } from './church.js'
 import {findStudyAlongEpisode,episodeToken,prayerGlossary} from './studyAlongCatalog.js'
@@ -9,6 +10,10 @@ import {validArchiveId,archiveSection} from './historicalArchiveRoutes.js'
 
 export function inPage(db,hash){
   const [section,verse,edition,view,span]=hash.slice(1).split('/')
+  if(section==='book'&&db.books.some(b=>b.code===verse)&&Object.hasOwn(versions,edition)){
+    const anchor=view==='intro'||view==='cover'||exactBookVerse(db,verse,edition,view)?view:'cover'
+    return {name:'bookReader',bookCode:verse,bookEdition:edition,bookAnchor:anchor}
+  }
   if(section==='study'&&Object.hasOwn(versions,edition)&&db.get(verse)?.[edition]){
     const [from,to]=/^\d+-\d+$/.test(span||'')?span.split('-').map(Number):[]
     const v=db.get(verse)
@@ -38,7 +43,8 @@ export function inPage(db,hash){
   return profileHash(hash)||churchHash(hash)
 }
 export function addressFor(stack,id,lang){
-  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence','historicalArchive','dictionary'].includes(item.name))
+  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence','historicalArchive','dictionary','bookReader'].includes(item.name))
+  if(p?.name==='bookReader')return '#book/'+p.bookCode+'/'+p.bookEdition+'/'+(p.bookAnchor||'cover')
   if(p?.name==='dictionary')return '#learn/dictionary'+(validDictionaryId(p.entityId)?'/'+p.entityId+(Object.hasOwn(versions,p.studyEdition)?'/'+p.studyEdition:''):'')
   if(p?.name==='historicalArchive')return '#learn/archive'+(validArchiveId(p.archiveId)?'/'+p.archiveId+'/'+archiveSection(p.archiveId,p.archivePart):'')
   if(p?.name==='historicalEvidence')return '#learn/history'+(p.cardId?'/'+p.cardId:'')
