@@ -8,7 +8,7 @@ git rev-list --first-parent origin/main | grep -Fx "$COMMIT" >/dev/null || { ech
 
 # Both real push workflows must have passed this exact SHA. Do not interpret a
 # skipped, cancelled, PR, fork, manual, or different-commit check as success.
-deadline=$((SECONDS+ ${WAIT_SECONDS:-900}))
+deadline=$((SECONDS+ ${WAIT_SECONDS:-3600}))
 for workflow in check mobile; do
   while :; do
     runs=$(gh api --method GET "repos/$REPO/actions/workflows/$workflow.yml/runs" \

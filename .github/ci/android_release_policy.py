@@ -80,6 +80,25 @@ def read_json_member(z, name):
     return json.loads(z.read(item))
 
 
+def verify_unsigned_structure(apk, archive):
+    # An invalid signature is not an unsigned APK. Check the conventional
+    # APK Signing Block footer immediately before the central directory and
+    # reject JAR signature entries independently of the verifier's exit code.
+    if archive.start_dir >= 16:
+        with open(apk, "rb") as raw:
+            raw.seek(archive.start_dir-16)
+            require(raw.read(16) != b"APK Sig Block 42", "APK signing block present")
+    require(not any(re.fullmatch(r"META-INF/(?:[^/]+\.(?:SF|RSA|DSA|EC)|SIG-[^/]+)", name, re.I)
+                    for name in archive.namelist()), "APK JAR signature entry present")
+
+
+def verify_unsigned_result(result):
+    # The SDK verifier's ordinary negative verdict is expected for a valid,
+    # structurally unsigned APK; executable/tool errors are not that verdict.
+    require(result.returncode == 1 and b"DOES NOT VERIFY" in result.stdout+result.stderr,
+            "Expected unsigned APK verifier verdict")
+
+
 def verify_apk(tools, apk, meta, cert=None):
     meta = validate_meta(meta)
     apk = pathlib.Path(apk)
@@ -101,10 +120,12 @@ def verify_apk(tools, apk, meta, cert=None):
         require(server.get("hostname") == "localhost" and not server.get("url") and not server.get("allowNavigation"), "Remote WebView configuration")
         for name in ("CapacitorHttp", "CapacitorCookies"):
             require(config.get("plugins", {}).get(name, {}).get("disabled") is True, f"Native bridge enabled: {name}")
+        if cert is None:
+            verify_unsigned_structure(apk,z)
     signer = str(pathlib.Path(tools) / "apksigner")
     if cert is None:
         result = subprocess.run([signer, "verify", str(apk)], capture_output=True, timeout=60)
-        require(result.returncode != 0, "Expected unsigned APK")
+        verify_unsigned_result(result)
     else:
         parse_signer(run(signer, "verify", "--min-sdk-version", "24", "--verbose", "--print-certs", str(apk)), cert)
     print("Verified Android APK identity, version, source, offline boundary, alignment and " + ("unsigned input" if cert is None else "pinned signer"))

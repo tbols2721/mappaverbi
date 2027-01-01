@@ -47,7 +47,7 @@ checked commit may finish later; the highest managed numeric version is
 always selected as GitHub's latest release. Releases do not overwrite any
 existing tag or asset. The GitHub Actions [queue:max](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
 setting serializes up to 100 pending main release runs instead of replacing
-the previous pending run. Queue overflow or gate timeout requires rerunning
+the previous pending run. Queue overflow or the bounded one-hour gate wait requires rerunning
 the original exact source run after its blocker is resolved.
 
 The unsigned release job packages the exact source marker and tests identity,

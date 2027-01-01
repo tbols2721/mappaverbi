@@ -2,6 +2,8 @@ import hashlib
 import json
 import pathlib
 import tempfile
+import struct
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from android_release_policy import *
@@ -31,6 +33,30 @@ class PolicyTests(unittest.TestCase):
         parse_signer(good,CERT)
         for bad in [good.replace(CERT,"c"*64),good+"Signer #2 certificate SHA-256 digest: "+"e"*64+"\n",good.replace("v3): true","v3): false"),good.replace("v2): true","v2): false")]:
             with self.assertRaises(ValueError): parse_signer(bad,CERT)
+
+    def test_unsigned_policy_distinguishes_unsigned_from_broken_signature(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            apk=pathlib.Path(tmp)/"fixture.apk"
+            with zipfile.ZipFile(apk,"w") as z:z.writestr("plain.txt",b"fixture")
+            with zipfile.ZipFile(apk) as z:
+                verify_unsigned_structure(apk,z)
+                cd=z.start_dir
+            # A fake/invalid block still makes this ineligible as unsigned.
+            raw=bytearray(apk.read_bytes())
+            raw[cd:cd]=b"APK Sig Block 42"
+            eocd=raw.rfind(b"PK\x05\x06")
+            struct.pack_into("<I",raw,eocd+16,cd+16)
+            apk.write_bytes(raw)
+            with zipfile.ZipFile(apk) as z:
+                with self.assertRaises(ValueError): verify_unsigned_structure(apk,z)
+            with zipfile.ZipFile(apk,"w") as z:z.writestr("META-INF/FAKE.SF",b"invalid")
+            with zipfile.ZipFile(apk) as z:
+                with self.assertRaises(ValueError): verify_unsigned_structure(apk,z)
+        verify_unsigned_result(SimpleNamespace(returncode=1,stdout=b"",stderr=b"DOES NOT VERIFY\nERROR: Missing META-INF/MANIFEST.MF"))
+        for result in [SimpleNamespace(returncode=0,stdout=b"Verifies",stderr=b""),
+                       SimpleNamespace(returncode=2,stdout=b"",stderr=b"tool error"),
+                       SimpleNamespace(returncode=1,stdout=b"",stderr=b"bad invocation")]:
+            with self.assertRaises(ValueError): verify_unsigned_result(result)
 
     def test_exact_job_gates(self):
         required={"test","CodeQL source analysis"}
