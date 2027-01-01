@@ -64,6 +64,26 @@ export async function checkVerseMeaning(url,browser){
   assert.match(await guide.textContent(),/No precise arrival site/)
   await guide.getByText('What the words and images represent',{exact:true}).tap()
   await guide.getByText(/NABRE reads Gadarenes/).waitFor()
+  // Native-offset guides must survive actual navigation in the active edition.
+  for(const [ref,edition,id,claim] of [
+   ['Matt.17.14','drc','matthew17-14',/this same verse also contains his petition/],
+   ['Matt.17.15','drc','matthew17-16',/disciples/],
+   ['Matt.17.15','kjv','matthew17-15',/asks for mercy/],
+   ['Matt.17.23','cpdv','matthew17-24',/collectors of a contribution/],
+   ['Matt.23.13','web','matthew23-14',/widows/],
+   ['Matt.23.14','web','matthew23-13',/barring others/],
+   ['Matt.23.13','kjv','matthew23-13',/barring others/],
+   ['Matt.26.28','drc','matthew26-28',/covenant|testament/i],
+   ['Matt.27.25','kjv','matthew27-25',/collective|crowd/i],
+   ['Matt.28.19','web','matthew28-19',/baptize/],
+   ['Matt.28.20','cpdv','matthew28-20',/continued presence/]
+  ]){
+   await p.goto(url+'#study/'+ref+'/'+edition+'/guide')
+   await guide.waitFor()
+   assert.equal(await guide.getAttribute('data-verse-guide'),id)
+   assert.match(await guide.textContent(),claim)
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
+  }
   await p.goto(url+'#study/Matt.1.25/web/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'matthew1-25')
   assert.match(await guide.textContent(),/does not, by itself, prove or disprove/)

@@ -6,7 +6,7 @@ A study should help readers understand what the verse is saying, what an image o
 
 The existing corpus already has considerable commentary. That does not constitute this new layer of source-checked, phrase-by-phrase explanation. Count these separately.
 
-## Working slice: Matthew chapters 1–25 and Psalm exemplar
+## Working slice: Matthew chapters 1–28 and Psalm exemplar
 
 - **Psalm 24:14–16 in Douay–Rheims, Vulgate and CPDV; Psalm 25:14–16 in KJV and WEB.** The exemplar at verse 15 explains the eyes as attention, prayer and expectation, and the caught feet and snare as trouble from which the speaker seeks rescue. The immediate lament is not an unconditional guarantee or a reason to blame someone who suffers.
 - **Matthew 1:18–25**, eight verse-specific explanations in each bundled edition. The reader follows the narrative from conception to Joseph's decision, the dream, naming, fulfillment quotation and response. The guide distinguishes the Gospel's religious claims, historical context and later interpretations. The Isaiah material includes Rashi and a Jewish translation as context of Isaiah, not as a purported Jewish commentary on Matthew.
@@ -18,7 +18,8 @@ The existing corpus already has considerable commentary. That does not constitut
 - **Matthew 17–19** (92 semantic records), [17](matthew17-source-audit.md), [18](matthew18-source-audit.md), [19](matthew19-source-audit.md): Latin-family native 17:14 combines the approach and petition (no distinct semantic 15 anchor), and 16–27 map to native 15–26. All 132 available chapter-17 edition rows are covered; no artificial fill.
 - **Matthew 20–22** (126 records), [audit](verse-meaning-matthew20-22-source-audit.md): parables, Jerusalem, named texts and representative Roman coin (not asserted to be the story's coin).
 - **Matthew 23–25** (136 semantic records), [audit](matthew23-25-editorial-notes.md): WEB reverses the order of 23:13 and 23:14 relative to the other four editions. The corresponding two guide anchors are swapped only for WEB. Distinct historical, textual, and later-reception evidence is retained.
-- Earlier source audits preserve their original authors' intake status; independent agent review artifacts of the exact corrected source shards are recorded in the generated manifest and ledger. Source postimages are not modified during integration. Chapters 26–28 remain explicitly pending; this intermediate staging slice does not claim whole-Matthew coverage, human scholarly review, owner review or publication. Do not start the other Gospel books before Matthew's review.
+- **Matthew 26–28** (161 semantic records), [26](matthew26-source-audit.md), [27](matthew27-source-audit.md), [28](matthew28-source-audit.md): Passion, reported events and later reception, resurrection claims and named perspectives with precise limits; all 805 native edition rows present.
+- Earlier source audits preserve their original authors' intake status; independent agent review artifacts of the exact corrected source shards are recorded in the generated manifest and ledger. Source postimages are not modified during integration. All available Matthew rows are represented by independently agent-reviewed guides; the local candidate is not a human scholarly certification, owner review or verified publication. Do not start the other Gospel books before Matthew's review.
 
 ### Coverage as of this source candidate
 
@@ -26,13 +27,13 @@ The machine-readable [coverage ledger](verse-meaning-coverage.json) is generated
 
 | Edition | Available books | Available chapters | Available verse rows | Matthew rows | Matthew visible guides | Whole corpus visible guides |
 |---|---:|---:|---:|---:|---:|---:|
-| DRC | 73 | 1,334 | 35,808 | 1,070 | 909 | 912 |
-| Vulgate | 73 | 1,334 | 35,809 | 1,070 | 909 | 912 |
-| CPDV | 73 | 1,334 | 35,812 | 1,070 | 909 | 912 |
-| KJV | 66 | 1,189 | 31,102 | 1,071 | 910 | 913 |
-| WEB | 66 | 1,189 | 31,098 | 1,071 | 910 | 913 |
+| DRC | 73 | 1,334 | 35,808 | 1,070 | 1,070 | 1,073 |
+| Vulgate | 73 | 1,334 | 35,809 | 1,070 | 1,070 | 1,073 |
+| CPDV | 73 | 1,334 | 35,812 | 1,070 | 1,070 | 1,073 |
+| KJV | 66 | 1,189 | 31,102 | 1,071 | 1,071 | 1,074 |
+| WEB | 66 | 1,189 | 31,098 | 1,071 | 1,071 | 1,074 |
 
-The New Testament has 27 books and 260 chapters in each edition. Its selectable verse rows are 7,949 DRC, 7,951 Vulgate, 7,952 CPDV, 7,957 KJV and 7,953 WEB. These are the application's actual bundled counts, not universal versification or claims about manuscript totals. Matthew has 28 chapters in each edition. 910 semantic Matthew guides cover 909 native rows in DRC/VUL/CPDV and 910 in KJV/WEB through chapter 25; 161 rows each remain pending. The original three Psalm guides bring the semantic total to 913. The exact reviewed source artifacts for all tranches are recorded in the generated ledger. These reviews are independent agent source/edition checks, not human scholarly or owner review. No guide is marked published. Do not add together five equivalent edition anchors to imply distinct authorial work.
+The New Testament has 27 books and 260 chapters in each edition. Its selectable verse rows are 7,949 DRC, 7,951 Vulgate, 7,952 CPDV, 7,957 KJV and 7,953 WEB. These are the application's actual bundled counts, not universal versification or claims about manuscript totals. Matthew has 28 chapters in each edition. 1,071 semantic Matthew guides cover all 1,070 native rows in DRC/VUL/CPDV and 1,071 in KJV/WEB, totaling 5,352 native edition rows; none remain pending. The three Psalm guides add 15 native rows (1,074 semantic guides, 5,367 native edition rows total). The combined Matthew 17:14/15 arrangement accounts for the three unavailable separate anchors, not missing scripture or missing guide scope. The exact reviewed source artifacts for all tranches are recorded in the generated ledger. These reviews are independent agent source/edition checks, not human scholarly or owner review. No guide is marked published. Do not add together five equivalent edition anchors to imply distinct authorial work.
 
 ### Read and regenerate the ledger
 
@@ -92,7 +93,7 @@ For each tranche, preserve the source-reviewed text and the edition-specific wit
 
 ## Matthew-first implementation schedule
 
-Matthew chapters 1–25 are staged and integrated locally, not finished Matthew. Chapters 26–28 on passion and resurrection remain pending independent review and exact native-anchor validation. Every chapter has a count and status in the ledger; missing rows remain gaps. All source corrections must be independently reviewed before the final integration. Do not estimate a fixed completion date by multiplying generation speed.
+Matthew chapters 1–28 are integrated on the local candidate; each available native row is accounted for exactly once. Independent agent review artifacts for every tranche are recorded, but human scholarly review, owner review and verified publication remain separate. No other Gospel has been started in this layer. Complete-book coverage means each selectable native verse is explained, not that every possible theological or historical interpretation has been collected.
 
 Before asking for Matthew acceptance, require:
 

@@ -125,8 +125,8 @@ test('Matthew 2–8 integrate every exact reviewed native row and semantic Beati
   assert.match(db.get(meek.refs[e])[e],e==='vul'?/mites/:/meek|gentle/i)
  }
 })
-test('Matthew 9–25 exact reviewed native coverage, including combined petition and reversed woes',async()=>{
- const counts=[38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46]
+test('Matthew 9–28 exact reviewed native coverage, including combined petition and reversed woes',async()=>{
+ const counts=[38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]
  const audited=[11,12,13,17,18,19,23,24,25]
  for(const c of audited){
   const intake=JSON.parse(readFileSync(new URL('../docs/matthew'+c+'-anchors.json',import.meta.url),'utf8'))
@@ -159,7 +159,9 @@ test('Matthew 9–25 exact reviewed native coverage, including combined petition
   assert.equal(a.id,'matthew23-13');assert.equal(b.id,'matthew23-14')
   assert.match((await loadVerseMeaning(a)).record.summary,/barring others from the kingdom/i)
   assert.match((await loadVerseMeaning(b)).record.summary,/widow/i)
-  assert.equal(verseMeaningAt(db,'Matt.26.1',e),null)
+  assert.equal(verseMeaningAt(db,'Matt.26.1',e).id,'matthew26-1')
+  assert.equal(verseMeaningAt(db,'Matt.28.20',e).id,'matthew28-20')
+  assert.equal(verseMeaningAt(db,'Mark.1.1',e),null)
  }
 })
 test('Coverage ledger is reproducible, exact native edition denominators and no inflated source-review/publication counts',()=>{
@@ -172,6 +174,10 @@ test('Coverage ledger is reproducible, exact native edition denominators and no 
  assert.equal(x.books.length,73);assert.equal(x.books.slice(46).length,27)
  const m=x.books.find(x=>x.book==='Matt')
  assert.equal(m.chapterCount,28)
+ assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').length,1071)
+ assert.equal(verseMeaningManifest.length,1074)
+ assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5352)
+ assert.equal(verseMeaningManifest.reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5367)
  for(const [i,e] of meaningEditions.entries()){
   assert.equal(m.totals[i][0],i<3?1070:1071)
   for(const [status,col] of [['draft',4],['source-checked',5],['independently-reviewed',6],['published',7],['withdrawn',8]]){
@@ -180,8 +186,9 @@ test('Coverage ledger is reproducible, exact native edition denominators and no 
    assert.equal(m.totals[i][col],rows.filter(v=>v.book==='Matt').length)
    assert.equal(x.newTestamentTotals[i][col],rows.filter(v=>db.get(v.refs[e]).b>=46).length)
   }
-  assert.equal(m.totals[i][6],i<3?909:910)
-  assert.equal(m.totals[i][9],161)
+  assert.equal(m.totals[i][6],i<3?1070:1071)
+  assert.equal(m.totals[i][9],0)
+  assert.equal(x.totals[i][6],i<3?1073:1074)
   assert.equal(x.totals[i][7],0)
   assert.equal(x.totals[i][9],x.totals[i][0]-x.totals[i][5]-x.totals[i][6]-x.totals[i][7])
   for(const book of x.books)for(const row of book.chapters){

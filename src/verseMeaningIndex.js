@@ -23,6 +23,7 @@ const authorityReview=chapterReview('ab9583958b67325aa1bc1797872a7ca82a0c3da1','
 const discipleshipReview=chapterReview('dd4dacec4bcd136b9a997709c97d7619f3a715c1','Matthew 17–19 corrected source claims and semantic edition mappings, safeguards on medical and coercive readings.')
 const jerusalemReview=chapterReview('1f75712ad1b9f14db8253d6b11d88cebbf35b6cb','Matthew 20–22 exact native rows, source fidelity, historical and legal boundaries.')
 const discourseReview=chapterReview('4be7e69851fcd3d2f3b1b56a0756eeef65f49fee','Matthew 23–25 precise source locators, native mappings and historical/theological limits.')
+const passionReview=chapterReview('fa0430b9e190008ede08f5c451b642a3d8947cad','Matthew 26–28 exact reviewed source locators, textual distinctions, historical limits and named reception.')
 // Chapter counts and all same-number native mappings were checked against
 // the actual bundled rows and the source-specific editorial audit.
 // In Matthew 5 the Latin-family order of mourning and meekness is reversed.
@@ -52,7 +53,8 @@ export const verseMeaningManifest=frozen([
  ...laterChapter(14,36,authorityReview),...laterChapter(15,39,authorityReview),...laterChapter(16,28,authorityReview),
  ...laterChapter(17,27,discipleshipReview),...laterChapter(18,35,discipleshipReview),...laterChapter(19,30,discipleshipReview),
  ...laterChapter(20,34,jerusalemReview),...laterChapter(21,46,jerusalemReview),...laterChapter(22,46,jerusalemReview),
- ...laterChapter(23,39,discourseReview),...laterChapter(24,51,discourseReview),...laterChapter(25,46,discourseReview)
+ ...laterChapter(23,39,discourseReview),...laterChapter(24,51,discourseReview),...laterChapter(25,46,discourseReview),
+ ...laterChapter(26,75,passionReview),...laterChapter(27,66,passionReview),...laterChapter(28,20,passionReview)
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -91,7 +93,8 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  matthew15:()=>import('./verseMeaning/matthew15.js'),matthew16:()=>import('./verseMeaning/matthew16.js'),matthew17:()=>import('./verseMeaning/matthew17.js'),
  matthew18:()=>import('./verseMeaning/matthew18.js'),matthew19:()=>import('./verseMeaning/matthew19.js'),matthew20:()=>import('./verseMeaning/matthew20.js'),
  matthew21:()=>import('./verseMeaning/matthew21.js'),matthew22:()=>import('./verseMeaning/matthew22.js'),matthew23:()=>import('./verseMeaning/matthew23.js'),
- matthew24:()=>import('./verseMeaning/matthew24.js'),matthew25:()=>import('./verseMeaning/matthew25.js')}
+ matthew24:()=>import('./verseMeaning/matthew24.js'),matthew25:()=>import('./verseMeaning/matthew25.js'),
+ matthew26:()=>import('./verseMeaning/matthew26.js'),matthew27:()=>import('./verseMeaning/matthew27.js'),matthew28:()=>import('./verseMeaning/matthew28.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)
