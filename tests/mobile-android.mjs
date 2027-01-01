@@ -248,7 +248,7 @@ async function run(){
     await along.getByRole('searchbox',{name:'Search prayers'}).fill('longing for God')
     const entry=prayerGlossary.find(item=>item.id==='prayer-psalm-thirst')
     assert.ok(entry)
-    await btn(new RegExp('^'+entry.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),along).click()
+    await along.getByRole('combobox',{name:'Choose prayer'}).selectOption(entry.id)
     await along.getByRole('heading',{name:entry.title,exact:true}).first().waitFor()
     await along.getByText('Limits of the evidence',{exact:true}).waitFor()
     await along.getByText('Occurrence in a particular show scene is not verified.',{exact:true}).waitFor()
@@ -270,7 +270,7 @@ async function run(){
     assert.equal(await btn('KJV',editions).getAttribute('aria-pressed'),'true')
     // The Catholic-only reference must not quietly substitute another edition.
     await along.getByRole('searchbox',{name:'Search prayers'}).fill('Hanukkah lamp blessings')
-    await btn(/^Hanukkah lamp blessings/,along).click()
+    await along.getByRole('combobox',{name:'Choose prayer'}).selectOption(prayerGlossary.find(item=>item.title.startsWith('Hanukkah lamp blessings')).id)
     const omitted=along.locator('.along-reading').filter({hasText:'1 Maccabees 4:52–59'})
     await omitted.getByText(/There is no audited reference mapping for this edition/).waitFor()
     assert.equal(await omitted.getByRole('button').count(),0)
