@@ -44,6 +44,8 @@ jobs:
         run: node tests/atlas.browser.mjs
       - name: Verify detailed offline atlas, periods and touch/keyboard navigation
         run: node tests/atlas-refinement.browser.mjs
+      - name: Exercise bounded perspective source and layout fixtures
+        run: node tests/perspectives-panel.browser.mjs
       - name: Verify migration path, same-origin data and offline scope
         run: node tests/migration.browser.mjs
       - name: Verify the exact separately published main build
