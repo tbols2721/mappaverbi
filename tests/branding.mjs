@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 // Synthetic old backup used both as stored state and as a user-imported file.
-export async function checkBrandCompatibility(browser,url,published){
-  assert.equal(new URL(url).pathname,'/versevale/')
+export async function checkBrandCompatibility(browser,url){
+  assert.equal(new URL(url).pathname,'/mappaverbi/')
   const raw=await readFile('tests/fixtures/versevale-schema1.json','utf8')
   const legacy=JSON.parse(raw)
   const stored=await browser.newContext({viewport:{width:1280,height:900}})
@@ -39,7 +39,7 @@ export async function checkBrandCompatibility(browser,url,published){
     const download=page.waitForEvent('download')
     await page.getByRole('button',{name:'Export backup',exact:true}).click()
     const file=await download
-    assert.match(file.suggestedFilename(),published ? /^(?:mappaverbi|versevale)-.*\.json$/ : /^mappaverbi-.*\.json$/)
+    assert.match(file.suggestedFilename(),/^mappaverbi-.*\.json$/)
     const exported=JSON.parse(await readFile(await file.path(),'utf8'))
     for(const k of ['schema','id','lang','saved','notes','history','completed','rosary','practice','studies','paths'])
       assert.deepEqual(exported[k],legacy[k],k)

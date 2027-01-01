@@ -9,11 +9,11 @@ Read README.md and source attribution in the study data before making changes.
 
 - MappaVerbi native companion: keep Android/iOS shells on the same bundled offline
   web source, with the exact pinned Capacitor dependencies and package ID
-  `io.github.tbols2721.mappaverbi`. Preserve the existing Pages path, all hash routes and the
+  `io.github.tbols2721.mappaverbi`. Use the approved canonical Pages path `/mappaverbi/` and preserve all hash routes and the
   `versevale:1` storage key, schema 1, corpus load order (numeric chapter
-  progress indexes), native identifier and service-worker cache namespace.
-  Do not rename the repository or change deployment URLs until the old-link
-  compatibility plan is verified and approved. See `mobile/README.md`. Do not add a remote
+  progress indexes), native identifier and independent, scope-specific service-worker caches.
+  Preserve the old same-origin link compatibility plan and do not recreate the old
+  repository slug. Verify the exact deployed build separately from source CI. See `mobile/README.md`. Do not add a remote
   WebView server, network/analytics plugins, broad file access, or requested
   device permissions without review. Run native tests only on an isolated
   emulator/simulator, never on a user's phone. Do not sign or publish to stores

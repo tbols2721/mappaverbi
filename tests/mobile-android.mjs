@@ -119,6 +119,9 @@ async function run(){
     await btn('Share').click()
     await btn('Copy link',sheet).click()
     await sheet.getByText('Copied.',{exact:true}).waitFor()
+    // Only read the synthetic clipboard value this isolated emulator just wrote.
+    const copied=await page.evaluate(async()=> (await window.Capacitor.Plugins.Clipboard.read()).value)
+    assert.equal(copied,'https://tbols2721.github.io/mappaverbi/#2Macc.12.46/drc')
     await btn('Close',sheet).click()
   })
   const priorPid=(await shell('pidof '+id)).trim()

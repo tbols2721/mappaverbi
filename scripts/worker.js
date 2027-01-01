@@ -1,5 +1,6 @@
 const scope = self.registration.scope
-const prefix = 'versevale:'+scope+':'
+// Keep the old project's scope/caches intact, including offline legacy installs.
+const prefix = 'mappaverbi:'+scope+':'
 const name = prefix+revision
 const urls = new Set(files.map(path=>new URL(path,scope).href))
 self.addEventListener('install',event=>{
