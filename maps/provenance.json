@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "bounds": [
+    -18,
+    18,
+    58,
+    58
+  ],
+  "license": "Public domain (Natural Earth)",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "vectorRevision": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "rasterVersionInArchive": "2.0.0",
+  "sourceFiles": {
+    "ne_10m_land.geojson": {
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson"
+    },
+    "ne_10m_lakes.geojson": {
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson"
+    },
+    "ne_10m_rivers_lake_centerlines.geojson": {
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    },
+    "ne_50m_land.geojson": {
+      "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson"
+    },
+    "ne_50m_lakes.geojson": {
+      "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_lakes.geojson"
+    },
+    "ne_50m_rivers_lake_centerlines.geojson": {
+      "sha256": "f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_rivers_lake_centerlines.geojson"
+    },
+    "ne_10m_geography_marine_polys.geojson": {
+      "sha256": "53f865e8ffa966cdd402145c82c5cd14ee7ce974cd0eb9a3f59f03a4cfd2d66c",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_marine_polys.geojson"
+    },
+    "N31E035.tif": {
+      "sha256": "684ce41b42be8c020c721c7f92c7f5f02df482633df3897c0496b016a39311fa",
+      "url": "https://opentopography.s3.sdsc.edu/raster/SRTM_GL1/SRTM_GL1_srtm/N31E035.tif"
+    },
+    "N32E035.tif": {
+      "sha256": "0396c10a3a11df637e12b90034c1b68158f7abf3c402f61dca81c7c3bf2dfe32",
+      "url": "https://opentopography.s3.sdsc.edu/raster/SRTM_GL1/SRTM_GL1_srtm/N32E035.tif"
+    },
+    "SR_LR.zip": {
+      "sha256": "e3aa47b13aff26e1b4b3792a94100d8667d3147046aeac7840be00a15f839d18",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_raster/SR_LR.zip"
+    }
+  },
+  "generated": {
+    "physical-10.json": {
+      "sha256": "a520653df23f308f10f7069f98995eeee7c22a7161f0ff482f2a379df2484acc",
+      "bytes": 1682438
+    },
+    "physical-50.json": {
+      "sha256": "0ed32f6c4f768626aff3013bdd13ed5ad246cbf86954b7dcf7df57e19b0eace0",
+      "bytes": 192829
+    },
+    "relief.webp": {
+      "sha256": "1a8d8810a8c28de02af14cfa851dc7e7462d0133249b9c64ca4b6a8fcce05edd",
+      "bytes": 211804
+    },
+    "jerusalem-relief.webp": {
+      "sha256": "36c5d409fa2d208ebd6ec93d057401ed3800a6d6b52852382ed364e115ef2635",
+      "bytes": 40048
+    },
+    "galilee-relief.webp": {
+      "sha256": "32ccd3341f6d410c33523a4c549323df99fd4b55024c5fc9fd1518542b5561aa",
+      "bytes": 165132
+    }
+  },
+  "localRelief": [
+    {
+      "file": "jerusalem-relief.webp",
+      "bounds": [
+        35.149861111111115,
+        31.680138888888887,
+        35.33986111111111,
+        31.90013888888889
+      ]
+    },
+    {
+      "file": "galilee-relief.webp",
+      "bounds": [
+        35.149861111111115,
+        32.600138888888885,
+        35.79986111111111,
+        32.990138888888886
+      ]
+    }
+  ],
+  "localReliefSource": "NASA SRTM GL1 v3 via OpenTopography, acquired 2000, public distribution; https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003",
+  "localReliefLicenseSource": "https://data.usgs.gov/datacatalog/data/USGS%3AEROS5e83a3ee1af480c5"
+}
