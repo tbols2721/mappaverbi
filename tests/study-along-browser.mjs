@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {studyAlongEpisodes,studyAlongSources} from '../src/studyAlongData.js'
+import {studyAlongEpisodes,studyAlongSeasons,studyAlongSources,prayerGlossary,prayerGlossaryEvidenceLabels,episodeToken} from '../src/studyAlongCatalog.js'
 import {studyAlongProgressKey} from '../src/studyAlongProgress.js'
 export async function checkStudyAlong(browser,url){
   const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true})
@@ -34,36 +34,53 @@ export async function checkStudyAlong(browser,url){
     assert.match(page.url(),/#learn\/chosen\/1$/)
     assert.equal(await along.locator('.along-spoilers').getAttribute('open'),null)
     const episodeGroup=along.getByRole('group',{name:'Choose episode'})
-    assert.equal(await episodeGroup.getByRole('button').count(),8)
-    for(const episode of studyAlongEpisodes){
-      await episodeGroup.getByRole('button',{name:new RegExp('Episode '+episode.episode+'\\b')}).click()
-      await along.getByRole('heading',{name:episode.title,exact:true}).waitFor()
-      assert.equal(await along.locator('.along-spoilers').getAttribute('open'),null)
-      for(const id of [episode.episodeSource,episode.roundtableSource]){
-        const source=studyAlongSources[id]
-        const link=along.getByRole('link',{name:source.label,exact:true})
-        assert.equal(await link.getAttribute('href'),source.url)
-        assert.equal(await link.getAttribute('target'),'_blank')
-        assert.match(await link.getAttribute('rel'),/noopener/)
-      }
-      await along.locator('.along-spoilers>summary').click()
-      assert.equal(await along.locator('.along-card').count(),episode.cards.length)
-      for(const card of episode.cards){
-        await along.getByRole('heading',{name:card.title,exact:true}).waitFor()
-        for(const id of card.sourceIds){
-          const source=studyAlongSources[id]
-          assert.ok(await along.getByRole('heading',{name:card.title,exact:true}).locator('..').getByRole('link',{name:source.label,exact:true}).count())
-        }
-      }
-      assert.ok(await along.locator('.scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    const seasonPicker=along.getByRole('combobox',{name:'Choose season'})
+    assert.equal(await seasonPicker.locator('option').count(),7)
+    const done=[]
+    let cardCount=0
+    async function checkSource(id,scope){
+      const source=studyAlongSources[id]
+      const link=scope.getByRole('link',{name:source.label,exact:true}).first()
+      assert.equal(await link.getAttribute('href'),source.url)
+      assert.equal(await link.getAttribute('target'),'_blank')
+      assert.match(await link.getAttribute('rel'),/noopener/)
+      if(source.checked)assert.match(await link.locator('..').textContent(),new RegExp(source.checked))
     }
-    await button('Mark episode studied',along).click()
-    assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),studyAlongProgressKey),[studyAlongEpisodes[7].id])
+    for(const season of studyAlongSeasons){
+      await seasonPicker.selectOption(String(season.season))
+      assert.equal(await episodeGroup.getByRole('button').count(),season.episodes.length)
+      for(const episode of season.episodes){
+        await episodeGroup.getByRole('button',{name:new RegExp((episode.season===0?'Special':'Episode')+' '+episode.episode+'\\b')}).click()
+        await along.locator('#along-episode-heading').getByText(episode.title,{exact:true}).waitFor()
+        assert.ok(page.url().endsWith('#learn/chosen/'+(episode.season===1?episode.episode:episodeToken(episode))))
+        assert.equal(await along.locator('.along-spoilers').getAttribute('open'),null)
+        for(const id of [episode.episodeSource,episode.roundtableSource].filter(Boolean))await checkSource(id,along.locator('.along-official-links'))
+        await along.locator('.along-spoilers>summary').click()
+        assert.equal(await along.locator('.along-card').count(),episode.cards.length)
+        cardCount+=episode.cards.length
+        for(const [i,card] of episode.cards.entries()){
+          const section=along.locator('.along-card').nth(i)
+          await section.getByRole('heading',{name:card.title,exact:true}).waitFor()
+          for(const id of card.sourceIds)await checkSource(id,section)
+        }
+        assert.ok(await along.locator('.scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+      }
+      if([1,4,0].includes(season.season)){
+        const selected=season.episodes.at(-1)
+        await button('Mark episode studied',along).click()
+        done.push(selected.id)
+        assert.equal(await along.getByRole('progressbar',{name:season.label+' study progress'}).getAttribute('value'),'1')
+        assert.equal(await along.getByRole('progressbar',{name:'Overall study progress'}).getAttribute('value'),String(done.length))
+      }
+    }
+    assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),studyAlongProgressKey),done)
     assert.equal(await page.evaluate(()=>localStorage.getItem('versevale:1')),old)
     await page.reload()
-    await along.getByRole('heading',{name:studyAlongEpisodes[7].title,exact:true}).waitFor()
+    await along.getByRole('heading',{name:studyAlongEpisodes.at(-1).title,exact:true}).waitFor()
     await button('Mark unstudied',along).waitFor()
     await button('Mark unstudied',along).click()
+    await seasonPicker.selectOption('1')
+    assert.equal(await along.getByRole('progressbar',{name:'Season 1 study progress'}).getAttribute('value'),'1')
     await episodeGroup.getByRole('button',{name:/Episode 1\b/}).focus()
     await page.keyboard.press('Enter')
     await along.getByRole('heading',{name:studyAlongEpisodes[0].title,exact:true}).waitFor()
@@ -104,12 +121,50 @@ export async function checkStudyAlong(browser,url){
     await modal('Journal').waitFor()
     await button('Back',modal('Journal')).click()
     await along.waitFor()
+    await button('Prayer library',along).click()
+    assert.match(page.url(),/#learn\/chosen\/prayers$/)
+    const prayerSearch=along.getByRole('searchbox',{name:'Search prayers'})
+    await prayerSearch.fill('nonexistent test query')
+    await along.getByText('No matching prayers. Change the search or category.').waitFor()
+    await prayerSearch.fill('')
+    assert.equal(await along.locator('.along-prayer-list li').count(),prayerGlossary.length)
+    for(const [i,prayer] of prayerGlossary.entries()){
+      await along.locator('.along-prayer-list').getByRole('button').nth(i).click()
+      await along.locator('#along-prayer-heading').getByText(prayer.title,{exact:true}).waitFor()
+      assert.ok(page.url().endsWith('/prayers/'+prayer.id))
+      const card=along.locator('.along-card')
+      await card.getByText(prayerGlossaryEvidenceLabels[prayer.evidence],{exact:true}).waitFor()
+      await card.getByText(prayer.witnessDate,{exact:true}).waitFor()
+      await card.getByText(prayer.sourceLimit,{exact:true}).waitFor()
+      for(const id of prayer.sourceIds)await checkSource(id,card)
+    }
+    await prayerSearch.fill('Hanukkah')
+    await along.locator('.along-prayer-list').getByRole('button').first().click()
+    await along.getByRole('group',{name:'Study Along edition'}).getByRole('button',{name:'WEB',exact:true}).click()
+    const unavailable=along.locator('.along-reading').first()
+    assert.match(await unavailable.textContent(),/1 Maccabees/)
+    assert.match(await unavailable.getByRole('status').textContent(),/not available|no audited reference mapping/i)
+    assert.equal(await unavailable.getByRole('button').count(),0)
+    await along.getByRole('group',{name:'Study Along edition'}).getByRole('button',{name:'DRC',exact:true}).click()
+    await unavailable.locator('summary').click()
+    assert.ok(await unavailable.locator('.along-verse').count()>0)
+    await page.reload()
+    await along.locator('#along-prayer-heading').getByText('Hanukkah lamp blessings',{exact:true}).waitFor()
+    await button('Episodes & specials',along).click()
+    await seasonPicker.selectOption('1')
     await page.setViewportSize({width:393,height:852})
     const mobileEpisode=along.getByRole('combobox',{name:'Choose episode'})
     await mobileEpisode.waitFor()
     assert.equal(await mobileEpisode.locator('option').count(),8)
     await mobileEpisode.selectOption('7')
     await along.getByRole('heading',{name:studyAlongEpisodes[6].title,exact:true}).waitFor()
+    await seasonPicker.selectOption('6')
+    assert.equal(await mobileEpisode.locator('option').count(),studyAlongSeasons.find(s=>s.season===6).episodes.length)
+    await mobileEpisode.selectOption(String(studyAlongSeasons.find(s=>s.season===6).episodes.at(-1).episode))
+    await along.getByRole('heading',{name:studyAlongSeasons.find(s=>s.season===6).episodes.at(-1).title,exact:true}).waitFor()
+    await seasonPicker.selectOption('0')
+    assert.equal(await mobileEpisode.locator('option').count(),4)
+    await seasonPicker.selectOption('1')
     await mobileEpisode.selectOption('1')
     for(const mode of ['Emerald','Crimson','Classic']){
       await along.getByRole('group',{name:'Interface'}).getByRole('button',{name:mode,exact:true}).tap()
@@ -128,6 +183,13 @@ export async function checkStudyAlong(browser,url){
     await along.locator('.along-reading').first().locator('summary').click()
     assert.ok(await along.locator('.along-verse').count()>0)
     assert.deepEqual(errors,[])
-    console.log('Study Along: 8 episodes, exact source URLs, local readings, navigation, responsive interfaces, offline, no external auto-fetch and separate progress passed.')
+    await seasonPicker.selectOption('6')
+    await page.reload()
+    await along.getByRole('heading',{name:studyAlongSeasons.find(s=>s.season===6).episodes[0].title,exact:true}).waitFor()
+    await button('Prayer library',along).click()
+    await along.locator('.along-prayer-list').getByRole('button').first().click()
+    await page.reload()
+    await along.locator('#along-prayer-heading').getByText(prayerGlossary[0].title,{exact:true}).waitFor()
+    console.log('Study Along: '+studyAlongEpisodes.length+' episodes/specials, '+cardCount+' cards, '+prayerGlossary.length+' prayer entries, source URLs, responsive interfaces, offline, no external auto-fetch and separate progress passed.')
   }finally{await context.close()}
 }

@@ -56,3 +56,29 @@
  .along-mobile-selector select{width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:9px 11px;font-weight:600;font-size:15px}
  .along-content{gap:15px}.along-card{padding:11px}.along-spoilers{padding:9px}
 }
+
+/* Keep one season visible; the independent prayer directory uses the same responsive panel. */
+.along-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.along-tabs .pill[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.along-select-label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-weight:650;font-size:13px;margin-bottom:14px;min-width:0}
+.along-select-label select,.along-select-label input{width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:9px 11px;font-weight:600;font-size:15px}
+.along-overall{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;color:var(--muted)}
+.along-overall progress{width:100%;height:6px;accent-color:var(--accent)}
+.along-source-entry{display:flex;flex-direction:column;gap:2px;max-width:100%;min-width:0}
+.along-source-entry small{font-size:11px;color:var(--muted);line-height:1.4}
+.along-prayer-list{list-style:none;padding:0;margin:0;max-height:min(65vh,680px);overflow-y:auto;overscroll-behavior:contain}
+.along-prayer-list li{margin:0}
+.along-prayer-directory .along-episode{grid-template-columns:18px minmax(0,1fr) 16px;gap:6px}
+.along-prayer-evidence{padding:10px 12px;background:var(--wash);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;margin:10px 0;color:var(--muted);font-size:14px}
+.along-prayer-evidence p,.along-evidence-legend p{margin:5px 0}
+.along-scope{display:block;color:var(--muted);font-size:13px}
+.along-mobile-selector{display:none}
+@media(max-width:760px){
+ .along-mobile-selector{display:flex}
+ .along-prayer-list{max-height:230px}
+ .along-tabs{margin-bottom:16px}
+}
+.along-upcoming{margin:15px 0;color:var(--muted);font-size:13px}
+.along-upcoming summary{cursor:pointer;color:var(--accent);font-weight:650;min-height:30px}
+.along-upcoming>div{border-top:1px solid var(--line);padding:9px 0}
+.along-upcoming strong{color:var(--ink)}
