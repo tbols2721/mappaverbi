@@ -1,4 +1,6 @@
 import MeaningEntry,{pilotBook,pilotVerse} from './MeaningEntry.jsx'
+import VerseMeaningEntry from './VerseMeaningEntry.jsx'
+import {verseMeaningAt} from './verseMeaningIndex.js'
 import PerspectivesPanel from './PerspectivesPanel.jsx'
 import {archiveForPassage} from './historicalArchiveRoutes.js'
 import BaptistStudyEntry from './BaptistStudyEntry.jsx'
@@ -127,7 +129,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
   }
   function precise(){
     return entry?<section className="verse-meaning">
-      <span className="overline">Mappa Verbi · {traditional.ref}</span><h3>{meaningAllowed&&pilotVerse(v.id)?'Existing verse guide':'What this verse means'}</h3>
+      <span className="overline">Mappa Verbi · {traditional.ref}</span><h3>{meaningAllowed&&(pilotVerse(v.id)||verseMeaningAt(db,v.id,version))?'Existing verse guide':'What this verse means'}</h3>
       <p>{entry[0]}</p><Source href={entry[4]}>{entry[3]}</Source>
     </section>:null
   }
@@ -220,6 +222,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
       <div key={v.id+'-'+group} className="notes-body">
       {group==='guide'&&<><div className="guide-columns">
         <div className="study-flow">
+          <VerseMeaningEntry db={db} verse={v.id} edition={version} enabled={meaningAllowed}/>
           {exactPilot?<>{meaning()}<StudyDisclosure id="legacy-meaning" title="Existing verse guide and commentary">{explanation()}</StudyDisclosure></>:<>{explanation()}{hasPilot&&<StudyDisclosure id="pilot-context" title="Source-choice book and chapter studies">{meaning()}</StudyDisclosure>}</>}
           <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>

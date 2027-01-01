@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "matthew2-1",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.1",
+      "vul": "Matt.2.1",
+      "cpdv": "Matt.2.1",
+      "kjv": "Matt.2.1",
+      "web": "Matt.2.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-2",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.2",
+      "vul": "Matt.2.2",
+      "cpdv": "Matt.2.2",
+      "kjv": "Matt.2.2",
+      "web": "Matt.2.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-3",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.3",
+      "vul": "Matt.2.3",
+      "cpdv": "Matt.2.3",
+      "kjv": "Matt.2.3",
+      "web": "Matt.2.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-4",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.4",
+      "vul": "Matt.2.4",
+      "cpdv": "Matt.2.4",
+      "kjv": "Matt.2.4",
+      "web": "Matt.2.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-5",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.5",
+      "vul": "Matt.2.5",
+      "cpdv": "Matt.2.5",
+      "kjv": "Matt.2.5",
+      "web": "Matt.2.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-6",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.6",
+      "vul": "Matt.2.6",
+      "cpdv": "Matt.2.6",
+      "kjv": "Matt.2.6",
+      "web": "Matt.2.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-7",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.7",
+      "vul": "Matt.2.7",
+      "cpdv": "Matt.2.7",
+      "kjv": "Matt.2.7",
+      "web": "Matt.2.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-8",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.8",
+      "vul": "Matt.2.8",
+      "cpdv": "Matt.2.8",
+      "kjv": "Matt.2.8",
+      "web": "Matt.2.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-9",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.9",
+      "vul": "Matt.2.9",
+      "cpdv": "Matt.2.9",
+      "kjv": "Matt.2.9",
+      "web": "Matt.2.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-10",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.10",
+      "vul": "Matt.2.10",
+      "cpdv": "Matt.2.10",
+      "kjv": "Matt.2.10",
+      "web": "Matt.2.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-11",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.11",
+      "vul": "Matt.2.11",
+      "cpdv": "Matt.2.11",
+      "kjv": "Matt.2.11",
+      "web": "Matt.2.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-12",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.12",
+      "vul": "Matt.2.12",
+      "cpdv": "Matt.2.12",
+      "kjv": "Matt.2.12",
+      "web": "Matt.2.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-13",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.13",
+      "vul": "Matt.2.13",
+      "cpdv": "Matt.2.13",
+      "kjv": "Matt.2.13",
+      "web": "Matt.2.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-14",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.14",
+      "vul": "Matt.2.14",
+      "cpdv": "Matt.2.14",
+      "kjv": "Matt.2.14",
+      "web": "Matt.2.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-15",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.15",
+      "vul": "Matt.2.15",
+      "cpdv": "Matt.2.15",
+      "kjv": "Matt.2.15",
+      "web": "Matt.2.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-16",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.16",
+      "vul": "Matt.2.16",
+      "cpdv": "Matt.2.16",
+      "kjv": "Matt.2.16",
+      "web": "Matt.2.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-17",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.17",
+      "vul": "Matt.2.17",
+      "cpdv": "Matt.2.17",
+      "kjv": "Matt.2.17",
+      "web": "Matt.2.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-18",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.18",
+      "vul": "Matt.2.18",
+      "cpdv": "Matt.2.18",
+      "kjv": "Matt.2.18",
+      "web": "Matt.2.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-19",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.19",
+      "vul": "Matt.2.19",
+      "cpdv": "Matt.2.19",
+      "kjv": "Matt.2.19",
+      "web": "Matt.2.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-20",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.20",
+      "vul": "Matt.2.20",
+      "cpdv": "Matt.2.20",
+      "kjv": "Matt.2.20",
+      "web": "Matt.2.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-21",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.21",
+      "vul": "Matt.2.21",
+      "cpdv": "Matt.2.21",
+      "kjv": "Matt.2.21",
+      "web": "Matt.2.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-22",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.22",
+      "vul": "Matt.2.22",
+      "cpdv": "Matt.2.22",
+      "kjv": "Matt.2.22",
+      "web": "Matt.2.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew2-23",
+    "book": "Matt",
+    "shard": "matthew2",
+    "refs": {
+      "drc": "Matt.2.23",
+      "vul": "Matt.2.23",
+      "cpdv": "Matt.2.23",
+      "kjv": "Matt.2.23",
+      "web": "Matt.2.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-1",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.1",
+      "vul": "Matt.3.1",
+      "cpdv": "Matt.3.1",
+      "kjv": "Matt.3.1",
+      "web": "Matt.3.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-2",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.2",
+      "vul": "Matt.3.2",
+      "cpdv": "Matt.3.2",
+      "kjv": "Matt.3.2",
+      "web": "Matt.3.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-3",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.3",
+      "vul": "Matt.3.3",
+      "cpdv": "Matt.3.3",
+      "kjv": "Matt.3.3",
+      "web": "Matt.3.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-4",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.4",
+      "vul": "Matt.3.4",
+      "cpdv": "Matt.3.4",
+      "kjv": "Matt.3.4",
+      "web": "Matt.3.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-5",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.5",
+      "vul": "Matt.3.5",
+      "cpdv": "Matt.3.5",
+      "kjv": "Matt.3.5",
+      "web": "Matt.3.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-6",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.6",
+      "vul": "Matt.3.6",
+      "cpdv": "Matt.3.6",
+      "kjv": "Matt.3.6",
+      "web": "Matt.3.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-7",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.7",
+      "vul": "Matt.3.7",
+      "cpdv": "Matt.3.7",
+      "kjv": "Matt.3.7",
+      "web": "Matt.3.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-8",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.8",
+      "vul": "Matt.3.8",
+      "cpdv": "Matt.3.8",
+      "kjv": "Matt.3.8",
+      "web": "Matt.3.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-9",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.9",
+      "vul": "Matt.3.9",
+      "cpdv": "Matt.3.9",
+      "kjv": "Matt.3.9",
+      "web": "Matt.3.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-10",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.10",
+      "vul": "Matt.3.10",
+      "cpdv": "Matt.3.10",
+      "kjv": "Matt.3.10",
+      "web": "Matt.3.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-11",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.11",
+      "vul": "Matt.3.11",
+      "cpdv": "Matt.3.11",
+      "kjv": "Matt.3.11",
+      "web": "Matt.3.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-12",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.12",
+      "vul": "Matt.3.12",
+      "cpdv": "Matt.3.12",
+      "kjv": "Matt.3.12",
+      "web": "Matt.3.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-13",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.13",
+      "vul": "Matt.3.13",
+      "cpdv": "Matt.3.13",
+      "kjv": "Matt.3.13",
+      "web": "Matt.3.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-14",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.14",
+      "vul": "Matt.3.14",
+      "cpdv": "Matt.3.14",
+      "kjv": "Matt.3.14",
+      "web": "Matt.3.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-15",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.15",
+      "vul": "Matt.3.15",
+      "cpdv": "Matt.3.15",
+      "kjv": "Matt.3.15",
+      "web": "Matt.3.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-16",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.16",
+      "vul": "Matt.3.16",
+      "cpdv": "Matt.3.16",
+      "kjv": "Matt.3.16",
+      "web": "Matt.3.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew3-17",
+    "book": "Matt",
+    "shard": "matthew3",
+    "refs": {
+      "drc": "Matt.3.17",
+      "vul": "Matt.3.17",
+      "cpdv": "Matt.3.17",
+      "kjv": "Matt.3.17",
+      "web": "Matt.3.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-1",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.1",
+      "vul": "Matt.4.1",
+      "cpdv": "Matt.4.1",
+      "kjv": "Matt.4.1",
+      "web": "Matt.4.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-2",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.2",
+      "vul": "Matt.4.2",
+      "cpdv": "Matt.4.2",
+      "kjv": "Matt.4.2",
+      "web": "Matt.4.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-3",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.3",
+      "vul": "Matt.4.3",
+      "cpdv": "Matt.4.3",
+      "kjv": "Matt.4.3",
+      "web": "Matt.4.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-4",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.4",
+      "vul": "Matt.4.4",
+      "cpdv": "Matt.4.4",
+      "kjv": "Matt.4.4",
+      "web": "Matt.4.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-5",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.5",
+      "vul": "Matt.4.5",
+      "cpdv": "Matt.4.5",
+      "kjv": "Matt.4.5",
+      "web": "Matt.4.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-6",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.6",
+      "vul": "Matt.4.6",
+      "cpdv": "Matt.4.6",
+      "kjv": "Matt.4.6",
+      "web": "Matt.4.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-7",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.7",
+      "vul": "Matt.4.7",
+      "cpdv": "Matt.4.7",
+      "kjv": "Matt.4.7",
+      "web": "Matt.4.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-8",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.8",
+      "vul": "Matt.4.8",
+      "cpdv": "Matt.4.8",
+      "kjv": "Matt.4.8",
+      "web": "Matt.4.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-9",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.9",
+      "vul": "Matt.4.9",
+      "cpdv": "Matt.4.9",
+      "kjv": "Matt.4.9",
+      "web": "Matt.4.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-10",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.10",
+      "vul": "Matt.4.10",
+      "cpdv": "Matt.4.10",
+      "kjv": "Matt.4.10",
+      "web": "Matt.4.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-11",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.11",
+      "vul": "Matt.4.11",
+      "cpdv": "Matt.4.11",
+      "kjv": "Matt.4.11",
+      "web": "Matt.4.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-12",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.12",
+      "vul": "Matt.4.12",
+      "cpdv": "Matt.4.12",
+      "kjv": "Matt.4.12",
+      "web": "Matt.4.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-13",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.13",
+      "vul": "Matt.4.13",
+      "cpdv": "Matt.4.13",
+      "kjv": "Matt.4.13",
+      "web": "Matt.4.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-14",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.14",
+      "vul": "Matt.4.14",
+      "cpdv": "Matt.4.14",
+      "kjv": "Matt.4.14",
+      "web": "Matt.4.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-15",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.15",
+      "vul": "Matt.4.15",
+      "cpdv": "Matt.4.15",
+      "kjv": "Matt.4.15",
+      "web": "Matt.4.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-16",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.16",
+      "vul": "Matt.4.16",
+      "cpdv": "Matt.4.16",
+      "kjv": "Matt.4.16",
+      "web": "Matt.4.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-17",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.17",
+      "vul": "Matt.4.17",
+      "cpdv": "Matt.4.17",
+      "kjv": "Matt.4.17",
+      "web": "Matt.4.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-18",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.18",
+      "vul": "Matt.4.18",
+      "cpdv": "Matt.4.18",
+      "kjv": "Matt.4.18",
+      "web": "Matt.4.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-19",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.19",
+      "vul": "Matt.4.19",
+      "cpdv": "Matt.4.19",
+      "kjv": "Matt.4.19",
+      "web": "Matt.4.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-20",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.20",
+      "vul": "Matt.4.20",
+      "cpdv": "Matt.4.20",
+      "kjv": "Matt.4.20",
+      "web": "Matt.4.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-21",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.21",
+      "vul": "Matt.4.21",
+      "cpdv": "Matt.4.21",
+      "kjv": "Matt.4.21",
+      "web": "Matt.4.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-22",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.22",
+      "vul": "Matt.4.22",
+      "cpdv": "Matt.4.22",
+      "kjv": "Matt.4.22",
+      "web": "Matt.4.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-23",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.23",
+      "vul": "Matt.4.23",
+      "cpdv": "Matt.4.23",
+      "kjv": "Matt.4.23",
+      "web": "Matt.4.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-24",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.24",
+      "vul": "Matt.4.24",
+      "cpdv": "Matt.4.24",
+      "kjv": "Matt.4.24",
+      "web": "Matt.4.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew4-25",
+    "book": "Matt",
+    "shard": "matthew4",
+    "refs": {
+      "drc": "Matt.4.25",
+      "vul": "Matt.4.25",
+      "cpdv": "Matt.4.25",
+      "kjv": "Matt.4.25",
+      "web": "Matt.4.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]

@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {readFileSync,readdirSync} from 'node:fs'
+import {db} from '../scripts/coverage.mjs'
+import {makeVerseMeaningCoverage,renderCoverage} from '../scripts/verse-meaning-coverage.mjs'
+import {meaningEditions,verseMeaningAt,verseMeaningManifest,loadVerseMeaning,validMeaningStatus,validVerseMeaningRecord} from '../src/verseMeaningIndex.js'
+import {records as psalms,sources as psalmSources} from '../src/verseMeaning/psalms.js'
+import {records as matthew,sources as matthewSources} from '../src/verseMeaning/matthew.js'
+import {records as genealogy,sources as genealogySources} from '../src/verseMeaning/matthew1genealogy.js'
+
+test('Exact verse guide anchors resolve in actual editions; Psalm numbers are not interchangeable',async()=>{
+ for(const e of meaningEditions){
+  const latin=['drc','vul','cpdv'].includes(e),chapter=latin?24:25
+  for(const n of [14,15,16]){
+   const ref='Ps.'+chapter+'.'+n
+   assert.equal(verseMeaningAt(db,ref,e)?.id,'psalm25-'+n)
+   assert.equal(verseMeaningAt(db,'Ps.'+(latin?25:24)+'.'+n,e),null)
+  }
+  assert.equal(verseMeaningAt(db,'Ps.'+chapter+'.17',e),null)
+  assert.match(db.get('Ps.'+chapter+'.15')[e],e==='vul'?/Oculi.*(?:laqueo.*pedes)/:/eyes.*(?:feet.*(?:snare|net))/i)
+  for(let n=1;n<=25;n++)assert.equal(verseMeaningAt(db,'Matt.1.'+n,e)?.id,'matthew1-'+n)
+  assert.equal(verseMeaningAt(db,'Mark.1.1',e),null)
+  assert.equal(verseMeaningAt(db,'2Macc.1.1',e),null)
+ }
+ for(const [ref,edition] of [['Ps.24.15','__proto__'],['Ps.24.15','Drc'],['Ps.24.15x','drc'],[null,'drc']])assert.equal(verseMeaningAt(db,ref,edition),null)
+ // Every declared ledger record has exactly one corresponding data row.
+ const modules=readdirSync(new URL('../src/verseMeaning/',import.meta.url)).filter(n=>/^[a-z0-9-]+\.js$/.test(n)&&n!=='common.js')
+ const recordIds=[]
+ for(const name of modules){const mod=await import(new URL('../src/verseMeaning/'+name,import.meta.url));recordIds.push(...Object.keys(mod.records))}
+ assert.deepEqual(verseMeaningManifest.map(m=>m.id).sort(),recordIds.sort())
+})
+test('Source-checked records have precise cited basis, contextual limits, separate named readings and bounded text fields',async()=>{
+ for(const entry of verseMeaningManifest){
+  assert.ok(validMeaningStatus(entry))
+  const {record:x,sources}=await loadVerseMeaning(entry)
+  const expected=entry.book==='Ps'?entry.id.match(/^psalm(\d+)-(\d+)$/):entry.id.match(/^matthew(\d+)-(\d+)$/)
+  if(expected){
+   const alternate=entry.id==='matthew23-13'?' (WEB 23:14)':entry.id==='matthew23-14'?' (WEB 23:13)':''
+   assert.equal(x.locator,(entry.book==='Ps'?'Psalm ':'Matthew ')+expected[1]+':'+expected[2]+alternate)
+  }
+  assert.ok(sources[x.basis]&&x.contextLocator)
+  for(const k of ['summary','context','reflection','limits'])assert.ok(typeof x[k]==='string'&&x[k].length>20&&x[k].length<1100)
+  assert.ok(x.phrases.length>=1&&x.phrases.length<=6&&x.phrases.every(pair=>pair.length===2&&pair.every(s=>typeof s==='string'&&s.length<=600)))
+  assert.ok(x.readings.length<=6)
+  assert.equal(new Set(x.readings.map(r=>r.sourceId)).size,x.readings.length)
+  for(const r of x.readings){
+   assert.ok(sources[r.sourceId]&&r.locator&&r.body&&r.limit&&['direct-commentary','context'].includes(r.relation))
+  }
+  for(const [k,s] of Object.entries(sources)){
+   assert.equal(s.id,k);assert.ok(s.author&&s.title&&s.tradition&&s.edition)
+   assert.match(s.url,/^https:\/\/[^/?#\\\s]+(?:[/?#]|$)/)
+   assert.ok(!/[\\\s]/.test(s.url));assert.equal(new URL(s.url).username,'');assert.equal(new URL(s.url).password,'')
+   assert.match(s.rights,/Link and original editorial paraphrase only/)
+   assert.ok(Object.isFrozen(s))
+  }
+  assert.throws(()=>{x.phrases[0][1]='rewritten'},TypeError)
+  assert.throws(()=>{x.readings[0].body='rewritten'},TypeError)
+  assert.throws(()=>{entry.refs.drc='Ps.23.15'},TypeError)
+ }
+})
+test('Psalm exemplar explains metaphors, preserves real named alternatives and rejects a guarantee of immediate relief',()=>{
+ const p=psalms['psalm25-15']
+ for(const word of ['eyes','attention','feet','snare','trust','immediately'])assert.match(p.summary,new RegExp(word,'i'))
+ assert.match(p.context,/16–18/)
+ assert.match(p.limits,/no timetable/)
+ assert.equal(p.readings.length,4)
+ assert.match(p.readings.find(r=>r.sourceId==='radak-psalm25-15').body,/sins or enemies/)
+ assert.match(p.readings.find(r=>r.sourceId==='haydock-psalm24').locator,/Berthier/)
+ assert.match(p.readings.find(r=>r.sourceId==='augustine-psalm25').limit,/later Christian/)
+ assert.equal(psalmSources['augustine-psalm25'].url,'https://www.newadvent.org/fathers/1801025.htm')
+})
+test('Matthew explains actual claims without inferring guilt, forcing Jewish NT commentary or taking doctrinal sides',()=>{
+ assert.match(matthew['matthew1-19'].limits,/guilt is not a fact/)
+ assert.match(matthew['matthew1-20'].limits,/not make every personal dream/)
+ const prophecy=matthew['matthew1-23']
+ assert.equal(prophecy.readings.find(r=>r.sourceId==='rashi-isaiah7').relation,'context')
+ assert.match(prophecy.readings.find(r=>r.sourceId==='rashi-isaiah7').limit,/not a statement about Matthew/)
+ assert.match(prophecy.summary,/not identical/)
+ assert.match(matthew['matthew1-25'].limits,/does not, by itself, prove or disprove/)
+ assert.match(matthewSources['calvin-matthew1'].edition,/William Pringle/)
+ for(const e of meaningEditions)assert.match(db.get('Matt.1.25')[e],e==='vul'?/primogenitum/i:/first[ -]?born/i)
+})
+test('Matthew genealogy has all 85 actual native anchors without erasing textual boundary and name variants',()=>{
+ assert.equal(Object.keys(genealogy).length,17)
+ for(let i=1;i<=17;i++){
+  const x=genealogy['matthew1-'+i]
+  assert.ok(validVerseMeaningRecord(x,genealogySources))
+  for(const e of meaningEditions)assert.equal(verseMeaningAt(db,'Matt.1.'+i,e)?.id,'matthew1-'+i)
+ }
+ assert.match(db.get('Matt.1.5').vul,/David regem/)
+ assert.doesNotMatch(db.get('Matt.1.6').vul,/Jesse/)
+ for(const e of ['drc','cpdv','kjv','web'])assert.match(db.get('Matt.1.6')[e],/Jesse/)
+ assert.match(genealogy['matthew1-5'].limits,/Latin verse boundary differs/)
+ assert.match(genealogy['matthew1-6'].limits,/split across verses 5–6/)
+ for(const e of meaningEditions)assert.match(db.get('Matt.1.7')[e],/Asa/)
+ assert.match(genealogy['matthew1-7'].summary,/Asa/)
+ assert.match(db.get('Matt.1.10').cpdv,/Amos/)
+ for(const e of ['drc','vul','kjv','web'])assert.match(db.get('Matt.1.10')[e],/Amon/)
+ assert.match(genealogy['matthew1-10'].limits,/do not identify that king/)
+ assert.match(genealogy['matthew1-16'].readings.find(r=>r.sourceId==='calvin-matthew1-genealogy').locator,/Introductory paired genealogy discussion/)
+ assert.match(genealogy['matthew1-17'].limits,/proposals/)
+})
+test('Matthew 2–8 integrate every exact reviewed native row and semantic Beatitudes mapping',async()=>{
+ const intake=JSON.parse(readFileSync(new URL('../docs/matthew2-4-anchors.json',import.meta.url),'utf8'))
+ assert.equal(intake.length,65)
+ for(const x of intake)assert.deepEqual(verseMeaningManifest.find(a=>a.id===x.id)?.refs,x.refs)
+ for(const [chapter,count] of [[2,23],[3,17],[4,25],[5,48],[6,34],[7,29],[8,34]]){
+  const entries=verseMeaningManifest.filter(x=>x.shard==='matthew'+chapter)
+  assert.equal(entries.length,count)
+  for(const x of entries)for(const e of meaningEditions){
+   assert.ok(db.get(x.refs[e])?.[e])
+   assert.equal(verseMeaningAt(db,x.refs[e],e),x)
+   assert.equal(x.status,'independently-reviewed')
+   assert.equal(x.publication,null)
+  }
+ }
+ for(const e of meaningEditions){
+  const latin=['drc','vul','cpdv'].includes(e)
+  const mourning=verseMeaningAt(db,'Matt.5.'+(latin?5:4),e),meek=verseMeaningAt(db,'Matt.5.'+(latin?4:5),e)
+  assert.equal(mourning.id,'matthew5-4');assert.equal(meek.id,'matthew5-5')
+  const a=await loadVerseMeaning(mourning),b=await loadVerseMeaning(meek)
+  assert.match(a.record.summary,/mourn/i);assert.match(b.record.summary,/meek/i)
+  assert.equal(a.record.locator,'Matthew 5:4');assert.equal(b.record.locator,'Matthew 5:5')
+  assert.match(db.get(mourning.refs[e])[e],e==='vul'?/lugent/:/mourn/i)
+  assert.match(db.get(meek.refs[e])[e],e==='vul'?/mites/:/meek|gentle/i)
+ }
+})
+test('Matthew 9–28 exact reviewed native coverage, including combined petition and reversed woes',async()=>{
+ const counts=[38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]
+ const audited=[11,12,13,17,18,19,23,24,25]
+ for(const c of audited){
+  const intake=JSON.parse(readFileSync(new URL('../docs/matthew'+c+'-anchors.json',import.meta.url),'utf8'))
+  for(const x of intake)assert.deepEqual(verseMeaningManifest.find(a=>a.id===x.id)?.refs,x.refs)
+ }
+ for(const [i,count] of counts.entries()){
+  const c=i+9,entries=verseMeaningManifest.filter(x=>x.shard==='matthew'+c)
+  assert.equal(entries.length,count)
+  for(const e of meaningEditions){
+   const latin=['drc','vul','cpdv'].includes(e)
+   const actual=db.books.find(b=>b.code==='Matt').chapters.find(ch=>ch.c===c).rows.filter(r=>r[e]).map(r=>r.id)
+   const anchors=entries.map(x=>x.refs[e]).filter(Boolean)
+   assert.deepEqual(anchors.slice().sort(),actual.slice().sort())
+   for(const x of entries){
+    assert.equal(x.status,'independently-reviewed');assert.equal(x.publication,null)
+    if(x.refs[e]===null){assert.equal(x.id,'matthew17-15');assert.ok(latin)}
+    else assert.equal(verseMeaningAt(db,x.refs[e],e),x)
+   }
+  }
+ }
+ for(const e of meaningEditions){
+  const latin=['drc','vul','cpdv'].includes(e)
+  const combined=verseMeaningAt(db,'Matt.17.14',e)
+  assert.equal(combined.id,'matthew17-14')
+  assert.equal(verseMeaningAt(db,'Matt.17.15',e).id,latin?'matthew17-16':'matthew17-15')
+  assert.equal(verseMeaningAt(db,'Matt.17.'+(latin?23:24),e).id,'matthew17-24')
+  assert.equal(verseMeaningAt(db,'Matt.17.'+(latin?26:27),e).id,'matthew17-27')
+  if(latin)assert.equal(verseMeaningAt(db,'Matt.17.27',e),null)
+  const a=verseMeaningAt(db,'Matt.23.'+(e==='web'?14:13),e),b=verseMeaningAt(db,'Matt.23.'+(e==='web'?13:14),e)
+  assert.equal(a.id,'matthew23-13');assert.equal(b.id,'matthew23-14')
+  assert.match((await loadVerseMeaning(a)).record.summary,/barring others from the kingdom/i)
+  assert.match((await loadVerseMeaning(b)).record.summary,/widow/i)
+  assert.equal(verseMeaningAt(db,'Matt.26.1',e).id,'matthew26-1')
+  assert.equal(verseMeaningAt(db,'Matt.28.20',e).id,'matthew28-20')
+  assert.equal(verseMeaningAt(db,'Mark.1.1',e),null)
+ }
+})
+test('Coverage ledger is reproducible, exact native edition denominators and no inflated source-review/publication counts',()=>{
+ const x=makeVerseMeaningCoverage(),onDisk=readFileSync(new URL('../docs/verse-meaning-coverage.json',import.meta.url),'utf8')
+ assert.equal(renderCoverage(x),onDisk,'regenerate ledger after adding audited entries')
+ assert.deepEqual(JSON.parse(onDisk),x)
+ assert.deepEqual(x.availableBooks,[73,73,73,66,66])
+ assert.deepEqual(x.availableChapters,[1334,1334,1334,1189,1189])
+ assert.deepEqual(x.newTestamentAvailableChapters,[260,260,260,260,260])
+ assert.equal(x.books.length,73);assert.equal(x.books.slice(46).length,27)
+ const m=x.books.find(x=>x.book==='Matt')
+ assert.equal(m.chapterCount,28)
+ assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').length,1071)
+ assert.equal(verseMeaningManifest.length,1074)
+ assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5352)
+ assert.equal(verseMeaningManifest.reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5367)
+ for(const [i,e] of meaningEditions.entries()){
+  assert.equal(m.totals[i][0],i<3?1070:1071)
+  for(const [status,col] of [['draft',4],['source-checked',5],['independently-reviewed',6],['published',7],['withdrawn',8]]){
+   const rows=verseMeaningManifest.filter(v=>v.status===status&&v.refs[e]!==null)
+   assert.equal(x.totals[i][col],rows.length)
+   assert.equal(m.totals[i][col],rows.filter(v=>v.book==='Matt').length)
+   assert.equal(x.newTestamentTotals[i][col],rows.filter(v=>db.get(v.refs[e]).b>=46).length)
+  }
+  assert.equal(m.totals[i][6],i<3?1070:1071)
+  assert.equal(m.totals[i][9],0)
+  assert.equal(x.totals[i][6],i<3?1073:1074)
+  assert.equal(x.totals[i][7],0)
+  assert.equal(x.totals[i][9],x.totals[i][0]-x.totals[i][5]-x.totals[i][6]-x.totals[i][7])
+  for(const book of x.books)for(const row of book.chapters){
+   const v=row[i+1]
+   assert.equal(v[0],v[5]+v[6]+v[7]+v[9])
+  }
+ }
+ for(const row of x.anchors)for(const e of meaningEditions){
+  const hash=row.witnessSHA256[e]
+  if(row.refs[e]===null)assert.equal(hash,null)
+  else assert.match(hash,/^[0-9a-f]{64}$/)
+ }
+})
+
+test('Review and publication status cannot be inferred from a source check or release-like label',()=>{
+ const previous=verseMeaningManifest[0]
+ assert.ok(validMeaningStatus(previous))
+ const m={...previous,status:'source-checked',reviewed:null,publication:null}
+ assert.ok(validMeaningStatus(m))
+ for(const status of ['draft','independently-reviewed','published','invalid'])assert.equal(validMeaningStatus({...m,status}),false)
+ const review={date:'2027-01-02',artifact:'a'.repeat(40),scope:'Independent source and edition verification'}
+ assert.equal(validMeaningStatus({...m,status:'independently-reviewed',reviewed:{...review,artifact:'latest'}}),false)
+ assert.ok(validMeaningStatus({...m,status:'independently-reviewed',reviewed:review}))
+ assert.equal(validMeaningStatus({...m,status:'published',reviewed:review}),false)
+ assert.ok(validMeaningStatus({...m,status:'published',reviewed:review,publication:{date:'2027-01-03',artifact:'b'.repeat(40),release:'synthetic-release'}}))
+})
+
+test('Local source pack validation fails closed on wrong source/ambiguous URL and permits honest perspective gaps',()=>{
+ const x=psalms['psalm25-15'],basis=x.basis
+ assert.ok(validVerseMeaningRecord(x,psalmSources))
+ assert.ok(validVerseMeaningRecord({...x,readings:[]},psalmSources))
+ assert.equal(validVerseMeaningRecord({...x,readings:[{...x.readings[0],sourceId:'__proto__'}]},psalmSources),false)
+ for(const url of ['http://example.invalid/','https:///example.invalid/','https://user@example.invalid/','https://example.invalid/\\other','javascript:alert(1)'])assert.equal(validVerseMeaningRecord(x,{...psalmSources,[basis]:{...psalmSources[basis],url}}),false)
+})

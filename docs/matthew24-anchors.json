@@ -1,0 +1,869 @@
+[
+  {
+    "id": "matthew24-1",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.1",
+      "vul": "Matt.24.1",
+      "cpdv": "Matt.24.1",
+      "kjv": "Matt.24.1",
+      "web": "Matt.24.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-2",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.2",
+      "vul": "Matt.24.2",
+      "cpdv": "Matt.24.2",
+      "kjv": "Matt.24.2",
+      "web": "Matt.24.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-3",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.3",
+      "vul": "Matt.24.3",
+      "cpdv": "Matt.24.3",
+      "kjv": "Matt.24.3",
+      "web": "Matt.24.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-4",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.4",
+      "vul": "Matt.24.4",
+      "cpdv": "Matt.24.4",
+      "kjv": "Matt.24.4",
+      "web": "Matt.24.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-5",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.5",
+      "vul": "Matt.24.5",
+      "cpdv": "Matt.24.5",
+      "kjv": "Matt.24.5",
+      "web": "Matt.24.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-6",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.6",
+      "vul": "Matt.24.6",
+      "cpdv": "Matt.24.6",
+      "kjv": "Matt.24.6",
+      "web": "Matt.24.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-7",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.7",
+      "vul": "Matt.24.7",
+      "cpdv": "Matt.24.7",
+      "kjv": "Matt.24.7",
+      "web": "Matt.24.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-8",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.8",
+      "vul": "Matt.24.8",
+      "cpdv": "Matt.24.8",
+      "kjv": "Matt.24.8",
+      "web": "Matt.24.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-9",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.9",
+      "vul": "Matt.24.9",
+      "cpdv": "Matt.24.9",
+      "kjv": "Matt.24.9",
+      "web": "Matt.24.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-10",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.10",
+      "vul": "Matt.24.10",
+      "cpdv": "Matt.24.10",
+      "kjv": "Matt.24.10",
+      "web": "Matt.24.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-11",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.11",
+      "vul": "Matt.24.11",
+      "cpdv": "Matt.24.11",
+      "kjv": "Matt.24.11",
+      "web": "Matt.24.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-12",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.12",
+      "vul": "Matt.24.12",
+      "cpdv": "Matt.24.12",
+      "kjv": "Matt.24.12",
+      "web": "Matt.24.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-13",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.13",
+      "vul": "Matt.24.13",
+      "cpdv": "Matt.24.13",
+      "kjv": "Matt.24.13",
+      "web": "Matt.24.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-14",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.14",
+      "vul": "Matt.24.14",
+      "cpdv": "Matt.24.14",
+      "kjv": "Matt.24.14",
+      "web": "Matt.24.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-15",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.15",
+      "vul": "Matt.24.15",
+      "cpdv": "Matt.24.15",
+      "kjv": "Matt.24.15",
+      "web": "Matt.24.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-16",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.16",
+      "vul": "Matt.24.16",
+      "cpdv": "Matt.24.16",
+      "kjv": "Matt.24.16",
+      "web": "Matt.24.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-17",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.17",
+      "vul": "Matt.24.17",
+      "cpdv": "Matt.24.17",
+      "kjv": "Matt.24.17",
+      "web": "Matt.24.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-18",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.18",
+      "vul": "Matt.24.18",
+      "cpdv": "Matt.24.18",
+      "kjv": "Matt.24.18",
+      "web": "Matt.24.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-19",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.19",
+      "vul": "Matt.24.19",
+      "cpdv": "Matt.24.19",
+      "kjv": "Matt.24.19",
+      "web": "Matt.24.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-20",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.20",
+      "vul": "Matt.24.20",
+      "cpdv": "Matt.24.20",
+      "kjv": "Matt.24.20",
+      "web": "Matt.24.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-21",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.21",
+      "vul": "Matt.24.21",
+      "cpdv": "Matt.24.21",
+      "kjv": "Matt.24.21",
+      "web": "Matt.24.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-22",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.22",
+      "vul": "Matt.24.22",
+      "cpdv": "Matt.24.22",
+      "kjv": "Matt.24.22",
+      "web": "Matt.24.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-23",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.23",
+      "vul": "Matt.24.23",
+      "cpdv": "Matt.24.23",
+      "kjv": "Matt.24.23",
+      "web": "Matt.24.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-24",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.24",
+      "vul": "Matt.24.24",
+      "cpdv": "Matt.24.24",
+      "kjv": "Matt.24.24",
+      "web": "Matt.24.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-25",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.25",
+      "vul": "Matt.24.25",
+      "cpdv": "Matt.24.25",
+      "kjv": "Matt.24.25",
+      "web": "Matt.24.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-26",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.26",
+      "vul": "Matt.24.26",
+      "cpdv": "Matt.24.26",
+      "kjv": "Matt.24.26",
+      "web": "Matt.24.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-27",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.27",
+      "vul": "Matt.24.27",
+      "cpdv": "Matt.24.27",
+      "kjv": "Matt.24.27",
+      "web": "Matt.24.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-28",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.28",
+      "vul": "Matt.24.28",
+      "cpdv": "Matt.24.28",
+      "kjv": "Matt.24.28",
+      "web": "Matt.24.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-29",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.29",
+      "vul": "Matt.24.29",
+      "cpdv": "Matt.24.29",
+      "kjv": "Matt.24.29",
+      "web": "Matt.24.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-30",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.30",
+      "vul": "Matt.24.30",
+      "cpdv": "Matt.24.30",
+      "kjv": "Matt.24.30",
+      "web": "Matt.24.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-31",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.31",
+      "vul": "Matt.24.31",
+      "cpdv": "Matt.24.31",
+      "kjv": "Matt.24.31",
+      "web": "Matt.24.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-32",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.32",
+      "vul": "Matt.24.32",
+      "cpdv": "Matt.24.32",
+      "kjv": "Matt.24.32",
+      "web": "Matt.24.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-33",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.33",
+      "vul": "Matt.24.33",
+      "cpdv": "Matt.24.33",
+      "kjv": "Matt.24.33",
+      "web": "Matt.24.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-34",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.34",
+      "vul": "Matt.24.34",
+      "cpdv": "Matt.24.34",
+      "kjv": "Matt.24.34",
+      "web": "Matt.24.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-35",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.35",
+      "vul": "Matt.24.35",
+      "cpdv": "Matt.24.35",
+      "kjv": "Matt.24.35",
+      "web": "Matt.24.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-36",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.36",
+      "vul": "Matt.24.36",
+      "cpdv": "Matt.24.36",
+      "kjv": "Matt.24.36",
+      "web": "Matt.24.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-37",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.37",
+      "vul": "Matt.24.37",
+      "cpdv": "Matt.24.37",
+      "kjv": "Matt.24.37",
+      "web": "Matt.24.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-38",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.38",
+      "vul": "Matt.24.38",
+      "cpdv": "Matt.24.38",
+      "kjv": "Matt.24.38",
+      "web": "Matt.24.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-39",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.39",
+      "vul": "Matt.24.39",
+      "cpdv": "Matt.24.39",
+      "kjv": "Matt.24.39",
+      "web": "Matt.24.39"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-40",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.40",
+      "vul": "Matt.24.40",
+      "cpdv": "Matt.24.40",
+      "kjv": "Matt.24.40",
+      "web": "Matt.24.40"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-41",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.41",
+      "vul": "Matt.24.41",
+      "cpdv": "Matt.24.41",
+      "kjv": "Matt.24.41",
+      "web": "Matt.24.41"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-42",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.42",
+      "vul": "Matt.24.42",
+      "cpdv": "Matt.24.42",
+      "kjv": "Matt.24.42",
+      "web": "Matt.24.42"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-43",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.43",
+      "vul": "Matt.24.43",
+      "cpdv": "Matt.24.43",
+      "kjv": "Matt.24.43",
+      "web": "Matt.24.43"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-44",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.44",
+      "vul": "Matt.24.44",
+      "cpdv": "Matt.24.44",
+      "kjv": "Matt.24.44",
+      "web": "Matt.24.44"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-45",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.45",
+      "vul": "Matt.24.45",
+      "cpdv": "Matt.24.45",
+      "kjv": "Matt.24.45",
+      "web": "Matt.24.45"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-46",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.46",
+      "vul": "Matt.24.46",
+      "cpdv": "Matt.24.46",
+      "kjv": "Matt.24.46",
+      "web": "Matt.24.46"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-47",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.47",
+      "vul": "Matt.24.47",
+      "cpdv": "Matt.24.47",
+      "kjv": "Matt.24.47",
+      "web": "Matt.24.47"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-48",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.48",
+      "vul": "Matt.24.48",
+      "cpdv": "Matt.24.48",
+      "kjv": "Matt.24.48",
+      "web": "Matt.24.48"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-49",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.49",
+      "vul": "Matt.24.49",
+      "cpdv": "Matt.24.49",
+      "kjv": "Matt.24.49",
+      "web": "Matt.24.49"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-50",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.50",
+      "vul": "Matt.24.50",
+      "cpdv": "Matt.24.50",
+      "kjv": "Matt.24.50",
+      "web": "Matt.24.50"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "matthew24-51",
+    "book": "Matt",
+    "shard": "matthew24",
+    "refs": {
+      "drc": "Matt.24.51",
+      "vul": "Matt.24.51",
+      "cpdv": "Matt.24.51",
+      "kjv": "Matt.24.51",
+      "web": "Matt.24.51"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]

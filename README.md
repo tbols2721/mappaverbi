@@ -264,3 +264,7 @@ See [Read, Study, Deep study and Research](docs/reading-modes.md) for the mobile
 
 - [Optional book reading and exact resume anchors](docs/book-reading.md)
 - [Road atlas pilot and geographic data provenance](docs/road-atlas-pilot.md)
+
+## Expanded verse explanations
+
+The [editorial plan and coverage ledger](docs/verse-meaning-editorial-plan.md) record the initial Psalm example and Matthew-first source-checked explanations, exact edition coverage, review status, and remaining gaps. Older commentary is retained; the new layer is not whole-Bible coverage or a live AI service.
