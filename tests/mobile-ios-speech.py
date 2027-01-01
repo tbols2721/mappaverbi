@@ -13,10 +13,15 @@ UDID = re.compile(r"^[0-9A-Fa-f-]{36}$")
 
 
 def sim(*args, limit=30):
-    return subprocess.run(
-        ["xcrun", "simctl", *args], check=True, text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=limit,
-    ).stdout.strip()
+    started = time.monotonic()
+    try:
+        return subprocess.run(
+            ["xcrun", "simctl", *args], check=True, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=limit,
+        ).stdout.strip()
+    finally:
+        # CI diagnostics disclose only the fixed command category and elapsed time.
+        print(f"Simulator {args[0]} elapsed {time.monotonic() - started:.1f}s", flush=True)
 
 
 def select_profile():
@@ -39,7 +44,8 @@ def select_profile():
 
 
 def wait_for(path, wanted, seconds):
-    deadline = time.monotonic() + seconds
+    started = time.monotonic()
+    deadline = started + seconds
     while time.monotonic() < deadline:
         if path.is_file():
             raw = path.read_bytes()
@@ -47,9 +53,12 @@ def wait_for(path, wanted, seconds):
                 raise RuntimeError("Invalid smoke state size")
             state = raw.decode("ascii").strip()
             if state in wanted:
+                print(f"Native smoke {state}: observed after {time.monotonic() - started:.1f}s", flush=True)
                 return state
             if state not in {"background-requested"}:
-                raise RuntimeError("Unexpected native smoke state: " + state)
+                if not re.fullmatch(r"(?:timeout|bridge-error|failed|failed-(?:invalid|availability|no-voice|listener|initial-accept|initial-end|stop-accept|stop-event|background-accept|background-cancel|resume-availability|resumed-accept|resumed-end|event-count)-(?:assertion|timeout|duplicate|wrong-state|inactive|voice-unavailable|rejected))", state):
+                    raise RuntimeError("Invalid native smoke state code")
+                raise RuntimeError(f"Unexpected native smoke state: {state} after {time.monotonic() - started:.1f}s")
         time.sleep(.5)
     raise TimeoutError("Native speech smoke timed out")
 

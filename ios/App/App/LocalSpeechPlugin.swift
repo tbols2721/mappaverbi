@@ -184,7 +184,9 @@ class MappaBridgeViewController: CAPBridgeViewController {
     }
     private func writeSpeechSmoke(_ state: String) {
         let allowed = ["pass-no-voice", "pass-voice-lifecycle", "background-requested", "timeout", "bridge-error", "failed"]
-        let value = allowed.contains(state) ? state : "failed"
+        let failure = #"\Afailed-(?:invalid|availability|no-voice|listener|initial-accept|initial-end|stop-accept|stop-event|background-accept|background-cancel|resume-availability|resumed-accept|resumed-end|event-count)-(?:assertion|timeout|duplicate|wrong-state|inactive|voice-unavailable|rejected)\z"#
+        let safeFailure = state.range(of: failure, options: .regularExpression) != nil
+        let value = allowed.contains(state) || safeFailure ? state : "failed"
         let target = FileManager.default.temporaryDirectory.appendingPathComponent("speech-ci-state.txt")
         try? Data((value + "\n").utf8).write(to: target, options: .atomic)
     }
@@ -200,13 +202,16 @@ class MappaBridgeViewController: CAPBridgeViewController {
         const p=c.Plugins.LocalSpeech;
         const verse='He hath set me in a place of pasture. He hath brought me up, on the water of refreshment:';
         (async()=>{
-            let listener;
+            let listener, phase='invalid';
+            let failure='assertion';
             try {
                 const invalid=await p.available({language:'zz'});
                 if(invalid.available!==false || invalid.reason!=='invalid_language') throw Error();
+                phase='availability';
                 const a=await p.available({language:'en'});
                 if(a.available===false && a.reason==='voice_unavailable'){
                     // Assert true native rejection as well as capability result.
+                    phase='no-voice';
                     let rejected=false;
                     try{await p.speak({text:verse,language:'en',requestId:'ci-unavailable'})}catch(e){rejected=e.code==='voice_unavailable'}
                     if(!rejected)throw Error();
@@ -214,35 +219,45 @@ class MappaBridgeViewController: CAPBridgeViewController {
                 }
                 if(a.available!==true)throw Error();
                 const events=[];
+                phase='listener';
                 listener=await p.addListener('speechState',event=>events.push({id:event.requestId,state:event.state}));
                 const wait=async(id,state)=>{
                     const until=Date.now()+30000;
                     while(Date.now()<until){
                         const found=events.filter(event=>event.id===id);
-                        if(found.length){if(found.length!==1||found[0].state!==state)throw Error();return;}
+                        if(found.length){if(found.length!==1){failure='duplicate';throw Error();}if(found[0].state!==state){failure='wrong-state';throw Error();}return;}
                         await new Promise(r=>setTimeout(r,100));
                     }
-                    throw Error();
+                    failure='timeout';throw Error();
                 };
+                phase='initial-accept';
                 if((await p.speak({text:verse,language:'en',requestId:'ci-one'})).accepted!==true)throw Error();
-                await wait('ci-one','end');
+                phase='initial-end';await wait('ci-one','end');
                 const long=Array(24).fill(verse).join(' ');
+                phase='stop-accept';
                 if((await p.speak({text:long,language:'en',requestId:'ci-stop'})).accepted!==true)throw Error();
-                await p.stop({requestId:'ci-stop'}); await wait('ci-stop','cancelled');
+                phase='stop-event';await p.stop({requestId:'ci-stop'}); await wait('ci-stop','cancelled');
+                phase='background-accept';
                 if((await p.speak({text:long,language:'en',requestId:'ci-background'})).accepted!==true)throw Error();
                 set('background-requested');
                 // Hosted harness backgrounds our fresh simulator app, then
                 // reactivates it. No app-side fake lifecycle notification.
-                await wait('ci-background','cancelled');
+                phase='background-cancel';await wait('ci-background','cancelled');
+                phase='resume-availability';
                 let resumed;
                 const resumeDeadline=Date.now()+15000;
-                do { resumed=await p.available({language:'en'}); if(resumed.available===true)break; if(resumed.reason!=='inactive')throw Error(); await new Promise(r=>setTimeout(r,250)); } while(Date.now()<resumeDeadline);
-                if(resumed.available!==true)throw Error();
+                do { resumed=await p.available({language:'en'}); if(resumed.available===true)break; if(resumed.reason!=='inactive'){failure=resumed.reason==='voice_unavailable'?'voice-unavailable':'assertion';throw Error();} await new Promise(r=>setTimeout(r,250)); } while(Date.now()<resumeDeadline);
+                if(resumed.available!==true){failure='inactive';throw Error();}
+                phase='resumed-accept';
                 if((await p.speak({text:verse,language:'en',requestId:'ci-resumed'})).accepted!==true)throw Error();
-                await wait('ci-resumed','end');
-                if(events.length!==4)throw Error();
+                phase='resumed-end';await wait('ci-resumed','end');
+                phase='event-count';if(events.length!==4)throw Error();
                 set('pass-voice-lifecycle');
-            }catch{set('failed')}
+            }catch(e){
+                // Diagnostics use only fixed codes, never native exception messages, voice identifiers or text.
+                if(e?.code==='inactive')failure='inactive';else if(e?.code==='voice_unavailable')failure='voice-unavailable';
+                set('failed-'+phase+'-'+failure);
+            }
             finally{if(listener)await listener.remove().catch(()=>{})}
         })();
         return 'started';
