@@ -119,9 +119,12 @@ async function run(){
       await page.waitForFunction(()=>{
         const saved=JSON.parse(localStorage.getItem('versevale:1')||'{}')
         return saved.notes?.['Ps.22.2']?.text==='Synthetic offline mobile note'&&
-          Array.isArray(saved.saved)&&saved.saved.some(row=>row.id==='Ps.22.2')
+          Array.isArray(saved.saved)&&saved.saved.some(row=>row.id==='Ps.22.2')&&
+          !document.querySelector('dialog[open]')
       })
-      await sheet.waitFor({state:'hidden'})
+      // The combined readiness predicate fits the stage budget; retain an
+      // explicit locator assertion without another full 30-second wait.
+      await sheet.waitFor({state:'hidden',timeout:2000})
       await btn('Search Scripture').click()
     }catch(error){await panelDiagnostic('note save and reader readiness');throw error}
     await sheet.getByRole('searchbox').fill('2 Maccabees 12:46')
