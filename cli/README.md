@@ -83,3 +83,27 @@ npm test
 
 The CLI tests launch the actual entry point as a subprocess. On Linux with
 Python 3 installed they also exercise keyboard commands in a synthetic terminal.
+
+## Study Along: The Chosen
+
+Season 1 includes an offline study companion with eight episodes. The CLI uses
+the same bundled study cards as the web and mobile apps.
+
+```sh
+npm run cli -- study-along list
+npm run cli -- study-along S1E1
+npm run cli -- --json study-along S1E8
+```
+
+Inside the interactive reader, use `sa` to list the episodes, or `sa S1E3` to
+inspect one. Read a listed reference with `read` or `chapter`; the Study Along
+command does not change your current verse or edition. Each passage shows the
+exact reader reference for the selected edition, or reports unavailable without
+substituting another translation.
+
+The episode and roundtable source links are printed, not opened. Official
+episode-related passages do not establish a scene transcript or that a specific
+prayer was spoken. Suggested biblical context, Jewish prayer history and Catholic
+interpretation are labeled separately. Each study card includes references,
+sources and an original study question. No video files, playback, downloads,
+network calls, new corpus, or saved watch/reading history.

@@ -156,6 +156,10 @@ try:
     result = issue("g John 3:16" + "a"*600)
     assert b"Invalid command" in result and b"a"*512 not in result
     assert b"Psalm 23:3" in issue("n")
+    assert b"Study Along" in issue("sa")
+    assert b"Study question:" in issue("sa S1E1")
+    assert b"Only Season 1" in issue("sa S2E1")
+    assert b"Psalm 23:4" in issue("n"), "study cards must not move the reader"
     os.write(master, b"g John 3:1x\x7f6\n")
     assert b"John 3:16  " in wait_prompt(b"John 3:16  ")
 
@@ -186,4 +190,84 @@ test('fixed asset read rejects oversized and nonregular input before allocation'
     assert.throws(()=>readBoundedAsset(file),/size limit/)
     assert.throws(()=>readBoundedAsset(cwd),/size limit/)
   }finally{rmSync(cwd,{recursive:true,force:true})}
+})
+
+test('Study Along lists exactly Season 1 and inspects shared cards and sources',async()=>{
+  const {studyAlongEpisodes,studyAlongSources,studyAlongRelationLabels,resolveStudyAlongReference}=await import('../src/studyAlongData.js')
+  const result=json('study-along','list')
+  assert.equal(result.season,1)
+  assert.equal(result.episodes.length,8)
+  assert.deepEqual(result.episodes.map(ep=>ep.id),studyAlongEpisodes.map(ep=>ep.id))
+  for(const episode of studyAlongEpisodes){
+    const detail=json('study-along',episode.id)
+    assert.equal(detail.id,episode.id)
+    assert.equal(detail.title,episode.title)
+    assert.equal(detail.summary,episode.summary)
+    for(const [actual,expected] of [[detail.episode_source,episode.episodeSource],[detail.roundtable_source,episode.roundtableSource]]){
+      assert.equal(actual.id,expected)
+      assert.equal(actual.url,studyAlongSources[expected].url)
+    }
+    assert.equal(detail.cards.length,episode.cards.length)
+    for(const [index,card] of detail.cards.entries()){
+      const original=episode.cards[index]
+      assert.equal(card.type,original.type)
+      assert.equal(card.relation,studyAlongRelationLabels[original.type])
+      assert.equal(card.confidence,original.confidence)
+      assert.equal(card.question,original.question)
+
+      assert.deepEqual(card.references.map(({label,startId,endId})=>({label,startId,endId})),original.references)
+      for(const [refIndex,ref] of card.references.entries()){
+        const resolution=resolveStudyAlongReference(db,original.references[refIndex],detail.edition)
+        assert.equal(ref.available,resolution.available)
+        assert.deepEqual(ref.missing_ids,resolution.missingIds)
+        assert.equal(Boolean(ref.reader_reference),resolution.available)
+      }
+      assert.deepEqual(card.sources.map(source=>source.url),original.sourceIds.map(id=>studyAlongSources[id].url))
+      assert.ok(card.confidence_label)
+    }
+    assert.match(detail.notice,/not verified scene-by-scene/)
+  }
+})
+
+test('Study Along command rejects unsupported selectors and remains safe in pipes',()=>{
+  const plain=command('study-along','S1E1')
+  assert.equal(plain.status,0,plain.stderr)
+  assert.match(plain.stdout,/Study question:/)
+  assert.match(plain.stdout,/Episode source:/)
+  assert.match(plain.stdout,/Roundtable source:/)
+  assert.match(plain.stdout,/Official episode-related/)
+  assert.match(plain.stdout,/Contextual study aid/)
+  assert.ok(!/[\x00-\x09\x0b-\x1f\x7f-\x9f\u202e]/.test(plain.stdout))
+  for(const invalid of ['S2E1','S1E0','S1E9','S1E01','../src','S1E1 extra','S1E1\x1b','S1E1\n','a'.repeat(513)]){
+    const result=command('study-along',invalid)
+    assert.notEqual(result.status,0)
+    assert.equal(result.stdout,'')
+    assert.ok(result.stderr)
+  }
+  assert.equal(json('study-along','8').id,'chosen-s1e8')
+  assert.match(command('--help').stdout,/study-along list/)
+})
+
+test('Study Along selected-edition reader references preserve the exact passage IDs',async()=>{
+  const {studyAlongEpisodes,resolveStudyAlongReference}=await import('../src/studyAlongData.js')
+  const {studyAlong}=await import('../cli/studyAlong.mjs')
+  for(const edition of ['drc','vul','cpdv','kjv','web']){
+    const reader=createReader(edition)
+    for(const episode of studyAlongEpisodes){
+      const detail=await studyAlong(episode.id,edition)
+      assert.equal(detail.edition,edition)
+      for(const card of detail.cards)for(const reference of card.references){
+        const resolution=resolveStudyAlongReference(db,reference,edition)
+        if(!resolution.available){
+          assert.equal(reference.reader_reference,null)
+          continue
+        }
+        const answer=await reader.execute('read',reference.reader_reference)
+        assert.deepEqual(answer.rows.map(row=>row.id),resolution.rows.map(row=>row.id),
+          edition+' '+reference.label+' '+reference.reader_reference)
+      }
+    }
+  }
+  const selection=json('--edition','kjv','study-along','S1E8')
+  assert.equal(selection.edition,'kjv')
 })
