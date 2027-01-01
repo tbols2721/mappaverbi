@@ -17,7 +17,9 @@ The APK is not a Google Play publication.
 
 The earlier debug APKs are signed by a different Android debug identity.
 Android will reject an in-place update from those APKs to the new dedicated
-release signer. Export the journal/reading backup first; do not uninstall an
+release signer. Export the journal/reading backup first. Study Along completion
+and interface preferences are stored outside schema-1 backups and can be lost
+when switching signing identities. Do not uninstall an
 existing app simply to test the new APK. The user must choose whether to replace
 an incompatible existing installation and restore their data. Once installed
 with the new release key, later releases with increasing version codes and
