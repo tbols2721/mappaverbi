@@ -8,6 +8,14 @@ Mappa Verbi (MappaVerbi on Android and iPhone) was previously called Versevale. 
 
 The GitHub repository name and Pages project path remain unchanged. [GitHub's repository rename documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository) excludes project-site URLs from automatic redirects. A future repository or site rename needs an independently verified old-link compatibility plan before any cutover.
 
+## Choose an interface
+
+Classic remains the default. Select **Emerald** or **Crimson** in the top interface switcher for an optional study workspace. The same reading, editions, notes, bookmarks and progress are preserved across interfaces. The historical atlas has its own parchment and navy workspace.
+
+## Terminal reader
+
+Run `npm run cli -- read John 3:16` or `npm run cli` for interactive local reading. See [the terminal reader guide](cli/README.md) for commands, JSON output, keyboard navigation and offline behavior. The CLI does not write personal study data.
+
 ## Guided studies
 
 Choose **Bible → Guided studies** or use the question below a related verse. The [study directory](https://tbols2721.github.io/versevale/#learn) contains 42 readings across eight questions. Search by place, passage or topic. Each reading includes the Douay–Rheims text, an explanation, sources and a map. Select a pin or place name, then open a related reading. Some pins represent a later interpretation, council or regional setting. They do not imply a personal journey.
@@ -96,7 +104,7 @@ The letter and notes use [Charles Lett Feltoe’s 1895 translation](https://gith
 - Press `/` to search for words or a reference such as `2 Maccabees 12:46`. Use the arrow keys or swipe to change verses. Select **Compare** to see a second edition.
 - Open **Rosary** to pray in English or Latin. Choose from all 20 mysteries and resume at your last step. See the [USCCB prayer order](https://www.usccb.org/how-to-pray-the-rosary) and [Rosarium Virginis Mariae](https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html).
 - Search **Saints** by place or name. Dates are customary Roman observances. Local calendars can differ.
-- In **Atlas**, select a place on the map or in the list. Twelve layers connect places to Scripture, saints and events. Coastlines are modern, routes are schematic and the map omits political boundaries.
+- In **Atlas**, select a place on the map or in the list. Thirteen map collections connect places to Scripture, saints and events, including the Exodus 12, 14 and 19 regional study desk. Search places, compare editions, read context, and open connections. The Exodus crossing has no reconstructed event location or route. Coastlines are modern, routes are schematic and the map omits political boundaries.
 
 ## Editions and sources
 

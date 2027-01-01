@@ -109,7 +109,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
   }
   function precise(){
     return entry?<section className="verse-meaning">
-      <span className="overline">Versevale · {traditional.ref}</span><h3>What this verse means</h3>
+      <span className="overline">Mappa Verbi · {traditional.ref}</span><h3>What this verse means</h3>
       <p>{entry[0]}</p><Source href={entry[4]}>{entry[3]}</Source>
     </section>:null
   }
