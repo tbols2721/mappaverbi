@@ -5,6 +5,7 @@ import {versions,catholic} from './scripture.js'
 import {mappedID} from './numbering.js'
 import {reviewedEntities,reviewedMentions,suppressVerse,suppressEntity} from './dictionaryManual.js'
 import {dictionaryProfiles,profileOccurrence} from './dictionaryProfiles.js'
+import {reviewedMatthewRows} from './dictionaryMatthewMentions.js'
 
 const bookCodes=Object.freeze(Object.fromEntries(
   'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' ').map((key,i)=>[key,
@@ -231,6 +232,18 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
     const {limit,offset}=page(opts,30)
     return Object.freeze({entries:freezeArray(found.slice(offset,offset+limit).map(x=>x.entry)),total:found.length,limit,offset})
   }
+  for(const [key,[text,mentions]] of Object.entries(reviewedMatthewRows)){
+    if(!/^Matt\.1\.(?:[1-9]|1[0-9]|2[0-5])\|(drc|vul|cpdv|kjv|web)$/.test(key)||
+      typeof text!=='string'||text.length>16384||!Array.isArray(mentions)||mentions.length>16)
+      throw new Error('Invalid Matthew 1 editorial occurrence row')
+    let previous=0
+    for(const [id,start,end,surface] of mentions){
+      if(!metaById.has(id)||!own(dictionaryProfiles,id)||!Number.isInteger(start)||!Number.isInteger(end)||
+        start<previous||end<=start||end>text.length||text.slice(start,end)!==surface)
+        throw new Error('Invalid Matthew 1 editorial occurrence span')
+      previous=end
+    }
+  }
   function annotation(meta,span,sourceRefs,mapping,verseId){
     const profile=profileOccurrence(meta.id,verseId,span.surface)
     return Object.freeze({entityId:meta.id,kind:meta.kind,title:profile?.title||meta.title,name:meta.name,
@@ -241,6 +254,17 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
     if(!safeDb(db)||!validVerse(id)||!validEdition(edition)||suppressVerse.has(id))return freezeArray([])
     const row=db.get(id), text=row?.[edition]
     if(typeof text!=='string'||text.length>16384)return freezeArray([])
+    // All 125 Matthew 1 edition rows have an explicit human-readable source
+    // audit. The whole row must match the frozen bundled edition verbatim.
+    // Repeated names are linked only where each occurrence was independently
+    // assigned to one verified identity; never relax the global ambiguity rule.
+    const editorialKey=id+'|'+edition
+    if(own(reviewedMatthewRows,editorialKey)){
+      const [reviewedText,mentions]=reviewedMatthewRows[editorialKey]
+      if(text!==reviewedText)return freezeArray([])
+      return freezeArray(mentions.map(([entityId,start,end,surface])=>annotation(metaById.get(entityId),
+        {start,end,surface},['Mat.1.'+id.split('.')[2]],'reviewed-matthew1-exact-occurrence',id)))
+    }
     const manual=manualIndex.get(id+'|'+edition)||[], manualIds=new Set(manual.map(x=>x.entityId))
     const fixedCandidates=[]
     for(const m of manual){
@@ -354,7 +378,7 @@ function createDictionary(data,curatedEntities=[],extensions=[]){
     }):null
     return Object.freeze({...meta,...(profile?{profile}:{}),edition,references:freezeArray(references),referenceTotal:refList.length,referenceOffset:offset,referenceLimit:limit})
   }
-  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,editorialProfiles:{identities:Object.keys(dictionaryProfiles).length,scope:'Selected source-checked Matthew 1 identities; not a complete reviewed biographical catalogue'},curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
+  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,editorialProfiles:{identities:Object.keys(dictionaryProfiles).length,exactMatthew1Rows:Object.keys(reviewedMatthewRows).length,exactMatthew1Spans:Object.values(reviewedMatthewRows).reduce((n,r)=>n+r[1].length,0),scope:'Selected source-checked Matthew 1 identities; not a complete reviewed biographical catalogue'},curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
 }
 let promise
 export function loadDictionary(){

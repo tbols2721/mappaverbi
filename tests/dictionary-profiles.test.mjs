@@ -78,3 +78,35 @@ test('Sparse late genealogy biographies and homonyms remain scoped, not invented
  const other=d.annotationsForVerse(db,'Matt.2.1','drc').find(h=>h.entityId===IDs.jesus)
  if(other)assert.equal(other.profile.why,null)
 })
+
+test('Complete audited Matthew chapter has every named profile in each edition and exact frozen occurrences, including repeated people only here',()=>{
+ const totals={drc:109,vul:109,cpdv:109,kjv:110,web:110}
+ for(const edition of editions){
+  let hits=[]
+  for(let n=1;n<=25;n++){
+   const row=db.get('Matt.1.'+n)
+   const ds=d.annotationsForVerse(db,row.id,edition)
+   for(const h of ds){
+    assert.equal(h.mapping,'reviewed-matthew1-exact-occurrence')
+    assert.ok(h.profile&&h.description&&!h.description.includes('source index'))
+    assert.equal(row[edition].slice(h.start,h.end),h.surface)
+   }
+   hits.push(...ds)
+  }
+  assert.equal(hits.length,totals[edition])
+  assert.deepEqual([...new Set(hits.map(h=>h.entityId))].sort(),Object.keys(dictionaryProfiles).sort())
+  assert.equal(d.annotationsForVerse(db,'Matt.1.2',edition).filter(h=>h.entityId===IDs.israel).length,2)
+ }
+ const cp=d.annotationsForVerse(db,'Matt.1.10','cpdv').filter(h=>h.surface==='Amos')
+ assert.equal(cp.length,2);assert.ok(cp.every(h=>h.entityId==='person-step-b4d2dcf95a5df5aeeecc6b25'&&/Amon/.test(h.title)&&/prophet Amos/.test(h.profile.why)))
+ assert.equal(d.annotationsForVerse(db,'Matt.1.1','vul').find(h=>h.surface==='Christi').title,'Christ (title of Jesus)')
+ assert.equal(d.annotationsForVerse(db,'Matt.1.5','vul').filter(h=>h.entityId===IDs.david).length,1)
+ assert.equal(d.annotationsForVerse(db,'Matt.1.6','vul').filter(h=>h.entityId===IDs.david).length,1)
+ const row=db.get('Matt.1.2'),sameLength=row.drc.replace('begot','xxxxx')
+ const altered={get:id=>id===row.id?{...row,drc:sameLength}:db.get(id),parallel:(...a)=>db.parallel(...a)}
+ assert.equal(sameLength.length,row.drc.length)
+ assert.deepEqual(d.annotationsForVerse(altered,row.id,'drc'),[])
+ assert.equal(d.annotationsForVerse(db,'Matt.1.22','drc').length,0)
+ assert.match(db.get('2Kgs.25.9').drc,/burnt the house/)
+ assert.ok(d.entry('place-step-2c51e1d6839c53a993e4ca3f',db,'drc').profile.passages.some(r=>r.verseId==='2Kgs.25.9'))
+})

@@ -6,6 +6,7 @@ import {mappedID} from '../src/numbering.js'
 import {loadDictionary,dictionaryEntities,lookupDictionary,dictionaryEntry,annotationsForVerse,validDictionaryId} from '../src/dictionary.js'
 import data from '../src/dictionaryData.json' with {type:'json'}
 import {reviewedMentions} from '../src/dictionaryManual.js'
+import {reviewedMatthewRows} from '../src/dictionaryMatthewMentions.js'
 import {curatedEntities,curatedReferenceExtensions} from '../src/dictionaryDeuterocanonical.js'
 
 const db=loadCorpus(), dictionary=await loadDictionary(), editions=Object.keys(versions)
@@ -148,6 +149,10 @@ test('All five actual editions: every emitted annotation has exact selected vers
       const raw=rawById.get(hit.entityId)
       if(hit.mapping==='reviewed-exact-occurrence'){
         assert.ok(reviewedMentions.some(m=>m.verseId===row.id&&m.edition===edition&&m.entityId===hit.entityId&&m.start===hit.start&&m.end===hit.end))
+      }else if(hit.mapping==='reviewed-matthew1-exact-occurrence'){
+        const checked=reviewedMatthewRows[row.id+'|'+edition]
+        assert.equal(checked[0],row[edition])
+        assert.ok(checked[1].some(m=>m[0]===hit.entityId&&m[1]===hit.start&&m[2]===hit.end&&m[3]===hit.surface))
       }else if(hit.mapping==='curated-exact-occurrence'){
         assert.ok(allCurated.some(e=>e.id===hit.entityId&&e.references.some(r=>{
           const m=r.editions[edition]
