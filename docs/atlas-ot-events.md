@@ -1,6 +1,6 @@
 # Old Testament event layer: evidence and scope
 
-This initial layer contains sixteen selected event readings in five biblical
+This layer contains seventeen selected event readings in five biblical
 periods. It is an optional companion to the existing Atlas. A map marker is a
 public geographic reference, not a reconstructed battlefield, itinerary or
 territorial boundary. The Event layer provides no operational reconstruction.
@@ -17,7 +17,9 @@ historical witnesses:
   destruction. The latter includes a separate archaeological study.
 - The Cyrus Cylinder establishes Persian historical context, not the specific
   decree described in Ezra. The Maccabean readings reflect their canonical
-  account; the bundled KJV and WEB omit those books.
+  account; the bundled KJV and WEB omit those books. The Maccabean diplomacy
+  study explicitly distinguishes the Roman Republic from the later Empire,
+  and adds no geographic coordinates. See [diplomacy source and identity ledger](maccabean-diplomacy.md).
 
 Sources in each record are links only. Selected biblical verses use the app's
 existing attributed corpus. The new archaeological anchors are rounded factual

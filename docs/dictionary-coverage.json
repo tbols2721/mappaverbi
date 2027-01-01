@@ -1,6 +1,6 @@
 {
   "scope": "Counts of named occurrences verified by the current dictionary against the bundled edition text; no complete-entity denominator is established.",
-  "entities": 4112,
+  "entities": 4116,
   "sourceCoverage": {
     "geography": {
       "ambiguousSourceLinks": 49,
@@ -162,17 +162,17 @@
       }
     ],
     "curatedCatholic": {
-      "entities": 52,
-      "people": 47,
+      "entities": 56,
+      "people": 51,
       "places": 5,
-      "existingIdentityExtensions": 15,
+      "existingIdentityExtensions": 16,
       "sourceBookReferenceCounts": {
         "Tob": 23,
         "Jdt": 12,
         "Wis": 1,
         "Sir": 3,
         "Bar": 5,
-        "1Macc": 23,
+        "1Macc": 40,
         "2Macc": 17,
         "Esth": 7,
         "Dan": 12
@@ -183,18 +183,18 @@
   "totals": {
     "drc": {
       "readableVerses": 35808,
-      "annotatedVerses": 9631,
-      "occurrences": 14089
+      "annotatedVerses": 9640,
+      "occurrences": 14103
     },
     "vul": {
       "readableVerses": 35809,
-      "annotatedVerses": 5689,
-      "occurrences": 7402
+      "annotatedVerses": 5698,
+      "occurrences": 7416
     },
     "cpdv": {
       "readableVerses": 35812,
-      "annotatedVerses": 11610,
-      "occurrences": 22532
+      "annotatedVerses": 11619,
+      "occurrences": 22546
     },
     "kjv": {
       "readableVerses": 31102,
@@ -211,39 +211,39 @@
     "drc": {
       "ambiguous": 131,
       "contextual-source": 2025,
-      "contextual-verified-reference": 27,
+      "contextual-verified-reference": 30,
       "source-segment": 4201,
       "surface-mismatch": 11267,
       "unavailable": 15,
       "unverified-versification": 501,
-      "verified": 13757
+      "verified": 13771
     },
     "vul": {
       "ambiguous": 48,
       "contextual-source": 2026,
-      "contextual-verified-reference": 27,
+      "contextual-verified-reference": 30,
       "source-segment": 4201,
       "surface-mismatch": 17727,
       "unavailable": 13,
       "unverified-versification": 501,
-      "verified": 7381
+      "verified": 7395
     },
     "cpdv": {
       "ambiguous": 173,
       "contextual-source": 2025,
-      "contextual-verified-reference": 27,
+      "contextual-verified-reference": 30,
       "source-segment": 4201,
       "surface-mismatch": 2820,
       "unavailable": 15,
       "unverified-versification": 501,
-      "verified": 22162
+      "verified": 22176
     },
     "kjv": {
       "ambiguous": 93,
       "contextual-source": 2033,
       "source-segment": 4215,
       "surface-mismatch": 1715,
-      "unavailable": 103,
+      "unavailable": 120,
       "unverified-versification": 147,
       "verified": 23618
     },
@@ -252,7 +252,7 @@
       "contextual-source": 2026,
       "source-segment": 4215,
       "surface-mismatch": 1023,
-      "unavailable": 112,
+      "unavailable": 129,
       "unverified-versification": 147,
       "verified": 24267
     }
@@ -1803,21 +1803,21 @@
       "editions": {
         "drc": {
           "readableVerses": 929,
-          "annotatedVerses": 15,
-          "occurrences": 19,
-          "distinctEntities": 17
+          "annotatedVerses": 24,
+          "occurrences": 33,
+          "distinctEntities": 22
         },
         "vul": {
           "readableVerses": 929,
-          "annotatedVerses": 15,
-          "occurrences": 19,
-          "distinctEntities": 17
+          "annotatedVerses": 24,
+          "occurrences": 33,
+          "distinctEntities": 22
         },
         "cpdv": {
           "readableVerses": 929,
-          "annotatedVerses": 15,
-          "occurrences": 19,
-          "distinctEntities": 17
+          "annotatedVerses": 24,
+          "occurrences": 33,
+          "distinctEntities": 22
         },
         "kjv": {
           "readableVerses": 0,

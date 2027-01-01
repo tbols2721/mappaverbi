@@ -33,9 +33,11 @@ const bookContext={
 }
 const seleucid={id:'met-hellenistic-rulers',label:'Metropolitan Museum of Art · Hellenistic ruler list, Seleucid dynasty',url:'https://www.metmuseum.org/toah/hd/gkru/hd_gkru.htm',license:'link-only'}
 const historicalRulers=new Set(['person-dc-antiochus-epiphanes','person-dc-antiochus-eupator','person-dc-demetrius-seleucus','person-dc-alexander-son-antiochus','person-dc-trypho'])
+const diplomaticEnvoys=new Set(["person-dc-eupolemus-envoy","person-dc-jason-eleazar-envoy","person-dc-numenius-antiochus-envoy","person-dc-antipater-jason-envoy"])
+const diplomaticChapter=ch=>({id:'usccb-1macc-'+ch,label:'USCCB · 1 Maccabees '+ch+' (NABRE text and notes; link only)',url:'https://bible.usccb.org/bible/1maccabees/'+ch,license:'link-only'})
 function entitySources(e){
   const source=bookContext[e.references[0].sourceRef.split('.')[0]]
-  return [...sources,...(source?[source]:[]),...(historicalRulers.has(e.id)?[seleucid]:[])]
+  return [...sources,...(source?[source]:[]),...(historicalRulers.has(e.id)?[seleucid]:[]),...(diplomaticEnvoys.has(e.id)?[...new Set(e.references.map(r=>r.sourceRef.split('.')[1]))].map(diplomaticChapter):[])]
 }
 export const curatedEntities=[
   {
@@ -3089,6 +3091,317 @@ export const curatedEntities=[
         }
       }
     ]
+  },
+  {
+    "id": "person-dc-eupolemus-envoy",
+    "kind": "person",
+    "name": "Eupolemus",
+    "aliases": [
+      "Eupolemum",
+      "Eupolemus son of John"
+    ],
+    "description": "First Maccabees identifies Eupolemus as one of two envoys chosen by Judas for a diplomatic mission to Rome. His grandfather is called Jacob in the bundled Catholic editions; the USCCB NABRE reads Accos. The name alone does not establish an identification with another ancient author.",
+    "anchor": "1 Maccabees 8:17 (DRC)",
+    "sourceKey": "local-dc:person-dc-eupolemus-envoy",
+    "references": [
+      {
+        "sourceRef": "1Macc.8.17",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:17",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.17",
+            "surface": "Eupolemus",
+            "start": 15,
+            "end": 24,
+            "textLength": 169
+          },
+          "vul": {
+            "verseId": "1Macc.8.17",
+            "surface": "Eupolemum",
+            "start": 16,
+            "end": 25,
+            "textLength": 147
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.17",
+            "surface": "Eupolemus",
+            "start": 19,
+            "end": 28,
+            "textLength": 182
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.8.19",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:19",
+        "kind": "context",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.19"
+          },
+          "vul": {
+            "verseId": "1Macc.8.19"
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.19"
+          },
+          "kjv": null,
+          "web": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "person-dc-jason-eleazar-envoy",
+    "kind": "person",
+    "name": "Jason, son of Eleazar",
+    "aliases": [
+      "Jason",
+      "Jasonem"
+    ],
+    "description": "Chosen with Eupolemus for the mission to Rome in First Maccabees. This entry distinguishes the envoy from the high priest Jason, Jason of Cyrene, and the Jason named in Acts and Romans. The text does not establish an identity with Antipater’s father.",
+    "anchor": "1 Maccabees 8:17 (DRC)",
+    "sourceKey": "local-dc:person-dc-jason-eleazar-envoy",
+    "references": [
+      {
+        "sourceRef": "1Macc.8.17",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:17",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.17",
+            "surface": "Jason",
+            "start": 65,
+            "end": 70,
+            "textLength": 169
+          },
+          "vul": {
+            "verseId": "1Macc.8.17",
+            "surface": "Jasonem",
+            "start": 57,
+            "end": 64,
+            "textLength": 147
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.17",
+            "surface": "Jason",
+            "start": 69,
+            "end": 74,
+            "textLength": 182
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.8.19",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:19",
+        "kind": "context",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.19"
+          },
+          "vul": {
+            "verseId": "1Macc.8.19"
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.19"
+          },
+          "kjv": null,
+          "web": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "person-dc-numenius-antiochus-envoy",
+    "kind": "person",
+    "name": "Numenius",
+    "aliases": [
+      "Numenium",
+      "Numenius son of Antiochus"
+    ],
+    "description": "The book identifies Numenius as son of Antiochus and an envoy alongside Antipater. It also describes Simon sending him to Rome to confirm the alliance. His father’s name alone does not establish a Seleucid royal identity.",
+    "anchor": "1 Maccabees 12:16 (DRC)",
+    "sourceKey": "local-dc:person-dc-numenius-antiochus-envoy",
+    "references": [
+      {
+        "sourceRef": "1Macc.12.16",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 12:16",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.12.16",
+            "surface": "Numenius",
+            "start": 27,
+            "end": 35,
+            "textLength": 174
+          },
+          "vul": {
+            "verseId": "1Macc.12.16",
+            "surface": "Numenium",
+            "start": 16,
+            "end": 24,
+            "textLength": 145
+          },
+          "cpdv": {
+            "verseId": "1Macc.12.16",
+            "surface": "Numenius",
+            "start": 23,
+            "end": 31,
+            "textLength": 181
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.14.22",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 14:22",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.14.22",
+            "surface": "Numenius",
+            "start": 87,
+            "end": 95,
+            "textLength": 227
+          },
+          "vul": {
+            "verseId": "1Macc.14.22",
+            "surface": "Numenius",
+            "start": 63,
+            "end": 71,
+            "textLength": 185
+          },
+          "cpdv": {
+            "verseId": "1Macc.14.22",
+            "surface": "Numenius",
+            "start": 84,
+            "end": 92,
+            "textLength": 224
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.14.24",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 14:24",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.14.24",
+            "surface": "Numenius",
+            "start": 26,
+            "end": 34,
+            "textLength": 179
+          },
+          "vul": {
+            "verseId": "1Macc.14.24",
+            "surface": "Numenium",
+            "start": 27,
+            "end": 35,
+            "textLength": 163
+          },
+          "cpdv": {
+            "verseId": "1Macc.14.24",
+            "surface": "Numenius",
+            "start": 27,
+            "end": 35,
+            "textLength": 156
+          },
+          "kjv": null,
+          "web": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "person-dc-antipater-jason-envoy",
+    "kind": "person",
+    "name": "Antipater",
+    "aliases": [
+      "Antipatrem",
+      "Antipater son of Jason"
+    ],
+    "description": "Named as son of Jason and as a diplomatic envoy with Numenius in Jonathan’s correspondence and the later account of Simon. The passage does not identify his father with the earlier envoy or another Jason.",
+    "anchor": "1 Maccabees 12:16 (DRC)",
+    "sourceKey": "local-dc:person-dc-antipater-jason-envoy",
+    "references": [
+      {
+        "sourceRef": "1Macc.12.16",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 12:16",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.12.16",
+            "surface": "Antipater",
+            "start": 62,
+            "end": 71,
+            "textLength": 174
+          },
+          "vul": {
+            "verseId": "1Macc.12.16",
+            "surface": "Antipatrem",
+            "start": 45,
+            "end": 55,
+            "textLength": 145
+          },
+          "cpdv": {
+            "verseId": "1Macc.12.16",
+            "surface": "Antipater",
+            "start": 59,
+            "end": 68,
+            "textLength": 181
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.14.22",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 14:22",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.14.22",
+            "surface": "Antipater",
+            "start": 123,
+            "end": 132,
+            "textLength": 227
+          },
+          "vul": {
+            "verseId": "1Macc.14.22",
+            "surface": "Antipater",
+            "start": 85,
+            "end": 94,
+            "textLength": 185
+          },
+          "cpdv": {
+            "verseId": "1Macc.14.22",
+            "surface": "Antipater",
+            "start": 120,
+            "end": 129,
+            "textLength": 224
+          },
+          "kjv": null,
+          "web": null
+        }
+      }
+    ]
   }
 ].map(e=>({...e,sources:entitySources(e)}))
 export const curatedReferenceExtensions=[
@@ -3570,10 +3883,91 @@ export const curatedReferenceExtensions=[
           "kjv": null,
           "web": null
         }
+      },
+      {
+        "sourceRef": "1Macc.8.22",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:22",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.22",
+            "surface": "Jerusalem",
+            "start": 103,
+            "end": 112,
+            "textLength": 189
+          },
+          "vul": {
+            "verseId": "1Macc.8.22",
+            "surface": "Jerusalem",
+            "start": 74,
+            "end": 83,
+            "textLength": 137
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.22",
+            "surface": "Jerusalem",
+            "start": 86,
+            "end": 95,
+            "textLength": 181
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.14.19",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 14:19",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.14.19",
+            "surface": "Jerusalem",
+            "start": 42,
+            "end": 51,
+            "textLength": 112
+          },
+          "vul": {
+            "verseId": "1Macc.14.19",
+            "surface": "Jerusalem",
+            "start": 39,
+            "end": 48,
+            "textLength": 103
+          },
+          "cpdv": {
+            "verseId": "1Macc.14.19",
+            "surface": "Jerusalem",
+            "start": 51,
+            "end": 60,
+            "textLength": 119
+          },
+          "kjv": null,
+          "web": null
+        }
       }
     ],
     "aliases": [],
-    "extraSources": []
+    "extraSources": [
+      {
+        "id": "usccb-1macc-8",
+        "label": "USCCB · 1 Maccabees 8 (NABRE text and notes; link only)",
+        "url": "https://bible.usccb.org/bible/1maccabees/8",
+        "license": "link-only"
+      },
+      {
+        "id": "usccb-1macc-14",
+        "label": "USCCB · 1 Maccabees 14 (NABRE text and notes; link only)",
+        "url": "https://bible.usccb.org/bible/1maccabees/14",
+        "license": "link-only"
+      },
+      {
+        "id": "unesco-jerusalem-context",
+        "label": "UNESCO · Old City of Jerusalem and its Walls; geographic orientation",
+        "url": "https://whc.unesco.org/en/list/148/",
+        "license": "link-only"
+      }
+    ]
   },
   {
     "id": "place-step-acea9ac33a17587533f936b2",
@@ -3776,6 +4170,212 @@ export const curatedReferenceExtensions=[
         "id": "tel-yavneh",
         "label": "Tel Yavneh archaeological site record · Biblical Archaeology interactive map",
         "url": "https://biblical-archaeology.org/en/locations/tel-yavneh/",
+        "license": "link-only"
+      }
+    ]
+  },
+  {
+    "id": "place-step-df3c546e2b748c610f4f92a3",
+    "references": [
+      {
+        "sourceRef": "1Macc.8.17",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:17",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.17",
+            "surface": "Rome",
+            "start": 112,
+            "end": 116,
+            "textLength": 169
+          },
+          "vul": {
+            "verseId": "1Macc.8.17",
+            "surface": "Romam",
+            "start": 95,
+            "end": 100,
+            "textLength": 147
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.17",
+            "surface": "Rome",
+            "start": 116,
+            "end": 120,
+            "textLength": 182
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.8.19",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 8:19",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.8.19",
+            "surface": "Rome",
+            "start": 17,
+            "end": 21,
+            "textLength": 93
+          },
+          "vul": {
+            "verseId": "1Macc.8.19",
+            "surface": "Romam",
+            "start": 12,
+            "end": 17,
+            "textLength": 72
+          },
+          "cpdv": {
+            "verseId": "1Macc.8.19",
+            "surface": "Rome",
+            "start": 17,
+            "end": 21,
+            "textLength": 93
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.12.1",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 12:1",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.12.1",
+            "surface": "Rome",
+            "start": 86,
+            "end": 90,
+            "textLength": 136
+          },
+          "vul": {
+            "verseId": "1Macc.12.1",
+            "surface": "Romam",
+            "start": 71,
+            "end": 76,
+            "textLength": 116
+          },
+          "cpdv": {
+            "verseId": "1Macc.12.1",
+            "surface": "Rome",
+            "start": 82,
+            "end": 86,
+            "textLength": 139
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.12.3",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 12:3",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.12.3",
+            "surface": "Rome",
+            "start": 17,
+            "end": 21,
+            "textLength": 187
+          },
+          "vul": {
+            "verseId": "1Macc.12.3",
+            "surface": "Romam",
+            "start": 12,
+            "end": 17,
+            "textLength": 170
+          },
+          "cpdv": {
+            "verseId": "1Macc.12.3",
+            "surface": "Rome",
+            "start": 17,
+            "end": 21,
+            "textLength": 192
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.14.16",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 14:16",
+        "kind": "direct",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.14.16",
+            "surface": "Rome",
+            "start": 20,
+            "end": 24,
+            "textLength": 97
+          },
+          "vul": {
+            "verseId": "1Macc.14.16",
+            "surface": "Romæ",
+            "start": 15,
+            "end": 19,
+            "textLength": 101
+          },
+          "cpdv": {
+            "verseId": "1Macc.14.16",
+            "surface": "Rome",
+            "start": 20,
+            "end": 24,
+            "textLength": 106
+          },
+          "kjv": null,
+          "web": null
+        }
+      },
+      {
+        "sourceRef": "1Macc.14.24",
+        "sourceScheme": "Mappa-DRC",
+        "sourceLabel": "1 Maccabees 14:24",
+        "kind": "context",
+        "editions": {
+          "drc": {
+            "verseId": "1Macc.14.24"
+          },
+          "vul": {
+            "verseId": "1Macc.14.24"
+          },
+          "cpdv": {
+            "verseId": "1Macc.14.24"
+          },
+          "kjv": null,
+          "web": null
+        }
+      }
+    ],
+    "aliases": [],
+    "extraSources": [
+      {
+        "id": "usccb-1macc-8",
+        "label": "USCCB · 1 Maccabees 8 (NABRE text and notes; link only)",
+        "url": "https://bible.usccb.org/bible/1maccabees/8",
+        "license": "link-only"
+      },
+      {
+        "id": "usccb-1macc-12",
+        "label": "USCCB · 1 Maccabees 12 (NABRE text and notes; link only)",
+        "url": "https://bible.usccb.org/bible/1maccabees/12",
+        "license": "link-only"
+      },
+      {
+        "id": "usccb-1macc-14",
+        "label": "USCCB · 1 Maccabees 14 (NABRE text and notes; link only)",
+        "url": "https://bible.usccb.org/bible/1maccabees/14",
+        "license": "link-only"
+      },
+      {
+        "id": "unesco-rome-context",
+        "label": "UNESCO · Historic Centre of Rome; Republican city context",
+        "url": "https://whc.unesco.org/en/list/91/",
         "license": "link-only"
       }
     ]
