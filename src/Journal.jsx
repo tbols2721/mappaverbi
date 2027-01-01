@@ -5,6 +5,8 @@ import { useApp, Sheet, Row, Source, Choice, Toggle } from './ui.jsx'
 import { restore, download, dateKey } from './storage.js'
 import { words } from './scripture.js'
 import { interfaces } from './interface.js'
+import { PrivacyInfo } from './PrivacyInfo.jsx'
+import './privacy-info.css'
 
 function Note({start,edition}) {
   const {s,db,row,lang,back,update}=useApp()
@@ -124,7 +126,8 @@ function SettingsPanel(){
     <h3>Offline reading</h3>
     <p className="small">{nativePlatform()?'The library is built into this app and available offline.':(offline?'The offline library is ready.':'Offline library not yet confirmed. Stay connected for the first visit.')+' Use your browser’s Install or Add to Home Screen option where available.'}</p>
     <h3>Your data</h3>
-    <p className="small">Mappa Verbi stores notes, prayer position, reading history and settings on this device. These records and backups are unencrypted. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
+    <p className="small">Your journal and settings are local to this device. Notes and exported backups are not encrypted by the app. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
+    <PrivacyInfo/>
     <div className="actions"><button className="primary" onClick={backup}><Download/>Export backup</button>
       <label className="pill file">Import backup<input type="file" accept=".json,application/json" onChange={read}/></label></div>
     {pending&&<div className="alert">Replace the current journal, progress and settings with {pending.saved.length} saved verses and {Object.keys(pending.notes).length} notes?
