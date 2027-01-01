@@ -4,7 +4,7 @@
 const checked='2026-12-31'
 const source=(label,url,kind)=>({label,url,kind,checked})
 const watch='https://watch.thechosen.tv/'
-const season2=watch+'seasons/season-2'
+const season2=watch+'season-2'
 const titles=['Thunder','I Saw You','Matthew 4:24','The Perfect Opportunity','Spirit','Unlawful','Reckoning','Beyond Mountains']
 const direct=[null,'episode/season-2-episode-2-i-saw-you',null,'video/184683594356?language=ar',
   'episode/season-2-episode-5-spirit','video/184683594358','video/184683594359','video/184683594360']

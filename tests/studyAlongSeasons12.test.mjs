@@ -47,7 +47,7 @@ test('Season 1 enrichment and all eight Season 2 episodes preserve stable indepe
 })
 
 test('Exact Season 2 official episode metadata; two unverified Related Scripture fields remain suggested only',()=>{
-  const directory='https://watch.thechosen.tv/seasons/season-2'
+  const directory='https://watch.thechosen.tv/season-2'
   const metadata=[
     ['Thunder',null,directory],
     ['I Saw You',['John.1.43','John.1.51'],'https://watch.thechosen.tv/episode/season-2-episode-2-i-saw-you'],
