@@ -1,12 +1,16 @@
 import { shareAddress, copyText } from './mobile.js'
 import {useState,useLayoutEffect,useRef} from 'react'
-import {BookOpen, ChevronRight, ChevronLeft, Check, Compass, Copy, MapPin, Layers, Bird, KeyRound, Waves, Wheat, Sprout, Sun, Scroll, Flower2, NotebookPen} from 'lucide-react'
+import {BookOpen, ChevronRight, ChevronLeft, Check, Compass, Copy, MapPin, Layers, Bird, KeyRound, Waves, Wheat, Sprout, Sun, Scroll, Flower2, NotebookPen,Clapperboard,Landmark} from 'lucide-react'
 import {useApp, Sheet, Source} from './ui.jsx'
 import {Chart} from './Atlas.jsx'
 import {courses,courseById,pathsFor} from './guidedStudies.js'
 import {places} from './places.js'
+import {ConnectionsList} from './RelatedStudy.jsx'
+import {connectionsForVerse} from './studyConnections.js'
+import {studyAlongEpisodes,prayerGlossary} from './studyAlongCatalog.js'
+import {historicalEvidenceCards} from './historicalEvidenceData.js'
 
-const symbols={food:Bird,peter:KeyRound,eucharist:Wheat,shepherd:Sprout,baptism:Waves,departed:Sun,leo:Scroll,mary:Flower2}
+const symbols={chosen:Clapperboard,prayers:BookOpen,history:Landmark,atlas:MapPin,food:Bird,peter:KeyRound,eucharist:Wheat,shepherd:Sprout,baptism:Waves,departed:Sun,leo:Scroll,mary:Flower2}
 function Badge({id}){
   const Icon=symbols[id]||Compass
   return <span className="study-badge"><Icon aria-hidden="true"/></span>
@@ -30,37 +34,45 @@ export function RelatedPaths({verse,compact=false}){
       <strong>{p.title}</strong></span><ChevronRight size={18}/></button>)}
   </section>
 }
-function Directory(){
-  const {s,open,db}=useApp()
-  const [filter,change]=useState('')
-  const results=courses.filter(p=>[p.title,p.topic,p.summary,...p.steps.flatMap(x=>[db.get(x.verse).ref,x.title,x.place,x.period,x.body])].join(' ').toLowerCase().includes(filter.trim().toLowerCase()))
+const libraryGroups=[
+  {id:'episodes',label:'The Chosen Study Along',icon:'chosen',description:'Six seasons and specials · Scripture and historical context',target:{name:'studyAlong',episode:1}},
+  {id:'prayers',label:'Prayer library',icon:'prayers',description:'Dated prayer traditions and evidence limits',target:{name:'studyAlong',section:'prayers'}},
+  {id:'history',label:'Historical evidence',icon:'history',description:'Ancient witnesses, manuscripts and archaeology',target:{name:'historicalEvidence'}},
+  {id:'atlas',label:'Bible Atlas',icon:'atlas',description:'Places and regional context',target:{name:'atlas'}},
+]
+function Directory({libraryQuery='',libraryCategory='all',relatedVerse,relatedEdition}){
+  const {s,open,db,amend}=useApp()
+  const filter=libraryQuery.trim().toLowerCase()
+  const category=libraryCategory
+  const matches=(...fields)=>fields.flat(Infinity).filter(Boolean).join(' ').toLowerCase().includes(filter)
+  const results=courses.filter(p=>matches(p.title,p.topic,p.summary,p.steps.flatMap(x=>[db.get(x.verse).ref,x.title,x.place,x.period,x.body])))
+  const episodeResults=filter?studyAlongEpisodes.flatMap(e=>e.cards.filter(c=>matches(e.title,e.tags,c.title,c.body,c.references.map(r=>r.label))).map(c=>({id:c.id,title:c.title,sub:(e.season?'S'+e.season+'E'+e.episode:'Special '+e.episode)+' · '+e.title,target:{name:'studyAlong',season:e.season,episode:e.episode,cardId:c.id}}))):[]
+  const prayerResults=filter?prayerGlossary.filter(p=>matches(p.title,p.family,p.body,p.references.map(r=>r.label))).map(p=>({id:p.id,title:p.title,sub:p.family,target:{name:'studyAlong',section:'prayers',prayerId:p.id}})):[]
+  const historyResults=filter?historicalEvidenceCards.filter(c=>matches(c.title,c.date,c.establishes,c.limitations,c.references.map(id=>db.get(id)?.ref),c.atlasPlaces)).map(c=>({id:c.id,title:c.title,sub:c.date,target:{name:'historicalEvidence',cardId:c.id}})):[]
+  const related=relatedVerse&&relatedEdition?connectionsForVerse(db,relatedVerse,relatedEdition):null
+  const relatedRow=relatedVerse&&db.get(relatedVerse)
+  const selectTarget=target=>{const {name,...args}=target;open(name,args)}
+  function searchResults(label,items){
+    if(!items.length)return null
+    return <section className="flow-search-results"><h4>{label} · {items.length}</h4>{items.slice(0,30).map(item=><button className="flow-result" key={item.id} onClick={()=>selectTarget(item.target)}><span><strong>{item.title}</strong><small>{item.sub}</small></span><ChevronRight size={16}/></button>)}{items.length>30&&<p className="small">Showing 30 results. Refine the search to see others.</p>}</section>
+  }
   return <Sheet title="Guided studies" wide>
-    <div className="path-head">
-      <span className="overline">Scripture · History · Tradition</span>
-      <h3>Follow a question through Scripture</h3>
-      <p>Read each passage, explore the places on the map and test your understanding. Your place is saved on this device.</p>
-    </div>
-    <button className="study-trail along-invite" onClick={()=>open('studyAlong',{episode:1})}>
-      <Badge id="chosen"/><span><span className="overline">Independent companion · Six seasons and specials</span><strong>The Chosen Study Along</strong><span className="path-description">Scripture, historical context and prayer research</span></span><ChevronRight size={18}/></button>
-    <button className="study-trail along-invite" onClick={()=>open('studyAlong',{section:'prayers'})}>
-      <Badge id="prayers"/><span><span className="overline">Historical and Scripture research</span><strong>Prayer library</strong><span className="path-description">Dated prayer traditions, Scripture and evidence limits</span></span><ChevronRight size={18}/></button>
-    <button className="study-trail" onClick={()=>open('historicalEvidence')}>
-      <Badge id="history"/><span><span className="overline">Independent historical catalogue</span><strong>Historical evidence</strong><span className="path-description">Ancient witnesses, manuscripts, archaeology and what each establishes</span></span><ChevronRight size={18}/></button>
-    <input type="search" aria-label="Search guided studies" placeholder="Search by topic, Scripture or place" value={filter} onChange={e=>change(e.target.value)}/>
-    <div className="path-catalog">
-      {results.map(p=>{
-        const pos=courseStep(s,p), state=s.paths?.[p.id]
-        return <button key={p.id} className="path-card" onClick={()=>open('paths',{course:p.id,step:state?.done?0:pos})}>
-          <Badge id={p.id}/><span>
-            <span className="overline">{p.topic}</span>
-            <strong>{p.title}</strong>
-            <span className="path-description">{p.summary}</span>
-            <span className="path-indicator">{state?.done?<><Check size={16}/>Completed · Review</>:!pos?p.steps.length+' readings':pos===p.steps.length?'Continue to review':'Continue at reading '+(pos+1)+' of '+p.steps.length}<ChevronRight size={15}/></span>
-          </span>
-        </button>
-      })}
-    </div>
-    {!results.length&&<p>No matching study. <button className="link" onClick={()=>change('')}>See all studies</button></p>}
+    {related&&relatedRow?<><div className="flow-hub-head"><span className="overline">Related study · {relatedEdition.toUpperCase()}</span><h3>{relatedRow.ref}</h3><p>Exact audited references, with suggested context kept separate.</p></div><ConnectionsList data={related}/><button className="pill" onClick={()=>amend({relatedVerse:null,relatedEdition:null})}>Browse full study library</button></>:<>
+      <div className="flow-hub-head"><span className="overline">Study library</span><h3>Explore Scripture and its context</h3><p>Choose a collection or search study topics, prayers and historical evidence.</p></div>
+      <div className="flow-library-search">
+        <label>Search study library<input type="search" aria-label="Search guided studies" placeholder="Topic, prayer, reference or place" value={libraryQuery} maxLength={120} onChange={e=>amend({libraryQuery:e.target.value})}/></label>
+        <label>Collection<select value={category} onChange={e=>amend({libraryCategory:e.target.value})}><option value="all">All collections</option><option value="guided">Guided studies</option><option value="episodes">Study Along</option><option value="prayers">Prayers</option><option value="history">Historical evidence</option></select></label>
+      </div>
+      {!filter&&<div className="flow-library-destinations">{libraryGroups.filter(g=>category==='all'||g.id===category).map(g=><button key={g.id} className="study-trail" onClick={()=>selectTarget(g.target)}><Badge id={g.icon}/><span><strong>{g.label}</strong><span className="path-description">{g.description}</span></span><ChevronRight size={18}/></button>)}</div>}
+      {filter&&(category==='all'||category==='episodes')&&searchResults('Study Along',episodeResults)}
+      {filter&&(category==='all'||category==='prayers')&&searchResults('Prayer library',prayerResults)}
+      {filter&&(category==='all'||category==='history')&&searchResults('Historical evidence',historyResults)}
+      {(category==='all'||category==='guided')&&<><h4 className="flow-section-title">Guided readings · {results.length}</h4><div className="path-catalog">
+        {results.map(p=>{const pos=courseStep(s,p),state=s.paths?.[p.id];return <button key={p.id} className="path-card" onClick={()=>open('paths',{course:p.id,step:state?.done?0:pos})}>
+          <Badge id={p.id}/><span><span className="overline">{p.topic}</span><strong>{p.title}</strong><span className="path-description">{p.summary}</span><span className="path-indicator">{state?.done?<><Check size={16}/>Completed · Review</>:!pos?p.steps.length+' readings':pos===p.steps.length?'Continue to review':'Continue at reading '+(pos+1)+' of '+p.steps.length}<ChevronRight size={15}/></span></span>
+        </button>})}</div></>}
+      {filter&&!((category==='all'||category==='guided')&&results.length||(category==='all'||category==='episodes')&&episodeResults.length||(category==='all'||category==='prayers')&&prayerResults.length||(category==='all'||category==='history')&&historyResults.length)&&<p>No matching study. <button className="link" onClick={()=>amend({libraryQuery:'',libraryCategory:'all'})}>See all studies</button></p>}
+    </>}
   </Sheet>
 }
 function Question({p,done,complete,restart}){
@@ -86,11 +98,12 @@ function Question({p,done,complete,restart}){
     </div>
   </section>
 }
-function Reading({p,step,move}){
-  const {db,open}=useApp()
+function Reading({p,step,move,mapPlace}){
+  const {db,open,amend}=useApp()
   const item=p.steps[step],v=db.get(item.verse)
   const names=[...new Set(p.steps.map(x=>x.place))]
-  const [active,select]=useState(item.place)
+  const active=names.includes(mapPlace)?mapPlace:item.place
+  const select=name=>amend({mapPlace:name})
   const readings=p.steps.map((x,i)=>[x,i]).filter(([x])=>x.place===active)
   const {from,to}=item
   return <div className="path-spread">
@@ -120,6 +133,7 @@ function Reading({p,step,move}){
     <aside>
       <span className="overline">Places in this study</span>
       <Chart names={names} active={active} select={select}/>
+      <button className="pill" onClick={()=>open('atlas',{place:active})}><MapPin size={16}/>Expand interactive map</button>
       <div role="group" className="place-options" aria-label="Explore study places">
         {names.map(place=><button key={place} aria-pressed={place===active} onClick={()=>select(place)}>{place}</button>)}
       </div>
@@ -129,11 +143,10 @@ function Reading({p,step,move}){
         {readings.filter(([,i])=>i!==step).map(([x,i])=><button key={i} className="link" onClick={()=>move(i)}>Reading {i+1} · {x.title}<ChevronRight size={15}/></button>)}
       </div>
       <small>Approximate locations across periods. Select a pin or place name to explore.</small>
-      <div><button className="link" onClick={()=>open('atlas',{place:active})}>Open in atlas<ChevronRight size={15}/></button></div>
     </aside>
   </div>
 }
-function Guided({p,step}){
+function Guided({p,step,preview=false,mapPlace}){
   const {update,amend,s,stack,back}=useApp()
   const top=useRef()
   const [copied,show]=useState('')
@@ -141,16 +154,17 @@ function Guided({p,step}){
   useLayoutEffect(()=>{
     top.current.parentElement.scrollTop=0
     show('')
+    if(preview)return
     update(old=>{
       const stored=old.paths?.[p.id]
       if(stored?.step===step)return old
       return {...old,paths:{...old.paths,[p.id]:{step,done:stored?.done===true}}}
     })
-  },[p,step,update])
+  },[p,step,update,preview])
   function move(i,correct=false){
     if(i<0||i>n)return
     if(correct)update(old=>({paths:{...old.paths,[p.id]:{step:i,done:true}}}))
-    amend({step:i})
+    amend({step:i,preview:false,mapPlace:null})
   }
   function browse(){
     if(stack.at(-2)?.name==='paths'&&!stack.at(-2)?.course)return back()
@@ -171,7 +185,7 @@ function Guided({p,step}){
           <button key={i} title={title} aria-label={i===n?'Review study':'Reading '+(i+1)+' · '+title}
            aria-current={i===step?'step':undefined} onClick={()=>move(i)}>{i<n?i+1:<Check size={19}/>}</button>)}
       </div>
-      {step<n?<Reading key={step} p={p} step={step} move={move}/>:<Question p={p} done={done} complete={()=>move(n,true)} restart={()=>move(0)}/>}
+      {step<n?<Reading key={step} p={p} step={step} move={move} mapPlace={mapPlace}/>:<Question p={p} done={done} complete={()=>move(n,true)} restart={()=>move(0)}/>}
       <div className="bar pin path-actions">
         <button className="pill" disabled={!step} onClick={()=>move(step-1)}><ChevronLeft/>Previous</button>
         {step===n?<button className="primary" onClick={browse}>All studies<Compass/></button>:
@@ -180,7 +194,7 @@ function Guided({p,step}){
     </div>
   </Sheet>
 }
-export function Paths({course,step=0}){
+export function Paths({course,step=0,preview=false,mapPlace,...args}){
   const p=courseById.get(course)
-  return p?<Guided p={p} step={step}/>:<Directory/>
+  return p?<Guided p={p} step={step} preview={preview} mapPlace={mapPlace}/>:<Directory {...args}/>
 }

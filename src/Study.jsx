@@ -63,6 +63,7 @@ function Timeline(){
   const {open}=useApp()
   const [filter,choose]=useState('all')
   return <Sheet title="Rome and the early Church">
+    <Row icon={ScrollText} title="Historical evidence" sub="Ancient witnesses, documents, archaeology and limits" onClick={()=>open('historicalEvidence')}/>
     <Row icon={Map} title="Guided studies" sub="Trace Scripture through the ancient world and the early councils" onClick={()=>open('paths')}/>
     <Row icon={Church} title="Popes from St. Peter" sub="Succession, primary texts and the Roman world" onClick={()=>open('church')}/>
     <Row icon={BookOpen} title="Early Church Fathers" sub="Writings, controversies and Scripture" onClick={()=>open('church',{group:'fathers'})}/>

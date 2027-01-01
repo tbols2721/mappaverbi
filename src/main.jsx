@@ -1,9 +1,10 @@
 import { createRoot } from 'react-dom/client'
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useLayoutEffect, useState, useRef, useCallback } from 'react'
 import { loadBible, versions } from './scripture.js'
 import { defaults, key, restore, dateKey } from './storage.js'
 import { nativePlatform, handleAndroidBack } from './mobile.js'
 import { AppContext } from './ui.jsx'
+import { capturePanelView,restorePanelView } from './panelView.js'
 import { Paths } from './Paths.jsx'
 import { Reader } from './Reader.jsx'
 import { libraryPanels } from './Library.jsx'
@@ -41,7 +42,10 @@ function loadState(db) {
 function App({db,nativeStore,initialInterface,isNative}) {
   const [s,set] = useState(()=>({...loadState(db),...fromHash(db)}))
   const [interfaceMode,chooseInterface]=useState(initialInterface)
-  const [stack,setStack]=useState(()=>[inPage(db,location.hash)].filter(Boolean))
+  const viewSequence=useRef(0)
+  const views=useRef(new Map())
+  const panelId=useCallback(panel=>({...panel,_viewId:++viewSequence.current}),[])
+  const [stack,setStack]=useState(()=>{const initial=inPage(db,location.hash);return initial?[panelId(initial)]:[]})
   const [toast,tell]=useState('')
   const setInterfaceMode=useCallback(value=>{
     const mode=validInterface(value)
@@ -61,8 +65,13 @@ function App({db,nativeStore,initialInterface,isNative}) {
   const panel=stack.at(-1)
   const Panel=panels[panel?.name]
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
-  const back=()=>setStack(old=>old.slice(0,-1))
-  const dismiss=()=>setStack([])
+  const back=()=>{if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
+  const dismiss=()=>{views.current.clear();setStack([])}
+  useLayoutEffect(()=>{
+    if(!panel)return
+    const saved=views.current.get(panel._viewId)
+    if(saved){restorePanelView(document,saved);views.current.delete(panel._viewId)}
+  },[panel?._viewId])
   const amend=patch=>setStack(old=>[...old.slice(0,-1),{...old.at(-1),...patch}])
   const address=addressFor(stack,id,lang)
   const stop=useCallback(()=>{
@@ -75,12 +84,15 @@ function App({db,nativeStore,initialInterface,isNative}) {
   const open=useCallback((name,args={})=>{
     stop()
     const panel=name==='passage'?{name:'study',verse:args.id,edition:'drc',linked:true}:{name,...args}
-    setStack(prev=>[...prev,panel])
-  },[stop])
+    // Snapshot the departing panel before React unmounts it.
+    const previous=stack.at(-1)
+    if(previous){const state=capturePanelView(document);if(state)views.current.set(previous._viewId,state)}
+    setStack(prev=>[...prev,panelId(panel)])
+  },[stop,stack,panelId])
   const go=useCallback((target,edition=lang)=>{
     if (!target?.[edition]) return
     stop()
-    setStack([])
+    views.current.clear();setStack([])
     update({id:target.id,lang:edition})
   },[lang,stop,update])
 
@@ -112,15 +124,15 @@ function App({db,nativeStore,initialInterface,isNative}) {
   useEffect(()=>{
     const follow=()=>{
       const person=inPage(db,location.hash)
-      if(person){stop();setStack([person]);return}
+      if(person){stop();views.current.clear();setStack([panelId(person)]);return}
       const link=fromHash(db)
       if(link)go(db.get(link.id),link.lang)
-      else setStack([])
+      else {views.current.clear();setStack([])}
     }
     window.addEventListener('hashchange',follow)
     window.addEventListener('pagehide',stop)
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('pagehide',stop)}
-  },[db,go,stop])
+  },[db,go,stop,panelId])
   useEffect(()=>{
     const inlineStudy=panel?.name==='study'&&interfaceMode!=='classic'
     if (panel&&!inlineStudy) return
@@ -129,7 +141,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
       if (e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return
       if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]'))return
       if (e.key==='/') {e.preventDefault();open('search')}
-      if (e.key==='Escape') {if(inlineStudy)setStack(old=>old.slice(0,-1));else stop();return}
+      if (e.key==='Escape') {if(inlineStudy)back();else stop();return}
       if(inlineStudy)return // The study workspace owns its verse navigation.
       if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
         if (e.target.closest('.verse') && e.target.scrollHeight>e.target.clientHeight) return
@@ -140,7 +152,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
     window.addEventListener('keydown',keydown)
     return ()=>window.removeEventListener('keydown',keydown)
   },[db,panel,row,lang,open,go,stop,interfaceMode])
-  useEffect(()=>handleAndroidBack(()=>setStack(old=>old.slice(0,-1)),!panel),[panel])
+  useEffect(()=>handleAndroidBack(back,!panel),[panel])
   function listen(at=row) {
     if (speaking) return stop()
     if (!window.speechSynthesis) return tell('Speech is unavailable in this browser.')
@@ -180,7 +192,7 @@ function App({db,nativeStore,initialInterface,isNative}) {
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode}>
       <Reader/>
-      {Panel && <Panel key={stack.length+panel.name} {...panel}/>}
+      {Panel && <Panel key={panel._viewId} {...panel}/>}
       {(toast||s.temporary) && <div role="status" className="toast">{toast||'Temporary session · Export before leaving'}</div>}
     </div>
   </AppContext.Provider>

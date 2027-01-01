@@ -4,9 +4,11 @@ import {historicalEvidenceCategories as categories,historicalEvidenceCards as ca
   historicalEvidenceSources as sources,historicalEvidenceNotice as notice} from './historicalEvidenceData.js'
 import {historicalEvidenceById, findHistoricalEvidence, evidenceClassLabel} from './historicalEvidenceBrowse.js'
 import './historical-evidence.css'
+import {StudyMapLink} from './RelatedStudy.jsx'
 
-function EvidenceDetail({card,onList}){
-  const {db,lang,open}=useApp()
+function EvidenceDetail({card,onList,studyEdition}){
+  const {db,lang:currentEdition,open}=useApp()
+  const lang=studyEdition||currentEdition
   return <article className="history-evidence-detail">
     <button className="pill history-return" onClick={onList}><ArrowLeft size={16}/>All evidence</button>
     <div className="history-evidence-heading">
@@ -30,6 +32,7 @@ function EvidenceDetail({card,onList}){
     {!!card.atlasPlaces.length&&<section><h4>Explore regional context</h4>
       <p className="small">An Atlas anchor indicates regional context, not the precise location of a disputed event or artifact.</p>
       <div className="actions">{card.atlasPlaces.map(place=><button key={place} className="pill" onClick={()=>open('atlas',{place})}><MapPin size={16}/>{place}</button>)}</div></section>}
+    <StudyMapLink edition={lang} place={card.atlasPlaces[0]}/>
     <section className="history-evidence-sources"><h4>Sources and provenance</h4>
       <p className="small">Source links open a separate website only when selected. No external source text or media is included in this catalogue.</p>
       {card.sourceIds.map(id=>{
@@ -45,7 +48,7 @@ function EvidenceDetail({card,onList}){
   </article>
 }
 
-export function HistoricalEvidence({cardId,historyQuery='',historyCategory='all'}){
+export function HistoricalEvidence({cardId,historyQuery='',historyCategory='all',studyEdition}){
   const {open,amend,back,stack}=useApp()
   const query=typeof historyQuery==='string'?historyQuery.slice(0,120):''
   const category=Object.hasOwn(categories,historyCategory)?historyCategory:'all'
@@ -57,9 +60,9 @@ export function HistoricalEvidence({cardId,historyQuery='',historyCategory='all'
   return <Sheet title="Historical evidence" wide interfaceControl>
     <div className="history-evidence-head">
       <ScrollText aria-hidden="true" size={28}/><div><span className="overline">Sources · Context · Uncertainty</span>
-      <h3>Evidence and reception of Jesus</h3><p>{notice}</p></div>
+      <h3>{card?'Historical evidence':'Evidence and reception of Jesus'}</h3><details className="flow-help"><summary>How to read the evidence</summary><p>{notice}</p></details></div>
     </div>
-    {card?<EvidenceDetail card={card} onList={onList}/>:<>
+    {card?<EvidenceDetail card={card} onList={onList} studyEdition={studyEdition}/>:<>
       <div className="history-evidence-filters">
         <label>Search evidence<input aria-label="Search historical evidence" type="search" maxLength={120} value={query} onChange={e=>amend({historyQuery:e.target.value.slice(0,120)})} placeholder="Person, source or place"/></label>
         <label>Evidence category<select aria-label="Evidence category" value={category} onChange={e=>amend({historyCategory:e.target.value})}>

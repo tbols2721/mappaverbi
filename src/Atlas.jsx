@@ -1,11 +1,13 @@
 import { Dropdown } from './Dropdown.jsx'
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { ChevronLeft, ChevronRight, BookOpen, ArrowLeftRight, Network, Search, Info, MapPin, Layers } from 'lucide-react'
 import { Sheet, useApp, Row, Refs, Source } from './ui.jsx'
 import { places as originalPlaces, layers as originalLayers } from './places.js'
 import { exodusPlaces, exodusLayer, exodusChapters } from './atlasStudy.js'
 import {otEventPlaces,otEventGroups,otEvents,otEventEvidenceLabels,referenceForOtEvent} from './atlasOtEvents.js'
 import {romanMapPeriods,romanMapPlaces,romanMapRegions,romanMapWaypoints,romanMapSources,romanMapConfidenceLabels} from './atlasRomanData.js'
+import {connectionsForPlace} from './studyConnections.js'
+import {ConnectionsList} from './RelatedStudy.jsx'
 import './atlas-desk.css'
 const places={...originalPlaces,...exodusPlaces,...otEventPlaces}
 const romanPlaces=Object.fromEntries(romanMapPlaces.map(p=>[p.name,[p.lon,p.lat,p.detail,p.verseIds[0]]]))
@@ -40,6 +42,8 @@ export function AtlasDesk({place,layer,chapter:initialChapter, uncertainty:initi
   const romanPlace=romanPeriod&&romanMapPlaces.find(p=>p.name===active)
   const detail=mapPlaces[active], ref=otStudy?referenceForOtEvent(otStudy,lang):study?.verse||detail?.[3]
   const relatedPlace=romanPlace?.atlasKey||active
+  const [showPlaceConnections,setShowPlaceConnections]=useState(false)
+  const placeConnections=useMemo(()=>showPlaceConnections&&relatedPlace?connectionsForPlace(db,relatedPlace,lang):null,[db,relatedPlace,lang,showPlaceConnections])
   const contextLabels=romanPeriod?romanMapRegions.filter(r=>r.periodIds.includes(romanPeriod.id)):[]
   const pinKinds=otStudy?otStudy.anchors.map(a=>a.kind==='site'?'Site':'Context'):romanPeriod?names.map(n=>romanMapPlaces.find(p=>p.name===n)?.confidence==='dated-representative'?'Site':'Context'):undefined
   const extent=otStudy?null:romanPeriod&&romanPeriod.id!=='pauline'?[34.4,30.9,36.6,33.7]:null
@@ -142,6 +146,10 @@ export function AtlasDesk({place,layer,chapter:initialChapter, uncertainty:initi
         {otStudy&&!ref&&<p className="small" role="status">The cited reading is not available in the selected edition. Change Scripture edition in the reader.</p>}
         {romanPlace&&reading&&!reading[lang]&&<p className="small" role="status">The cited reading is not available in the selected edition.</p>}
         <p className="atlas-caution"><Info size={20}/><span>{otStudy?.uncertainty||study?.uncertainty||'Approximate positions on modern geography. These markers do not establish exact ancient boundaries or journeys.'}</span></p>
+        {relatedPlace&&<details className="atlas-source-details" onToggle={e=>setShowPlaceConnections(e.currentTarget.open)}>
+          <summary>Related study at this place</summary>
+          {placeConnections&&Object.values(placeConnections.totals).some(Boolean)?<ConnectionsList data={placeConnections}/>:<p className="small">No additional study items are indexed for this exact place.</p>}
+        </details>}
         {relatedPlace&&people.some(p=>p.places.some(([name])=>name===relatedPlace))&&<details><summary>Apostles and witnesses here</summary>
           {people.map(p=>{const pin=p.places.find(([name])=>name===relatedPlace);return pin&&<Row key={p.id} title={p.name} sub={pin[1]} onClick={()=>open('apostles',{person:p.id,view:'map',place:relatedPlace})}/>})}
         </details>}

@@ -107,10 +107,11 @@ export function InContext({v,version,passage,choose,full=false}){
   </section>
 }
 
-export function HistoricalMap({map}){
-  const {open,db}=useApp()
-  const [name,choose]=useState(map.pins[0][0])
+export function HistoricalMap({map,mapPlace}){
+  const {open,db,amend}=useApp()
   const names=map.pins.map(p=>p[0])
+  const name=names.includes(mapPlace)?mapPlace:names[0]
+  const choose=place=>amend({mapPlace:place})
   const [,ref,note]=map.pins.find(p=>p[0]===name)
   return <section className="history-map">
     <span className="overline">Biblical geography</span>
@@ -123,7 +124,7 @@ export function HistoricalMap({map}){
       <p>{note}</p>
       <button className="link" onClick={()=>open('study',{verse:ref,edition:'drc'})}>Study {db.get(ref).ref}<ChevronRight size={14}/></button>
     </div>
-    <button className="link" onClick={()=>open('atlas',{place:name})}>Open in atlas<ChevronRight size={14}/></button>
+    <button className="link" onClick={()=>open('atlas',{place:name})}>Expand interactive map<ChevronRight size={14}/></button>
     <small className="small">Approximate locations of related passages. A pin can show a region or a traditional site.</small>
   </section>
 }

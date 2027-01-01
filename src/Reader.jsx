@@ -1,6 +1,7 @@
 import { useRef, useLayoutEffect } from 'react'
 import { Church, BookMarked, UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
 import { RelatedPaths } from './Paths.jsx'
+import { RelatedStudy } from './RelatedStudy.jsx'
 import { useApp } from './ui.jsx'
 import { interfaces } from './interface.js'
 import { guides } from './verseGuides.js'
@@ -38,9 +39,10 @@ function Header() {
         <button onClick={()=>open('paths')} aria-current={panel?.name==='paths'?'page':undefined}><Compass/>Learn</button>
       </>}
       {navigation.map(([label,Icon,name])=>
-      <button key={name} onClick={()=>open(name)} aria-current={(stack[0]?.name||(classic?'bible':'read'))===name?'page':undefined}>
+      <button className={!classic&&name!=='atlas'?'reader-nav-secondary':undefined} key={name} onClick={()=>open(name)} aria-current={(stack[0]?.name||(classic?'bible':'read'))===name?'page':undefined}>
         <Icon/>{label}
       </button>)}
+      {!classic&&<details className="reader-more"><summary>More</summary><div className="reader-more-menu">{navigation.filter(([, ,name])=>name!=='atlas').map(([label,Icon,name])=><button key={name} onClick={event=>{event.currentTarget.closest('details').open=false;open(name)}}><Icon/>{label}</button>)}</div></details>}
     </nav>
   </header>
 }
@@ -114,7 +116,7 @@ export function Reader() {
     <Header/>
     <main className="reading">
       <div className="location">
-        <button onClick={()=>open('picker')}>{row.ref}<ChevronDown/></button>
+        <button className="reader-passage-picker" aria-label={row.ref} aria-describedby="reader-picker-hint" onClick={()=>open('picker')}><span><span>{row.ref}</span><small id="reader-picker-hint">Book · Chapter · Verse</small></span><ChevronDown/></button>
         <span/>
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
@@ -123,7 +125,7 @@ export function Reader() {
       <Actions/>
     </main>
     {interfaceMode!=='classic'&&<ReaderCompanion/>}
-    <RelatedPaths compact verse={db.parallel(row,lang,'drc')}/>
+    <div className="reader-flow-links"><RelatedStudy verse={row.id} edition={lang} compact/><RelatedPaths compact verse={db.parallel(row,lang,'drc')}/></div>
     <footer className="pager">
       <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>
       <button onClick={()=>open('chapter')}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>} Read chapter</button>

@@ -96,3 +96,31 @@
  .along-tabs .pill{flex:1 1 0;min-width:0;justify-content:center;font-size:12px;padding:7px 5px;gap:5px}
  .along-tabs .pill svg{flex:none}
 }
+
+/* Compact orientation and readable content without removing provenance. */
+.flow-compact-head{padding:10px 14px;margin-bottom:14px;gap:12px}
+.flow-compact-head h3{font-size:clamp(23px,3vw,32px);margin:3px 0}
+.flow-compact-head .along-brand-icon{width:42px;height:42px}
+.flow-compact-head .along-brand-icon svg{width:23px;height:23px}
+.flow-help{font-size:13px;color:var(--muted);margin:6px 0}
+.flow-help>summary,.along-official-links>summary{cursor:pointer;color:var(--accent);font-weight:650;min-height:28px}
+.flow-help p{font-size:14px;line-height:1.5;margin:7px 0}
+.along-quick-actions{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.along-quick-actions .along-status{flex-basis:100%;font-size:12px;color:var(--muted)}
+.along-card-jump{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 15px}
+.along-card-jump .pill{font-size:12px;padding:5px 8px;min-height:32px;text-align:left}
+.along-card:focus,.along-detail-heading h3:focus{outline:2px solid var(--accent);outline-offset:3px}
+.along-card,.along-detail-heading h3{scroll-margin-top:12px}
+.along-official-links[open] .along-source-entry{margin-top:9px}
+.along-detail-heading h3{margin:4px 0 6px}
+@media(min-width:761px){.along-episodes{position:sticky;top:0;max-height:calc(85vh - 155px);overflow-y:auto}}
+@media(max-width:760px){
+ .along-progress,.along-overall{display:inline-flex;width:48%;vertical-align:top;gap:4px;margin:0 1% 6px 0;font-size:12px}
+ .along-progress progress,.along-overall progress{height:5px}
+ .along-select-label{margin-bottom:8px}
+ .along-tabs{margin:0 0 12px}
+ .along-quick-actions .along-editions{flex-basis:100%}
+ .along-quick-actions .pill{min-height:36px}
+ .along-card-jump{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .along-card-jump .pill{justify-content:flex-start;white-space:normal;overflow-wrap:anywhere}
+}

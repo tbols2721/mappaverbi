@@ -34,11 +34,10 @@ export function WorkspacePassage({v,version,span,choose,view}){
 }
 export function ReferenceRail({v,version,selected,choose,connection}){
   const {open}=useApp()
-  const views=[['Bible study','guide',BookOpen],['Cross-references','links',Link2],['Interpretation','reading',Layers],['History','setting',Clock3]]
+  const views=[['Understand','guide',BookOpen],['Connections','links',Link2],['History & map','setting',Clock3],['Sources','texts',Layers]]
   return <aside className="workspace-reference-rail" aria-label="Reference rail">
-    <div className="workspace-section-nav">{views.map(([label,tab,Icon])=>
+    <div className="workspace-section-nav" role="group" aria-label="Bible study section">{views.map(([label,tab,Icon])=>
       <button key={tab} aria-pressed={selected===tab} onClick={()=>choose(v,tab)}><Icon/>{label}</button>)}
-      <button onClick={()=>open('note',{start:v.id,edition:version})}><NotebookPen/>Notes</button>
     </div>
     <span className="overline">Reference rail</span>
     <div className="reference-list">

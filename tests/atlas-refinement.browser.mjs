@@ -82,13 +82,15 @@ try{
   assert.equal(await sheet.getByRole('combobox',{name:'Selected journey'}).inputValue(),'rome-voyage-selection')
   await sheet.locator('[data-map-zoom="2.000"]').waitFor()
   assert.equal(await chart.getAttribute('data-map-center'),before)
+  await sheet.getByText('Related study at this place',{exact:true}).click()
+  await sheet.locator('.atlas-source-details .flow-connections').waitFor()
   await click('Close',sheet)
   // Embedded study map uses the same detailed offline renderer and opens
   // enlarged historical context without inventing a passage location.
   await p.goto(server.resolvedUrls.local[0]+'#study/John.6.1/drc/setting')
   const embedded=p.locator('.history-map')
   await embedded.locator('[data-map-detail="ready"]').waitFor()
-  await click('Open in atlas',embedded)
+  await click('Expand interactive map',embedded)
   await sheet.getByRole('heading',{name:'Nazareth',exact:true}).waitFor()
   await click('Back',sheet)
   await embedded.locator('[data-map-detail="ready"]').waitFor()

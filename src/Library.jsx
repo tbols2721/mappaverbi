@@ -14,7 +14,7 @@ function Bible() {
   const {open,row,lang,db}=useApp()
   return <Sheet title="Sacred Scripture">
     <Row icon={BookMarked} title="Study this verse" sub={row.ref+' · History, Catholic interpretation and cross-references'} onClick={()=>open('study',{verse:row.id,edition:lang})}/>
-    <Row icon={BookMarked} title="Guided studies" sub="Follow a question through Scripture, maps and Church history" onClick={()=>open('paths')}/>
+    <Row icon={BookMarked} title="Guided studies" sub="Study library: Scripture, episodes, prayers and historical evidence" onClick={()=>open('paths')}/>
     <Row icon={BookOpen} title={row.ref} sub={'Open '+db.chapters[row.ci].label+' · '+lang.toUpperCase()} onClick={()=>open('chapter')}/>
     <Row icon={LibraryBig} title="Choose a passage" sub="Browse books, chapters and verses" onClick={()=>open('picker')}/>
     <Row icon={Languages} title="Bible editions" sub={versions[lang]} onClick={()=>open('version')}/>
@@ -49,38 +49,42 @@ function PassageHit({span}){
 function openSpan(open,span){
   open('study',{verse:span.first.id,edition:span.edition,from:span.first.n,to:span.last.n})
 }
-function Picker() {
-  const {db,row,go,lang,open}=useApp()
-  const [book,pick]=useState(null), [chapter,setChapter]=useState(null), [q,query]=useState('')
-  const hit=db.lookup(q),span=parseSpan(db,q,lang)
-  const edition=v=>editionFor(v,lang)
-  return <Sheet title={chapter?'Choose a verse':book?'Choose a chapter':'Choose a passage'}>
-    {!book?<><input type="search" data-focus value={q} aria-label="Book or reference" placeholder="Book or reference, e.g. John 1:14" onChange={e=>query(e.target.value)}
-      onKeyDown={e=>{if(e.key==='Enter'&&span)openSpan(open,span);else if(e.key==='Enter'&&hit)go(hit,edition(hit))}}/>
-      {span?<PassageHit span={span}/>:hit?<Row icon={BookOpen} title={hit.ref+' · '+edition(hit).toUpperCase()} sub={hit[edition(hit)]} onClick={()=>go(hit,edition(hit))}/>:
-      <>
-        <div className="bar"><button className="link" onClick={()=>{pick(db.books[row.b]);setChapter(db.chapters[row.ci])}}>Jump within {db.chapters[row.ci].label}</button><button className="link" onClick={()=>open('version')}>{lang.toUpperCase()}</button></div>
-        {!catholic(lang)&&<small>Books outside this edition open in Douay–Rheims.</small>}
-        {['Old Testament','New Testament'].map((heading,i)=>{
-          const list=db.books.filter((b,n)=>i===(n<46?0:1)&&[b.name,b.code].some(x=>x.toLowerCase().includes(q.trim().toLowerCase())))
-          return list.length?<section key={i}><h3>{heading}</h3><div className="booklist">{list.map(b=>
-            <Row key={b.code} title={b.name} sub={!b.chapters[0].rows[0][lang]?'DRC':null} onClick={()=>pick(b)}/>)}</div></section>:null
-        })}
-        {q && <button className="link" onClick={()=>open('search',{initial:q})}>Search all verses for “{q}”</button>}
-      </>}
-    </>:<>
-      <div className="bar">
-        <button className="link" onClick={()=>chapter?setChapter(null):pick(null)}><ArrowLeft size={18}/>{chapter?book.name:'All books'}</button>
-        <strong>{chapter?.label || book.name}</strong>
-      </div>
-      <div className="mosaic">{chapter?chapter.rows.filter(v=>v[lang]||(!chapter.rows.some(x=>x[lang])&&v.drc)).map(v=>
-        <button key={v.n} className={'number '+(v===row?'current':'')} onClick={()=>go(v,edition(v))}>{v.n}</button>):
-        book.chapters.map(ch=><button key={ch.c} className={'number '+(ch.ci===row.ci?'current':'')} onClick={()=>setChapter(ch)}>{ch.c}</button>)}</div>
-      {!(chapter||book.chapters[0]).rows.some(v=>v[lang])&&<p className="small">This passage opens in Douay–Rheims.</p>}
-    </>}
+function Picker({pickBook,pickChapter,pickVerse,pickEdition,pickQuery=''}){
+  const {db,row,go,lang,open,amend}=useApp()
+  const edition=Object.hasOwn(versions,pickEdition)?pickEdition:lang
+  const book=db.books.find(b=>b.code===pickBook)||db.books[row.b]
+  const chapter=book.chapters.find(ch=>ch.c===(pickChapter??row.c))||book.chapters[0]
+  const available=chapter.rows.filter(v=>v[edition])
+  const selected=available.find(v=>v.id===(pickVerse===undefined?row.id:pickVerse))
+  const q=pickQuery
+  const hit=db.lookup(q),span=parseSpan(db,q,edition)
+  function setBook(code){const next=db.books.find(b=>b.code===code);if(next)amend({pickBook:code,pickChapter:next.chapters[0].c,pickVerse:null})}
+  function setChapter(value){amend({pickChapter:Number(value),pickVerse:null})}
+  function setEdition(value){amend({pickEdition:value,pickVerse:null})}
+  function openChapter(){if(available.length)open('chapter',{start:available[0].id,edition})}
+  function chooseHit(){if(span&&span.edition===edition)openSpan(open,span);else if(hit?.[edition])go(hit,edition)}
+  return <Sheet title="Choose a passage">
+    <div className="flow-hub-head"><span className="overline">Bible passage</span><h3>Read by chapter or verse</h3><p>Choose the edition and passage. Read the full chapter, or select one verse.</p></div>
+    <label className="along-select-label">Bible edition<select value={edition} onChange={e=>setEdition(e.target.value)}>{Object.entries(versions).map(([key,name])=><option key={key} value={key}>{key.toUpperCase()} · {name}</option>)}</select></label>
+    <div className="picker-fields">
+      <label>Book<select value={book.code} onChange={e=>setBook(e.target.value)}>
+        {['Old Testament','New Testament'].map((label,i)=><optgroup key={label} label={label}>{db.books.filter((b,n)=>i===(n<46?0:1)).map(b=><option key={b.code} value={b.code}>{b.name}{!b.chapters.some(ch=>ch.rows.some(v=>v[edition]))?' (not in '+edition.toUpperCase()+')':''}</option>)}</optgroup>)}
+      </select></label>
+      <label>Chapter<select value={chapter.c} onChange={e=>setChapter(e.target.value)}>{book.chapters.map(ch=><option key={ch.c} value={ch.c}>{ch.c}{!ch.rows.some(v=>v[edition])?' (unavailable)':''}</option>)}</select></label>
+      <label>Verse<select value={selected?.id||''} onChange={e=>amend({pickVerse:e.target.value||null})}><option value="">Whole chapter</option>{chapter.rows.map(v=><option key={v.id} value={v.id} disabled={!v[edition]}>{v.n}{!v[edition]?' (unavailable)':''}</option>)}</select></label>
+    </div>
+    <p className="small" role="status">{available.length?chapter.label+' · '+available.length+' available verses in '+edition.toUpperCase():chapter.label+' is not available in '+edition.toUpperCase()+'. Choose another edition. No substitute will open automatically.'}</p>
+    <div className="actions">
+      <button className="primary" disabled={!available.length} onClick={openChapter}><BookOpen size={17}/>Read chapter</button>
+      <button className="pill" disabled={!selected} onClick={()=>go(selected,edition)}>Read selected verse</button>
+      <button className="pill" disabled={!selected} onClick={()=>open('study',{verse:selected.id,edition})}><BookMarked size={16}/>Study selected verse</button>
+    </div>
+    <hr/>
+    <label className="along-select-label">Find a reference<input type="search" value={q} maxLength={120} aria-label="Book or reference" placeholder="John 1:14 or John 3:1–21" onChange={e=>amend({pickQuery:e.target.value})} onKeyDown={e=>{if(e.key==='Enter')chooseHit()}}/></label>
+    {span&&span.edition===edition?<PassageHit span={span}/>:hit?.[edition]?<Row icon={BookOpen} title={hit.ref+' · '+edition.toUpperCase()} sub={hit[edition]} onClick={()=>go(hit,edition)}/>:q&&<p className="small">{hit||span?'This reference is not available in the selected edition.':'Enter a complete reference or select a book above.'}</p>}
+    {q&&<button className="link" onClick={()=>open('search',{initial:q})}>Search all Scripture for “{q}”</button>}
   </Sheet>
 }
-
 function SearchPanel({initial='',exact=false}) {
   const {db,lang,go,open}=useApp()
   const [q,query]=useState(initial),[filter,scope]=useState('all'),[n,more]=useState(35)
