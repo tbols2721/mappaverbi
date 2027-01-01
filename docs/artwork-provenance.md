@@ -1,0 +1,14 @@
+# Artwork and paper-surface provenance
+
+## Original Classic Paper surface
+
+The new Classic Paper surface is original to Mappa Verbi. `scripts/paper-grain.py` creates the exact 256 × 256 transparent PNG using a fixed integer pseudorandom seed, periodic multi-scale value noise and wrapped short fibre strokes. It does not read, download, trace or transform an outside image, use a font/image provider, or invoke a model. `src/parchment.css` composites that lightweight tile and two authored CSS gradients for restrained warm edge depth. The artwork is a procedural texture, not a scan or photographic claim of historical parchment. The existing app's Valley and Night appearances and the Emerald/Crimson interfaces are unchanged. The texture is local, offline-cached, static, and removed when the browser requests more contrast or forced colors.
+
+- Source: [`scripts/paper-grain.py`](../scripts/paper-grain.py) and [`src/parchment.css`](../src/parchment.css).
+- Exact asset: [`public/paper-grain.png`](../public/paper-grain.png), 32,476 bytes, SHA-256 `ed9dfb66a82eecb4d659fd4f560b1260bd5d343b4fb3670a6d48429f2640d757`.
+- Reproduce into a new explicitly chosen file: `python3 scripts/paper-grain.py --output /tmp/mappa-paper-new.png`. Verify the tracked asset without writing: `python3 scripts/paper-grain.py --check public/paper-grain.png`.
+- The former Paper surface was a plain authored CSS color (`#fffaef`), not a third-party texture. The new lower-bound contrast calculation conservatively composites the darkest declared gradient stop and maximum tile alpha and checks ink, muted text, accent and annotation gold at 4.5:1 or greater. Actual mobile and desktop screenshots, 200% reader text from the Reader suite, media preference fallback, title/selected-edition continuity and offline texture readback are tested. No animation, WebGL, canvas loop or additional JavaScript download is needed for Paper.
+
+## Existing scenic artwork
+
+The repo's `public/valley.webp`, `public/portrait.webp` and `public/sunrise.png` entered the initial Versevale build on December 27, 2026, in [commit b8308613](https://github.com/tbols2721/mappaverbi/commit/b8308613c588cf8e58eb48b0b33c61664287c5d5). The recorded Git history shows no subsequent asset changes at this audit. These are local repository assets, but the creation/generation record and third-party source license were not located in the repository notices. This confirms first tracked appearance, not originality, ownership, copied origin, or clearance for every distribution territory. Do not represent these scenic assets as verified original or copied without additional evidence. They are unchanged by the Paper revision. Future scenic replacements or a recovered creation record can resolve this provenance separately. Map, font and corpus licensing remain covered by their individual notices; no new blanket repository license is granted by this documentation.
