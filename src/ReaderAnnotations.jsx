@@ -1,3 +1,4 @@
+import {hasEntityDossier} from './entityDossierRegistry.js'
 import {Fragment,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {useApp,Source} from './ui.jsx'
@@ -38,7 +39,7 @@ export function useReaderAnnotations(enabled,edition){
   set({trigger,hit,row,pinned})
  }
  const root=active?.trigger.closest('.app')
- return {service,active,onMarker,close,popover:active&&root?createPortal(<AnnotationPopover active={active} edition={edition} service={service} close={close} onFull={()=>{const id=active.hit.entityId;close(true);open('dictionary',{entityId:id,studyEdition:edition,preview:true,originVerse:active.row.id,originEdition:edition,originStart:active.hit.start,originEnd:active.hit.end})}} onPassage={id=>{close(true);open('study',{verse:id,edition,linked:true})}}/>,root):null}
+ return {service,active,onMarker,close,popover:active&&root?createPortal(<AnnotationPopover active={active} edition={edition} service={service} close={close} onFull={()=>{const id=active.hit.entityId;close(true);open('dictionary',{entityId:id,studyEdition:edition,preview:!hasEntityDossier(id),originVerse:active.row.id,originEdition:edition,originStart:active.hit.start,originEnd:active.hit.end})}} onPassage={id=>{close(true);open('study',{verse:id,edition,linked:true})}}/>,root):null}
 }
 function AnnotationPopover({active,edition,service,close,onFull,onPassage}){
  const {db}=useApp(),box=useRef(null),dismiss=useRef(close)

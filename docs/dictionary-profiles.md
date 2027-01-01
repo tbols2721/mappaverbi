@@ -50,3 +50,105 @@ to the reviewed contextual occurrences. Elsewhere, the existing index-only
 inline information remains; full dictionary profile data is labeled as
 identity context, never represented as evidence of a new verse-specific
 identification.
+
+## Detailed person dossiers
+
+The detailed-dossier pilot is separate from the 49 concise source-backed
+profiles and the STEP catalogue. It currently covers **David only**: seven
+sections, 24 original editorial entries, eight narrative timeline stages,
+84 contextual Scripture links (420 selected-edition resolutions), nine named
+external references, and links to two existing contextual Old Testament atlas
+events. Counts include repeated references where they support a different
+section; they are not the number of David's occurrences or a claim of complete
+biographical coverage. The detailed entry is accessible from the directory and
+from the Reader's explicit Full dictionary entry action. A concise verse marker
+or other person's preview remains concise. Detailed source and citation controls
+are collapsed by default, and Back restores the expanded section, scroll and
+focused link without changing the selected Scripture edition. No new persisted
+schema, stored preference, native permissions, network API, corpus text,
+identity match, or coordinate is introduced.
+
+### Editorial and mapping contract
+
+- `src/entityDossiers.js`: immutable allowlisted identity-to-dossier data.
+  Each dossier has a title, period, lead, scope, ordered sections, evidence
+  labels and optional narrative timeline. Each item links exact internal
+  Scripture anchors, named source IDs, or both. Every anchor declares a native
+  row for each of DRC/VUL/CPDV/KJV/WEB (use null when not supported). Dossier
+  references are contextual, not named occurrences. `resolveDossierReference`
+  reads only the declared row and fails closed for missing text; it does not
+  call the heuristic verse-parallel function. For example DRC 1 Samuel 24:7
+  corresponds to KJV/WEB 24:6 in this specific context; DRC Psalm 22:1 links
+  English Psalm 23:1, and DRC 50:3 links English 51:1. Local displayed book
+  titles use canonical labels, with the traditional DRC Kings name shown.
+- `src/entityDossierRegistry.js`: tiny explicit registry used to open actual
+  detailed entries; no detailed data eager import. `EntityDossier.jsx` renders
+  plain React text and disclosed sources, with same-origin local lazy loading
+  and a graceful concise fallback. No runtime AI or auto-request of an external
+  source. The existing service worker packages the local chunk for offline use.
+- The two existing Old Testament atlas event IDs identify already audited
+  geographical context. No new point, reconstructed route or exact site of
+  David's deeds is claimed. Atlas uncertainty remains visible; Jerusalem and
+  the Elah Valley setting are not independently verified event positions.
+- Biblical accounts, later religious reception and historical/material evidence
+  have separate labels. Distinguish sensitive narratives, the named source's
+  interpretation and modern inference; do not use the subject's authority to
+  excuse harm or infer consent or collective blame. Avoid presenting narratives
+  as independently attested biographies, genealogies, dates or modern borders.
+- Ancient text links, object-catalogue and modern scholarship links below were
+  checked on 2027-01-01; no protected modern translation, source text, image
+  or PDF is copied. Source-checked means editorial source verification, not
+  independent historian peer review, exhaustive evidence, or doctrinal consensus.
+
+### David sources and limits
+
+The five existing bundled Scriptures are the primary narrative references;
+modern sources below are additional link-only witnesses/interpretations.
+
+- [USCCB Samuel introduction](https://bible.usccb.org/bible/1samuel/0) and
+  [Kings introduction](https://bible.usccb.org/bible/1kings/0): distinguish
+  literary composition, narrative chronology and the development of kingship.
+- [USCCB Historical Books introduction](https://bible.usccb.org/bible/historicalintroduction/0):
+  the Chronicler's selection and theological emphasis on the Temple; not an
+  assertion that Chronicles independently verifies every event in Samuel.
+- [USCCB Psalms introduction](https://bible.usccb.org/bible/psalms/0): attributed
+  titles, genres, numbering and uncertain dates. The Hebrew-tradition count is
+  not a count of historically verified compositions by the individual David.
+- [Jewish Museum exhibition record, Tel Dan Stele](https://thejewishmuseum.org/exhibitions/tel-dan-stele/):
+  ninth-century BCE Aramaic monument, museum reading of the House of David, not
+  proof of the earlier king's individual acts or extent of his reign.
+- [Amihai Mazar, The Lands of the Bible](https://resources.metmuseum.org/resources/metpublications/pdf/Assyria_to_Iberia_at_the_Dawn_of_the_Classical_Age.pdf#page=199),
+  in the Met catalogue *Assyria to Iberia at the Dawn of the Classical Age*,
+  printed p. 171 (PDF page 199): the author explicitly discusses contradictory
+  archaeological evaluations of the United Monarchy and uncertain scope.
+- [Babylonian Talmud, Bava Batra 14b:12](https://www.sefaria.org/Bava_Batra.14b.12/?vhe=hebrew%7CWilliam_Davidson_Edition_-_Vocalized_Aramaic&vside=William_Davidson_Edition_-_Aramaic&with=Translations),
+  William Davidson edition: later rabbinic tradition of Psalms compiled with
+  earlier contributors, not authorship established by manuscripts.
+- [Maimonides, Laws of Kings and Wars 11:1](https://www.chabad.org/library/article_cdo/aid/1188356/jewish/Chapte),
+  a twelfth-century work; Eliyahu Touger's English translation is a modern
+  link-only edition from Moznaim via Chabad. It expresses one specific account
+  of messianic restoration, not all Jewish perspectives.
+- [Catechism of the Catholic Church §§436–440](https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/article_2/ii_christ.index.html):
+  Catholic interpretation of Jesus' messianic kingship; distinguish from historical
+  evidence, the prior Jewish source and other Christian traditions.
+
+### Adding another major figure
+
+1. Confirm the exact catalogue identity and relevant occurrence ledger. Do not
+   merge homonyms, upgrade unreviewed occurrence-specific text or override
+   ambiguous marks. Keep the concise profile independently useful.
+2. Research each section from actual selected native text and named accessible
+   primary/history sources. Add chronology only at the supported precision;
+   label narrative, interpretation and material evidence. Record locators,
+   authors/editions, source rights, and known disagreements and gaps.
+3. Add the identity explicitly to the lazy registry and an immutable dossier.
+   Link each factual or interpretive card to supporting passages/sources;
+   include a contextual atlas only if a reviewed event/anchor exists. Keep
+   obscure genealogical identities honest instead of constructing filler.
+4. Run `node --test tests/entity-dossiers.test.mjs` plus `npm test`, production
+   build and the existing `npm run test:browser` (the dossier browser check is
+   registered in it). Verify actual exact five-edition text, bounded source
+   labels, no remote auto-fetch, lazy fallback, touch target size, the selected
+   edition, disclosure/scroll/focus on Back, 200% reflow and offline reload.
+   Independently re-review the precise content and browser behavior before
+   merging; no status or count is inferred simply from a nonempty description.
