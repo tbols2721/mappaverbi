@@ -1,0 +1,84 @@
+# MappaVerbi terminal reader
+
+Read and study Scripture from the terminal using the same offline editions,
+reference numbering, study guides and source attribution as the web and mobile
+apps. No extra corpus download, account, network request or AI service is used.
+
+## Start
+
+From a local checkout, use Node.js 22.12 or newer and install the existing pinned
+dependencies once:
+
+```sh
+npm ci --ignore-scripts --no-fund --no-audit
+node cli/mappaverbi.mjs
+```
+
+The install may need network access if the npm cache is empty. Reading does not.
+No build is needed. The reader starts at the same default passage as the web app.
+Interactive use needs a terminal; without one, the default command prints help.
+
+## Keyboard commands
+
+Type a command and press Enter. There is no saved command history or reading
+position.
+
+| Command | Action |
+| --- | --- |
+| `g John 3:16` | Go to a verse, chapter or within-chapter range |
+| `n` / `j` / Enter | Next verse in the selected edition |
+| `p` / `k` | Previous verse |
+| `nc` / `pc` | Next / previous chapter |
+| `c` | Read current chapter |
+| `e kjv` | Switch edition at the mapped verse |
+| `/good shepherd` | Search the selected edition |
+| `x` | Cross-references and separate word matches |
+| `s` | Available explanatory notes and sources |
+| `h` / `?` | Help |
+| `q` / Ctrl-C | Quit |
+
+The reader does not execute shell commands. Other editions: `drc`, `vul`,
+`cpdv`, `kjv`, `web`.
+
+## Scriptable commands
+
+```sh
+node cli/mappaverbi.mjs read John 3:16
+node cli/mappaverbi.mjs read 'John 3:14–21'
+node cli/mappaverbi.mjs chapter '2 Maccabees 12'
+node cli/mappaverbi.mjs --edition kjv read Psalm 23:2
+node cli/mappaverbi.mjs --limit 5 search good shepherd
+node cli/mappaverbi.mjs refs John 3:16
+node cli/mappaverbi.mjs guide John 3:16
+node cli/mappaverbi.mjs editions
+node cli/mappaverbi.mjs sources
+node cli/mappaverbi.mjs --json --edition web read John 3:16
+```
+
+Commands emit plain UTF-8 output by default. Use `--json` for structured output
+(without prompts or color). Invalid inputs produce an error on stderr and a
+nonzero exit code. Search returns up to 20 rows by default, or 1–100 with
+`--limit`; it searches normalized phrases in the selected edition. The total
+counts all matches even when the returned rows are limited.
+
+Numbering and absent verses follow the selected edition: the reader does not
+silently substitute a different translation. Cross-reference results distinguish
+ranked references from Douay–Rheims word matches. Guide results distinguish
+editorial and historical commentary, chapter context, linguistic notes and
+numbering maps. Explanatory excerpts are bounded and may not exist for every
+verse. Sources are printed for reference, not opened automatically.
+
+The CLI reads the existing bundled assets without changing them, does not save
+personal reading history, and does not change web/mobile preferences, backups or
+shared data. All bundled attribution, licensing and territory-specific notices
+remain in [public/NOTICES.txt](../public/NOTICES.txt).
+
+## Verify
+
+```sh
+node --test tests/cli.test.mjs
+npm test
+```
+
+The CLI tests launch the actual entry point as a subprocess. On Linux with
+Python 3 installed they also exercise keyboard commands in a synthetic terminal.
