@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
-import { mkdir, readFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { resolve } from 'node:path'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
@@ -23,12 +25,29 @@ try{
     assert.match(source||'',/^[a-f0-9]{40}$/,'Published verification requires the exact expected source SHA')
     const marker=JSON.parse(await readFile('dist/release.json','utf8'))
     assert.equal(marker.source,source,'Build the expected source before checking the published artifact')
-    const release=await context.request.get(new URL('release.json',url).href,{headers:{'Cache-Control':'no-cache'}})
-    assert.ok(release.ok(),'Canonical published release marker unavailable')
+    async function getPublished(path){
+      const href=new URL(path.split('/').map(encodeURIComponent).join('/'),url).href
+      const response=await context.request.get(href,{headers:{'Cache-Control':'no-cache'},timeout:20000})
+      assert.ok(response.ok(),'Canonical published asset unavailable: '+path)
+      assert.equal(response.url(),href,'Unexpected published redirect: '+path)
+      return response
+    }
+    const release=await getPublished('release.json')
     assert.deepEqual(await release.json(),marker,'Published source marker mismatch')
-    const worker=await context.request.get(new URL('sw.js',url).href,{headers:{'Cache-Control':'no-cache'}})
-    assert.ok(worker.ok(),'Published service worker unavailable')
-    assert.deepEqual(await worker.body(),await readFile('dist/sw.js'),'Published build content revision differs from the exact local build')
+    // Verify actual bytes, not just the worker's embedded revision. A stale
+    // asset beside a correct release marker must still fail verification.
+    const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
+    async function compareAsset(path){
+      const response=await getPublished(path)
+      assert.equal(digest(await response.body()),digest(await readFile(resolve('dist',path))),'Published asset differs: '+path)
+    }
+    await compareAsset('sw.js')
+    const root=resolve('dist')
+    const assets=(await readdir(root,{recursive:true,withFileTypes:true}))
+      .filter(entry=>entry.isFile()&&!['.nojekyll','sw.js','release.json'].includes(entry.name))
+      .map(entry=>resolve(entry.parentPath,entry.name).slice(root.length+1)).sort()
+    for(let i=0;i<assets.length;i+=4)await Promise.all(assets.slice(i,i+4).map(compareAsset))
+    console.log('Published exact source marker, worker and '+assets.length+' static assets verified.')
   }
   const page=await context.newPage()
   const errors=[]

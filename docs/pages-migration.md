@@ -67,11 +67,12 @@ a copy of the exact published static artifact locally as `dist/` and run:
 MAPPAVERBI_BUILD_SOURCE=<exact-main-sha> npm run test:browser -- --published
 ```
 
-The test checks the published release marker and byte-exact service worker
-against the expected local artifact **before** running all browser tests. The
-worker's content-addressed revision covers all precached app assets. If the
-marker or worker differs, the result is a failure, not an implicit rollback or
-an acceptance of an earlier build. A manually dispatched **Check Mappa Verbi**
+The test checks the published release marker, byte-exact service worker and
+every served static asset against the expected local artifact **before** running
+all browser tests. The worker's content-addressed revision covers all precached
+app assets. The hosting marker `.nojekyll` is verified in the staged branch, not
+requested as an application asset. If any verified file differs, the result is
+a failure, not an implicit rollback or acceptance of an earlier build. A manually dispatched **Check Mappa Verbi**
 workflow on main with `verify_published=true` performs the same check using its
 reproduced build. A reproducibility mismatch must be investigated using the
 actual saved artifact rather than weakening the verification. Ordinary source
