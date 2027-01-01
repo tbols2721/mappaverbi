@@ -6,7 +6,7 @@ import {romanContextCatalog,legalContextCatalog,resolveContextReference,selected
 const db=loadCorpus()
 const ids=results=>results.map(x=>x.card.id)
 test('Roman context locates all audited native references in all five selected editions',()=>{
-  assert.equal(romanContextCatalog.cards.length,56)
+  assert.equal(romanContextCatalog.cards.length,62)
   let resolved=0
   for(const c of romanContextCatalog.cards)for(const ref of c.references)for(const edition of ['drc','vul','cpdv','kjv','web']){
     const r=resolveContextReference(db,ref,edition)
@@ -14,7 +14,7 @@ test('Roman context locates all audited native references in all five selected e
     assert.ok(r.rows.every(row=>row[edition]?.trim()))
     assert.equal(r.edition,edition);resolved++
   }
-  assert.equal(resolved,590)
+  assert.equal(resolved,645)
 })
 test('Exact passage matching is edition-aware and preserves explicit selection',()=>{
   assert.ok(ids(contextMatches(db,'Luke.2.1','drc')).includes('roman-context-quirinius-chronology'))
@@ -75,17 +75,41 @@ test('Atlas links use existing place names, do not choose a speculative period, 
 })
 
 test('Legal evidence is a separate catalog with native offsets, not a duplicate Roman history card',()=>{
-  assert.equal(legalContextCatalog.cards.length,12)
+  assert.equal(legalContextCatalog.cards.length,15)
   let resolved=0
   for(const c of legalContextCatalog.cards)for(const ref of c.references)for(const edition of ['drc','vul','cpdv','kjv','web']){
     const r=resolveContextReference(db,ref,edition)
     assert.ok(r,c.id+' '+ref.startId+' '+edition);resolved++
   }
-  assert.equal(resolved,140)
+  assert.equal(resolved,175)
   assert.deepEqual(contextMatches(db,'Num.30.3','drc'),[])
   const legal=contextMatches(db,'Num.30.3','drc',undefined,undefined,legalContextCatalog)
   assert.ok(ids(legal).includes('legal-context-vows-oaths'))
   assert.ok(ids(contextMatches(db,'Num.30.2','kjv',undefined,undefined,legalContextCatalog)).includes('legal-context-vows-oaths'))
   assert.ok(!ids(contextMatches(db,'Num.30.3','kjv',undefined,undefined,legalContextCatalog)).includes('legal-context-vows-oaths'))
   assert.ok(contextGroups(legal).some(group=>group.label==='Torah provisions'))
+})
+
+test('Documentary supplement is routed once to the existing catalog with native scope and shared source identity',()=>{
+  const roman=romanContextCatalog.cards.filter(c=>c.id.startsWith('roman-source-'))
+  const legal=legalContextCatalog.cards.filter(c=>c.id.startsWith('roman-source-'))
+  assert.equal(roman.length,6)
+  assert.equal(legal.length,3)
+  assert.equal(new Set([...roman,...legal].map(c=>c.id)).size,9)
+  assert.ok(legal.every(c=>['roman-law','second-temple'].includes(c.category)))
+  assert.ok(roman.every(c=>!['roman-law','second-temple'].includes(c.category)))
+  for(const [catalog,cards] of [[romanContextCatalog,roman],[legalContextCatalog,legal]])for(const c of cards){
+    for(const cite of c.sourceRefs){
+      assert.ok(Object.hasOwn(catalog.sources,cite.id))
+      assert.ok(catalog.sources[cite.id].sourceDate)
+    }
+  }
+  assert.equal(romanContextCatalog.sources['roman-context-claudius-letter'],legalContextCatalog.sources['roman-context-claudius-letter'])
+  const ephesus=contextMatches(db,'Acts.19.41','web').find(m=>m.card.id==='roman-source-ephesus-salutaris')
+  assert.ok(ephesus)
+  assert.equal(ephesus.card.evidenceType,'later-documentary-analogy')
+  assert.equal(ephesus.citations[0].sourceDate,'AD 104')
+  assert.equal(contextMatches(db,'Acts.19.41','drc').length,0)
+  assert.ok(ids(contextMatches(db,'Acts.18.24','web',undefined,undefined,legalContextCatalog)).includes('roman-source-claudius-alexandrian-letter'))
+  assert.ok(!ids(contextMatches(db,'Acts.18.24','web')).includes('roman-source-claudius-alexandrian-letter'))
 })

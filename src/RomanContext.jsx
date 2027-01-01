@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {BookOpen,MapPin,Landmark} from 'lucide-react'
 import {Source,useApp} from './ui.jsx'
-import {contextMatches,contextGroups,contextConfidenceLabels,contextStudyTarget,contextAtlasTarget,selectedContextRange,legalContextCatalog} from './romanContextBrowse.js'
+import {contextMatches,contextGroups,contextConfidenceLabels,contextEvidenceTypeLabels,contextStudyTarget,contextAtlasTarget,selectedContextRange,legalContextCatalog} from './romanContextBrowse.js'
 import {versions} from './scripture.js'
 import {historicalEvidenceCards} from './historicalEvidenceData.js'
 import './roman-context.css'
@@ -22,6 +22,7 @@ function Citations({match,id,expanded=false}){
       <Source href={c.url}>{c.label}</Source>
       <small>{sourceKinds[c.kind]||'Source'} · {c.locator}</small>
       {c.edition&&<small>{c.edition}</small>}
+      {c.sourceDate&&<small>Source date: {c.sourceDate}</small>}
     </li>)}</ul>
   </Disclosure>
 }
@@ -29,8 +30,9 @@ function CardBody({match,edition,depth,identity,selected,sourceOpen=false}){
   const {open}=useApp()
   const {card}=match
   const target=contextAtlasTarget(card,edition)
+  const evidenceType=Object.hasOwn(contextEvidenceTypeLabels,card.evidenceType)?contextEvidenceTypeLabels[card.evidenceType]:null
   return <>
-    <div className="roman-context-meta"><span>{card.period}</span><span>{contextConfidenceLabels[card.confidence]||'Historical context'}</span></div>
+    <div className="roman-context-meta"><span>{card.period}</span><span>{contextConfidenceLabels[card.confidence]||'Historical context'}</span>{evidenceType&&<span>{evidenceType}</span>}</div>
     <p>{card.body}</p>
     <p className="roman-context-limit"><strong>Evidence limit:</strong> {card.limit}</p>
     <Citations match={match} id={identity+'-sources'} expanded={sourceOpen}/>
