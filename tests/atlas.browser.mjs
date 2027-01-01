@@ -63,6 +63,24 @@ try{
     await click('Atlas')
     await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
     assert.ok((await pixels()).length>1000)
+    // Both opt-in reader themes must still reach the same independent Atlas
+    // Desk, even in a warmed offline browser. Its layout must not inherit a
+    // dark study workspace that obscures the map or controls.
+    if(name==='desktop-small'||name==='landscape'){
+      await click('Close',sheet)
+      const theme=name==='desktop-small'?'Emerald':'Crimson'
+      await click(theme,page.getByRole('banner'))
+      await click('Atlas')
+      await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
+      const themedChart=await chart.boundingBox()
+      assert.ok(themedChart.width>=200&&themedChart.height>=300,JSON.stringify(themedChart))
+      await click('Exodus 14 · Crossing',sheet)
+      await click('Connections',sheet)
+      const workspace=page.getByRole('region',{name:'Bible study'})
+      await workspace.getByText(/Cross-references for Exodus 14:21/).waitFor()
+      await click('Back',workspace)
+      await sheet.getByRole('heading',{name:'Crossing the sea'}).waitFor()
+    }
     assert.deepEqual(errors,[])
     await context.close()
     console.log(name+' Atlas Desk, halos, zoom, chapter navigation, back, comparison, cross-references, search, offline passed.')
