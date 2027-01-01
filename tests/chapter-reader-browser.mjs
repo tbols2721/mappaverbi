@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 export async function checkChapterReader(browser,url){
- for(const [width,height] of [[320,640],[393,875],[844,390],[1440,900]]){
+ for(const [width,height] of [[320,568],[320,640],[393,875],[844,390],[1440,900]]){
   const ctx=await browser.newContext({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,reducedMotion:'reduce',serviceWorkers:'block'}),page=await ctx.newPage(),errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   try{
@@ -62,8 +62,33 @@ export async function checkChapterReader(browser,url){
    const full=await verse.evaluate(e=>({client:e.clientHeight,scroll:e.scrollHeight,background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color}))
    assert.ok(full.scroll<=full.client+1,JSON.stringify(full))
    assert.equal(full.background,'rgb(255, 248, 233)')
-   await page.evaluate(()=>document.documentElement.style.fontSize='200%')
+   if(height!==568)await page.evaluate(()=>document.documentElement.style.fontSize='200%')
    assert.ok(await verse.evaluate(e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1))
+   if(width<=393){
+    // Real CDP touch sequence, not dispatchEvent: a vertical drag in the
+    // long-verse surface must scroll the outer reader, never advance a verse.
+    const reader=page.locator('.reader--long-verse')
+    await reader.evaluate(e=>e.scrollTop=0)
+    const rect=await verse.boundingBox(),x=Math.min(width-40,rect.x+rect.width/2),y=Math.min(height-110,rect.y+100)
+    const session=await ctx.newCDPSession(page)
+    try{
+     await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+     for(let i=1;i<=6;i++)await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-i*20}]})
+     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+     await page.waitForFunction(()=>document.querySelector('.reader--long-verse')?.scrollTop>10)
+     assert.equal(await page.evaluate(()=>location.hash),'#Gen.34.7/cpdv')
+     await verse.focus();await page.keyboard.press('ArrowDown')
+     assert.equal(await page.evaluate(()=>location.hash),'#Gen.34.7/cpdv')
+     if(width===393){
+      const area=await verse.boundingBox(),yy=Math.max(60,Math.min(height-110,area.y+70))
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:width-55,y:yy}]})
+      for(let i=1;i<=6;i++)await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:width-55-20*i,y:yy}]})
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      await page.waitForFunction(()=>location.hash==='#Gen.34.8/cpdv')
+     }
+    }finally{await session.detach()}
+   }
+
    if(width===393){
     await page.goto(url+'#Ps.24.3/vul');await page.getByRole('button',{name:'Chapter',exact:true}).click()
     const initial=await page.evaluate(()=>window.__chapterSpeech.calls.length)

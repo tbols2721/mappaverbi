@@ -233,6 +233,8 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
       if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
         if(e.target instanceof Element&&e.target.closest('.read-chapter-flow,.read-note-popover'))return
         if (e.target.closest('.verse') && e.target.scrollHeight>e.target.clientHeight) return
+        // Long scenic verses scroll in the outer reading page, not the quote.
+        if(['ArrowUp','ArrowDown'].includes(e.key)&&document.querySelector('.reader--long-verse'))return
         e.preventDefault()
         go(db.step(row,lang,['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))
       }

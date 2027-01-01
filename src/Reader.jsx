@@ -149,7 +149,7 @@ export function Reader() {
     if(!first||chapterMode||annotations.active||window.getSelection()?.toString())return
     const x=first.clientX-last.clientX,y=first.clientY-last.clientY
     if (Math.max(Math.abs(x),Math.abs(y))<55) return
-    if (Math.abs(y)>Math.abs(x) && verse.current.scrollHeight>verse.current.clientHeight+2) return
+    if (Math.abs(y)>Math.abs(x) && (longRead||e.currentTarget.scrollHeight>e.currentTarget.clientHeight+2||verse.current?.scrollHeight>verse.current?.clientHeight+2)) return
     go((Math.abs(x)>Math.abs(y)?x:y)>0?next:prev)
   }
   return <div className={'reader'+(chapterMode?' reader--chapter':longRead?' reader--long-verse':'')} inert={annotations.active?.pinned?true:undefined} style={{'--scale':s.size}}
