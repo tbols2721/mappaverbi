@@ -5,6 +5,7 @@ import { RelatedPaths } from './Paths.jsx'
 import { RelatedStudy } from './RelatedStudy.jsx'
 import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import {ReaderText,useReaderAnnotations} from './ReaderAnnotations.jsx'
+import './chapter-reader.css'
 import { useApp,ModeSwitch } from './ui.jsx'
 import { guides } from './verseGuides.js'
 import { BookOpenCheck, Compass, Link2 } from 'lucide-react'
@@ -58,36 +59,66 @@ function ReaderCompanion(){
     <button className="primary" onClick={()=>open('study',{verse:row.id,edition:lang})}><BookOpen/>Bible study</button>
   </aside>
 }
-function Actions() {
-  const {s,open,row,lang,listen,speaking,update,tell,setReadingMode}=useApp()
+function Actions({chapter=false}) {
+  const {s,open,row,lang,listen,speaking,speechTarget,update,tell,setReadingMode}=useApp()
   const saved=s.saved.some(x=>x.id===row.id)
   const hasNote=!!s.notes[row.id]
   function save() {
     update({saved:saved?s.saved.filter(v=>v.id!==row.id):[{id:row.id,lang},...s.saved]})
     tell(saved?'Removed from saved verses':'Saved in Journal')
   }
+  const activeSpeech=chapter?speechTarget?.scope==='verse'&&speechTarget.id===row.id&&speechTarget.edition===lang:speaking
   const items=[
-
-    [speaking?'Stop':'Listen',speaking?Square:Volume2,()=>listen(),speaking],
+    [activeSpeech?'Stop':'Listen',activeSpeech?Square:Volume2,()=>chapter?listen(row,{scope:'verse'}):listen(),activeSpeech],
     [saved?'Saved':'Save',Bookmark,save,saved],
     [hasNote?'Edit note':'Note',Pencil,()=>open('note'),hasNote],
     ['Compare',Columns2,()=>open('compare')],
+    ...(chapter?[['Study',BookOpenCheck,()=>open('study',{verse:row.id,edition:lang})]]:[]),
     ['Share',Share,()=>open('share')]
   ]
-  return <div className="tools">{items.map(([label,Icon,action,active])=>
+  return <div className="tools" role={chapter?'group':undefined} aria-label={chapter?'Actions for '+row.ref:undefined}>{items.map(([label,Icon,action,active])=>
     <button key={label} onClick={action} aria-pressed={active}><Icon fill={active?'currentColor':'none'}/>{label}</button>)}</div>
 }
 export function Reader() {
-  const {s,db,row,lang,go,open,interfaceMode,mode}=useApp()
+  const {s,db,row,lang,go,open,interfaceMode,mode,update,tell,listen,speechTarget,stopListening}=useApp()
   const start=useRef(null), verse=useRef(null)
   const [namesEnabled,setNamesEnabled]=useState(()=>{try{return localStorage.getItem('mappaverbi:read-notes:1')!=='off'}catch{return true}})
   const toggleNames=()=>{const next=!namesEnabled;setNamesEnabled(next);try{localStorage.setItem('mappaverbi:read-notes:1',next?'on':'off')}catch{}}
   const [readerView,setReaderView]=useState('verse')
-  const chapterRef=useRef(null)
+  const chapterRef=useRef(null), chapterPosition=useRef(null), inPlaceSelection=useRef(null)
   const chapterMode=mode==='read'&&readerView==='chapter'
+  const longRead=mode==='read'&&!chapterMode&&(row[lang].length>180||s.size>1.1)
   const annotations=useReaderAnnotations(mode==='read'&&namesEnabled,lang)
   const chapterRows=db.chapters[row.ci].rows.filter(v=>v[lang])
-  useLayoutEffect(()=>{if(chapterMode){const el=chapterRef.current,selected=el?.querySelector('[data-selected=true]');if(selected)el.scrollTop+=selected.getBoundingClientRect().top-el.getBoundingClientRect().top}},[chapterMode,row.id,lang])
+  const chapterSpeaking=speechTarget?.scope==='chapter'&&speechTarget.ci===row.ci&&speechTarget.edition===lang
+  const verseSpeaking=v=>speechTarget?.scope==='verse'&&speechTarget.id===v.id&&speechTarget.edition===lang
+  const chapterKey=row.ci+':'+lang
+  function rememberChapter(el){
+    chapterPosition.current={key:chapterKey,id:row.id,top:el.scrollTop}
+  }
+  function selectChapterVerse(v,control){
+    if(window.getSelection()?.toString())return
+    if(v.id!==row.id)inPlaceSelection.current={id:v.id,key:chapterKey}
+    if(chapterRef.current)rememberChapter(chapterRef.current)
+    control?.focus({preventScroll:true})
+    if(v.id!==row.id)go(v,lang)
+  }
+  useLayoutEffect(()=>{
+    if(!chapterMode)return
+    const el=chapterRef.current, selected=el?.querySelector('[data-selected=true]')
+    if(!el||!selected)return
+    const prior=chapterPosition.current, same=prior?.key===chapterKey
+    const inPlace=inPlaceSelection.current?.id===row.id&&inPlaceSelection.current?.key===chapterKey
+    inPlaceSelection.current=null
+    if(same&&(inPlace||prior.id===row.id)){
+      el.scrollTop=prior.top
+    }else{
+      const view=el.getBoundingClientRect(),item=selected.getBoundingClientRect()
+      if(!same||item.height>view.height||item.top<view.top+6)el.scrollTop+=item.top-view.top-6
+      else if(item.bottom>view.bottom-6)el.scrollTop+=item.bottom-view.bottom+6
+    }
+    rememberChapter(el)
+  },[chapterMode,row.id,chapterKey])
   useLayoutEffect(()=>{annotations.close()},[row.id,readerView,mode])
   const prev=db.step(row,lang,-1), next=db.step(row,lang,1)
   useLayoutEffect(()=>{
@@ -97,6 +128,7 @@ export function Reader() {
     function resize(){
       if(!el.isConnected)return
       el.style.removeProperty('--fit')
+      if(longRead){el.tabIndex=0;return}
       let size=parseFloat(getComputedStyle(el).fontSize)
       const min=Math.min(size,(innerWidth<650?21:25)*s.size)
       while(el.scrollHeight>el.clientHeight+2 && size>min){
@@ -110,7 +142,7 @@ export function Reader() {
     document.fonts.ready.then(resize)
     window.addEventListener('resize',resize)
     return ()=>window.removeEventListener('resize',resize)
-  },[row,lang,s.size,s.face,interfaceMode,chapterMode,annotations.service])
+  },[row,lang,s.size,s.face,interfaceMode,chapterMode,longRead,annotations.service])
   function end(e){
     const first=start.current, last=e.changedTouches[0]
     start.current=null
@@ -120,7 +152,7 @@ export function Reader() {
     if (Math.abs(y)>Math.abs(x) && verse.current.scrollHeight>verse.current.clientHeight+2) return
     go((Math.abs(x)>Math.abs(y)?x:y)>0?next:prev)
   }
-  return <div className="reader" inert={annotations.active?.pinned?true:undefined} style={{'--scale':s.size}}
+  return <div className={'reader'+(chapterMode?' reader--chapter':longRead?' reader--long-verse':'')} inert={annotations.active?.pinned?true:undefined} style={{'--scale':s.size}}
     onTouchStart={e=>{start.current=e.touches.length===1?e.touches[0]:null}} onTouchEnd={end}>
     <ReaderHeader namesEnabled={namesEnabled} onNamesToggle={mode==='read'?undefined:toggleNames}/>
     <main className="reading">
@@ -129,18 +161,26 @@ export function Reader() {
         <span/>
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
-      {mode==='read'&&<div className="read-view-switch"><div className="read-view-segments" role="group" aria-label="Reading view">{['verse','chapter'].map(view=><button key={view} aria-pressed={readerView===view} onClick={()=>setReaderView(view)}>{view==='verse'?'Verse':'Chapter'}</button>)}</div><button className="read-annotation-toggle" aria-label="Names & places" aria-pressed={namesEnabled} onClick={toggleNames}>✳ Notes</button></div>}
-      {chapterMode?<div className="read-chapter-flow" ref={chapterRef} role="region" aria-label={db.chapters[row.ci].label+' · '+lang.toUpperCase()} tabIndex={0} lang={lang==='vul'?'la':'en'}>{chapterRows.map(v=><div key={v.id} data-selected={v.id===row.id} className={'read-chapter-row'+(v.id===row.id?' selected':'')}><button aria-label={'Select '+v.ref} aria-current={v.id===row.id?'true':undefined} onClick={()=>go(v,lang)}>{v.n}</button><span><ReaderText row={v} edition={lang} {...annotations}/></span></div>)}</div>:<h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
+      {mode==='read'&&<div className="read-view-switch"><div className="read-view-segments" role="group" aria-label="Reading view">{['verse','chapter'].map(view=><button key={view} aria-pressed={readerView===view} onClick={()=>{if(view!==readerView){stopListening();setReaderView(view)}}}>{view==='verse'?'Verse':'Chapter'}</button>)}</div><button className="read-annotation-toggle" aria-label="Names & places" aria-pressed={namesEnabled} onClick={toggleNames}>✳ Notes</button></div>}
+      {chapterMode?<div className="chapter-caption"><span>{db.chapters[row.ci].label}</span><button aria-pressed={chapterSpeaking} onClick={()=>listen(row,{scope:'chapter'})}>{chapterSpeaking?<Square/>:<Volume2/>}{chapterSpeaking?'Stop chapter':'Listen chapter'}</button></div>:null}
+      {chapterMode?<div className="read-chapter-flow" ref={chapterRef} role="region" aria-label={db.chapters[row.ci].label+' · '+lang.toUpperCase()} tabIndex={0} onScroll={e=>rememberChapter(e.currentTarget)} lang={lang==='vul'?'la':'en'}>{chapterRows.map(v=><div key={v.id} data-verse-id={v.id} data-selected={v.id===row.id} className={'read-chapter-row'+(v.id===row.id?' selected':'')} onClick={e=>{if(!e.target.closest('button,a,input,textarea')&&!e.defaultPrevented)selectChapterVerse(v,e.currentTarget.querySelector('[data-verse-select]'))}}><div className="chapter-gutter"><button type="button" data-verse-select aria-label={'Select '+v.ref} aria-describedby={'chapter-text-'+v.id} aria-current={v.id===row.id?'true':undefined} onClick={e=>{e.stopPropagation();selectChapterVerse(v,e.currentTarget)}}>{v.n}</button><button type="button" data-verse-speech aria-label={(verseSpeaking(v)?'Stop listening to ':'Listen to ')+v.ref} aria-pressed={verseSpeaking(v)} onClick={e=>{e.stopPropagation();listen(v,{scope:'verse'})}}>{verseSpeaking(v)?<Square/>:<Volume2/>}</button></div><span id={'chapter-text-'+v.id}><ReaderText row={v} edition={lang} {...annotations}/></span></div>)}</div>:<h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{mode==='read'?<ReaderText row={row} edition={lang} {...annotations}/>:<AnnotatedVerse verseId={row.id} edition={lang} text={row[lang]} enabled={namesEnabled||['study','deep'].includes(mode)}/>}</h1>}
-      <Actions/>
+      {chapterMode?<div className="chapter-dock">
+        <Actions chapter/>
+        <div className="chapter-pager" role="group" aria-label="Verse navigation and chapter progress">
+          <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>
+          <button className="chapter-progress" aria-pressed={s.completed.includes(row.ci)} onClick={()=>{const done=s.completed.includes(row.ci);update({completed:done?s.completed.filter(i=>i!==row.ci):[...s.completed,row.ci]});tell(done?'Chapter marked unread':'Chapter marked read')}}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>}{s.completed.includes(row.ci)?'Chapter read · Undo':'Mark chapter read'}</button>
+          <button disabled={!next} aria-label="Next verse" onClick={()=>go(next)}><ChevronRight/></button>
+        </div>
+      </div>:<Actions/>}
     </main>
     {annotations.popover}
     {['study','deep'].includes(mode)&&<ReaderCompanion/>}
     <div className="reader-flow-links"><RelatedStudy verse={row.id} edition={lang} compact/><RelatedPaths compact verse={db.parallel(row,lang,'drc')}/></div>
-    <footer className="pager">
+    {!chapterMode&&<footer className="pager">
       <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>
       <button onClick={()=>open('chapter',{namesEnabled})}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>} Read chapter</button>
       <button disabled={!next} aria-label="Next verse" onClick={()=>go(next)}><ChevronRight/></button>
-    </footer>
+    </footer>}
   </div>
 }

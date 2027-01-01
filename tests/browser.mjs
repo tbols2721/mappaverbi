@@ -7,6 +7,7 @@ import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
 import {checkParchment} from './parchment-browser.mjs'
 import {checkReadAnnotations} from './read-annotations-browser.mjs'
+import {checkChapterReader} from './chapter-reader-browser.mjs'
 import {checkMeaningPilot} from './meaning-pilot-browser.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
 import {checkReadingSize} from './reading-size-browser.mjs'
@@ -527,6 +528,7 @@ try{
   await checkCompareOrder(browser,url)
   await checkParchment(browser,url)
   await checkReadAnnotations(browser,url)
+  if(!published)await checkChapterReader(browser,url)
   await checkDictionaryInline(browser,url)
   await checkMaccabeanDiplomacy(browser,url)
   await checkRomanContext(browser,url)

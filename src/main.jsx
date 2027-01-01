@@ -76,6 +76,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   },[isNative,nativeStore])
   const [speaking,playing]=useState(false)
   const speech=useRef(null)
+  const [speechTarget,setSpeechTarget]=useState(null)
   const {id,lang}=presentation||s
   const row=db.get(id)
 
@@ -103,6 +104,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     if(next==='research'&&!researchAvailable)return
     const sequence=++owner.sequence
     owner.pending=true
+    if(speech.current)stop()
     const current=stack.findLast(item=>item.name==='study')
     const chapter=panel?.name==='chapter'?panel:null
     const chapterStart=chapter&&(db.get(chapter.start)||row)
@@ -159,6 +161,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
       window.speechSynthesis?.cancel()
     }
     playing(false)
+    setSpeechTarget(null)
   },[])
   const open=useCallback((name,args={})=>{
     stop()
@@ -242,42 +245,47 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const nativeBackState=useRef({back,atRoot:!panel})
   useLayoutEffect(()=>{nativeBackState.current={back,atRoot:!panel}})
   useEffect(()=>handleAndroidBack(()=>({...nativeBackState.current,atRoot:nativeBackState.current.atRoot&&!readerDismiss.current})),[])
-  function listen(at=row) {
-    if (speaking) return stop()
-    if (!window.speechSynthesis) return tell('Speech is unavailable in this browser.')
-    const speak=current=>{
-      const utterance=new SpeechSynthesisUtterance(current[lang])
-      const language=lang==='vul'?'la':'en'
-      const voices=speechSynthesis.getVoices()
-      const voice=voices.find(v=>v.localService && v.lang.toLowerCase().startsWith(language))
-      if (!voice && (voices.length || language==='la')) {
-        stop()
-        tell('Install a local '+(language==='la'?'Latin':'English')+' voice to listen.')
-        return
-      }
-      if (voice) utterance.voice=voice
-      utterance.lang=voice?.lang || 'en-US'
-      utterance.rate=s.rate
-      speech.current=utterance
-      playing(true)
-      utterance.onend=()=>{
-        if (speech.current!==utterance) return
-        const next=s.continuous && db.step(current,lang,1)
-        if (!next) {speech.current=null;playing(false);return}
-        setPresentation(null);update({id:next.id,lang})
-        speak(next)
-      }
-      utterance.onerror=()=>{
-        if (speech.current===utterance) {
-          stop()
-          tell('Voice unavailable. Check the speech voices on this device.')
-        }
-      }
-      speechSynthesis.speak(utterance)
+  function listen(at=row,{scope='reader'}={}) {
+    const explicit=scope==='verse'||scope==='chapter'
+    if(speech.current){
+      if(!explicit||speechTarget?.scope===scope&&speechTarget.edition===lang&&(scope==='chapter'?speechTarget.ci===at.ci:speechTarget.id===at.id))return stop()
+      stop()
     }
-    speak(at)
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return tell('Speech is unavailable on this device.')
+    const queue=scope==='chapter'?db.chapters[at.ci].rows.filter(v=>v[lang]):[at]
+    if(!queue.length||!at[lang])return
+    const language=lang==='vul'?'la':'en'
+    const voices=speechSynthesis.getVoices()
+    const voice=voices.find(v=>v.localService&&(v.lang.toLowerCase()===language||v.lang.toLowerCase().startsWith(language+'-')))
+    // New chapter controls require a confirmed local voice; legacy verse
+    // playback retains the existing browser-default English behavior.
+    if(!voice&&(explicit||voices.length||language==='la')){
+      stop();tell('Install a local '+(language==='la'?'Latin':'English')+' voice to listen.');return
+    }
+    const speak=(current,index=0)=>{
+      try{
+        const utterance=new SpeechSynthesisUtterance(current[lang])
+        if(voice)utterance.voice=voice
+        utterance.lang=voice?.lang||'en-US';utterance.rate=s.rate
+        speech.current=utterance
+        setSpeechTarget({scope,id:current.id,ci:current.ci,edition:lang})
+        playing(true)
+        utterance.onend=()=>{
+          if(speech.current!==utterance)return
+          const next=scope==='chapter'?queue[index+1]:scope==='reader'&&s.continuous&&db.step(current,lang,1)
+          if(!next){speech.current=null;playing(false);setSpeechTarget(null);return}
+          if(scope==='reader'){setPresentation(null);update({id:next.id,lang})}
+          speak(next,index+1)
+        }
+        utterance.onerror=()=>{
+          if(speech.current===utterance){stop();tell('Voice unavailable. Check the speech voices on this device.')}
+        }
+        speechSynthesis.speak(utterance)
+      }catch{stop();tell('Voice unavailable. Check the speech voices on this device.')}
+    }
+    speak(queue[0])
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss}
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}

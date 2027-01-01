@@ -1,0 +1,207 @@
+/* Chapter reading is a continuous page, distinct from the scenic single verse.
+ * Controls and manuscript text retain the existing palette, font and routes. */
+.app[data-mode=read] .reader.reader--chapter {
+  --chapter-page: var(--paper);
+  --chapter-rule: color-mix(in srgb,var(--line) 75%,transparent);
+}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--chapter {
+  --chapter-page:#fff8e9;
+  --chapter-rule:#d9caae;
+  background-color:#ffe7c4;
+  background-image:linear-gradient(90deg,#fff1d9b8 0%,#fff8e9 22%,#fff8e9 78%,#fff1d9b8 100%),url('/valley.webp');
+  background-size:100% 100%,cover;
+  background-position:center,center bottom;
+  background-repeat:no-repeat;
+}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--chapter:before{display:none}
+.app[data-mode=read] .reader.reader--chapter .reading {
+  position:relative;top:auto;display:flex;flex-direction:column;align-items:stretch;
+  justify-content:flex-start;gap:0;min-width:0;width:min(100%,820px);
+  height:auto;max-height:none;flex:0 0 auto;margin:0 auto;padding:4px 20px 8px;
+}
+.app[data-mode=read] .reader.reader--chapter .location {
+  justify-content:center;gap:10px;min-width:0;flex-wrap:wrap;
+  font-size:clamp(17px,2.25vw,25px);color:var(--ink);
+}
+.app[data-mode=read] .reader.reader--chapter .location button{min-height:48px}
+.app[data-mode=read] .reader.reader--chapter .read-view-switch {
+  justify-content:center;gap:8px;padding:6px 0 10px;flex-wrap:wrap;
+}
+.app[data-mode=read] .reader.reader--chapter .read-view-segments,
+.app[data-mode=read] .reader.reader--chapter .read-annotation-toggle {
+  background:transparent;border-color:var(--chapter-rule);border-radius:8px;
+}
+.app[data-mode=read] .reader.reader--chapter .read-view-segments{padding:0;gap:0}
+.app[data-mode=read] .reader.reader--chapter .read-view-segments button {
+  min-height:48px;border-radius:6px;min-width:72px;font-size:13px;padding:6px 12px;
+}
+.app[data-mode=read] .reader.reader--chapter .read-view-segments button[aria-pressed=true] {
+  background:var(--wash);color:var(--accent);box-shadow:inset 0 -2px var(--accent);
+}
+.app[data-mode=read] .reader.reader--chapter .read-annotation-toggle{min-height:48px;padding:6px 12px}
+.app[data-mode=read] .reader.reader--chapter .read-chapter-flow{
+  width:100%;height:clamp(220px,calc(100dvh - 353px),720px);
+  min-height:220px;max-width:none;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  padding:5px 4px 22px;background:transparent;border:0;border-radius:0;box-shadow:none;
+  color:var(--ink);user-select:text;
+}
+.app[data-mode=read] .reader.reader--chapter .read-chapter-row {
+  display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;
+  align-items:start;min-width:0;padding:4px 4px 12px 0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  font:400 calc(clamp(1.30rem,2.2vw,1.55rem)*var(--scale,1))/1.46 var(--bodytype);
+  overflow-wrap:anywhere;letter-spacing:0;cursor:pointer;
+}
+.app[data-mode=read] .reader.reader--chapter .read-chapter-row>span{min-width:0;padding-top:6px;user-select:text}
+.app[data-mode=read] .reader.reader--chapter .chapter-gutter>button{
+  position:relative;min-width:48px;min-height:48px;
+  font:500 12px/1 system-ui;color:var(--muted);align-self:start;
+}
+.app[data-mode=read] .reader.reader--chapter .read-chapter-row.selected [data-verse-select]{
+  color:var(--accent);font-weight:750;
+}
+.app[data-mode=read] .reader.reader--chapter .read-chapter-row.selected [data-verse-select]:after{
+  content:"";position:absolute;left:50%;bottom:8px;width:16px;height:2px;
+  transform:translateX(-50%);border-radius:2px;background:currentColor;
+}
+.app[data-mode=read] .reader.reader--chapter .read-chapter-row:focus-within{
+  /* Keep a distinct keyboard focus ring on the actual button, not a slab. */
+  color:var(--ink);
+}
+@media(hover:hover){
+  .app[data-mode=read] .reader.reader--chapter .chapter-gutter>button:hover{background:var(--wash);border-radius:6px}
+}
+.app[data-mode=read] .reader.reader--chapter .read-marker{
+  min-width:48px;min-height:48px;margin-inline:-8px -7px;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-dock{
+  display:flex;flex-direction:column;gap:0;width:100%;min-width:0;
+  border-top:1px solid var(--chapter-rule);padding:4px 0 0;
+  background:var(--chapter-page);color:var(--ink);
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-dock .tools {
+  display:grid;grid-template-columns:repeat(6,minmax(48px,1fr));gap:0;
+  width:100%;border:0;border-radius:0;box-shadow:none;padding:0;
+  justify-items:stretch;background:transparent;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-dock .tools button{
+  flex:none;min-width:48px;min-height:48px;padding:5px 0 4px;
+  gap:3px;font:550 11px/1.2 system-ui;letter-spacing:0;
+  background:transparent;border:0;border-radius:6px;color:var(--ink);
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-dock .tools button[aria-pressed=true]{color:var(--accent)}
+.app[data-mode=read] .reader.reader--chapter .chapter-dock .tools svg{width:21px;height:21px;stroke-width:1.6}
+.app[data-mode=read] .reader.reader--chapter .chapter-pager{
+  display:grid;grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;gap:8px;border-top:1px solid var(--chapter-rule);
+  min-width:0;padding-top:2px;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-pager button{
+  min-width:48px;min-height:48px;padding:4px 6px;border:0;border-radius:6px;color:var(--accent);
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-pager .chapter-progress{
+  font:600 13px/1.2 system-ui;gap:7px;color:var(--ink);overflow-wrap:anywhere;min-width:0;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-progress svg{width:20px;height:20px}
+.app[data-mode=read] .reader.reader--chapter .reader-flow-links{display:none}
+.app[data-mode=read]:is([data-interface=emerald],[data-interface=crimson]) .reader.reader--chapter .reading{
+  grid-column:1;grid-row:2;width:min(100%,820px);padding:8px 20px;
+}
+@media(max-width:940px),(max-aspect-ratio:1/1) {
+ .app[data-mode=read][data-interface=classic].valley .reader.reader--chapter{
+   background-image:linear-gradient(90deg,#fff1d9c9 0%,#fff8e9 9%,#fff8e9 91%,#fff1d9c9 100%),url('/portrait.webp');
+ }
+ .app[data-mode=read] .reader.reader--chapter .reading{
+   padding:2px 16px 8px;
+ }
+ .app[data-mode=read] .reader.reader--chapter .read-chapter-flow{
+   height:clamp(220px,calc(100dvh - 388px),720px);padding-inline:0;
+ }
+ .app[data-mode=read] .reader.reader--chapter .read-chapter-row{
+   font-size:calc(1.30rem*var(--scale,1));grid-template-columns:48px minmax(0,1fr);gap:4px;
+ }
+ .app[data-mode=read] .reader.reader--chapter .reader-header .mode-switch button{min-height:48px}
+ .app[data-mode=read] .reader.reader--chapter .reader-header nav.mode-navigation>button,
+ .app[data-mode=read] .reader.reader--chapter .reader-header nav.mode-navigation>.reader-more>summary{min-height:48px}
+ .app[data-mode=read]:is([data-interface=emerald],[data-interface=crimson]) .reader.reader--chapter .reading{padding:4px 16px 8px}
+}
+@media(max-width:340px){
+ .app[data-mode=read] .reader.reader--chapter .reading{padding-inline:12px}
+ .app[data-mode=read] .reader.reader--chapter .chapter-dock .tools button{font-size:10px}
+}
+@media(max-height:550px){
+ .app[data-mode=read] .reader.reader--chapter .read-chapter-flow{height:clamp(220px,53dvh,400px)}
+}
+@media(prefers-contrast:more),(forced-colors:active){
+ .app[data-mode=read][data-interface=classic].valley .reader.reader--chapter{background-image:none;background:var(--paper)}
+ .app[data-mode=read] .reader.reader--chapter .read-chapter-row.selected [data-verse-select]{outline:2px solid currentColor;outline-offset:-4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .app[data-mode=read] .reader.reader--chapter button{transition:none}
+}
+
+.app[data-mode=read] .reader.reader--chapter .chapter-caption{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  color:var(--muted);font:600 12px/1.2 system-ui;min-width:0;
+  border-bottom:1px solid var(--chapter-rule);
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-caption button{
+  min-height:48px;padding:4px 6px;color:var(--accent);font:600 12px/1.2 system-ui;gap:6px;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-caption svg,
+.app[data-mode=read] .reader.reader--chapter .chapter-gutter svg{width:17px;height:17px}
+.app[data-mode=read] .reader.reader--chapter .chapter-gutter{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-gutter [data-verse-speech][aria-pressed=true]{color:var(--accent)}
+
+/* A long verse must flow on a legible reading surface, not under the
+ * illustration or inside a shrinking and potentially clipped quote box. */
+.app[data-mode=read] .reader.reader--long-verse .reading{
+  position:relative;top:auto;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;height:auto;max-height:none;min-width:0;flex-shrink:0;
+  gap:12px;margin:0 auto;padding:4px 12px 12px;
+}
+.app[data-mode=read] .reader.reader--long-verse .verse{
+  font-size:calc(clamp(1.5rem,3.4vw,2.6rem)*var(--scale,1));line-height:1.35;
+  width:min(100%,760px);max-height:none;overflow:visible;overflow-wrap:anywhere;
+  text-wrap:wrap;padding:14px 16px;flex-shrink:0;color:var(--ink);
+  background:var(--paper);border-radius:3px;
+}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--long-verse .verse{
+  background:#fff8e9;color:#142b20;
+}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--long-verse .tools{
+  background:#fff8e9;border:0;border-radius:6px;color:#142b20;
+}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--long-verse .reading{
+  background:linear-gradient(180deg,#fff8e9ed 0%,#fff8e9 22%,#fff8e9 91%,#fff8e900);
+}
+.app[data-mode=read][data-interface=classic].valley .reader:not(.reader--chapter):not(.reader--long-verse) .verse{
+  background:#fff8e9;box-shadow:0 0 18px 12px #fff8e9;border-radius:4px;
+  color:#142b20;
+}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+  .app[data-mode=read] .reader.reader--long-verse .reading{padding:4px 10px 12px}
+  .app[data-mode=read] .reader.reader--long-verse .verse{padding:10px 12px}
+}
+
+/* Fill the remaining portrait page with Scripture, while short viewports
+ * retain a minimum scrollport and can scroll the outer page as needed. */
+.app[data-mode=read] .reader.reader--chapter:has(.read-chapter-flow) .reading{
+  flex:1 1 auto;height:auto;max-height:none;min-height:0;margin-top:0;
+}
+.app[data-mode=read] .reader.reader--chapter:has(.read-chapter-flow) .read-chapter-flow{
+  flex:1 1 auto;min-height:220px;height:0;max-height:720px;
+}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--chapter .chapter-dock .tools{
+  border:0;border-radius:0;background:transparent;padding:0;
+}
+.app[data-mode=read] .reader.reader--chapter .chapter-dock{background:transparent}
+.app[data-mode=read][data-interface=classic].valley .reader.reader--long-verse .reading{
+  background:linear-gradient(180deg,#fff8e900 0%,#fff8e9 10%,#fff8e9 90%,#fff8e900);
+}
+@media(max-height:550px){
+  .app[data-mode=read] .reader.reader--chapter:has(.read-chapter-flow) .read-chapter-flow{flex:none;height:220px}
+}
