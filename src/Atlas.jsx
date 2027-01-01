@@ -183,7 +183,7 @@ export function AtlasDesk(props){
   function switchLayer(layer){
     if(!collectionOptions.some(([id])=>id===layer))return
     setJohn(layer==='john-baptist');setReturnLayer(layer==='john-baptist'?null:layer)
-    if(panel?.name==='atlas')amend({layer,place:null,chapter:null,mapView:null,baptistEvent:null,baptistPlace:null,baptistVerse:null})
+    if(panel?.name==='atlas')amend({layer,place:null,chapter:null,mapView:null,baptistEvent:null,baptistPlace:null,baptistVerse:null,baptistNotice:null})
   }
   if(john)return <Suspense fallback={<div className="atlas-desk"><p role="status">Opening local John the Baptist atlas…</p></div>}><JohnAtlas {...props} collections={collectionOptions} onCollection={switchLayer}/></Suspense>
   return <StandardAtlasDesk {...props} {...(returnLayer?{layer:returnLayer,place:null,chapter:undefined,mapView:null}:{})} onJohn={()=>switchLayer('john-baptist')}/>

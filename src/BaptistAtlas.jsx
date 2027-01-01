@@ -4,6 +4,7 @@ import {Chart} from './AtlasChart.jsx'
 import {Row,Source,useApp} from './ui.jsx'
 import {versions} from './scripture.js'
 import {baptistEvents,baptistPlaces,baptistSources,baptistVerses,baptistExternalEvidence} from './johnBaptistAtlas.js'
+import {baptistEditionSelection} from './baptistEditionSelection.js'
 import './baptist-atlas.css'
 
 const filters={all:'All Scripture',named:'Explicitly named',context:'Narrative and allusions',external:'Outside Scripture'}
@@ -21,7 +22,7 @@ function SourceList({refs}){
     const s=baptistSources[r.id];return s&&<div key={r.id+'|'+r.locator}><Source href={s.url}>{s.label}</Source><small>{r.locator} · {s.kind}{s.edition?' · '+s.edition:''}</small></div>
   })}</div>
 }
-export default function BaptistAtlas({collections,onCollection,studyEdition,baptistFilter,baptistEvent,baptistExternal,baptistVerse,baptistPlace,mapView,uncertainty:initialUncertainty=true,physicalDetail:initialDetail=true}){
+export default function BaptistAtlas({collections,onCollection,studyEdition,baptistFilter,baptistEvent,baptistExternal,baptistVerse,baptistNotice,baptistPlace,mapView,uncertainty:initialUncertainty=true,physicalDetail:initialDetail=true}){
   const {db,lang,open,amend,panel}=useApp()
   const [edition,setEdition]=useState(Object.hasOwn(versions,studyEdition)?studyEdition:lang)
   const [filter,setFilter]=useState(Object.hasOwn(filters,baptistFilter)?baptistFilter:'all')
@@ -31,8 +32,9 @@ export default function BaptistAtlas({collections,onCollection,studyEdition,bapt
   const [externalId,setExternalId]=useState(()=>baptistExternalEvidence.find(e=>e.id===baptistExternal)?.id||baptistExternalEvidence[0].id)
   const item=filter==='external'?baptistExternalEvidence.find(e=>e.id===externalId):baptistEvents.find(e=>e.id===eventId)
   const rows=filter==='external'?[]:records.filter(r=>r.eventId===item?.id&&matching(r,filter))
-  const [verse,setVerse]=useState(()=>rows.find(r=>r.verseId===baptistVerse)?.verseId||rows[0]?.verseId||'')
-  const selected=rows.find(r=>r.verseId===verse)||rows[0]
+  const [verse,setVerse]=useState(()=>baptistVerse===''?'':rows.find(r=>r.verseId===baptistVerse)?.verseId||rows[0]?.verseId||'')
+  const [notice,setNotice]=useState(typeof baptistNotice==='string'?baptistNotice:'')
+  const selected=rows.find(r=>r.verseId===verse)
   const places=item?.placeIds.map(id=>baptistPlaces[id])||[]
   const [placeId,setPlaceId]=useState(()=>places.find(p=>p.id===baptistPlace)?.id||places.find(p=>p.point)?.id||places[0]?.id||'')
   const active=places.find(p=>p.id===placeId)
@@ -44,8 +46,8 @@ export default function BaptistAtlas({collections,onCollection,studyEdition,bapt
     const p=next.placeIds.find(id=>baptistPlaces[id].point)||next.placeIds[0]||''
     const v=kind==='external'?'':records.find(r=>r.eventId===next.id&&matching(r,kind))?.verseId||''
     if(kind==='external')setExternalId(next.id);else setEventId(next.id)
-    setVerse(v);setPlaceId(p);setView(null)
-    save({baptistEvent:kind==='external'?eventId:next.id,baptistExternal:kind==='external'?next.id:externalId,baptistVerse:v,baptistPlace:p,mapView:null})
+    setVerse(v);setNotice('');setPlaceId(p);setView(null)
+    save({baptistEvent:kind==='external'?eventId:next.id,baptistExternal:kind==='external'?next.id:externalId,baptistVerse:v,baptistNotice:'',baptistPlace:p,mapView:null})
   }
   function changeFilter(next){
     if(!Object.hasOwn(filters,next))return
@@ -57,14 +59,11 @@ export default function BaptistAtlas({collections,onCollection,studyEdition,bapt
   function changeEdition(next){
     if(!Object.hasOwn(versions,next))return
     const target=baptistVerses(db,next,eventId).filter(r=>matching(r,filter))
-    // Reuse the semantic parallel only when it belongs to the same audited
-    // selected event. Never show an unrelated same-number verse on drift.
-    const parallel=selected?db.parallel(db.get(selected.verseId),edition,next):null
-    const nextVerse=target.find(r=>r.verseId===parallel?.id)?.verseId||target[0]?.verseId||''
-    setEdition(next);setVerse(nextVerse);save({studyEdition:next,baptistVerse:nextVerse})
+    const mapped=filter==='external'?{verseId:'',notice:''}:baptistEditionSelection(selected,edition,next,target)
+    setEdition(next);setVerse(mapped.verseId);setNotice(mapped.notice);save({studyEdition:next,baptistVerse:mapped.verseId,baptistNotice:mapped.notice})
   }
   function choosePlace(id){if(!places.some(p=>p.id===id))return;setPlaceId(id);save({baptistPlace:id})}
-  function chooseVerse(id){if(!rows.some(r=>r.verseId===id))return;setVerse(id);save({baptistVerse:id})}
+  function chooseVerse(id){if(!rows.some(r=>r.verseId===id))return;setVerse(id);setNotice('');save({baptistVerse:id,baptistNotice:''})}
   function remember(next){setView(next);save({mapView:next})}
   const chapter=selected&&db.get(selected.verseId)
   return <div className="atlas-desk baptist-atlas">
@@ -97,7 +96,7 @@ export default function BaptistAtlas({collections,onCollection,studyEdition,bapt
         <h4>Location evidence</h4>
         {places.length?<div className="baptist-place-list">{places.map(p=><button key={p.id} aria-pressed={active?.id===p.id} onClick={()=>choosePlace(p.id)}><MapPin size={16}/><span>{p.title}<small>{statusLabels[p.status]}{!p.point?' · no map marker':''}</small></span></button>)}</div>:<p className="small">No verified mapped location for this passage group.</p>}
         {active&&<div className="baptist-location"><strong>{active.title}</strong><p className="small">{active.description}</p><p className="small">{active.limit}</p>{active.point&&<small>{active.point[1].toFixed(3)}° N · {active.point[0].toFixed(3)}° E · Display anchor only</small>}</div>}
-        {filter!=='external'&&<section aria-label="John atlas verses"><h4>Verses in this selection · {rows.length}</h4><div className="baptist-verse-list" role="group" aria-label="Select verse">{rows.map(r=><button className="pill" key={r.verseId} aria-pressed={selected?.verseId===r.verseId} onClick={()=>chooseVerse(r.verseId)}>{r.label}<small>{categoryLabels[r.category]}</small></button>)}</div>
+        {filter!=='external'&&<section aria-label="John atlas verses"><h4>Verses in this selection · {rows.length}</h4>{notice&&<p className="small" role="status">{notice}</p>}<div className="baptist-verse-list" role="group" aria-label="Select verse">{rows.map(r=><button className="pill" key={r.verseId} aria-pressed={selected?.verseId===r.verseId} onClick={()=>chooseVerse(r.verseId)}>{r.label}<small>{categoryLabels[r.category]}</small></button>)}</div>
         {chapter&&<div className="baptist-reading"><span className="overline">{categoryLabels[selected.category]} · {edition.toUpperCase()}</span><p lang={edition==='vul'?'la':'en'}>{chapter[edition]}</p><div className="atlas-context-actions"><Row icon={BookOpen} title="Study selected verse" onClick={()=>open('study',{verse:chapter.id,edition,linked:true})}/><Row icon={BookOpen} title="Read in context" onClick={()=>open('chapter',{start:chapter.id,edition})}/><Row icon={ArrowLeftRight} title="Compare editions" onClick={()=>open('compare',{start:chapter.id,edition})}/><Row icon={Network} title="Connections" onClick={()=>open('study',{verse:chapter.id,edition,view:'links',linked:true})}/></div></div>}</section>}
         {filter==='external'&&item?.eventIds&&<section><h4>Related Scripture groups</h4><div className="baptist-place-list">{item.eventIds.map(id=>{const e=baptistEvents.find(x=>x.id===id);return e&&<button key={id} onClick={()=>{setFilter('all');save({baptistFilter:'all'});chooseItem(e,'all')}}><BookOpen size={16}/>{e.title}</button>})}</div></section>}
         <details className="atlas-source-details"><summary>Sources and map credits</summary><SourceList refs={[...(item?.sourceRefs||[]),...(active?.sourceRefs||[])]}/><Source href="https://www.naturalearthdata.com/">Natural Earth · Modern physical geography</Source><Source href="https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003">NASA SRTM GL1 · Modern relief</Source><p className="small">Scripture wording is from the bundled selected edition. External sources open only on selection.</p></details>

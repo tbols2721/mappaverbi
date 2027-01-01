@@ -430,6 +430,8 @@ async function run(){
     assert.match(new URL(page.url()).hash,/#study\/Luke\.9\.7\/kjv/)
     await shell('input keyevent 4')
     await atlas.waitFor();assert.equal(await edition.inputValue(),'kjv');assert.equal(await event.inputValue(),'death');assert.equal(await verse.getAttribute('aria-pressed'),'true')
+    await edition.selectOption('drc');assert.equal(await atlas.getByRole('group',{name:'Select verse'}).getByRole('button',{name:/^Luke 9:8/}).getAttribute('aria-pressed'),'true')
+    await edition.selectOption('kjv');assert.equal(await verse.getAttribute('aria-pressed'),'true')
     assert.deepEqual(externalRequests,[],'No external requests from John atlas')
   })
   console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, settled multi-season progress after force-stop, offline dictionary person/place identity, and John the Baptist Atlas exact edition and unlocated evidence passed.')
