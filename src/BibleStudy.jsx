@@ -1,3 +1,4 @@
+import PerspectivesPanel from './PerspectivesPanel.jsx'
 import BaptistStudyEntry from './BaptistStudyEntry.jsx'
 import RomanContextEntry from './RomanContextEntry.jsx'
 import { ChurchLink, Reception } from './Reception.jsx'
@@ -240,6 +241,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
           <EditionReading v={v} version={version}/>
         </aside>
       </div></StudyDisclosure>
+      {deep&&<StudyDisclosure id="perspectives" title="Perspectives & law · reviewed sample"><PerspectivesPanel db={db} verseId={v.id} edition={version} onNavigate={({verseId,edition})=>open('study',{verse:verseId,edition,linked:true,overlay:true})}/></StudyDisclosure>}
       <StudyDisclosure id="reading" title="Interpretation and theology" initialOpen={selected==='reading'}>
         {note&&<><span className="overline">Passage study · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
           <h3>Catholic interpretation of this passage</h3><p>{note[5]}</p><Refs ids={note[6]}/>

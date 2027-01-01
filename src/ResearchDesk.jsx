@@ -76,7 +76,7 @@ function ResearchPane({pane,anchor,patch,navigate,remove,app}){
  }
  const localized=ref?{...app,row:app.db.get(ref.id),lang:ref.edition,panel:{name:'study',verse:ref.id,edition:ref.edition,from:ref.from,to:ref.to,view:pane.view||'texts',studyDisclosures:pane.studyDisclosures},
    amend:value=>{const next=reference(app.db,value.verse||ref.id,value.edition||ref.edition);if(next&&(next.id!==ref.id||next.edition!==ref.edition))choose({...next,from:value.from,to:value.to});patch({view:value.view??pane.view,studyDisclosures:value.studyDisclosures??pane.studyDisclosures})},
-   open:(name,args={})=>{if(name==='study'&&args.verse&&reference(app.db,args.verse,args.edition||ref.edition)){choose({id:args.verse,edition:args.edition||ref.edition,from:args.from,to:args.to});patch({view:args.view||'texts'});return}app.open(name,args)}
+   open:(name,args={})=>{if(name==='study'&&!args.overlay&&args.verse&&reference(app.db,args.verse,args.edition||ref.edition)){choose({id:args.verse,edition:args.edition||ref.edition,from:args.from,to:args.to});patch({view:args.view||'texts'});return}app.open(name,args)}
  }:app
  return <section className="research-pane" aria-label={paneTypes[pane.type]+' pane '+pane.id} data-pane-id={pane.id}>
  <header className="research-pane-head"><div><h2>{paneTypes[pane.type]}</h2><small>{ref?app.db.get(ref.id).ref+' · '+ref.edition.toUpperCase():'No parallel available'}</small></div>
