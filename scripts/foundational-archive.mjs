@@ -1,5 +1,5 @@
 import {createHash,randomBytes} from 'node:crypto'
-import {closeSync,constants,fstatSync,fsyncSync,lstatSync,mkdirSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs'
+import {closeSync,constants,fstatSync,fsyncSync,lstatSync,mkdirSync,openSync,opendirSync,readFileSync,renameSync,unlinkSync,writeFileSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {churchDocuments,churchDocumentEditions} from '../src/churchDocuments.js'
@@ -107,23 +107,37 @@ function safeDirectories(path){
     safeDirectory(current)
   }
 }
-function managed(path){return path==='manifest.json'||path==='README.md'||path.endsWith('.txt')}
-function existingFiles(path=root,prefix=''){
-  if(path===root)checkAncestors()
-  safeDirectory(path)
-  const result=[]
-  for(const name of readdirSync(path)){
-    const sub=prefix+name,actual=join(path,name),info=lstatSync(actual)
-    if(info.isSymbolicLink())throw new Error('Archive contains symlink')
-    if(info.isDirectory()){
-      if(sub==='GUIDE.md')throw new Error('Unsafe archival guide')
-      result.push(...existingFiles(actual,sub+'/'))
-    }else{
-      safeRegular(info)
-      if(managed(sub))result.push(sub)
-      else if(sub!=='GUIDE.md')throw new Error('Unexpected archive entry: '+sub)
-    }
+function existingFiles(expected){
+  checkAncestors()
+  const allowedDirectories=new Set()
+  for(const path of expected.keys()){
+    const components=path.split('/')
+    for(let i=1;i<components.length;i++)allowedDirectories.add(components.slice(0,i).join('/'))
   }
+  const result=[]
+  const limit=expected.size+allowedDirectories.size+1 // optional human-maintained guide
+  let count=0
+  function visit(path,prefix=''){
+    safeDirectory(path)
+    const dir=opendirSync(path,{bufferSize:16})
+    try{
+      for(let entry;(entry=dir.readSync());){
+        if(++count>limit)throw new Error('Archive entry count exceeds expected file set')
+        const sub=prefix+entry.name,actual=join(path,entry.name),info=lstatSync(actual)
+        if(info.isSymbolicLink())throw new Error('Archive contains symlink')
+        if(info.isDirectory()){
+          if(sub==='GUIDE.md')throw new Error('Unsafe archival guide')
+          if(!allowedDirectories.has(sub))throw new Error('Unexpected archive directory: '+sub)
+          visit(actual,sub+'/')
+        }else{
+          safeRegular(info)
+          if(expected.has(sub))result.push(sub)
+          else if(sub!=='GUIDE.md')throw new Error('Unrecognized managed archive file: review before regeneration')
+        }
+      }
+    }finally{dir.closeSync()}
+  }
+  visit(root)
   return result
 }
 function readManaged(path,expectedSize){
@@ -134,7 +148,7 @@ function readManaged(path,expectedSize){
   try{const info=fstatSync(fd);safeRegular(info);if(info.size!==expectedSize)throw new Error('Archive size differs');return readFileSync(fd)}finally{closeSync(fd)}
 }
 export function checkArchive(){
-  const expected=prepare(), actual=existingFiles()
+  const expected=prepare(), actual=existingFiles(expected)
   if(actual.length!==expected.size||actual.some(p=>!expected.has(p)))throw new Error('Archive file set differs from the text catalogue')
   for(const [path,bytes] of expected){
     safeRegular(lstatSync(join(root,path)))
@@ -169,7 +183,7 @@ function replaceFile(path,bytes){
 function writeArchive(){
   const files=prepare()
   // Preflight the entire known archive before changing any file.
-  if(existingFiles().some(path=>!files.has(path)))throw new Error('Unrecognized managed archive file: review before regeneration')
+  existingFiles(files)
   for(const [path,bytes] of files)replaceFile(path,bytes)
   return checkArchive()
 }

@@ -88,3 +88,26 @@ test('clean fixture writes exactly expected files, preserves guide and refuses u
     assert.equal(readFileSync(join(out,'unexpected.txt'),'utf8'),original)
   })
 })
+
+test('preflight rejects expected-file directories and unrelated empty directories before replacing any file',()=>{
+  for(const directory of ['manifest.json','unexpected-empty','councils/unexpected-empty']){
+    fixture(({out,run})=>{
+      mkdirSync(out,{recursive:true})
+      assert.equal(run('--write').status,0)
+      const manifest=join(out,'manifest.json')
+      const readme=join(out,'README.md')
+      const previousReadme='unchanged sentinel before regeneration\n'
+      writeFileSync(readme,previousReadme)
+      const previousManifest=readFileSync(manifest)
+      const dest=join(out,directory)
+      if(directory==='manifest.json')rmSync(dest)
+      mkdirSync(dest)
+      failure(run('--write'),/Unexpected archive directory|entry count exceeds/)
+      failure(run('--check'),/Unexpected archive directory|entry count exceeds/)
+      assert.equal(readFileSync(readme,'utf8'),previousReadme)
+      if(directory!=='manifest.json')assert.deepEqual(readFileSync(manifest),previousManifest)
+      assert.deepEqual(readdirSync(dest),[])
+      assert.ok(!readdirSync(out,{recursive:true}).some(name=>String(name).includes('.mappaverbi-archive-')))
+    })
+  }
+})
