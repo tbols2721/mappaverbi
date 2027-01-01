@@ -80,6 +80,20 @@ const summary={
  'gen33-20':[['After the purchase Jacob establishes an altar.','gen33-20-note'],['Rashi emphasizes remembrance of help from God; Calvin emphasizes worship and promise.','gen33-20-rashi','gen33-20-calvin']],
  'john3-14-16':[['John links the serpent analogy to belief and life. The USCCB and Calvin read the lifting phrase differently.','john3-14-note','john3-14-calvin'],['Chrysostom relates rescue to Christ’s death, while the Mishnah discusses the Torah episode in its own Jewish context.','john3-14-chrysostom','john3-serpent-context']]
 }
+const outlines={
+ 'gen33-chapter':[
+  [1,4,'Meeting','Jacob approaches with his household; Esau welcomes him.','gen33-chapter-text'],
+  [5,11,'Family and gifts','Jacob and Esau discuss the household and offering.','gen33-chapter-text','gen33-chapter-rashi'],
+  [12,17,'Different routes','The brothers part; Jacob goes to Succoth.','gen33-chapter-text','gen33-chapter-calvin'],
+  [18,20,'Settlement and worship','Jacob buys land near Shechem and establishes an altar.','gen33-chapter-text']
+ ],
+ 'john3-chapter':[
+  [1,10,'New birth','The conversation with Nicodemus turns to birth and Spirit.','john3-chapter-text'],
+  [11,21,'Testimony and life','The serpent comparison appears in discussion of faith, life and response.','john3-chapter-text','john3-chapter-calvin'],
+  [22,30,'Baptism and testimony','The Baptist redirects attention toward Jesus.','john3-chapter-text'],
+  [31,36,'Witness from above','The closing unit concerns testimony, life and response; speaker boundaries are debated.','john3-chapter-text']
+ ]
+}
 const link={id:'john-lifting-difference',from:{kind:'claim',id:'john3-14-note'},to:{kind:'claim',id:'john3-14-calvin'},relation:'disagrees-with',basis:[{sourceId:'john3-usccb',locator:'3:14 note'},{sourceId:'calvin-john3',locator:'3:14 commentary'}],limits:'Difference in the interpretation of lifting; not a disagreement about all saving work.',status:'source-checked',checked}
 const expectedBooks={Gen:[1530,1530,1530,1533,1533],John:[879,879,880,879,879]}
 function range(db,book,c,from,to){
@@ -109,6 +123,6 @@ export function loadMeaningPilot(db){
   makeScope(db,'gen33-19','Gen','verse-range',33,19,19),makeScope(db,'gen33-20','Gen','verse-range',33,20,20),
   makeScope(db,'john3-14-16','John','verse-range',3,14,16)]
  const index=createResearchEvidenceIndex({schema:1,sources,scopes,claims,links:[link]},db)
- const value=Object.freeze({index,sections,summary,coverage:'Pilot: 2 book orientations, 2 chapter guides, 5 specific verse rows in 2 passage groups. Source checked; independent editorial review not recorded.'})
+ const value=Object.freeze({index,sections,summary,outlines,coverage:'Pilot: 2 book orientations, 2 chapter guides, 5 specific verse rows in 2 passage groups. Source checked; independent editorial review not recorded.'})
  cache={db,value};return value
 }

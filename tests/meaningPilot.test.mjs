@@ -39,5 +39,14 @@ test('pilot book/chapter coverage separate from selected verse coverage',()=>{
  assert.deepEqual(model.index.scopeContext('john3-chapter','web').target.chapterIds,['John.3'])
  assert.equal(model.index.scopeContext('gen33-chapter','drc').target.ids.length,20)
  assert.equal(model.index.scopeContext('john3-chapter','web').target.ids.length,36)
+ for(const [scope,blocks] of Object.entries(model.outlines)){
+  let last=0
+  for(const [start,end,title,summary,...ids] of blocks){
+   assert.equal(start,last+1);assert.ok(end>=start&&title&&summary&&ids.length)
+   assert.ok(ids.every(id=>model.index.trace(id,'drc').scope.id===scope))
+   last=end
+  }
+  assert.equal(last,model.index.scopeContext(scope,'drc').target.ids.length)
+ }
  assert.match(model.coverage,/2 book orientations, 2 chapter guides, 5 specific verse rows/)
 })
