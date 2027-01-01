@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
+import { checkInterfaces } from './interfaces.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
@@ -460,6 +461,7 @@ try{
   await plain.getByText(/Hold the crucifix/).waitFor()
   await plain.close()
   console.log('3D Rosary selection, zoom, rotation, offline reload and no-WebGL guide passed.')
+  await checkInterfaces(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')

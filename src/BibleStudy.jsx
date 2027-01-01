@@ -17,6 +17,7 @@ import { catalog, entryByID } from './church.js'
 import { people } from './people/index.js'
 import file from './cross.bin?url'
 import links from './links.json'
+import { WorkspacePassage, ReferenceRail, ConnectionPanel, ComparedPassage, workspaceConnection } from './StudyWorkspace.jsx'
 
 const ccc='https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html'
 const archive='https://www.newadvent.org/fathers/'
@@ -41,13 +42,16 @@ function Patristic({v,modern}){
 }
 
 export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
-  const {db,row,lang,open,amend,go}=useApp()
+  const {db,row,lang,open,amend,go,interfaceMode}=useApp()
+  const workspace=interfaceMode!=='classic'
+  const [compareChoice,showCompare]=useState(null)
+  const compareOpen=compareChoice??interfaceMode==='crimson'
   const v=db.get(verse)||row, version=edition||lang
   const book=db.books[v.b], [setting,reading,source,topics]=bookNotes[book.code]
   const [data,ready]=useState(null), [error,fail]=useState(false), top=useRef()
   useEffect(()=>{getTable().then(ready).catch(()=>fail(true))},[])
   useLayoutEffect(()=>{
-    top.current.parentElement.scrollTop=0
+    if(top.current?.parentElement)top.current.parentElement.scrollTop=0
     const rail=top.current.querySelector('.range-rail'),current=rail?.querySelector('[aria-current]')
     if(current)rail.scrollLeft=current.offsetLeft-rail.offsetLeft-rail.clientWidth/2
     const list=top.current.querySelector('.long-lines'),selected=list?.querySelector('[aria-current]')
@@ -86,6 +90,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
   const numberNote=version==='vul'&&traditional&&traditional!==v?
     <small className="number-note">The Vulgate divides this saying differently. The study follows {traditional.ref} in Douay–Rheims.</small>:traditional&&modern&&traditional!==modern?
     <small className="number-note">Compare {traditional.ref} in Douay–Rheims with {modern.ref} in KJV. Numbering and verse boundaries vary by edition.</small>:null
+  const connection=workspace&&workspaceConnection(db,traditional,interfaceMode)
   const note=traditional&&guideFor(traditional)
   const related=note&&entryByID.get(note[8])
   const {sources,words}=parallels(data,db,v,version)
@@ -144,19 +149,42 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
       <button className="link" onClick={()=>choose(v,'links')}>All cross-references</button>
     </section>
   }
-  return <Sheet title={linked?v.ref:'Bible study'} wide>
-    <div ref={top} className="bible-study">
+  useEffect(()=>{
+    if(!workspace)return
+    function keys(e){
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable=true]'))return
+      if(document.querySelector('dialog[open]'))return
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}
+      if(e.key.toLowerCase()==='v'){e.preventDefault();choose(v,'guide')}
+      if(e.key.toLowerCase()==='e'){e.preventDefault();top.current?.querySelector('.workspace-editions [aria-pressed=true]')?.focus()}
+    }
+    window.addEventListener('keydown',keys)
+    return ()=>window.removeEventListener('keydown',keys)
+  },[workspace,v,version,view,from,to])
+  function changeEdition(k){
+    if(k===version)return
+    const parallel=db.parallel(v,version,k)
+    if(parallel?.[k])amend({verse:parallel.id,edition:k,view:selected,from:undefined,to:undefined})
+  }
+  return <Sheet title={linked?v.ref:'Bible study'} wide workspace={workspace} interfaceControl>
+    <div ref={top} className={'bible-study'+(workspace?' study-workspace':'')}>
+      {workspace&&interfaceMode==='crimson'&&<ReferenceRail v={v} version={version} selected={selected} choose={choose} connection={connection}/>}
+      <div className="study-main">
       <div className="bar study-steps">
         <button className="icon" aria-label="Study previous verse" disabled={!db.step(v,version,-1)} onClick={()=>shift(-1)}><ChevronLeft/></button>
         <button className="choose-reference" aria-label="Change study passage" aria-expanded={jump} onClick={()=>showJump(!jump)}>{v.ref} · {version.toUpperCase()} <ChevronRight size={16}/></button>
         <button className="icon" aria-label="Study next verse" disabled={!db.step(v,version,1)} onClick={()=>shift(1)}><ChevronRight/></button>
       </div>
       {jump&&<JumpTo edition={version}/>}
+      {workspace&&<div role="group" aria-label="Study edition" className="workspace-editions">
+        {Object.entries({drc:'DRC',vul:'Vulgate',cpdv:'CPDV',kjv:'KJV',web:'WEB'}).map(([k,label])=>
+          <button key={k} aria-pressed={version===k} disabled={!db.parallel(v,version,k)?.[k]} onClick={()=>changeEdition(k)}>{label}</button>)}
+      </div>}
       {span.range&&<div className="range-rail">
         <strong>{span.label}</strong>
         {span.lines.map(x=><button className="number" key={x.id} aria-label={'Go to verse '+x.n} aria-current={x===v?'true':undefined} onClick={()=>choose(x,view)}>{x.n}</button>)}
       </div>}
-      <p className="quote study-verse"  lang={version==='vul'?'la':'en'}>{v[version]}</p>
+      {workspace?<WorkspacePassage v={v} version={version} span={span} choose={choose} view={view}/>:<p className="quote study-verse"  lang={version==='vul'?'la':'en'}>{v[version]}</p>}
       {numberNote}
       <div className="actions study-actions">
         {linked&&<button className="primary" onClick={()=>go(v,version)}>Read verse</button>}
@@ -165,6 +193,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         <button className="pill" onClick={()=>open('note',{start:v.id,edition:version})}>Note</button>
       </div>
       <Choice label="Bible study section" options={options} value={selected} change={view=>amend({view,verse:v.id,edition:version})}/>
+      {workspace&&interfaceMode==='crimson'&&compareOpen&&<ComparedPassage connection={connection}/>}
       {volume?.failed&&<small role="alert">Some annotations could not load. Reconnect and reopen this study.</small>}
       <div key={v.id+'-'+selected} className="notes-body">
       {selected==='guide'&&<div className="guide-columns">
@@ -261,6 +290,12 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         <div className="sources"><Source href={archive}>Church Fathers · Works by author</Source><Source href={ccc}>Catechism · Interpreting Scripture</Source></div>
       </>}
       </div>
+      {workspace&&interfaceMode==='emerald'&&<footer className="workspace-keys" aria-label="Keyboard shortcuts">
+        <span><kbd>←</kbd> <kbd>→</kbd> Change verse</span><span><kbd>E</kbd> Change edition</span>
+        <span><kbd>V</kbd> Verse guide</span><span><kbd>/</kbd> Search</span><span><kbd>Ctrl/Cmd K</kbd> Search</span>
+      </footer>}
+      </div>
+      {workspace&&<ConnectionPanel v={v} connection={connection} mode={interfaceMode} onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>}
     </div>
   </Sheet>
 }
