@@ -64,6 +64,13 @@ Run the synthetic negative/contract checks independently of any sources:
 python3 -B -m unittest discover -s tests -p original_language_import_test.py -v
 ```
 
+The existing hosted Check workflow explicitly selects only the synthetic
+class with `python3 -B tests/original_language_import_test.py Synthetic -v`.
+That step performs no upstream download and reports only synthetic tests,
+not a corpus validation. The existing CodeQL configuration scans JavaScript
+and TypeScript, not this offline Python importer. Source review and actual
+pinned-source validation remain separate gates.
+
 Actual pinned-source tests are explicitly skipped unless all three local
 source roots are supplied:
 
