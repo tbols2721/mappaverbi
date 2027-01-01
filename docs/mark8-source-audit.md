@@ -1,0 +1,9 @@
+# Mark 8 source-only editorial candidate
+
+39 original guides / 195 actual semantic native anchors validated. Direct [WEB Mark 8](https://ebible.org/engwebp/MRK08.htm), [WEB Mark 9:1–2](https://ebible.org/engwebp/MRK09.htm), and [Catena Aurea Mark 8 and 9:1, 1842 edition](https://www.jonhaines.com/thomas/english/CAMark.htm) checked. Catena section at end of chapter 8 and opening of chapter 9 directly confirms Theophylact Transfiguration preview and Bede alternative development of the Church interpretations. Origen Commentary on Matthew 12.15 quoted in Catena verified for distinct Peter confession wording. No copied modern prose or source media.
+
+Native edition distinctions and mapping: 8:1–10 separate second feeding; seven loaves, few fish not exactly two, roughly four thousand, seven baskets; 8:19–20 explicitly recalls both events. Dalmanutha uncertain, no inferred location. 8:17 first three blinded heart vs hardened KJV/WEB; 8:25 first three see all things vs last two people/everyone. 8:26 first three conditional entry vs KJV/WEB explicit prohibition; no medical instruction. 8:27–30 no invented shrine or Matthew's expanded confession in Mark. 8:35 all English life; 8:36–37 first four soul vs WEB life, VUL anima. Cross imagery no encouragement to seek suffering or accept abuse.
+
+**Boundary**: Mark8 guide 39 uses actual native DRC/VUL/CPDV Mark.8.39 and KJV/WEB Mark.9.1. They contain the same kingdom-coming statement. Native Mark.8.39 English is absent, not generated. Guide uses WEB 9 as its basis with dual explicit display locator; next chapter's first transfiguration guide must use native Mark.9.1 for DRC/VUL/CPDV and Mark.9.2 for KJV/WEB. No inferred arithmetic over later rows until actual text compared. All 195 edition+ref keys unique within chapter8. No claimed timetable or proof of one fulfillment.
+
+No independent or human review, runtime registration or publication claimed.

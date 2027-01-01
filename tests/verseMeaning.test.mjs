@@ -19,7 +19,9 @@ test('Exact verse guide anchors resolve in actual editions; Psalm numbers are no
   assert.equal(verseMeaningAt(db,'Ps.'+chapter+'.17',e),null)
   assert.match(db.get('Ps.'+chapter+'.15')[e],e==='vul'?/Oculi.*(?:laqueo.*pedes)/:/eyes.*(?:feet.*(?:snare|net))/i)
   for(let n=1;n<=25;n++)assert.equal(verseMeaningAt(db,'Matt.1.'+n,e)?.id,'matthew1-'+n)
-  assert.equal(verseMeaningAt(db,'Mark.1.1',e),null)
+  assert.equal(verseMeaningAt(db,'Mark.1.1',e)?.id,'mark1-1')
+  assert.equal(verseMeaningAt(db,'Luke.1.1',e)?.id,'luke1-1')
+  assert.equal(verseMeaningAt(db,'John.1.1',e)?.id,'john1-1')
   assert.equal(verseMeaningAt(db,'2Macc.1.1',e),null)
  }
  for(const [ref,edition] of [['Ps.24.15','__proto__'],['Ps.24.15','Drc'],['Ps.24.15x','drc'],[null,'drc']])assert.equal(verseMeaningAt(db,ref,edition),null)
@@ -37,6 +39,11 @@ test('Source-checked records have precise cited basis, contextual limits, separa
   if(expected){
    const alternate=entry.id==='matthew23-13'?' (WEB 23:14)':entry.id==='matthew23-14'?' (WEB 23:13)':''
    assert.equal(x.locator,(entry.book==='Ps'?'Psalm ':'Matthew ')+expected[1]+':'+expected[2]+alternate)
+  }
+  if(entry.book==='Mark'){
+   const [,c,n]=entry.id.match(/^mark(\d+)-(\d+)$/)
+   const locator=c==='8'&&n==='39'?'Mark 8:39 (DRC/VUL/CPDV); 9:1 (KJV/WEB)':c==='9'?'Mark 9:'+n+' (KJV/WEB); 9:'+(Number(n)-1)+' (DRC/VUL/CPDV)':'Mark '+c+':'+n
+   assert.equal(x.locator,locator)
   }
   assert.ok(sources[x.basis]&&x.contextLocator)
   for(const k of ['summary','context','reflection','limits'])assert.ok(typeof x[k]==='string'&&x[k].length>20&&x[k].length<1100)
@@ -161,8 +168,52 @@ test('Matthew 9–28 exact reviewed native coverage, including combined petition
   assert.match((await loadVerseMeaning(b)).record.summary,/widow/i)
   assert.equal(verseMeaningAt(db,'Matt.26.1',e).id,'matthew26-1')
   assert.equal(verseMeaningAt(db,'Matt.28.20',e).id,'matthew28-20')
-  assert.equal(verseMeaningAt(db,'Mark.1.1',e),null)
+  assert.equal(verseMeaningAt(db,'Mark.1.1',e)?.id,'mark1-1')
+  assert.equal(verseMeaningAt(db,'Luke.1.1',e)?.id,'luke1-1')
+  assert.equal(verseMeaningAt(db,'John.1.1',e)?.id,'john1-1')
  }
+})
+test('Mark complete exact native rows match independently reviewed intake and no guessed cross-chapter anchors',async()=>{
+ const counts=[45,28,35,41,43,56,37,39,49,52,33,44,37,72,47,20]
+ const mark=verseMeaningManifest.filter(x=>x.book==='Mark')
+ assert.equal(mark.length,678)
+ assert.equal(mark.reduce((n,x)=>n+Object.values(x.refs).filter(Boolean).length,0),3387)
+ for(let c=1;c<=16;c++){
+  const intake=JSON.parse(readFileSync(new URL('../docs/mark'+c+'-anchors.json',import.meta.url),'utf8'))
+  const entries=mark.filter(x=>x.shard==='mark'+c)
+  assert.equal(entries.length,counts[c-1])
+  assert.deepEqual(entries.map(x=>[x.id,x.refs]),intake.map(x=>[x.id,x.refs]))
+  for(const x of entries){
+   assert.equal(x.status,'independently-reviewed');assert.equal(x.publication,null)
+   assert.ok(validMeaningStatus(x))
+   const {record}=await loadVerseMeaning(x)
+   if(c===16&&Number(x.id.split('-')[1])>=9)assert.match(record.limits,/traditional longer ending.*all five bundled editions/)
+  }
+ }
+ const rows=db.books.find(x=>x.code==='Mark').chapters.flatMap(c=>c.rows)
+ let nulls=0
+ for(const e of meaningEditions){
+  const latin=['drc','vul','cpdv'].includes(e)
+  const actual=rows.filter(r=>r[e]).map(r=>r.id).sort()
+  const refs=mark.map(x=>x.refs[e]).filter(Boolean).sort()
+  assert.deepEqual(refs,actual);assert.equal(refs.length,latin?677:678)
+  for(const x of mark){
+   if(x.refs[e]===null){nulls++;assert.equal(x.id,'mark4-41');assert.ok(latin)}
+   else assert.equal(verseMeaningAt(db,x.refs[e],e),x)
+  }
+  assert.equal(verseMeaningAt(db,'Mark.4.40',e)?.id,'mark4-40')
+  assert.equal(verseMeaningAt(db,'Mark.4.41',e)?.id??null,latin?null:'mark4-41')
+  assert.equal(verseMeaningAt(db,'Mark.8.38',e)?.id,'mark8-38')
+  assert.equal(verseMeaningAt(db,'Mark.8.39',e)?.id??null,latin?'mark8-39':null)
+  assert.equal(verseMeaningAt(db,'Mark.9.1',e)?.id,latin?'mark9-2':'mark8-39')
+  assert.equal(verseMeaningAt(db,'Mark.9.2',e)?.id,latin?'mark9-3':'mark9-2')
+  assert.equal(verseMeaningAt(db,'Mark.9.'+(latin?49:50),e)?.id,'mark9-50')
+  if(latin)assert.equal(verseMeaningAt(db,'Mark.9.50',e),null)
+  assert.match((await loadVerseMeaning(verseMeaningAt(db,latin?'Mark.8.39':'Mark.9.1',e))).record.summary,/kingdom coming in power/)
+  assert.match((await loadVerseMeaning(verseMeaningAt(db,latin?'Mark.9.1':'Mark.9.2',e))).record.summary,/transfigured/)
+  assert.equal(verseMeaningAt(db,'Mark.16.20',e)?.id,'mark16-20')
+ }
+ assert.equal(nulls,3)
 })
 test('Coverage ledger is reproducible, exact native edition denominators and no inflated source-review/publication counts',()=>{
  const x=makeVerseMeaningCoverage(),onDisk=readFileSync(new URL('../docs/verse-meaning-coverage.json',import.meta.url),'utf8')
@@ -172,23 +223,35 @@ test('Coverage ledger is reproducible, exact native edition denominators and no 
  assert.deepEqual(x.availableChapters,[1334,1334,1334,1189,1189])
  assert.deepEqual(x.newTestamentAvailableChapters,[260,260,260,260,260])
  assert.equal(x.books.length,73);assert.equal(x.books.slice(46).length,27)
- const m=x.books.find(x=>x.book==='Matt')
+ const m=x.books.find(x=>x.book==='Matt'),mark=x.books.find(x=>x.book==='Mark'),luke=x.books.find(x=>x.book==='Luke'),john=x.books.find(x=>x.book==='John')
+ assert.equal(john.chapterCount,21)
+ assert.equal(luke.chapterCount,24)
+ assert.equal(mark.chapterCount,16)
  assert.equal(m.chapterCount,28)
  assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').length,1071)
- assert.equal(verseMeaningManifest.length,1074)
+ assert.equal(verseMeaningManifest.length,3783)
  assert.equal(verseMeaningManifest.filter(v=>v.book==='Matt').reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5352)
- assert.equal(verseMeaningManifest.reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),5367)
+ assert.equal(verseMeaningManifest.reduce((n,v)=>n+Object.values(v.refs).filter(Boolean).length,0),18904)
  for(const [i,e] of meaningEditions.entries()){
   assert.equal(m.totals[i][0],i<3?1070:1071)
+  assert.equal(mark.totals[i][0],i<3?677:678)
+  assert.equal(mark.totals[i][6],mark.totals[i][0]);assert.equal(mark.totals[i][9],0)
+  assert.equal(luke.totals[i][0],e==='web'?1150:1151)
+  assert.equal(luke.totals[i][6],luke.totals[i][0]);assert.equal(luke.totals[i][9],0)
   for(const [status,col] of [['draft',4],['source-checked',5],['independently-reviewed',6],['published',7],['withdrawn',8]]){
    const rows=verseMeaningManifest.filter(v=>v.status===status&&v.refs[e]!==null)
    assert.equal(x.totals[i][col],rows.length)
    assert.equal(m.totals[i][col],rows.filter(v=>v.book==='Matt').length)
+   assert.equal(mark.totals[i][col],rows.filter(v=>v.book==='Mark').length)
+   assert.equal(luke.totals[i][col],rows.filter(v=>v.book==='Luke').length)
+   assert.equal(john.totals[i][col],rows.filter(v=>v.book==='John').length)
    assert.equal(x.newTestamentTotals[i][col],rows.filter(v=>db.get(v.refs[e]).b>=46).length)
   }
   assert.equal(m.totals[i][6],i<3?1070:1071)
   assert.equal(m.totals[i][9],0)
-  assert.equal(x.totals[i][6],i<3?1073:1074)
+  assert.deepEqual(john.totals[i][0],e==='cpdv'?880:879)
+  assert.equal(john.totals[i][6],john.totals[i][0]);assert.equal(john.totals[i][9],0)
+  assert.equal(x.totals[i][6],[3780,3780,3781,3782,3781][i])
   assert.equal(x.totals[i][7],0)
   assert.equal(x.totals[i][9],x.totals[i][0]-x.totals[i][5]-x.totals[i][6]-x.totals[i][7])
   for(const book of x.books)for(const row of book.chapters){

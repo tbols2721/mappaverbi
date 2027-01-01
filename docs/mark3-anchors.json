@@ -1,0 +1,597 @@
+[
+  {
+    "id": "mark3-1",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.1",
+      "vul": "Mark.3.1",
+      "cpdv": "Mark.3.1",
+      "kjv": "Mark.3.1",
+      "web": "Mark.3.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-2",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.2",
+      "vul": "Mark.3.2",
+      "cpdv": "Mark.3.2",
+      "kjv": "Mark.3.2",
+      "web": "Mark.3.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-3",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.3",
+      "vul": "Mark.3.3",
+      "cpdv": "Mark.3.3",
+      "kjv": "Mark.3.3",
+      "web": "Mark.3.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-4",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.4",
+      "vul": "Mark.3.4",
+      "cpdv": "Mark.3.4",
+      "kjv": "Mark.3.4",
+      "web": "Mark.3.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-5",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.5",
+      "vul": "Mark.3.5",
+      "cpdv": "Mark.3.5",
+      "kjv": "Mark.3.5",
+      "web": "Mark.3.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-6",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.6",
+      "vul": "Mark.3.6",
+      "cpdv": "Mark.3.6",
+      "kjv": "Mark.3.6",
+      "web": "Mark.3.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-7",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.7",
+      "vul": "Mark.3.7",
+      "cpdv": "Mark.3.7",
+      "kjv": "Mark.3.7",
+      "web": "Mark.3.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-8",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.8",
+      "vul": "Mark.3.8",
+      "cpdv": "Mark.3.8",
+      "kjv": "Mark.3.8",
+      "web": "Mark.3.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-9",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.9",
+      "vul": "Mark.3.9",
+      "cpdv": "Mark.3.9",
+      "kjv": "Mark.3.9",
+      "web": "Mark.3.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-10",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.10",
+      "vul": "Mark.3.10",
+      "cpdv": "Mark.3.10",
+      "kjv": "Mark.3.10",
+      "web": "Mark.3.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-11",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.11",
+      "vul": "Mark.3.11",
+      "cpdv": "Mark.3.11",
+      "kjv": "Mark.3.11",
+      "web": "Mark.3.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-12",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.12",
+      "vul": "Mark.3.12",
+      "cpdv": "Mark.3.12",
+      "kjv": "Mark.3.12",
+      "web": "Mark.3.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-13",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.13",
+      "vul": "Mark.3.13",
+      "cpdv": "Mark.3.13",
+      "kjv": "Mark.3.13",
+      "web": "Mark.3.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-14",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.14",
+      "vul": "Mark.3.14",
+      "cpdv": "Mark.3.14",
+      "kjv": "Mark.3.14",
+      "web": "Mark.3.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-15",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.15",
+      "vul": "Mark.3.15",
+      "cpdv": "Mark.3.15",
+      "kjv": "Mark.3.15",
+      "web": "Mark.3.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-16",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.16",
+      "vul": "Mark.3.16",
+      "cpdv": "Mark.3.16",
+      "kjv": "Mark.3.16",
+      "web": "Mark.3.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-17",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.17",
+      "vul": "Mark.3.17",
+      "cpdv": "Mark.3.17",
+      "kjv": "Mark.3.17",
+      "web": "Mark.3.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-18",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.18",
+      "vul": "Mark.3.18",
+      "cpdv": "Mark.3.18",
+      "kjv": "Mark.3.18",
+      "web": "Mark.3.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-19",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.19",
+      "vul": "Mark.3.19",
+      "cpdv": "Mark.3.19",
+      "kjv": "Mark.3.19",
+      "web": "Mark.3.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-20",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.20",
+      "vul": "Mark.3.20",
+      "cpdv": "Mark.3.20",
+      "kjv": "Mark.3.20",
+      "web": "Mark.3.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-21",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.21",
+      "vul": "Mark.3.21",
+      "cpdv": "Mark.3.21",
+      "kjv": "Mark.3.21",
+      "web": "Mark.3.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-22",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.22",
+      "vul": "Mark.3.22",
+      "cpdv": "Mark.3.22",
+      "kjv": "Mark.3.22",
+      "web": "Mark.3.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-23",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.23",
+      "vul": "Mark.3.23",
+      "cpdv": "Mark.3.23",
+      "kjv": "Mark.3.23",
+      "web": "Mark.3.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-24",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.24",
+      "vul": "Mark.3.24",
+      "cpdv": "Mark.3.24",
+      "kjv": "Mark.3.24",
+      "web": "Mark.3.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-25",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.25",
+      "vul": "Mark.3.25",
+      "cpdv": "Mark.3.25",
+      "kjv": "Mark.3.25",
+      "web": "Mark.3.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-26",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.26",
+      "vul": "Mark.3.26",
+      "cpdv": "Mark.3.26",
+      "kjv": "Mark.3.26",
+      "web": "Mark.3.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-27",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.27",
+      "vul": "Mark.3.27",
+      "cpdv": "Mark.3.27",
+      "kjv": "Mark.3.27",
+      "web": "Mark.3.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-28",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.28",
+      "vul": "Mark.3.28",
+      "cpdv": "Mark.3.28",
+      "kjv": "Mark.3.28",
+      "web": "Mark.3.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-29",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.29",
+      "vul": "Mark.3.29",
+      "cpdv": "Mark.3.29",
+      "kjv": "Mark.3.29",
+      "web": "Mark.3.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-30",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.30",
+      "vul": "Mark.3.30",
+      "cpdv": "Mark.3.30",
+      "kjv": "Mark.3.30",
+      "web": "Mark.3.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-31",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.31",
+      "vul": "Mark.3.31",
+      "cpdv": "Mark.3.31",
+      "kjv": "Mark.3.31",
+      "web": "Mark.3.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-32",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.32",
+      "vul": "Mark.3.32",
+      "cpdv": "Mark.3.32",
+      "kjv": "Mark.3.32",
+      "web": "Mark.3.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-33",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.33",
+      "vul": "Mark.3.33",
+      "cpdv": "Mark.3.33",
+      "kjv": "Mark.3.33",
+      "web": "Mark.3.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-34",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.34",
+      "vul": "Mark.3.34",
+      "cpdv": "Mark.3.34",
+      "kjv": "Mark.3.34",
+      "web": "Mark.3.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark3-35",
+    "book": "Mark",
+    "shard": "mark3",
+    "refs": {
+      "drc": "Mark.3.35",
+      "vul": "Mark.3.35",
+      "cpdv": "Mark.3.35",
+      "kjv": "Mark.3.35",
+      "web": "Mark.3.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]

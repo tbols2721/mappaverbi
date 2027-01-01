@@ -1,0 +1,750 @@
+[
+  {
+    "id": "mark12-1",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.1",
+      "vul": "Mark.12.1",
+      "cpdv": "Mark.12.1",
+      "kjv": "Mark.12.1",
+      "web": "Mark.12.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-2",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.2",
+      "vul": "Mark.12.2",
+      "cpdv": "Mark.12.2",
+      "kjv": "Mark.12.2",
+      "web": "Mark.12.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-3",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.3",
+      "vul": "Mark.12.3",
+      "cpdv": "Mark.12.3",
+      "kjv": "Mark.12.3",
+      "web": "Mark.12.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-4",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.4",
+      "vul": "Mark.12.4",
+      "cpdv": "Mark.12.4",
+      "kjv": "Mark.12.4",
+      "web": "Mark.12.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-5",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.5",
+      "vul": "Mark.12.5",
+      "cpdv": "Mark.12.5",
+      "kjv": "Mark.12.5",
+      "web": "Mark.12.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-6",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.6",
+      "vul": "Mark.12.6",
+      "cpdv": "Mark.12.6",
+      "kjv": "Mark.12.6",
+      "web": "Mark.12.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-7",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.7",
+      "vul": "Mark.12.7",
+      "cpdv": "Mark.12.7",
+      "kjv": "Mark.12.7",
+      "web": "Mark.12.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-8",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.8",
+      "vul": "Mark.12.8",
+      "cpdv": "Mark.12.8",
+      "kjv": "Mark.12.8",
+      "web": "Mark.12.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-9",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.9",
+      "vul": "Mark.12.9",
+      "cpdv": "Mark.12.9",
+      "kjv": "Mark.12.9",
+      "web": "Mark.12.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-10",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.10",
+      "vul": "Mark.12.10",
+      "cpdv": "Mark.12.10",
+      "kjv": "Mark.12.10",
+      "web": "Mark.12.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-11",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.11",
+      "vul": "Mark.12.11",
+      "cpdv": "Mark.12.11",
+      "kjv": "Mark.12.11",
+      "web": "Mark.12.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-12",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.12",
+      "vul": "Mark.12.12",
+      "cpdv": "Mark.12.12",
+      "kjv": "Mark.12.12",
+      "web": "Mark.12.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-13",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.13",
+      "vul": "Mark.12.13",
+      "cpdv": "Mark.12.13",
+      "kjv": "Mark.12.13",
+      "web": "Mark.12.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-14",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.14",
+      "vul": "Mark.12.14",
+      "cpdv": "Mark.12.14",
+      "kjv": "Mark.12.14",
+      "web": "Mark.12.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-15",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.15",
+      "vul": "Mark.12.15",
+      "cpdv": "Mark.12.15",
+      "kjv": "Mark.12.15",
+      "web": "Mark.12.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-16",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.16",
+      "vul": "Mark.12.16",
+      "cpdv": "Mark.12.16",
+      "kjv": "Mark.12.16",
+      "web": "Mark.12.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-17",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.17",
+      "vul": "Mark.12.17",
+      "cpdv": "Mark.12.17",
+      "kjv": "Mark.12.17",
+      "web": "Mark.12.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-18",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.18",
+      "vul": "Mark.12.18",
+      "cpdv": "Mark.12.18",
+      "kjv": "Mark.12.18",
+      "web": "Mark.12.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-19",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.19",
+      "vul": "Mark.12.19",
+      "cpdv": "Mark.12.19",
+      "kjv": "Mark.12.19",
+      "web": "Mark.12.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-20",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.20",
+      "vul": "Mark.12.20",
+      "cpdv": "Mark.12.20",
+      "kjv": "Mark.12.20",
+      "web": "Mark.12.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-21",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.21",
+      "vul": "Mark.12.21",
+      "cpdv": "Mark.12.21",
+      "kjv": "Mark.12.21",
+      "web": "Mark.12.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-22",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.22",
+      "vul": "Mark.12.22",
+      "cpdv": "Mark.12.22",
+      "kjv": "Mark.12.22",
+      "web": "Mark.12.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-23",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.23",
+      "vul": "Mark.12.23",
+      "cpdv": "Mark.12.23",
+      "kjv": "Mark.12.23",
+      "web": "Mark.12.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-24",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.24",
+      "vul": "Mark.12.24",
+      "cpdv": "Mark.12.24",
+      "kjv": "Mark.12.24",
+      "web": "Mark.12.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-25",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.25",
+      "vul": "Mark.12.25",
+      "cpdv": "Mark.12.25",
+      "kjv": "Mark.12.25",
+      "web": "Mark.12.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-26",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.26",
+      "vul": "Mark.12.26",
+      "cpdv": "Mark.12.26",
+      "kjv": "Mark.12.26",
+      "web": "Mark.12.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-27",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.27",
+      "vul": "Mark.12.27",
+      "cpdv": "Mark.12.27",
+      "kjv": "Mark.12.27",
+      "web": "Mark.12.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-28",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.28",
+      "vul": "Mark.12.28",
+      "cpdv": "Mark.12.28",
+      "kjv": "Mark.12.28",
+      "web": "Mark.12.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-29",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.29",
+      "vul": "Mark.12.29",
+      "cpdv": "Mark.12.29",
+      "kjv": "Mark.12.29",
+      "web": "Mark.12.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-30",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.30",
+      "vul": "Mark.12.30",
+      "cpdv": "Mark.12.30",
+      "kjv": "Mark.12.30",
+      "web": "Mark.12.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-31",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.31",
+      "vul": "Mark.12.31",
+      "cpdv": "Mark.12.31",
+      "kjv": "Mark.12.31",
+      "web": "Mark.12.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-32",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.32",
+      "vul": "Mark.12.32",
+      "cpdv": "Mark.12.32",
+      "kjv": "Mark.12.32",
+      "web": "Mark.12.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-33",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.33",
+      "vul": "Mark.12.33",
+      "cpdv": "Mark.12.33",
+      "kjv": "Mark.12.33",
+      "web": "Mark.12.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-34",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.34",
+      "vul": "Mark.12.34",
+      "cpdv": "Mark.12.34",
+      "kjv": "Mark.12.34",
+      "web": "Mark.12.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-35",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.35",
+      "vul": "Mark.12.35",
+      "cpdv": "Mark.12.35",
+      "kjv": "Mark.12.35",
+      "web": "Mark.12.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-36",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.36",
+      "vul": "Mark.12.36",
+      "cpdv": "Mark.12.36",
+      "kjv": "Mark.12.36",
+      "web": "Mark.12.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-37",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.37",
+      "vul": "Mark.12.37",
+      "cpdv": "Mark.12.37",
+      "kjv": "Mark.12.37",
+      "web": "Mark.12.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-38",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.38",
+      "vul": "Mark.12.38",
+      "cpdv": "Mark.12.38",
+      "kjv": "Mark.12.38",
+      "web": "Mark.12.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-39",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.39",
+      "vul": "Mark.12.39",
+      "cpdv": "Mark.12.39",
+      "kjv": "Mark.12.39",
+      "web": "Mark.12.39"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-40",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.40",
+      "vul": "Mark.12.40",
+      "cpdv": "Mark.12.40",
+      "kjv": "Mark.12.40",
+      "web": "Mark.12.40"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-41",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.41",
+      "vul": "Mark.12.41",
+      "cpdv": "Mark.12.41",
+      "kjv": "Mark.12.41",
+      "web": "Mark.12.41"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-42",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.42",
+      "vul": "Mark.12.42",
+      "cpdv": "Mark.12.42",
+      "kjv": "Mark.12.42",
+      "web": "Mark.12.42"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-43",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.43",
+      "vul": "Mark.12.43",
+      "cpdv": "Mark.12.43",
+      "kjv": "Mark.12.43",
+      "web": "Mark.12.43"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "mark12-44",
+    "book": "Mark",
+    "shard": "mark12",
+    "refs": {
+      "drc": "Mark.12.44",
+      "vul": "Mark.12.44",
+      "cpdv": "Mark.12.44",
+      "kjv": "Mark.12.44",
+      "web": "Mark.12.44"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]
