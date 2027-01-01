@@ -341,3 +341,29 @@ https://www.naturalearthdata.com/about/terms-of-use/
 Modern local relief: NASA SRTM GL1 v3, via OpenTopography
 https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003
 Exact source and derived asset checksums: maps/provenance.json
+
+People & Places dictionary · STEP Bible TIPNR
+Data created by STEP Bible, based on work at Tyndale House Cambridge.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+https://www.STEPBible.org/
+https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c
+Modified to retain factual source identity keys, proper-name forms, reference
+fields and explicit disambiguation; generated descriptions, other source prose
+and Bible translation text are not included. Current local edition occurrence
+checks and original contextual notes are separate. Source scope is 66 books;
+the Catholic deuterocanonical books and additions require separate reviewed
+coverage. See docs/dictionary-source-audit.md and dictionary-coverage.json.
+
+Biblical location crosswalk · OpenBible.info Bible Geocoding Data
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+https://github.com/openbibleinfo/Bible-Geocoding-Data/tree/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f
+https://www.openbible.info/geo/
+Modified to retain explicitly linked place IDs, shared source references and
+conservative approximate point identifications. Uncertain and unlocated sites
+remain without a map point. No OpenStreetMap geometry, images, copyrighted
+translation excerpts or source descriptions are reproduced.
+Approximate coordinates are linked to explicit Wikidata (CC0) or Pleiades
+(CC BY 3.0) coordinate provenance in the source's modern-place record:
+https://www.wikidata.org/wiki/Wikidata:Licensing
+https://pleiades.stoa.org/downloads
+A modern display point is not proof of an exact ancient event or boundary.
