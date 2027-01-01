@@ -86,22 +86,30 @@ Python 3 installed they also exercise keyboard commands in a synthetic terminal.
 
 ## Study Along: The Chosen
 
-Season 1 includes an offline study companion with eight episodes. The CLI uses
-the same bundled study cards as the web and mobile apps.
+The offline study companion includes all bundled seasons and Christmas specials.
+The CLI uses the same bundled study cards and prayer glossary as web and mobile.
 
 ```sh
 npm run cli -- study-along list
-npm run cli -- study-along S1E1
+npm run cli -- study-along list S3
+npm run cli -- study-along list SPECIALS
+npm run cli -- study-along S3E2
+npm run cli -- study-along SPECIAL-2
+npm run cli -- study-along prayers
+npm run cli -- study-along prayer prayer-shema
 npm --silent run cli -- --json study-along S1E8
 ```
 
 Inside the interactive reader, use `sa` to list the episodes, or `sa S1E3` to
-inspect one. Read a listed reference with `read` or `chapter`; the Study Along
+inspect one. The original numeric aliases 1–8 still select Season 1.
+Use `sa prayers` or `sa prayer prayer-shema` for the historical glossary.
+Read a listed reference with `read` or `chapter`; the Study Along
 command does not change your current verse or edition. Each passage shows the
 exact reader reference for the selected edition, or reports unavailable without
 substituting another translation.
 
-The episode and roundtable source links are printed, not opened. Official
+The episode and available discussion source links are printed, not opened.
+Prayer glossary entries include evidence labels, witness dates and source limits. Official
 episode-related passages do not establish a scene transcript or that a specific
 prayer was spoken. Suggested biblical context, Jewish prayer history and Catholic
 interpretation are labeled separately. Each study card includes references,

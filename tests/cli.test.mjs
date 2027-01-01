@@ -158,7 +158,9 @@ try:
     assert b"Psalm 23:3" in issue("n")
     assert b"Study Along" in issue("sa")
     assert b"Study question:" in issue("sa S1E1")
-    assert b"Only Season 1" in issue("sa S2E1")
+    assert b"Study question:" in issue("sa S2E1")
+    assert b"Study question:" in issue("sa prayer prayer-shema")
+    assert b"Use study-along" in issue("sa S99E1")
     assert b"Psalm 23:4" in issue("n"), "study cards must not move the reader"
     os.write(master, b"g John 3:1x\x7f6\n")
     assert b"John 3:16  " in wait_prompt(b"John 3:16  ")
@@ -192,18 +194,26 @@ test('fixed asset read rejects oversized and nonregular input before allocation'
   }finally{rmSync(cwd,{recursive:true,force:true})}
 })
 
-test('Study Along lists exactly Season 1 and inspects shared cards and sources',async()=>{
-  const {studyAlongEpisodes,studyAlongSources,studyAlongRelationLabels,resolveStudyAlongReference}=await import('../src/studyAlongData.js')
+test('Study Along lists every catalog group and inspects shared cards and sources',async()=>{
+  const {studyAlongEpisodes,studyAlongSources,studyAlongRelationLabels,resolveStudyAlongReference,studyAlongSeasons,episodeToken,referenceForEdition}=await import('../src/studyAlongCatalog.js')
   const result=json('study-along','list')
-  assert.equal(result.season,1)
-  assert.equal(result.episodes.length,8)
+  assert.equal(result.season,null)
+  assert.deepEqual(result.groups.map(g=>g.season),studyAlongSeasons.map(g=>g.season))
+  assert.equal(result.episodes.length,studyAlongEpisodes.length)
+  for(const group of studyAlongSeasons){
+    const filtered=json('study-along','list',group.season?'S'+group.season:'SPECIALS')
+    assert.equal(filtered.season,group.season)
+    assert.deepEqual(filtered.episodes.map(ep=>ep.id),group.episodes.map(ep=>ep.id))
+  }
   assert.deepEqual(result.episodes.map(ep=>ep.id),studyAlongEpisodes.map(ep=>ep.id))
   for(const episode of studyAlongEpisodes){
     const detail=json('study-along',episode.id)
     assert.equal(detail.id,episode.id)
     assert.equal(detail.title,episode.title)
+    assert.equal(detail.token,episodeToken(episode))
     assert.equal(detail.summary,episode.summary)
     for(const [actual,expected] of [[detail.episode_source,episode.episodeSource],[detail.roundtable_source,episode.roundtableSource]]){
+      if(!expected){assert.equal(actual,null);continue}
       assert.equal(actual.id,expected)
       assert.equal(actual.url,studyAlongSources[expected].url)
     }
@@ -215,10 +225,12 @@ test('Study Along lists exactly Season 1 and inspects shared cards and sources',
       assert.equal(card.confidence,original.confidence)
       assert.equal(card.question,original.question)
 
-      assert.deepEqual(card.references.map(({label,startId,endId})=>({label,startId,endId})),original.references)
+      assert.deepEqual(card.references.map(({selected_range,available,missing_ids,reader_reference,...ref})=>ref),original.references)
       for(const [refIndex,ref] of card.references.entries()){
         const resolution=resolveStudyAlongReference(db,original.references[refIndex],detail.edition)
         assert.equal(ref.available,resolution.available)
+        const mapped=referenceForEdition(original.references[refIndex],detail.edition)
+        assert.deepEqual(ref.selected_range,mapped?{label:mapped.label,startId:mapped.startId,endId:mapped.endId}:null)
         assert.deepEqual(ref.missing_ids,resolution.missingIds)
         assert.equal(Boolean(ref.reader_reference),resolution.available)
       }
@@ -234,22 +246,24 @@ test('Study Along command rejects unsupported selectors and remains safe in pipe
   assert.equal(plain.status,0,plain.stderr)
   assert.match(plain.stdout,/Study question:/)
   assert.match(plain.stdout,/Episode source:/)
-  assert.match(plain.stdout,/Roundtable source:/)
+  assert.match(plain.stdout,/Discussion source:/)
   assert.match(plain.stdout,/Official episode-related/)
   assert.match(plain.stdout,/Contextual study aid/)
   assert.ok(!/[\x00-\x09\x0b-\x1f\x7f-\x9f\u202e]/.test(plain.stdout))
-  for(const invalid of ['S2E1','S1E0','S1E9','S1E01','../src','S1E1 extra','S1E1\x1b','S1E1\n','a'.repeat(513)]){
+  for(const invalid of ['S99E1','list S0','list S7','list SPECIALS extra','prayers extra','prayer __proto__','prayer prayer-not-found','SPECIAL-0','S1E0','S1E9','S1E01','../src','S1E1 extra','S1E1\x1b','S1E1\n','a'.repeat(513)]){
     const result=command('study-along',invalid)
     assert.notEqual(result.status,0)
     assert.equal(result.stdout,'')
     assert.ok(result.stderr)
   }
   assert.equal(json('study-along','8').id,'chosen-s1e8')
+  assert.equal(json('study-along','s3e2').id,'chosen-s3e2')
+  assert.equal(json('study-along','SPECIAL-2').season,0)
   assert.match(command('--help').stdout,/study-along list/)
 })
 
 test('Study Along selected-edition reader references preserve the exact passage IDs',async()=>{
-  const {studyAlongEpisodes,resolveStudyAlongReference}=await import('../src/studyAlongData.js')
+  const {studyAlongEpisodes,resolveStudyAlongReference}=await import('../src/studyAlongCatalog.js')
   const {studyAlong}=await import('../cli/studyAlong.mjs')
   for(const edition of ['drc','vul','cpdv','kjv','web']){
     const reader=createReader(edition)
@@ -270,4 +284,35 @@ test('Study Along selected-edition reader references preserve the exact passage 
   }
   const selection=json('--edition','kjv','study-along','S1E8')
   assert.equal(selection.edition,'kjv')
+})
+
+test('Prayer glossary shows evidence, witness, source limits and exact edition passages',async()=>{
+  const {prayerGlossary,prayerGlossaryEvidenceLabels,studyAlongSources,resolveStudyAlongReference}=await import('../src/studyAlongCatalog.js')
+  const {studyAlong}=await import('../cli/studyAlong.mjs')
+  const list=json('study-along','prayers')
+  assert.equal(list.kind,'study-along-prayers')
+  assert.deepEqual(list.prayers.map(p=>p.id),prayerGlossary.map(p=>p.id))
+  for(const edition of ['drc','vul','cpdv','kjv','web']){
+    const reader=createReader(edition)
+    for(const prayer of prayerGlossary){
+      const entry=await studyAlong('prayer '+prayer.id,edition)
+      assert.equal(entry.evidence_label,prayerGlossaryEvidenceLabels[prayer.evidence])
+      assert.equal(entry.witness_date,prayer.witnessDate)
+      assert.equal(entry.source_limit,prayer.sourceLimit)
+      assert.equal(entry.scene_evidence,'unverified')
+      assert.deepEqual(entry.sources.map(s=>s.url),prayer.sourceIds.map(id=>studyAlongSources[id].url))
+      for(const [i,ref] of entry.references.entries()){
+        const expected=resolveStudyAlongReference(db,prayer.references[i],edition)
+        assert.equal(ref.available,expected.available)
+        if(!ref.available){assert.equal(ref.reader_reference,null);continue}
+        assert.deepEqual((await reader.execute('read',ref.reader_reference)).rows.map(r=>r.id),expected.rows.map(r=>r.id))
+      }
+    }
+  }
+  const plain=command('--edition','kjv','study-along','prayer','prayer-hanukkah')
+  assert.equal(plain.status,0,plain.stderr)
+  assert.match(plain.stdout,/Not fully available in kjv/)
+  assert.match(plain.stdout,/Source limits:/)
+  assert.match(plain.stdout,/Witness:/)
+  assert.match(command('study-along','prayer','prayer-shema').stdout,/Shema/)
 })

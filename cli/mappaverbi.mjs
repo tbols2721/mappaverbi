@@ -16,8 +16,10 @@ Commands:
   guide John 3:16         available editorial and historical notes with sources
   editions                list editions (drc, vul, cpdv, kjv, web)
   sources                 display bundled attribution and license notices
-  study-along list        list Season 1 episodes of The Chosen
-  study-along S1E1        inspect an episode, passage references and study questions
+  study-along list [S3]   list episodes; use SPECIALS for Christmas specials
+  study-along S3E2        inspect an episode, passage references and study questions
+  study-along prayers     list prayer glossary entries
+  study-along prayer ID   inspect a prayer, historical evidence and Scripture
   interactive             keyboard-driven reader (TTY only)
   help                    show commands
 
@@ -29,13 +31,13 @@ Interactive shortcuts (press Enter after command):
   e CODE                  switch edition at mapped verse
   /QUERY                  search
   x / refs, s / guide     current verse references or guide
-  sa / study-along [EP]   list Season 1 episodes or inspect an episode
+  sa / study-along [EP]   list episodes or inspect an episode or prayer
   h / ?, q                help / quit
 
 No accounts, network requests, saved reading positions, shell commands or web/mobile state changes.`
 
 function render(result) {
-  if(result.kind==='study-along-list'||result.kind==='study-along-episode')return renderStudyAlong(result)
+  if(['study-along-list','study-along-episode','study-along-prayers','study-along-prayer'].includes(result.kind))return renderStudyAlong(result)
   if(result.kind==='sources')return result.text
   if(result.kind==='editions')return result.editions.map(({code,name})=>code+'  '+name).join('\n')
   const title=result.edition_name ? result.edition_name+' ['+result.edition+']' : ''
