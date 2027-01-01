@@ -21,6 +21,8 @@ import './additions.css'
 import './rosary.css'
 import './study.css'
 import './paths.css'
+import './interface.css'
+import { readInterface, writeInterface, validInterface } from './interface.js'
 
 const panels={paths:Paths,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
@@ -36,6 +38,8 @@ function loadState(db) {
 
 function App({db}) {
   const [s,set] = useState(()=>({...loadState(db),...fromHash(db)}))
+  const [interfaceMode,chooseInterface]=useState(()=>readInterface())
+  const setInterfaceMode=useCallback(value=>{const mode=validInterface(value);chooseInterface(mode);writeInterface(mode)},[])
   const [stack,setStack]=useState(()=>[inPage(db,location.hash)].filter(Boolean))
   const [toast,tell]=useState('')
   const [speaking,playing]=useState(false)
@@ -106,11 +110,15 @@ function App({db}) {
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('pagehide',stop)}
   },[db,go,stop])
   useEffect(()=>{
-    if (panel) return
+    const inlineStudy=panel?.name==='study'&&interfaceMode!=='classic'
+    if (panel&&!inlineStudy) return
     function keydown(e) {
+      if(interfaceMode!=='classic'&&(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open('search');return}
       if (e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return
+      if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]'))return
       if (e.key==='/') {e.preventDefault();open('search')}
-      if (e.key==='Escape') stop()
+      if (e.key==='Escape') {if(inlineStudy)setStack(old=>old.slice(0,-1));else stop();return}
+      if(inlineStudy)return // The study workspace owns its verse navigation.
       if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
         if (e.target.closest('.verse') && e.target.scrollHeight>e.target.clientHeight) return
         e.preventDefault()
@@ -119,7 +127,7 @@ function App({db}) {
     }
     window.addEventListener('keydown',keydown)
     return ()=>window.removeEventListener('keydown',keydown)
-  },[db,panel,row,lang,open,go,stop])
+  },[db,panel,row,lang,open,go,stop,interfaceMode])
   useEffect(()=>handleAndroidBack(()=>setStack(old=>old.slice(0,-1)),!panel),[panel])
   function listen(at=row) {
     if (speaking) return stop()
@@ -156,9 +164,9 @@ function App({db}) {
     }
     speak(at)
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode}
   return <AppContext.Provider value={app}>
-    <div className={'app '+s.theme} data-face={s.face}>
+    <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode}>
       <Reader/>
       {Panel && <Panel key={stack.length+panel.name} {...panel}/>}
       {(toast||s.temporary) && <div role="status" className="toast">{toast||'Temporary session · Export before leaving'}</div>}

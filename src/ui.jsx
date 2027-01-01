@@ -1,31 +1,35 @@
 import { createContext, useContext, useLayoutEffect, useRef } from 'react'
+import { interfaces } from './interface.js'
 import { X, ArrowLeft, ChevronRight, ExternalLink, BookOpen } from 'lucide-react'
 
 export const AppContext = createContext(null)
 export const useApp = () => useContext(AppContext)
 
-export function Sheet({title, children, wide=false}) {
-  const {stack, back, dismiss} = useApp()
+export function Sheet({title, children, wide=false, workspace=false, interfaceControl=false}) {
+  const {stack, back, dismiss, interfaceMode, setInterfaceMode} = useApp()
   const dialog = useRef(null)
   useLayoutEffect(()=>{
     const el = dialog.current
+    if (workspace) return
     el.showModal()
     const input = el.querySelector('[data-focus]')
     if (input && matchMedia('(pointer: fine)').matches) input.focus()
     return () => el.close()
-  },[])
-  return <dialog ref={dialog} className={wide?'wide':''} aria-labelledby="title"
-    onCancel={e=>{e.preventDefault();back()}}
-    onClick={e=>{ if (e.target===dialog.current) dismiss() }}>
-    <div className="sheet">
+  },[workspace])
+  const content=<div className="sheet">
       <div className="sheet-head">
         {stack.length>1 && <button className="icon" aria-label="Back" onClick={back}><ArrowLeft/></button>}
         <h2 id="title">{title}</h2>
         <button className="icon" aria-label="Close" onClick={dismiss}><X/></button>
       </div>
+      {interfaceControl&&!workspace&&<div className="sheet-interface"><div className="interface-switcher" role="group" aria-label="Interface">{Object.entries(interfaces).map(([key,label])=>
+        <button key={key} aria-pressed={interfaceMode===key} onClick={()=>setInterfaceMode(key)}>{label}</button>)}</div></div>}
       <div className="scroll">{children}</div>
     </div>
-  </dialog>
+  if(workspace)return <section ref={dialog} className="workspace-sheet" role="region" aria-labelledby="title">{content}</section>
+  return <dialog ref={dialog} className={wide?'wide':''} aria-labelledby="title"
+    onCancel={e=>{e.preventDefault();back()}}
+    onClick={e=>{ if (e.target===dialog.current) dismiss() }}>{content}</dialog>
 }
 export function Row({icon:Icon, title, sub, onClick, end, active=false}) {
   return <button className={'row'+(active?' current':'')} onClick={onClick}>
