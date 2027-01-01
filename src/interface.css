@@ -225,3 +225,23 @@ body:has(.app:is([data-interface=emerald],[data-interface=crimson])){background:
 
 .sheet-interface{display:flex;justify-content:center;padding:0 10px 8px;background:var(--paper)}
 .sheet-interface .interface-switcher{min-height:36px}
+
+/* Keep navigation and the interface choice reachable during long dark studies.
+   A focused native dialog still uses the browser's top layer and focus trap. */
+.app:is([data-interface=emerald],[data-interface=crimson]):has(.workspace-sheet) .reader{
+ position:sticky;top:0;z-index:5;overflow:visible
+}
+.app:is([data-interface=emerald],[data-interface=crimson]):not(:has(.workspace-sheet)) .reader-header{
+ position:sticky;top:0;z-index:3
+}
+@media(max-height:550px){
+ .app:is([data-interface=emerald],[data-interface=crimson]) .masthead{min-height:44px;padding:3px 0;flex-wrap:nowrap}
+ .app:is([data-interface=emerald],[data-interface=crimson]) .masthead .interface-switcher{order:1;margin:0 auto}
+ .app:is([data-interface=emerald],[data-interface=crimson]) .masthead .utilities{order:2}
+ .app:is([data-interface=emerald],[data-interface=crimson]) .reader .reader-header nav button{min-height:34px;padding:4px 7px;flex-direction:row}
+}
+@media(max-height:550px) and (max-width:500px){
+ .app:is([data-interface=emerald],[data-interface=crimson]) .masthead{flex-wrap:wrap}
+ .app:is([data-interface=emerald],[data-interface=crimson]) .masthead .interface-switcher{order:2}
+ .app:is([data-interface=emerald],[data-interface=crimson]) .masthead .utilities{order:1}
+}

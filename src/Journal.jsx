@@ -4,6 +4,7 @@ import { Bookmark, Check, Download, Share, Copy, BookMarked, CalendarDays, PenLi
 import { useApp, Sheet, Row, Source, Choice, Toggle } from './ui.jsx'
 import { restore, download, dateKey } from './storage.js'
 import { words } from './scripture.js'
+import { interfaces } from './interface.js'
 
 function Note({start,edition}) {
   const {s,db,row,lang,back,update}=useApp()
@@ -91,7 +92,7 @@ function Appearance() {
   </Sheet>
 }
 function SettingsPanel(){
-  const {s,db,update,open}=useApp()
+  const {s,db,update,open,interfaceMode,setInterfaceMode}=useApp()
   const [pending,prepare]=useState(null),[msg,status]=useState(''),[offline,ready]=useState(nativePlatform)
   useEffect(()=>{
     if(!nativePlatform() && 'serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>ready(!!reg.active))
@@ -114,6 +115,8 @@ function SettingsPanel(){
   return <Sheet title="Settings">
     <Row icon={CalendarDays} title="Today and reading plans" onClick={()=>open('today')}/>
     <Row icon={Settings} title="Reading appearance" onClick={()=>open('appearance')}/>
+    <h3>Interface</h3>
+    <Choice label="Interface" value={interfaceMode} change={setInterfaceMode} options={interfaces}/>
     <h3>Listen</h3>
     <Choice label="Speech rate" options={{'0.75':'0.75×','1':'1×','1.25':'1.25×'}} value={s.rate} change={v=>update({rate:+v})}/>
     <Toggle checked={s.continuous} change={continuous=>update({continuous})}>Continue to the next verse</Toggle>
