@@ -8,6 +8,13 @@ export async function checkPrivacySupport(browser,url){
     const synthetic=await readFile(new URL('./fixtures/versevale-schema1.json',import.meta.url),'utf8')
     await page.addInitScript(raw=>{if(!localStorage.getItem('versevale:1'))localStorage.setItem('versevale:1',raw)},synthetic)
     await page.goto(url)
+    // Let the reader finish its ordinary initial reading-history update before
+    // comparing the complete synthetic journal across privacy navigation.
+    await page.waitForFunction(()=>{
+      const journal=JSON.parse(localStorage.getItem('versevale:1')||'{}'),now=new Date()
+      const today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(part=>String(part).padStart(2,'0')).join('-')
+      return journal.history?.[0]?.id==='John.3.16'&&journal.history[0].lang==='drc'&&journal.days?.includes(today)
+    })
     await page.getByRole('button',{name:'Settings',exact:true}).tap()
     const dialog=page.getByRole('dialog')
     const privacy=dialog.locator('details.privacy-card').first(),support=dialog.locator('details.privacy-card').last()
