@@ -359,7 +359,50 @@ async function run(){
     assert.equal(new URL(page.url()).origin,'https://localhost')
     assert.deepEqual(externalRequests,[],'No external requests during companion study')
   })
-  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence and settled multi-season progress after force-stop passed.')
+  await stage('native offline dictionary person and place preserve edition and Back',45000,async()=>{
+    // Return through the existing native Back stack to the same reader.
+    for(let n=0;n<5 && await page.getByRole('dialog').count();n++){
+      await shell('input keyevent 4')
+      await new Promise(resolve=>setTimeout(resolve,150))
+    }
+    await btn('2 Maccabees 12:46').click()
+    const picker=page.getByRole('dialog',{name:'Choose a passage',exact:true})
+    const study=page.getByRole('dialog',{name:'Bible study',exact:true})
+    const dictionary=page.getByRole('dialog',{name:'People & Places',exact:true})
+    async function select(edition,verse){
+      await picker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption(edition)
+      await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption('Gen')
+      await picker.getByRole('combobox',{name:'Chapter',exact:true}).selectOption('33')
+      await picker.getByRole('combobox',{name:'Verse',exact:true}).selectOption(verse)
+      await btn('Study selected verse',picker).click()
+      await study.waitFor()
+    }
+    await select('cpdv','Gen.33.19')
+    const person=btn('Shechem, person — open dictionary',study)
+    await person.click()
+    await dictionary.getByText(/Son of Hamor, named in Genesis/).waitFor()
+    assert.equal(await btn('Show offline map',dictionary).count(),0)
+    const sourceLink=dictionary.getByRole('link',{name:/STEP/}).first()
+    await sourceLink.waitFor()
+    assert.equal(await sourceLink.getAttribute('target'),'_blank')
+    assert.match(await sourceLink.getAttribute('rel'),/noopener/)
+    await shell('input keyevent 4')
+    await person.waitFor()
+    assert.match(new URL(page.url()).hash,/#study\/Gen\.33\.19\/cpdv/)
+    await shell('input keyevent 4')
+    await picker.waitFor()
+    await select('web','Gen.33.18')
+    const city=btn('Shechem, place — open dictionary',study)
+    await city.click()
+    await dictionary.getByText(/Tell Balatah · 32\.2136/).waitFor()
+    await btn('Show offline map',dictionary).click()
+    await dictionary.getByRole('img',{name:/Map of selected places/}).waitFor()
+    await shell('input keyevent 4')
+    await city.waitFor()
+    assert.match(new URL(page.url()).hash,/#study\/Gen\.33\.18\/web/)
+    assert.deepEqual(externalRequests,[],'Dictionary navigation must use bundled content only')
+  })
+  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, settled multi-season progress after force-stop, and offline dictionary person/place identity passed.')
 }
 
 let failed=false
