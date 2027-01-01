@@ -20,7 +20,7 @@
 .research-chapterbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.research-chapterbar h3{font-size:21px}
 .research-verses{list-style:none;margin:0;padding:0;font:400 clamp(18px,1.7vw,25px)/1.55 var(--bodytype)}
 .research-verses li{padding:7px;display:flex;gap:9px;align-items:flex-start;border-left:3px solid transparent;border-radius:4px}
-.research-verses li.selected{background:var(--tint);border-color:var(--accent)}.research-verses li button{font:650 13px/1 system-ui;color:var(--accent);padding:8px 5px;min-width:28px;flex:none}.research-verses span{min-width:0;user-select:text}
+.research-verses li.selected{background:var(--tint);border-color:var(--accent)}.research-verses li>button{font:650 13px/1 system-ui;color:var(--accent);padding:8px 5px;min-width:28px;flex:none}.research-verses span{min-width:0;user-select:text}
 .research-scroll .bible-study .guide-columns,.research-scroll .bible-study .people-columns{display:block}
 .research-scroll .bible-study .study-steps{flex-wrap:wrap}.research-scroll .bible-study .study-verse{font-size:22px}
 .research-scroll .bible-study .actions,.research-scroll .choices{flex-wrap:wrap}

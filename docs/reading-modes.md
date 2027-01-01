@@ -31,7 +31,10 @@ remain independent appearance preferences.
   with the current anchor, open pane references, visible source links and the
   current anchor's saved note. It is not a comprehensive academic bibliography.
 
-Select Reading appearance to change the palette without changing mode. Research
+Select Reading appearance to change the palette or text size without changing mode.
+The existing text-size choice applies to Scripture and substantial reading text
+in Read, Study, Deep study and Research. Navigation and pane controls retain
+their normal size; longer text wraps and scrolls in its own reading area. Research
 falls back to the Study presentation on a narrow screen without overwriting the
 stored Research preference. Android and iPhone use Read, Study and Deep study; no extra device
 permission, account, ads, telemetry or AI service is

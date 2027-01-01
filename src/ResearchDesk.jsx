@@ -19,7 +19,7 @@ function actualRef(db,pane,anchor){
 function ReaderPane({pane,ref,choose,app}){
  const {db}=app
  const selectedRef=useRef(null)
- useLayoutEffect(()=>{const el=selectedRef.current,scroller=el?.closest('.research-scroll');if(el&&scroller){const a=el.getBoundingClientRect(),b=scroller.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)scroller.scrollTop+=a.top-b.top-scroller.clientHeight*.25}},[ref?.id,ref?.edition])
+ useLayoutEffect(()=>{const el=selectedRef.current,scroller=el?.closest('.research-scroll');if(el&&scroller){const a=el.getBoundingClientRect(),b=scroller.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)scroller.scrollTop+=a.top-b.top-scroller.clientHeight*.25}},[ref?.id,ref?.edition,app.s.size])
  if(!ref)return <p role="status">No suggested parallel in this edition. Pin this pane and choose a reference directly.</p>
  const row=db.get(ref.id),chapter=db.chapters[row.ci],lines=chapter.rows.filter(v=>v[ref.edition])
  function step(d){

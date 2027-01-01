@@ -268,7 +268,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   }
   const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable}
   return <AppContext.Provider value={app}>
-    <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode}>
+    <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}
       {Panel && <Panel key={panel._viewId} {...panel}/>}
       {(toast||s.temporary) && <div role="status" className="toast">{toast||'Temporary session · Export before leaving'}</div>}

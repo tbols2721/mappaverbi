@@ -6,6 +6,7 @@ import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
+import {checkReadingSize} from './reading-size-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
 import { checkCleanFlow } from './clean-flow-browser.mjs'
 import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
@@ -507,6 +508,7 @@ try{
   await checkBrandCompatibility(browser,url)
   await checkInterfaces(browser,url)
   if(!published)await checkReadingModes(browser,url)
+  if(!published)await checkReadingSize(browser,url)
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)
   await checkHistoricalEvidence(browser,url)
