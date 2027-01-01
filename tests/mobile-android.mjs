@@ -1,6 +1,8 @@
 // Run only on an isolated CI emulator; never attach to a user's phone.
 import assert from 'node:assert/strict'
 import {_android as android} from 'playwright'
+import {studyAlongEpisodes} from '../src/studyAlongData.js'
+import {studyAlongProgressKey} from '../src/studyAlongProgress.js'
 const id='io.github.tbols2721.mappaverbi'
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
 
@@ -143,7 +145,51 @@ async function run(){
       return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
     }))
   })
-  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop.')
+  // Study Along acceptance uses the real installed offline reader and bounded
+  // stages, preserving the baseline force-stop and cleanup checks above/below.
+  const along=page.getByRole('dialog',{name:'Study Along',exact:true})
+  const editions=along.getByRole('group',{name:'Study Along edition'})
+  await stage('Study Along real reader entry and episode selection',45000,async()=>{
+    await btn('Close',page.getByRole('dialog')).click()
+    await btn('Bible',page).click()
+    await btn(/^Guided studies/,page.getByRole('dialog')).click()
+    await btn(/The Chosen Study Along/,page.getByRole('dialog')).click()
+    await along.getByRole('heading',{name:studyAlongEpisodes[0].title,exact:true}).waitFor()
+    const episode=along.getByRole('combobox',{name:'Choose episode'})
+    await episode.selectOption('7')
+    await along.getByRole('heading',{name:studyAlongEpisodes[6].title,exact:true}).waitFor()
+    await episode.selectOption('1')
+    await along.getByRole('heading',{name:studyAlongEpisodes[0].title,exact:true}).waitFor()
+  })
+  await stage('Study Along spoiler control, local KJV reading and native Back',45000,async()=>{
+    assert.equal(await along.locator('.along-spoilers').getAttribute('open'),null)
+    await along.locator('.along-spoilers>summary').click()
+    assert.notEqual(await along.locator('.along-spoilers').getAttribute('open'),null)
+    await btn('KJV',editions).click()
+    const reading=along.locator('.along-reading').first()
+    await reading.locator('summary').click()
+    assert.ok(await reading.locator('.along-verse').count()>0)
+    await reading.getByRole('button',{name:/^Study /}).click()
+    await page.getByRole('dialog',{name:'Bible study',exact:true}).waitFor()
+    await page.waitForFunction(()=>/^#study\/[^/]+\/kjv(?:\/|$)/.test(location.hash),undefined,{timeout:10000})
+    await shell('input keyevent 4')
+    await along.getByRole('heading',{name:studyAlongEpisodes[0].title,exact:true}).waitFor()
+    assert.equal(await btn('KJV',editions).getAttribute('aria-pressed'),'true')
+  })
+  await stage('Study Along separate progress, re-entry and retained journal',35000,async()=>{
+    await btn('Mark episode studied',along).click()
+    await btn('Mark unstudied',along).waitFor()
+    assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),[studyAlongEpisodes[0].id])
+    await shell('input keyevent 4')
+    await along.waitFor({state:'hidden'})
+    await btn(/The Chosen Study Along/,page.getByRole('dialog')).click()
+    await btn('Mark unstudied',along).waitFor()
+    assert.ok(await page.evaluate(()=>{
+      const state=JSON.parse(localStorage.getItem('versevale:1'))
+      return state.saved.some(x=>x.id==='Ps.22.2') && state.notes['Ps.22.2']?.text==='Synthetic offline mobile note'
+    }))
+  })
+  console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along real entry, episode choice, spoiler control, local KJV reading, native Back, separate progress and journal preservation passed.')
 }
 
 let failed=false
