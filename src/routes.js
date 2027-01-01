@@ -2,6 +2,7 @@ import { courseById } from './guidedStudies.js'
 import { versions } from './scripture.js'
 import { profileHash, profilePath } from './people/index.js'
 import { churchHash, churchPath } from './church.js'
+import {findStudyAlongEpisode,episodeToken,prayerGlossary} from './studyAlongCatalog.js'
 
 export function inPage(db,hash){
   const [section,verse,edition,view,span]=hash.slice(1).split('/')
@@ -12,7 +13,16 @@ export function inPage(db,hash){
     return {name:'study',verse,edition,...bounds,view:['links','fathers','texts','reading','setting','context'].includes(view)?view:'guide'}
   }
   if(section==='learn'){
-    if(verse==='chosen')return {name:'studyAlong',episode:/^[1-8]$/.test(edition)?Number(edition):1}
+    if(verse==='chosen'){
+      if(edition==='prayers'){
+        const prayer=prayerGlossary.find(entry=>entry.id===view)
+        return {name:'studyAlong',section:'prayers',...(prayer?{prayerId:prayer.id}:{})}
+      }
+      const selected=findStudyAlongEpisode(edition||'S1E1')
+      if(!selected||selected.season===1)return {name:'studyAlong',episode:selected?.episode??1}
+      return {name:'studyAlong',season:selected.season,episode:selected.episode}
+    }
+    if(verse==='history')return {name:'historicalEvidence',...(edition?{cardId:edition}:{})}
     const p=courseById.get(verse)
     const n=Number(edition)
     if(!p)return {name:'paths'}
@@ -23,8 +33,13 @@ export function inPage(db,hash){
   return profileHash(hash)||churchHash(hash)
 }
 export function addressFor(stack,id,lang){
-  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong'].includes(item.name))
-  if(p?.name==='studyAlong')return '#learn/chosen/'+(p.episode??1)
+  const p=stack.findLast(item=>['apostles','church','study','rosary','paths','studyAlong','historicalEvidence'].includes(item.name))
+  if(p?.name==='historicalEvidence')return '#learn/history'+(p.cardId?'/'+p.cardId:'')
+  if(p?.name==='studyAlong'){
+    if(p.section==='prayers')return '#learn/chosen/prayers'+(p.prayerId?'/'+p.prayerId:'')
+    const token=episodeToken({season:p.season??1,episode:p.episode??1})
+    return '#learn/chosen/'+((p.season??1)===1?(p.episode??1):token)
+  }
   if(p?.name==='paths')return p.course?'#learn/'+p.course+'/'+((p.step??0)+1):'#learn'
   if(p?.name==='apostles')return profilePath(p)
   if(p?.name==='church')return churchPath(p)
