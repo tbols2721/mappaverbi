@@ -29,6 +29,7 @@ import './interface.css'
 import { readInterface, writeInterface, validInterface, getNativeInterfaceStore } from './interface.js'
 import {readReadingMode,writeReadingMode,validReadingMode,effectiveReadingMode,getNativeReadingModeStore} from './readingMode.js'
 import './reading-mode.css'
+import './parchment.css'
 const MeaningPanel=lazy(()=>import('./MeaningPanel.jsx'))
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
 const HistoricalArchive=lazy(()=>import('./HistoricalArchive.jsx'))
