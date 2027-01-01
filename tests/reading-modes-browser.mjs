@@ -13,7 +13,7 @@ export async function checkReadingModes(browser,url){
  const b=(label,scope=page)=>scope.getByRole('button',{name:label,exact:typeof label==='string'})
  const pane=id=>desk.locator('[data-pane-id="'+id+'"]')
  const shot=async n=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'test-results/reading-modes-'+n+'.png',animations:'disabled'})}
- const legacy={...defaults,id:'John.3.16',lang:'drc',notes:{'John.3.16':{lang:'drc',text:'Synthetic research note.',at:10}},saved:[{id:'Num.21.9',lang:'drc'}],paths:{food:{step:1,done:false}}}
+ const legacy={...defaults,id:'John.3.16',lang:'drc',notes:{'John.3.16':{lang:'drc',text:'Synthetic research note.\n![image](https://example.invalid/pixel)\n<script>literal sample</script>',at:10}},saved:[{id:'Num.21.9',lang:'drc'}],paths:{food:{step:1,done:false}}}
  await page.addInitScript(({key,legacy})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(legacy))},{key,legacy})
  try{
   await page.goto(url)
@@ -90,7 +90,7 @@ export async function checkReadingModes(browser,url){
   const download=await exported,stream=await download.createReadStream(),chunks=[]
   for await(const chunk of stream)chunks.push(chunk)
   const body=Buffer.concat(chunks).toString('utf8')
-  assert.match(body,/John 3:16/);assert.match(body,/Synthetic research note/);assert.match(body,/Visible source citations/);assert.match(body,/https:\/\//)
+  assert.match(body,/John 3:16/);assert.match(body,/^    Synthetic research note\./m);assert.match(body,/^    !\[image\]\(https:\/\/example\.invalid\/pixel\)$/m);assert.match(body,/^    <script>literal sample<\/script>$/m);assert.match(body,/Visible source citations/);assert.match(body,/https:\/\//)
   await page.setViewportSize({width:393,height:852})
   await dialog.getByRole('heading',{name:'Bible study',exact:true}).waitFor()
   assert.equal(await app.getAttribute('data-mode'),'study')
