@@ -110,26 +110,35 @@ jobs:
           echo "VERSION=$(jq -r .versionName <<< "$meta")" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm audit --audit-level=high --registry=https://registry.npmjs.org
-      - name: Test release policy and package exact native source
-        env:
-          MAPPAVERBI_BUILD_SOURCE: ${{ github.sha }}
+      - name: Test release and changelog policy
         run: |
           python3 -B -m unittest discover -s .github/ci -p 'test_android_release_policy.py'
-          npm run mobile:sync -- android
+          python3 -B -m unittest discover -s .github/ci -p 'test_changelog_policy.py'
+          node scripts/changelog.mjs --check
       - name: Build and verify lower and current unsigned release APKs
         run: |
           set -euo pipefail
           prev="$RUNNER_TEMP/mappa-upgrade/previous.json"
+          # The lower APK is explicitly synthetic and must display its own version.
+          MAPPAVERBI_BUILD_SOURCE="$COMMIT" MAPPAVERBI_CHANGELOG_MODE=fixture MAPPAVERBI_CHANGELOG_FIXTURE_CODE="$(jq -r .versionCode "$prev")" npm run mobile:sync -- android
           (cd android && ./gradlew --no-daemon --console=plain :app:assembleRelease \
             -PmappaverbiVersionCode="$(jq -r .versionCode "$prev")" -PmappaverbiVersionName="$(jq -r .versionName "$prev")")
           cp android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/mappa-upgrade/previous-unsigned.apk"
+          mode=release
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            mode=fixture
+            MAPPAVERBI_BUILD_SOURCE="$COMMIT" MAPPAVERBI_CHANGELOG_MODE=fixture MAPPAVERBI_CHANGELOG_FIXTURE_CODE="$CODE" npm run mobile:sync -- android
+          else
+            MAPPAVERBI_BUILD_SOURCE="$COMMIT" MAPPAVERBI_CHANGELOG_MODE=release npm run mobile:sync -- android
+          fi
+          echo "CURRENT_CHANGELOG_MODE=$mode" >> "$GITHUB_ENV"
           (cd android && ./gradlew --no-daemon --console=plain :app:assembleRelease \
             -PmappaverbiVersionCode="$CODE" -PmappaverbiVersionName="$VERSION")
           cp android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/candidate/"
           tools="$ANDROID_HOME/build-tools/36.0.0"
           policy=.github/ci/android_release_policy.py
-          python3 "$policy" verify-apk "$tools" "$RUNNER_TEMP/mappa-upgrade/previous-unsigned.apk" "$prev"
-          python3 "$policy" verify-apk "$tools" "$RUNNER_TEMP/candidate/app-release-unsigned.apk" "$RUNNER_TEMP/candidate/release-build.json"
+          python3 "$policy" verify-apk "$tools" "$RUNNER_TEMP/mappa-upgrade/previous-unsigned.apk" "$prev" --changelog-mode fixture
+          python3 "$policy" verify-apk "$tools" "$RUNNER_TEMP/candidate/app-release-unsigned.apk" "$RUNNER_TEMP/candidate/release-build.json" --changelog-mode "$mode"
           (cd "$RUNNER_TEMP/candidate" && sha256sum app-release-unsigned.apk > app-release-unsigned.apk.sha256)
       - name: Ephemeral synthetic signer and actual APK negative checks
         run: |
@@ -157,12 +166,12 @@ jobs:
           sign "$prev/previous-unsigned.apk" "$prev/previous.apk"
           sign "$candidate/app-release-unsigned.apk" "$prev/current.apk"
           unset FIXTURE_PASSWORD
-          python3 "$policy" verify-apk "$tools" "$prev/previous.apk" "$prev/previous.json" --cert "$fixture/cert.sha256"
-          python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --cert "$fixture/cert.sha256"
-          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --cert release/signing-cert.sha256; then echo 'Wrong cert accepted'; exit 1; fi
-          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$prev/previous.json" --cert "$fixture/cert.sha256"; then echo 'Wrong version accepted'; exit 1; fi
-          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json"; then echo 'Signed APK accepted as unsigned'; exit 1; fi
-          if python3 "$policy" verify-apk "$tools" "$candidate/app-release-unsigned.apk" "$candidate/release-build.json" --cert "$fixture/cert.sha256"; then echo 'Unsigned APK accepted as signed'; exit 1; fi
+          python3 "$policy" verify-apk "$tools" "$prev/previous.apk" "$prev/previous.json" --cert "$fixture/cert.sha256" --changelog-mode fixture
+          python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --cert "$fixture/cert.sha256" --changelog-mode "$CURRENT_CHANGELOG_MODE"
+          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --cert release/signing-cert.sha256 --changelog-mode "$CURRENT_CHANGELOG_MODE"; then echo 'Wrong cert accepted'; exit 1; fi
+          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$prev/previous.json" --cert "$fixture/cert.sha256" --changelog-mode "$CURRENT_CHANGELOG_MODE"; then echo 'Wrong version accepted'; exit 1; fi
+          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --changelog-mode "$CURRENT_CHANGELOG_MODE"; then echo 'Signed APK accepted as unsigned'; exit 1; fi
+          if python3 "$policy" verify-apk "$tools" "$candidate/app-release-unsigned.apk" "$candidate/release-build.json" --cert "$fixture/cert.sha256" --changelog-mode "$CURRENT_CHANGELOG_MODE"; then echo 'Unsigned APK accepted as signed'; exit 1; fi
           echo 'Actual APK signer and version negative cases passed.'
       - name: Enable KVM on hosted ephemeral runner
         run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm

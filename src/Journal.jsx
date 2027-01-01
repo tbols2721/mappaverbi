@@ -6,6 +6,7 @@ import { restore, download, dateKey } from './storage.js'
 import { words } from './scripture.js'
 import { interfaces } from './interface.js'
 import { PrivacyInfo } from './PrivacyInfo.jsx'
+import { WhatsNew } from './WhatsNew.jsx'
 import './privacy-info.css'
 
 function Note({start,edition}) {
@@ -136,6 +137,7 @@ function SettingsPanel(){
         update({...pending,temporary:false});prepare(null);status('Backup restored.')
       }}>Replace data</button></div></div>}
     {msg&&<p role="status">{msg}</p>}
+    <Row icon={ScrollText} title="What's new" sub="Version and recent updates" onClick={()=>open('whatsNew')}/>
     <h3>Using Mappa Verbi</h3><p className="small">Swipe left or up to advance. Swipe right or down to go back. You can also use the arrow keys. Press / to search and Escape to close. Select the sunrise to open Today.</p>
     <p className="small">A personal Bible reading, study and historical research companion. For Catholic liturgy, use the readings approved in your diocese.</p>
     <div className="sources"><Source href="./NOTICES.txt">Sources and licenses</Source><Source href="https://github.com/tbols2721/mappaverbi">GitHub</Source></div>
@@ -199,4 +201,4 @@ function SharePanel(){
     <p className="small" role="status">{msg}</p>{msg.startsWith('Select')&&<textarea readOnly value={message+'\n'+url}/>}
   </Sheet>
 }
-export const journalPanels={note:Note,journal:Journal,appearance:Appearance,settings:SettingsPanel,share:SharePanel,practice:Practice}
+export const journalPanels={note:Note,journal:Journal,appearance:Appearance,settings:SettingsPanel,whatsNew:WhatsNew,share:SharePanel,practice:Practice}

@@ -41,6 +41,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm audit --audit-level=high --registry=https://registry.npmjs.org
       - run: npm run mobile:sync -- android
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ github.sha }}
       - name: Build debug APK and verify no Internet permission
         run: |
           set -euo pipefail
@@ -96,6 +98,8 @@ jobs:
           )
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
       - run: npm run mobile:sync -- ios
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ github.sha }}
       - name: Build for iOS simulator without signing
         run: |
           set -euo pipefail

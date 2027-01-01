@@ -250,7 +250,7 @@ To rebuild study notes, first generate the Bible files. Use the revisions in [NO
 See [Pipeline and operating runbook](PIPELINE.md) for the exact source, native,
 Android release, Pages publication, and recovery procedures.
 
-Pull requests and pushes run a checksum-verified, redacted Gitleaks scan of the tracked snapshot (not Git history), and CodeQL with a fail-closed high-severity/error gate. Third-party Actions are pinned to commit SHAs. The full npm lock is audited for high/critical advisories. Pull requests test local build and browser flows; the already-published public site check runs only on main.
+Pull requests and pushes run a checksum-verified, redacted Gitleaks scan of the tracked snapshot (not Git history), and CodeQL with a fail-closed high-severity/error gate. Third-party Actions are pinned to commit SHAs. The full npm lock is audited for high/critical advisories. Pull requests test local build and browser flows; the dedicated read-only published site audit runs only by explicit dispatch on exact checked main (see [PIPELINE.md](PIPELINE.md#5-publish-and-verify-github-pages)).
 
 ### Reading modes
 
@@ -268,3 +268,7 @@ See [Read, Study, Deep study and Research](docs/reading-modes.md) for the mobile
 ## Expanded verse explanations
 
 The [editorial plan and coverage ledger](docs/verse-meaning-editorial-plan.md) record the initial Psalm example and all available native Matthew, Mark, Luke and John verse explanations, exact edition coverage, review status, and remaining gaps. Older commentary is retained; the new layer is not whole-Bible coverage or a live AI service. Mark has 678 semantic guides covering 3,387 available native edition anchors, with three explicitly unavailable Latin-family separate Mark 4:41 anchors, and edition-specific mapping at Mark 8–9. Luke adds 1,151 guides covering 5,754 actual native anchors across the five editions. WEB Luke 17:36 is explicitly unavailable; the other four editions retain their own verse. John adds 880 guides covering 4,396 actual native anchors; John 6:51–52 and 11:56–57 have explicit edition-specific divisions. All four Gospel books have exact native verse-guide coverage, not exhaustive commentary or a scholarly consensus. Independent agent review is not human scholarly review. The traditional Mark 16:9–20 ending remains in all five bundled editions with manuscript differences disclosed.
+
+## What’s new
+
+Open Settings → What's new to see offline notes for this build and recent verified Android releases. See the [repository changelog](CHANGELOG.md) and [release policy](release/README.md#version-matched-changelog).

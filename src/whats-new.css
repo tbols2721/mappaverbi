@@ -1,0 +1,17 @@
+.changelog{display:grid;gap:1.4rem;min-width:0;overflow-wrap:anywhere}
+.change-current{border:1px solid var(--line);border-radius:1rem;padding:1rem}
+.change-current>h3{margin-block:.4rem}
+.change-label{font-size:.85em;font-weight:700;margin-block:0 .4rem}
+.change-items{list-style:none;margin:.65rem 0;padding:0;display:grid;gap:.8rem}
+.change-items li{display:grid;gap:.2rem;line-height:1.5}
+.change-items li>strong{font-size:.85em}
+.change-revision{font-size:.85em}
+.change-entry{border-top:1px solid var(--line);padding-block:.3rem}
+.change-entry summary{cursor:pointer;min-height:48px;padding:.65rem .25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;list-style:none}
+.change-entry summary::before{content:'▸';flex:none;font-size:1.15em}
+.change-entry[open] summary::before{content:'▾'}
+.change-entry summary>span{flex:1 1 12rem;min-width:0;display:grid;gap:.25rem}
+.change-entry summary>time{font-size:.83em}
+.change-entry summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.change-entry[open]>.change-items,.change-entry[open]>h3,.change-entry[open]>.change-revision{margin-inline-start:.8rem}
+@media(max-width:360px){.change-current{padding:.8rem}.change-entry summary{gap:.3rem}}
