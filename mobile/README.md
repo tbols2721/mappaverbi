@@ -4,8 +4,8 @@ MappaVerbi is the native companion to Mappa Verbi (formerly Versevale). Its
 launcher display name is MappaVerbi; the proposed Android application ID and
 iOS bundle identifier are both `io.github.tbols2721.mappaverbi` (under the GitHub
 owner's namespace). This is not an App Store or Google Play registration.
-The web title is now Mappa Verbi. The existing repository, GitHub Pages path, source
-editions and public deep links are unchanged. The native identifier, WebView origin,
+The web title is Mappa Verbi and the canonical GitHub Pages path is
+`/mappaverbi/`. Source editions and hash deep-link routes are unchanged. The native identifier, WebView origin,
 `versevale:1` storage key and schema 1 are unchanged.
 
 The app packages the same built React/Vite reader, scripture files, study
@@ -44,7 +44,7 @@ clears old files or the OS purges cache. Backups remain unencrypted; a receiving
 app or cloud destination may retain data after the user chooses it. iOS device
 backup policy is managed by iOS; do not treat app-local notes as extra encrypted
 vault data. Browser export content remains unchanged; new filenames use `mappaverbi-`. Native copy/link sharing
-uses the existing public Pages URL (`/versevale/`), not the internal WebView URL. Android
+uses the canonical public Pages URL (`/mappaverbi/`), not the internal WebView URL. Android
 Back closes the current sheet, or minimizes the reader at its root. Speech
 availability and voices depend on the device WebView and OS.
 

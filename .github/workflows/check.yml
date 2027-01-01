@@ -1,9 +1,14 @@
-name: Check Versevale
+name: Check Mappa Verbi
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      verify_published:
+        description: 'Verify the already deployed exact main build'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,6 +33,8 @@ jobs:
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org
       - run: npm test
       - run: npm run build
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ github.sha }}
       - name: Select the runner's Chrome installation
         run: |
           google-chrome --version
@@ -35,13 +42,26 @@ jobs:
       - run: npm run test:browser
       - name: Verify Atlas Desk at desktop and mobile sizes
         run: node tests/atlas.browser.mjs
-      - name: Check the published release
-        if: github.repository_owner == 'tbols2721' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - name: Verify migration path, same-origin data and offline scope
+        run: node tests/migration.browser.mjs
+      - name: Verify the exact separately published main build
+        if: github.repository_owner == 'tbols2721' && github.event_name == 'workflow_dispatch' && inputs.verify_published && github.ref == 'refs/heads/main'
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ github.sha }}
         run: npm run test:browser -- --published
+      - name: Retain verified main site build for explicit Pages publication
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mappaverbi-site-${{ github.sha }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: versevale-previews
+          name: mappaverbi-previews
           path: test-results/*.png
           if-no-files-found: ignore
           retention-days: 7

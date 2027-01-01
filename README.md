@@ -1,12 +1,12 @@
 # Mappa Verbi
 
-[Open Mappa Verbi](https://tbols2721.github.io/versevale/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
+[Open Mappa Verbi](https://tbols2721.github.io/mappaverbi/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
 
 ## Name and data compatibility
 
-Mappa Verbi (MappaVerbi on Android and iPhone) was previously called Versevale. The web address remains `https://tbols2721.github.io/versevale/`; saved and shared links remain valid. The browser storage key `versevale:1`, backup schema 1, chapter ordering, and native application identifier remain unchanged. Older `versevale-*.json` backups can still be imported. New exports use the `mappaverbi-` filename prefix. No automatic copying between browser profiles or native apps occurs.
+Mappa Verbi (MappaVerbi on Android and iPhone) was previously called Versevale. The canonical web address is `https://tbols2721.github.io/mappaverbi/`. Existing hash routes are unchanged. The old project URL is `https://tbols2721.github.io/versevale/`; GitHub does not automatically redirect a renamed project's Pages URL. The old Pages URL may stop working; use the new address with the same hash route. No legacy redirect site is required for this rebuild. The browser storage key `versevale:1`, backup schema 1, chapter ordering, and native application identifier remain unchanged. Older `versevale-*.json` backups can still be imported. New exports use the `mappaverbi-` filename prefix. No automatic copying between browser profiles or native apps occurs.
 
-The GitHub repository name and Pages project path remain unchanged. [GitHub's repository rename documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository) excludes project-site URLs from automatic redirects. A future repository or site rename needs an independently verified old-link compatibility plan before any cutover.
+The repository and Pages project use the new slug **mappaverbi**. [GitHub's repository rename documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository) excludes project-site URLs from automatic redirects. Do not recreate the old repository slug: that would break GitHub's repository redirects. Because both Pages paths use the same browser origin, the existing browser storage is available at the new path in the same profile. The new path has its own service-worker/cache scope. Old offline installations and cached copies can remain at the old path until they reconnect; install the new app from the new address if needed. Export a backup before clearing site data. See [migration and release verification](docs/pages-migration.md).
 
 ## Choose an interface
 
@@ -18,16 +18,16 @@ Run `npm run cli -- read John 3:16` or `npm run cli` for interactive local readi
 
 ## Guided studies
 
-Choose **Bible → Guided studies** or use the question below a related verse. The [study directory](https://tbols2721.github.io/versevale/#learn) contains 42 readings across eight questions. Search by place, passage or topic. Each reading includes the Douay–Rheims text, an explanation, sources and a map. Select a pin or place name, then open a related reading. Some pins represent a later interpretation, council or regional setting. They do not imply a personal journey.
+Choose **Bible → Guided studies** or use the question below a related verse. The [study directory](https://tbols2721.github.io/mappaverbi/#learn) contains 42 readings across eight questions. Search by place, passage or topic. Each reading includes the Douay–Rheims text, an explanation, sources and a map. Select a pin or place name, then open a related reading. Some pins represent a later interpretation, council or regional setting. They do not imply a personal journey.
 
-- [Why were some birds unclean?](https://tbols2721.github.io/versevale/#learn/food/1) Follow Deuteronomy 14 through Mark and Acts.
-- [Why does the shepherd set a table?](https://tbols2721.github.io/versevale/#learn/shepherd/1) Read the psalm with Ezekiel, John and Augustine.
-- [Why does Jesus give Peter keys?](https://tbols2721.github.io/versevale/#learn/peter/1) Start with a royal steward in Isaiah.
-- [What does Jesus mean by “my body”?](https://tbols2721.github.io/versevale/#learn/eucharist/1) Connect the bread of life with the supper and the Church in Corinth.
-- [Why call Mary the Mother of God?](https://tbols2721.github.io/versevale/#learn/mary/1) Follow the question to the Council of Ephesus.
-- [How can Jesus weep and raise Lazarus?](https://tbols2721.github.io/versevale/#learn/leo/1) Read the argument in section IV of Leo’s Tome.
-- [Why pray for the dead?](https://tbols2721.github.io/versevale/#learn/departed/1) Distinguish an explicit teaching in 2 Maccabees from a possible parallel in 2 Timothy.
-- [What does water have to do with new life?](https://tbols2721.github.io/versevale/#learn/baptism/1) Read about cleansing, baptism and resurrection.
+- [Why were some birds unclean?](https://tbols2721.github.io/mappaverbi/#learn/food/1) Follow Deuteronomy 14 through Mark and Acts.
+- [Why does the shepherd set a table?](https://tbols2721.github.io/mappaverbi/#learn/shepherd/1) Read the psalm with Ezekiel, John and Augustine.
+- [Why does Jesus give Peter keys?](https://tbols2721.github.io/mappaverbi/#learn/peter/1) Start with a royal steward in Isaiah.
+- [What does Jesus mean by “my body”?](https://tbols2721.github.io/mappaverbi/#learn/eucharist/1) Connect the bread of life with the supper and the Church in Corinth.
+- [Why call Mary the Mother of God?](https://tbols2721.github.io/mappaverbi/#learn/mary/1) Follow the question to the Council of Ephesus.
+- [How can Jesus weep and raise Lazarus?](https://tbols2721.github.io/mappaverbi/#learn/leo/1) Read the argument in section IV of Leo’s Tome.
+- [Why pray for the dead?](https://tbols2721.github.io/mappaverbi/#learn/departed/1) Distinguish an explicit teaching in 2 Maccabees from a possible parallel in 2 Timothy.
+- [What does water have to do with new life?](https://tbols2721.github.io/mappaverbi/#learn/baptism/1) Read about cleansing, baptism and resurrection.
 
 Each study ends with a question and feedback. The browser saves the current reading and completion status, and includes both in backups. **Copy link** shares the reading without personal notes or progress. Sources are in [the study data](src/guidedStudies.js).
 
@@ -51,17 +51,17 @@ or `npm run cli -- study-along S1E1`. See [terminal commands](cli/README.md#stud
 
 Tap the text of a verse or select **Study** in the reader, a chapter or search results. To study a range, search for `John 3:14–21`. Select any verse number to move through that passage. The address preserves your place, edition and study section.
 
-1. Start with the **Verse guide** for [John 3:16](https://tbols2721.github.io/versevale/#study/John.3.16/drc/guide/14-21). Read the explanation, then see why Romans 8:32 belongs beside it.
-2. Open **Context** for [Genesis 4:4](https://tbols2721.github.io/versevale/#study/Gen.4.4/drc/context/1-16). Read the surrounding lines and compare a second translation. Select any line to study it.
-3. Open **History** for [2 Maccabees 12:46](https://tbols2721.github.io/versevale/#study/2Macc.12.46/drc/setting/38-46). Read what happened after the battle before interpreting Judas’s action.
-4. Open **Interpretation** for [Matthew 16:18](https://tbols2721.github.io/versevale/#study/Matt.16.18/drc/reading). Follow the links to Isaiah, the Catechism, Peter and John Chrysostom. See [Catechism §§109–119](https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html) for the principles of Catholic interpretation.
+1. Start with the **Verse guide** for [John 3:16](https://tbols2721.github.io/mappaverbi/#study/John.3.16/drc/guide/14-21). Read the explanation, then see why Romans 8:32 belongs beside it.
+2. Open **Context** for [Genesis 4:4](https://tbols2721.github.io/mappaverbi/#study/Gen.4.4/drc/context/1-16). Read the surrounding lines and compare a second translation. Select any line to study it.
+3. Open **History** for [2 Maccabees 12:46](https://tbols2721.github.io/mappaverbi/#study/2Macc.12.46/drc/setting/38-46). Read what happened after the battle before interpreting Judas’s action.
+4. Open **Interpretation** for [Matthew 16:18](https://tbols2721.github.io/mappaverbi/#study/Matt.16.18/drc/reading). Follow the links to Isaiah, the Catechism, Peter and John Chrysostom. See [Catechism §§109–119](https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html) for the principles of Catholic interpretation.
 5. Under **Cross-references**, look for explained parallels, citations from Haydock and ranked [OpenBible references](https://www.openbible.info/labs/cross-references/). Shared wording is labeled separately. OpenBible follows a 66-book index. A range in that index opens at its first verse.
 6. Use **Commentaries** to distinguish historical Catholic notes from editorial explanations and translation aids. Follow external links for the [USCCB notes](https://bible.usccb.org/bible), [Haydock](https://haydockcommentary.com/) and selected Fathers, including [Augustine’s 124 tractates on John](https://www.newadvent.org/fathers/1701.htm).
-7. Open **Early Church** for [1 Maccabees 2:62](https://tbols2721.github.io/versevale/#study/1Macc.2.62/drc/fathers/61-64) to see why Cyprian quoted Mattathias when writing to Cornelius. Try [1 Chronicles 6:35](https://tbols2721.github.io/versevale/#study/1Chr.6.35/drc/fathers/34-38) for Jerome on Samuel’s ancestry and [John 11:35](https://tbols2721.github.io/versevale/#study/John.11.35/drc/fathers/32-44) for the full fourth section of Leo’s Tome and the Definition of Chalcedon.
+7. Open **Early Church** for [1 Maccabees 2:62](https://tbols2721.github.io/mappaverbi/#study/1Macc.2.62/drc/fathers/61-64) to see why Cyprian quoted Mattathias when writing to Cornelius. Try [1 Chronicles 6:35](https://tbols2721.github.io/mappaverbi/#study/1Chr.6.35/drc/fathers/34-38) for Jerome on Samuel’s ancestry and [John 11:35](https://tbols2721.github.io/mappaverbi/#study/John.11.35/drc/fathers/32-44) for the full fourth section of Leo’s Tome and the Definition of Chalcedon.
 
 **Compare → All editions** displays every available parallel for a verse. Highlight differences between English texts. A missing chapter or verse stays unfilled. Use the two-edition view to adjust the alignment manually. **Study this chapter** keeps the current verse selected and gives you every verse number in the chapter.
 
-**History** has 13 interactive maps for selected books and passages. Try [the Jordan crossing](https://tbols2721.github.io/versevale/#study/Deut.14.12/drc/setting/11-20), [the two Caesareas](https://tbols2721.github.io/versevale/#study/Matt.16.18/drc/setting) or [the churches of Roman Asia](https://tbols2721.github.io/versevale/#study/Rev.2.1/drc/setting).
+**History** has 13 interactive maps for selected books and passages. Try [the Jordan crossing](https://tbols2721.github.io/mappaverbi/#study/Deut.14.12/drc/setting/11-20), [the two Caesareas](https://tbols2721.github.io/mappaverbi/#study/Matt.16.18/drc/setting) or [the churches of Roman Asia](https://tbols2721.github.io/mappaverbi/#study/Rev.2.1/drc/setting).
 
 ### What the study library covers
 
@@ -81,13 +81,13 @@ The offline source index connects 18,007 Scripture numbers with 8,819 sections i
 
 ## Church history
 
-Open **Church** for [St. Peter](https://tbols2721.github.io/versevale/#church/popes/peter), [early Fathers and writers](https://tbols2721.github.io/versevale/#church/fathers/ignatius) and [the first seven ecumenical councils](https://tbols2721.github.io/versevale/#church/councils/nicaea). Open the dropdown and type a name, place, date or controversy. Select a result by tapping, clicking or using arrow keys and Enter. Escape closes a list.
+Open **Church** for [St. Peter](https://tbols2721.github.io/mappaverbi/#church/popes/peter), [early Fathers and writers](https://tbols2721.github.io/mappaverbi/#church/fathers/ignatius) and [the first seven ecumenical councils](https://tbols2721.github.io/mappaverbi/#church/councils/nicaea). Open the dropdown and type a name, place, date or controversy. Select a result by tapping, clicking or using arrow keys and Enter. Escape closes a list.
 
 The directory follows the [Holy See’s list of 267 pontificates](https://www.vatican.va/content/vatican/en/holy-father.html). It counts repeated terms separately. The first 95 have study profiles, from Peter through Adrian I. Later entries provide dates and archive links. Dates for many early bishops are approximate. Profiles distinguish works attributed to the person, accounts by others and later traditions. A link to a related council can indicate influence on a later debate. It does not imply attendance.
 
 ## Learn to pray
 
-In the [Rosary](https://tbols2721.github.io/versevale/#rosary), expand **How to pray the Rosary** for the order and prayer texts. Select **Begin** to start at the crucifix. Follow the gold ring. Drag to turn the 3D model, tap a bead to reach its prayer, and use **Next** for each prayer in order. Select the medal to reach the closing prayers. Use **Resume** to continue a saved Rosary. The three finishes are lapis, ivory pearl and garnet.
+In the [Rosary](https://tbols2721.github.io/mappaverbi/#rosary), expand **How to pray the Rosary** for the order and prayer texts. Select **Begin** to start at the crucifix. Follow the gold ring. Drag to turn the 3D model, tap a bead to reach its prayer, and use **Next** for each prayer in order. Select the medal to reach the closing prayers. Use **Resume** to continue a saved Rosary. The three finishes are lapis, ivory pearl and garnet.
 
 Pinch, scroll or use the zoom buttons for a closer view. With the model focused, press the arrow keys to rotate, + or − to zoom and Home to reset. Use the expand icon for a larger view. Devices without WebGL 2 get a highlighted two-dimensional diagram and the same guided steps. The [Three.js r180](https://github.com/mrdoob/three.js/tree/r180/build) renderer loads when you open the Rosary and is cached with the app for offline use. See [its license](public/THREE-LICENSE.txt).
 
@@ -97,10 +97,10 @@ Use **Hear the prayer** with a supported speech voice. Latin voices may require 
 
 Select **Apostles** and choose a person from the dropdown. The 22 profiles cover the original Twelve, Matthias, Paul, Barnabas and seven women in the Gospels and Acts. See [Matthew 10](https://bible.usccb.org/bible/matthew/10), [Acts 1](https://bible.usccb.org/bible/acts/1), [Acts 14](https://bible.usccb.org/bible/acts/14) and [Benedict XVI on women at the service of the Gospel](https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070214.html).
 
-- Open [Peter](https://tbols2721.github.io/versevale/#apostles/peter) and compare his Gospel story with the testimony of early Christian writers under **History**.
-- On [Mary’s map](https://tbols2721.github.io/versevale/#apostles/mary/map), choose Ephesus. The pin represents the council of 431. Map symbols distinguish Scripture, later tradition and historical context. A place associated with a person does not establish a travel route.
-- Read [Mary Magdalene’s Gospel passages](https://tbols2721.github.io/versevale/#apostles/magdalene/scripture) alongside [Mary of Bethany’s](https://tbols2721.github.io/versevale/#apostles/bethany/scripture). See the [2021 decree](https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/02/02/210202c.html) on the Bethany siblings.
-- Open [Paul’s sources](https://tbols2721.github.io/versevale/#apostles/paul/sources) for Church teaching, historical texts, books and scholarship. Entries indicate what a source can help you investigate. External books and papers may require library access.
+- Open [Peter](https://tbols2721.github.io/mappaverbi/#apostles/peter) and compare his Gospel story with the testimony of early Christian writers under **History**.
+- On [Mary’s map](https://tbols2721.github.io/mappaverbi/#apostles/mary/map), choose Ephesus. The pin represents the council of 431. Map symbols distinguish Scripture, later tradition and historical context. A place associated with a person does not establish a travel route.
+- Read [Mary Magdalene’s Gospel passages](https://tbols2721.github.io/mappaverbi/#apostles/magdalene/scripture) alongside [Mary of Bethany’s](https://tbols2721.github.io/mappaverbi/#apostles/bethany/scripture). See the [2021 decree](https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/02/02/210202c.html) on the Bethany siblings.
+- Open [Paul’s sources](https://tbols2721.github.io/mappaverbi/#apostles/paul/sources) for Church teaching, historical texts, books and scholarship. Entries indicate what a source can help you investigate. External books and papers may require library access.
 - Use **Copy link** to share a person and section. Reading notes and bookmarks stay private to the browser profile.
 
 Profiles, maps and Bible text are included in the offline library. External references require a connection. Map locations are approximate. For geographic research, consult [Pleiades](https://pleiades.stoa.org/) and [OpenBible](https://www.openbible.info/geo/).
@@ -108,7 +108,7 @@ Profiles, maps and Bible text are included in the offline library. External refe
 ## Start with St. Leo the Great
 
 1. Open **History → St. Leo and the Tome**. Select **I. How do you test a teaching?**
-2. Read [Psalm 35:4 in the Douay–Rheims](https://tbols2721.github.io/versevale/#Ps.35.4/drc). Consider which sources Leo asks a teacher to consult.
+2. Read [Psalm 35:4 in the Douay–Rheims](https://tbols2721.github.io/mappaverbi/#Ps.35.4/drc). Consider which sources Leo asks a teacher to consult.
 3. Switch from **Study guide** to **Letter text**. Select a footnote number to read the translator’s note. Each of the six sections has its own guide and progress marker.
 4. Return to the Tome and select **Leo’s world** to locate Rome, Constantinople and Chalcedon. Select **Chalcedon** in the Tome overview to see how the council received the letter in 451.
 
