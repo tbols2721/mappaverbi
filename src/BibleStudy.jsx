@@ -1,3 +1,4 @@
+import RomanContextEntry from './RomanContextEntry.jsx'
 import { ChurchLink, Reception } from './Reception.jsx'
 import { receptionFor } from './reception.js'
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
@@ -203,7 +204,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <button className="pill" onClick={()=>open('note',{start:v.id,edition:version})}>Note</button>
       </div>
       <div className="flow-context-actions"><RelatedStudy verse={v.id} edition={version}/><StudyMapLink verse={v.id} edition={version}/></div>
-      {deep&&<p className="study-depth-note"><strong>Deep study</strong><span>Investigate the text, historical setting and different source perspectives. Editorial interpretation is separate from the historical record.</span></p>}
+      {deep&&<details className="study-depth-note"><summary>Deep study</summary><p>Investigate the text, historical setting and different source perspectives. Editorial interpretation is separate from the historical record.</p></details>}
       <Choice label="Bible study section" options={options} value={group} change={view=>amend({view,verse:v.id,edition:version})}/>
       {workspace&&compareOpen&&<ComparedPassage connection={connection}/>}
       {volume?.failed&&<small role="alert">Some annotations could not load. Reconnect and reopen this study.</small>}
@@ -251,6 +252,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
       </StudyDisclosure></>}
       {group==='setting'&&<div className="people-columns">
         <section><h3>Historical setting · {book.name}</h3><p>{setting}</p>
+          <RomanContextEntry verse={v.id} edition={version} from={from} to={to} depth={embedded?'research':mode==='deep'?'deep':'study'}/>
           <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>
           {chapterBackground()}{summary()}
