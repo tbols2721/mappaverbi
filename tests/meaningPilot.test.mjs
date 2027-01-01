@@ -50,3 +50,13 @@ test('pilot book/chapter coverage separate from selected verse coverage',()=>{
  }
  assert.match(model.coverage,/2 book orientations, 2 chapter guides, 5 specific verse rows/)
 })
+
+test('pilot editorial navigation is deeply immutable and exact local reading references present',()=>{
+ assert.throws(()=>{model.sections['gen-book'][0][0]='changed'},TypeError)
+ assert.throws(()=>{model.summary['john-book'][0].push('fake')},TypeError)
+ assert.throws(()=>{model.outlines['gen33-chapter'][0][0]=99},TypeError)
+ assert.throws(()=>{model.readings['gen-joseph'][1].ids.web[0]='changed'},TypeError)
+ assert.deepEqual(model.readings['gen-joseph'][1].ids.drc,['Gen.50.24','Gen.50.25'])
+ assert.deepEqual(model.readings['gen-joseph'][1].ids.kjv,['Gen.50.25','Gen.50.26'])
+ for(const links of Object.values(model.readings))for(const l of links)for(const e of ['drc','vul','cpdv','kjv','web'])assert.ok(l.ids[e].every(id=>db.get(id)?.[e]))
+})
