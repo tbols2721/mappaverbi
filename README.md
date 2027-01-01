@@ -203,7 +203,7 @@ See the [source directory](src/links.json) and [credits, data revisions and righ
 
 ## Foundational documents archive
 
-The [repository archive](documents/foundational/README.md) contains the selected historical council documents and seven letters of Ignatius as local text files, with precise edition, printed page, scan links and checksums. This is a separate archival library, not a second copy bundled into the app.
+The [repository archive](documents/foundational/README.md) contains the selected historical council documents and seven letters of Ignatius as local text files, with precise edition, printed page, scan links and checksums. This is a separate archival library, not a second copy bundled into the app. The [historical primary texts](documents/historical/README.md) and [Jewish historical primary texts](documents/jewish-historical/README.md) are also repository-only reading archives, with edition-specific source records, rights and scope limits.
 
 ## Offline use and personal data
 
