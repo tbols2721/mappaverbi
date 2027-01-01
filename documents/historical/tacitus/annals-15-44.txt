@@ -1,0 +1,17 @@
+Annals XV.44
+Author: Cornelius Tacitus
+Edition: Church and Brodribb English translation, Macmillan (1869); Perseus digital edition 2001, header also records Modern Library 1942 reprint
+Translator: Alfred John Church and William Jackson Brodribb
+Locator: Annals 15.44; CTS urn:cts:latinLit:phi1351.phi005.perseus-eng2:15.44
+Scope: complete-selected-chapter
+Rights: 1869 historical translation public domain in the United States; Perseus Digital Library, Trustees of Tufts University digital edition CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); TEI markup removed, paragraph text retained.
+Source: https://beta.perseus.tufts.edu/urn:cts:latinLit:phi1351.phi005.perseus-eng2:15.44/
+Source snapshot SHA-256: 3fd377088c7cdf573658becd2b97e7707400cf4849bcbdfbe8f9c4bd71fdf981
+Editorial context: Retrospective Roman historical account, with hostile terminology and a report of Christus under Tiberius and Pilatus. Tacitus calls Pilate procurator in this translation; contemporary inscription evidence identifies his office as prefect. Terms do not imply endorsement.
+Historical text; prejudicial language and claims reflect source context, not endorsement.
+
+================================================================
+
+Such indeed were the precautions of human wisdom. The next thing was to seek means of propitiating the gods, and recourse was had to the Sibylline books, by the direction of which prayers were offered to Vulcanus, Ceres, and Proserpina. Juno, too, was entreated by the matrons, first, in the Capitol, then on the nearest part of the coast, whence water was procured to sprinkle the fane and image of the goddess. And there were sacred banquets and nightly vigils celebrated by married women. But all human efforts, all the lavish gifts of the emperor, and the propitiations of the gods, did not banish the sinister belief that the conflagration was the result of an order. Consequently, to get rid of the report, Nero fastened the guilt and inflicted the most exquisite tortures on a class hated for their abominations, called Christians by the populace. Christus, from whom the name had its origin, suffered the extreme penalty during the reign of Tiberius at the hands of one of our procurators, Pontius Pilatus, and a most mischievous superstition, thus checked for the moment, again broke out not only in Judæa, the first source of the evil, but even in Rome, where all things hideous and shameful from every part of the world find their  centre and become popular. Accordingly, an arrest was first made of all who pleaded guilty; then, upon their information, an immense multitude was convicted, not so much of the crime of firing the city, as of hatred against mankind. Mockery of every sort was added to their deaths. Covered with the skins of beasts, they were torn by dogs and perished, or were nailed to crosses, or were doomed to the flames and burnt, to serve as a nightly illumination, when daylight had expired.
+
+Nero offered his gardens for the spectacle, and was exhibiting a show in the circus, while he mingled with the people in the dress of a charioteer or stood aloft on a car. Hence, even for criminals who deserved extreme and exemplary punishment, there arose a feeling of compassion; for it was not, as it seemed, for the public good, but to glut one man’s cruelty, that they were being destroyed.

@@ -60,7 +60,10 @@ export async function checkHistoricalEvidence(browser,url){
     for(const [width,height] of [[393,852],[844,390]]){
       await page.setViewportSize({width,height})
       for(const mode of ['Emerald','Crimson','Classic']){
-        await button(mode,dialog.getByRole('group',{name:'Interface'})).click()
+        await button('Reading appearance',dialog).click()
+        const appearance=page.getByRole('dialog',{name:'Reading appearance'})
+        await button(mode,appearance.getByRole('group',{name:'Interface'})).click()
+        await button('Back',appearance).click()
         assert.equal(await page.locator('.app').getAttribute('data-interface'),mode.toLowerCase())
         assert.ok(await dialog.locator('.scroll').evaluate(node=>node.scrollWidth<=node.clientWidth+1))
       }

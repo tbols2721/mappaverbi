@@ -1,0 +1,98 @@
+.mode-switch{display:flex;gap:3px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:3px;flex:none}
+.mode-switch button{min-height:38px;padding:7px 13px;font:650 13px/1.15 system-ui,sans-serif;color:var(--muted);border-radius:8px}
+.mode-switch button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+.app[data-interface=crimson] .mode-switch button[aria-pressed=true]{background:var(--work-button);color:var(--ink)}
+.mode-navigation .reader-more{display:block}
+.mode-navigation .reader-more:not([open]) .reader-more-menu{display:none}
+.mode-navigation .reader-more{position:relative}
+.mode-navigation .reader-more summary{display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:40px;font-weight:650;font-size:13px}
+.mode-navigation .reader-more-menu{display:grid;grid-template-columns:1fr 1fr;position:absolute;right:0;top:100%;z-index:12;min-width:235px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px #0004;padding:6px}
+.mode-navigation .reader-more-menu button{padding:7px;flex-direction:row;text-align:left;justify-content:flex-start;font:600 13px system-ui;color:var(--ink)}
+.app[data-mode=research] .research-reader-header{display:block;height:auto;min-height:0;overflow:visible;background:var(--paper);position:sticky;top:0;z-index:3}
+.app[data-mode=research] .research-reader-header:before{display:none}
+.app[data-mode=research] .research-reader-header .masthead{min-height:56px}
+.app[data-mode=research] .research-reader-header nav{justify-content:flex-start;border:0;color:var(--ink);background:var(--paper)}
+.app[data-mode=study]:has(.workspace-sheet) .reader{display:block;height:auto;min-height:0;overflow:visible;background:var(--paper)}
+.app[data-mode=study]:has(.workspace-sheet) .reader:before{display:none}
+.app[data-mode=study]:has(.workspace-sheet) .reader>:not(.reader-header){display:none}
+.app[data-mode=study]:has(.workspace-sheet) .reader-header{position:relative;inset:auto;background:var(--paper);color:var(--ink)}
+.app[data-mode=study]:has(.workspace-sheet) .reader-header nav{position:static;inset:auto;transform:none;background:var(--paper);color:var(--ink);margin:0}
+.app[data-mode=study] .workspace-sheet{min-height:calc(100dvh - 120px)}
+.app[data-mode=study] .study-workspace{grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr)}
+.app[data-mode=study] .workspace-connection{padding:14px}
+.app[data-mode=study] .study-workspace .study-main{min-width:0}
+.app[data-mode=study] .study-workspace .workspace-verse{color:var(--ink)}
+.app[data-mode=study] .study-workspace .workspace-verse[aria-current]{background:var(--tint);border-color:var(--accent)}
+.app[data-mode=study] .study-workspace .workspace-editions{display:flex;flex-wrap:wrap}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+ .app .reader .reader-header .mode-switch{order:2;margin:2px auto}
+ .app .reader .reader-header .mode-switch button{min-height:35px;min-width:82px}
+ .app[data-mode=read] .reader .reader-header nav.mode-navigation,.app[data-mode=study]:has(.workspace-sheet) .reader .reader-header nav.mode-navigation{overflow:visible;left:auto;right:auto;transform:none;justify-content:space-evenly;gap:1px}
+ .app[data-mode=read] .reader-header nav.mode-navigation>button,.app[data-mode=study] .reader-header nav.mode-navigation>button{min-width:0;flex:1;font-size:11px;gap:4px}
+ .app[data-mode=read] .reader-header nav.mode-navigation .reader-more-menu{top:auto;bottom:100%;right:0}
+ .app[data-mode=study]:has(.workspace-sheet) .reader-header nav.mode-navigation .reader-more-menu{top:100%;bottom:auto;right:0}
+ .app[data-mode=study] .study-workspace{display:block;padding:0 12px}
+ .app[data-mode=study] .study-workspace .study-main{padding:10px 0}
+ .app[data-mode=study] .study-workspace .workspace-connection{border-top:1px solid var(--line);border-left:0}
+ .app[data-mode=study] .workspace-sheet .sheet-head{padding:12px 14px}
+ .app[data-mode=read] .reader-companion{display:none}
+}
+@media(min-width:941px) and (min-aspect-ratio:1/1){.app .reader-header nav.mode-navigation .reader-more{display:none}.app .reader-header nav.mode-navigation>.mode-nav-secondary{display:flex}}
+@media(max-width:940px),(max-aspect-ratio:1/1){.app .reader-header nav.mode-navigation>.mode-nav-secondary{display:none}}
+.app[data-interface=classic].valley[data-mode=read] .mode-navigation>.reader-more>summary{color:#fff9eb}
+.sheet-interface{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.sheet-interface .pill{font-size:12px;min-height:35px}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+ .app[data-interface=classic] .reader .reader-header nav.mode-navigation{position:absolute;left:0;right:auto;bottom:0;transform:none;width:100%}
+ .app:is([data-interface=emerald],[data-interface=crimson]) .reader .reader-header nav.mode-navigation{position:relative;left:auto;right:auto;bottom:auto;transform:none;overflow:visible;background:var(--paper)}
+ .app:not([data-interface=classic]) .reader-header nav.mode-navigation .reader-more-menu{top:100%;bottom:auto}
+}
+.app[data-mode=read]:is([data-interface=emerald],[data-interface=crimson]) .reader{grid-template-columns:minmax(0,1fr)}
+.app[data-mode=read]:is([data-interface=emerald],[data-interface=crimson]) .reading{max-width:960px;justify-self:center}
+.app[data-mode=read]:is([data-interface=emerald],[data-interface=crimson]) .reader-flow-links,.app[data-mode=read]:is([data-interface=emerald],[data-interface=crimson]) .pager{justify-self:center}
+.verse-number-control{min-width:27px;min-height:32px;font:650 12px/1.3 system-ui;color:var(--accent);padding:5px;align-self:start}
+.context-line>span,.workspace-verse>span{font:inherit;color:inherit;padding:0;user-select:text;min-width:0}
+.chapter-verse .line:has(.verse-number-control){display:grid;grid-template-columns:30px minmax(0,1fr);gap:7px;align-items:start}
+.chapter-verse .line:has(.verse-number-control)>span{user-select:text}
+
+/* One compact depth control. The research workspace is offered only on wide web. */
+.mode-switch{min-width:0;max-width:100%;flex-wrap:wrap}
+.mode-switch button{flex:1 1 auto;white-space:nowrap;min-width:0}
+.study-depth-note{margin:6px 0 10px;padding:0 10px;background:var(--tint);border-inline-start:2px solid var(--accent);font:inherit;line-height:1.4}
+.study-depth-note summary{min-height:44px;display:list-item;align-content:center;font-size:.86em;font-weight:600;cursor:pointer}
+.study-depth-note p{font-size:.85em;color:var(--muted);margin:0;padding:0 0 10px}
+.study-depth-evidence{min-width:0}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+ .app .reader .reader-header .mode-switch button{min-width:0;min-height:40px;padding:6px 12px}
+ .sheet-interface .mode-switch button{min-height:40px;padding:6px 12px}
+ .sheet-interface{max-width:100%;padding-inline:6px}
+ .app .reader .reader-header .mode-switch{max-width:100%}
+}
+
+/* Keep the existing local text-size preference across reading work areas.
+ * Scale content, not navigation chrome, pane controls or verse-number buttons.
+ * Rem bases also respect browser text-size changes; long text wraps in its pane.
+ */
+.app .bible-study{--study-prose:1rem;--study-explanation:1.0625rem;--study-selected-verse:1.5625rem;min-width:0}
+@media(max-width:850px){.app .bible-study{--study-prose:.9375rem;--study-explanation:1rem}}
+@media(max-width:460px){.app .bible-study{--study-selected-verse:1.375rem}}
+.app .research-scroll .bible-study{--study-selected-verse:1.375rem}
+.app .bible-study .study-verse,.app .research-scroll .bible-study .study-verse{font-size:calc(var(--study-selected-verse)*var(--reading-size,1));overflow-wrap:anywhere}
+.app .bible-study .notes-body{font-size:calc(var(--study-prose)*var(--reading-size,1));min-width:0;overflow-wrap:anywhere}
+.app .bible-study .notes-body .verse-meaning>p{font-size:calc(var(--study-explanation)*var(--reading-size,1))}
+.app .bible-study .notes-body h3{font-size:calc(1.6875rem*var(--reading-size,1));overflow-wrap:anywhere}
+.app .bible-study .notes-body h4{font-size:calc(1.4375rem*var(--reading-size,1));overflow-wrap:anywhere}
+.app .bible-study .notes-body .quote{font-size:calc(1.5625rem*var(--reading-size,1))}
+.app .bible-study .notes-body .original{font-size:calc(1.375rem*var(--reading-size,1))}
+.app .bible-study .notes-body .context-line{font-size:calc(1.25rem*var(--reading-size,1));overflow-wrap:anywhere}
+.app .bible-study .notes-body .companion .row small{font-size:calc(1.25rem*var(--reading-size,1))}
+.app .bible-study .notes-body .thread-verse{font-size:calc(1.25rem*var(--reading-size,1))}
+.app .bible-study .notes-body .roman-context h4{font-size:calc(1.0625rem*var(--reading-size,1))}
+.app .bible-study .notes-body .roman-context-limit{font-size:calc(.8125rem*var(--reading-size,1))}
+.app .bible-study .notes-body .roman-context-citations .source{font-size:calc(.875rem*var(--reading-size,1))}
+.app .bible-study .notes-body .roman-context-citations small{font-size:calc(.75rem*var(--reading-size,1))}
+.app .bible-study .notes-body .source-text p{font-size:calc(1.375rem*var(--reading-size,1))}
+.app .research-desk .research-verses{font-size:calc(clamp(1.125rem,1.7vw,1.5625rem)*var(--reading-size,1))}
+.app .research-desk .research-chapterbar h3{font-size:calc(1.3125rem*var(--reading-size,1));overflow-wrap:anywhere;min-width:0}
+.app .research-desk .research-note{font-size:calc(1rem*var(--reading-size,1));overflow-wrap:anywhere}
+@media(pointer:coarse){.app .bible-study .choices[aria-label="Bible study section"] button{min-height:44px;white-space:normal}}

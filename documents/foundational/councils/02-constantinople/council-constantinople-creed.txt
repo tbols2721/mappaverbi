@@ -1,0 +1,23 @@
+Creed associated with Constantinople (381)
+Collection: Constantinople I (381)
+Document ID: council-constantinople-creed
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: p. 163
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Complete selected historical translation body (not complete proceedings or apparatus).
+Editorial context: The form attributed to the 150 fathers in the Acts of Chalcedon; the exact origin and original status of this formula are debated. No later Filioque insertion.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n204/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Text [text]
+Printed locator: p. 163; ix.iii-p6, ix.iii-p7
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n204/mode/1up
+
+We believe in one God, the Father Almighty, maker of heaven and earth and of all things visible and invisible. And in one Lord Jesus Christ, the only begotten Son of God, begotten of his Father before all worlds, Light of Light, very God of very God, begotten not made, being of one substance with the Father, by whom all things were made. Who for us men and for our salvation came down from heaven and was incarnate by the Holy Ghost and the Virgin Mary, and was made man, and was crucified also for us under Pontius Pilate. He suffered and was buried, and the third day he rose again according to the Scriptures, and ascended into heaven, and sitteth at the Right Hand of the Father. And he shall come again with glory to judge both the quick and the dead. Whose kingdom shall have no end. (I)
+
+And [we believe] in the Holy Ghost, the Lord and Giver-of-Life, who proceedeth from the Father, who with the Father and the Son together is worshipped and glorified, who spake by the prophets. And [we believe] in one, holy, (II) Catholic and Apostolic Church. We acknowledge one Baptism for the remission of sins, [and] we look for the resurrection of the dead and the life of the world to come. Amen.

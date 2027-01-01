@@ -1,12 +1,18 @@
 import { createContext, useContext, useLayoutEffect, useRef } from 'react'
 import { interfaces } from './interface.js'
+import {readingModes} from './readingMode.js'
 import { X, ArrowLeft, ChevronRight, ExternalLink, BookOpen } from 'lucide-react'
 
 export const AppContext = createContext(null)
 export const useApp = () => useContext(AppContext)
 
+export function ModeSwitch(){
+  const {mode,setReadingMode,researchAvailable,panel}=useApp()
+  const presented=panel?.name==='chapter'?'read':mode==='read'&&panel?.name==='study'?'study':mode
+  return <div className="mode-switch" role="group" aria-label="Reading mode">{Object.entries(readingModes).filter(([key])=>key!=='research'||researchAvailable).map(([key,label])=><button key={key} aria-label={key==='deep'?'Deep study':label} title={key==='deep'?'Deep study · perspectives, history and source evidence':undefined} aria-pressed={presented===key} onClick={()=>setReadingMode(key)}>{label}</button>)}</div>
+}
 export function Sheet({title, children, wide=false, workspace=false, interfaceControl=false}) {
-  const {stack, back, dismiss, interfaceMode, setInterfaceMode} = useApp()
+  const {stack, back, dismiss, interfaceMode, setInterfaceMode,open,panel} = useApp()
   const dialog = useRef(null)
   useLayoutEffect(()=>{
     const el = dialog.current
@@ -22,8 +28,7 @@ export function Sheet({title, children, wide=false, workspace=false, interfaceCo
         <h2 id="title">{title}</h2>
         <button className="icon" aria-label="Close" onClick={dismiss}><X/></button>
       </div>
-      {interfaceControl&&!workspace&&<div className="sheet-interface"><div className="interface-switcher" role="group" aria-label="Interface">{Object.entries(interfaces).map(([key,label])=>
-        <button key={key} aria-pressed={interfaceMode===key} onClick={()=>setInterfaceMode(key)}>{label}</button>)}</div></div>}
+      {interfaceControl&&!workspace&&<div className="sheet-interface">{['study','chapter'].includes(panel?.name)&&<ModeSwitch/>}<button className="pill" onClick={()=>open('appearance')}>Reading appearance</button></div>}
       <div className="scroll">{children}</div>
     </div>
   if(workspace)return <section ref={dialog} className="workspace-sheet" role="region" aria-labelledby="title">{content}</section>

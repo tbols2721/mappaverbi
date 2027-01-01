@@ -1,0 +1,77 @@
+Eight canons of Ephesus
+Collection: Ephesus (431)
+Document ID: council-ephesus-canons
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: pp. 225–235
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Complete selected historical translation body (not complete proceedings or apparatus).
+Editorial context: The council’s circular preamble and eight received canons.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n266/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Preamble [preamble]
+Printed locator: p. 225; x.xvi.i-p4, x.xvi.i-p5
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n266/mode/1up
+
+The holy and ecumenical Synod, gathered together in Ephesus by the decree of our most religious Emperors, to the bishops, presbyters, deacons, and all the people in every province and city:
+
+When we had assembled, according to the religious decree [of the Emperors], in the Metropolis of Ephesus, certain persons, a little more than thirty in number, withdrew from amongst us, having for the leader of their schism John, Bishop of Antioch. Their names are as follows: first, the said John of Antioch in Syria, John of Damascus, Alexander of Apamea, Alexander of Hierapolis, Himerius of Nicomedia, Fritilas of Heraclea, Helladius of Tarsus, Maximin of Anazarbus, Theodore of Marcianopolis, Peter of Trajanopolis, Paul of Emissa, Polychronius of Heracleopolis, Euthyrius of Tyana, Meletius of Neocæsarea, Theodoret of Cyrus, Apringius of Chalcedon, Macarius of Laodicea Magna, Zosys of Esbus, Sallust of Corycus in Cilicia, Hesychius of Castabala in Cilicia, Valentine of Mutloblaca, Eustathius of Parnassus, Philip of Theodosia, and Daniel, and Dexianus, and Julian, and Cyril, and Olympius, and Diogenes, Polius, Theophanes of Philadelphia, Trajan of Augusta, Aurelius of Irenopolis, Mysæus of Aradus, Helladius of Ptolemais. These men, having no privilege of ecclesiastical communion on the ground of a priestly authority, by which they could injure or benefit any persons; since some of them had already been deposed; and since from their refusing to join in our decree against Nestorius, it was manifestly evident to all men that they were all promoting the opinions of Nestorius and Celestius; the Holy Synod, by one common decree, deposed them from all ecclesiastical communion, and deprived them of all their priestly power by which they might injure or profit any persons.
+
+Canon I [canon-01]
+Printed locator: p. 225; x.xvi.ii-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n266/mode/1up
+
+Whereas it is needful that they who were detained from the holy Synod and remained in their own district or city, for any reason, ecclesiastical or personal, should not be ignorant of the matters which were thereby decreed; we, therefore, notify your holiness and charity that if any Metropolitan of a Province, forsaking the holy and Ecumenical Synod, has joined the assembly of the apostates, or shall join the same hereafter; or, if he has adopted, or shall hereafter adopt, the doctrines of Celestius, he has no power in any way to do anything in opposition to the bishops of the province, since he is already cast forth from all ecclesiastical communion and made incapable of exercising his ministry; but he shall himself be subject in all things to those very bishops of the province and to the neighbouring orthodox metropolitans, and shall be degraded from his episcopal rank.
+
+Canon II [canon-02]
+Printed locator: p. 228; x.xvi.iv-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n269/mode/1up
+
+If any provincial bishops were not present at the holy Synod and have joined or attempted to join the apostacy; or if, after subscribing the deposition of Nestorius, they went back into the assembly of apostates; these men, according to the decree of the holy Synod, are to be deposed from the priesthood and degraded from their rank.
+
+Canon III [canon-03]
+Printed locator: p. 228; x.xvi.v-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n269/mode/1up
+
+If any of the city or country clergy have been inhibited by Nestorius or his followers from the exercise of the priesthood, on account of their orthodoxy, we have declared it just that these should be restored to their proper rank. And in general we forbid all the clergy who adhere to the Orthodox and Ecumenical Synod in any way to submit to the bishops who have already apostatized or shall hereafter apostatize.
+
+Canon IV [canon-04]
+Printed locator: p. 229; x.xvi.vi-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n270/mode/1up
+
+If any of the clergy should fall away, and publicly or privately presume to maintain the doctrines of Nestorius or Celestius, it is declared just by the holy Synod that these also should be deposed.
+
+Canon V [canon-05]
+Printed locator: p. 230; x.xvi.viii-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n271/mode/1up
+
+If any have been condemned for evil practices by the holy Synod, or by their own bishops; and if, with his usual lack of discrimination, Nestorius (or his followers) has attempted, or shall hereafter attempt, uncanonically to restore such persons to communion and to their former rank, we have declared that they shall not be profited thereby, but shall remain deposed nevertheless.
+
+Canon VI [canon-06]
+Printed locator: p. 230; x.xvi.ix-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n271/mode/1up
+
+Likewise, if any should in any way attempt to set aside the orders in each case made by the holy Synod at Ephesus, the holy Synod decrees that, if they be bishops or clergymen, they shall absolutely forfeit their office; and, if laymen, that they shall be excommunicated.
+
+Canon VII [canon-07]
+Printed locator: p. 231; x.xvi.x-p2, x.xvi.x-p3, x.xvi.x-p4
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n272/mode/1up
+
+When these things had been read, the holy Synod decreed that it is unlawful for any man to bring forward, or to write, or to compose a different (ἑτέραν) Faith as a rival to that established by the holy Fathers assembled with the Holy Ghost in Nicæa.
+
+But those who shall dare to compose a different faith, or to introduce or offer it to persons desiring to turn to the acknowledgment of the truth, whether from Heathenism or from Judaism, or from any heresy whatsoever, shall be deposed, if they be bishops or clergymen; bishops from the episcopate and clergymen from the clergy; and if they be laymen, they shall be anathematized.
+
+And in like manner, if any, whether bishops, clergymen, or laymen, should be discovered to hold or teach the doctrines contained in the Exposition introduced by the Presbyter Charisius concerning the Incarnation of the Only-Begotten Son of God, or the abominable and profane doctrines of Nestorius, which are subjoined, they shall be subjected to the sentence of this holy and ecumenical Synod. So that, if it be a bishop, he shall be removed from his bishopric and degraded; if it be a clergyman, he shall likewise be stricken from the clergy; and if it be a layman, he shall be anathematized, as has been afore said.
+
+Canon VIII [canon-08]
+Printed locator: pp. 234–235; x.xvi.xii-p2, x.xvi.xii-p3
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n275/mode/1up
+
+Our brother bishop Rheginus, the beloved of God, and his fellow beloved of God bishops, Zeno and Evagrius, of the Province of Cyprus, have reported to us an innovation which has been introduced contrary to the ecclesiastical constitutions and the Canons of the Holy Apostles, and which touches the liberties of all. Wherefore, since injuries affecting all require the more attention, as they cause the greater damage, and particularly when they are transgressions of an ancient custom; and since those excellent men, who have petitioned the Synod, have told us in writing and by word of mouth that the Bishop of Antioch has in this way held ordinations in Cyprus; therefore the Rulers of the holy churches in Cyprus shall enjoy, without dispute or injury, according to the Canons of the blessed Fathers and ancient custom, the right of performing for themselves the ordination of their excellent Bishops. The same rule shall be observed in the other dioceses and provinces everywhere, so that none of the God beloved Bishops shall assume control of any province which has not heretofore, from the very beginning, been under his own hand or that of his predecessors. But if any one has violently taken and subjected [a Province], he shall give it up; lest the Canons of the Fathers be transgressed; or the vanities of worldly honour be brought in under pretext of sacred office; or we lose, without knowing it, little by little, the liberty which Our Lord Jesus Christ, the Deliverer of all men, hath given us by his own Blood.
+
+Wherefore, this holy and ecumenical Synod has decreed that in every province the rights which heretofore, from the beginning, have belonged to it, shall be preserved to it, according to the old prevailing custom, unchanged and uninjured: every Metropolitan having permission to take, for his own security, a copy of these acts. And if any one shall bring forward a rule contrary to what is here determined, this holy and ecumenical Synod unanimously decrees that it shall be of no effect.

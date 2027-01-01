@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "archive": "Jewish historical primary text – selected editions",
+  "documents": [
+    {
+      "id": "mishnah-berakhot-1-en",
+      "path": "mishnah-berakhot-1-en.txt",
+      "title": "Mishnah – Berakhot, chapter 1",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Eighteen Treatises from the Mishna",
+      "translator": "David Aaron de Sola and Morris Jacob Raphall",
+      "year": 1843,
+      "language": "en",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Berakhot 1:1–5",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Berakhot.1?context=0&ven=Eighteen%20Treatises%20from%20the%20Mishna",
+      "sourceSha256": "87ce0bbc3b2ada6f3bbe8e1d3d84286256654ef555aa93f7bc43076cdec576ef",
+      "sourceVersion": "Eighteen Treatises from the Mishna",
+      "sourceVersionUrl": "http://www.sacred-texts.com/jud/etm/etm002.htm",
+      "sourceScan": "https://archive.org/details/b29341371",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Berakhot?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 3717,
+      "sha256": "c0d108fedd7d5829d3b348da82b8dfc30228cf64236bbcc48d2d438c92965173",
+      "sections": [
+        {
+          "locator": "Mishnah Berakhot 1:1",
+          "sha256": "707ce22d93eed953ba633c2f93f8ab5a2aecf09f51f079db149e1b2874aea40c",
+          "bytes": 1053
+        },
+        {
+          "locator": "Mishnah Berakhot 1:2",
+          "sha256": "3b0ad918860dcc2dc8e1bfcefacfffab60e3ba29982b9625342889bfe64094e8",
+          "bytes": 445
+        },
+        {
+          "locator": "Mishnah Berakhot 1:3",
+          "sha256": "164c825ca1b83ca81d2b9905c0b3bdf8296aa003746e912b3ed7d9d09f7e0483",
+          "bytes": 888
+        },
+        {
+          "locator": "Mishnah Berakhot 1:4",
+          "sha256": "a80bb124521005ce1815955863de63ec8f942a949980744604ca41b7a8b1f41b",
+          "bytes": 535
+        },
+        {
+          "locator": "Mishnah Berakhot 1:5",
+          "sha256": "a43afefdaa5a49d15a7698845de48ea30ea8e3a4a28766a819f77d462027faf4",
+          "bytes": 682
+        }
+      ],
+      "notes": "English translation first published 1843; Sefaria labels it 1845, and this archive is its digitized version, not a fully collated diplomatic transcription. It may differ from the linked 1843 scan."
+    },
+    {
+      "id": "mishnah-berakhot-4-he",
+      "path": "mishnah-berakhot-4-he.txt",
+      "title": "Mishnah – Berakhot, chapter 4",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Berakhot 4:1–7",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Berakhot.4?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "6547c1745db336a76b4ce34cd0bea084a133d45603a304501d6e1afa2c695c5f",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Berakhot?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 1982,
+      "sha256": "f94f6cf5428947be46ee99305d360255254c835595a541a584ca3d2efc4fcd25",
+      "sections": [
+        {
+          "locator": "Mishnah Berakhot 4:1",
+          "sha256": "c3d478acc6901122ce3acc0c4240b380d48bd7d963c4fd55dbc6f857a9f0055c",
+          "bytes": 288
+        },
+        {
+          "locator": "Mishnah Berakhot 4:2",
+          "sha256": "2b22f98bf5673b54d7008414dd879069327d1dac15a52ce27a751234ff436020",
+          "bytes": 309
+        },
+        {
+          "locator": "Mishnah Berakhot 4:3",
+          "sha256": "eae5f1d491a7d3ee77b0aadd836cfc3bb2da2a60819edd52d4fb31ed0459745c",
+          "bytes": 273
+        },
+        {
+          "locator": "Mishnah Berakhot 4:4",
+          "sha256": "786e65b1b53492b8e63cfbf3b2c2c67648ade65a1c26fbc7d71038edc606e4ff",
+          "bytes": 340
+        },
+        {
+          "locator": "Mishnah Berakhot 4:5",
+          "sha256": "661942cd83d7dd6f0a7fa433e9e9e9c3c9665704698078c7c355740197a45791",
+          "bytes": 211
+        },
+        {
+          "locator": "Mishnah Berakhot 4:6",
+          "sha256": "caa50c18755559625b6cd01fd53a9fefee608fb5e1bac960862654650144cc79",
+          "bytes": 120
+        },
+        {
+          "locator": "Mishnah Berakhot 4:7",
+          "sha256": "9859edcf741fd103a126f95296627da27ab02bba54372692e37ba9022f311a6e",
+          "bytes": 281
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-berakhot-6-he",
+      "path": "mishnah-berakhot-6-he.txt",
+      "title": "Mishnah – Berakhot, chapter 6",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Berakhot 6:1–8",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Berakhot.6?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "1d8ea0a73717ccc9a770799e6618f0716ea09fb843de5b2b03c1dd67c45c78e3",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Berakhot?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 2616,
+      "sha256": "cdd0574b27eb9c61c807a59ac7188ae3f72cc606d46006b34363c594f911b34e",
+      "sections": [
+        {
+          "locator": "Mishnah Berakhot 6:1",
+          "sha256": "5490fa9a5aa3103f7e80f9612eae5916d600f230dba3a559b3427bacf8378d0a",
+          "bytes": 434
+        },
+        {
+          "locator": "Mishnah Berakhot 6:2",
+          "sha256": "1c84c1fbdb2f6e2b69574aa238d9d190e71c3379e09816602cf6f7a25c0a061a",
+          "bytes": 183
+        },
+        {
+          "locator": "Mishnah Berakhot 6:3",
+          "sha256": "4d7b8574cdb3b993fb2c24e5d1bd7347631cc9256e02d7c73e63fec3f032a644",
+          "bytes": 298
+        },
+        {
+          "locator": "Mishnah Berakhot 6:4",
+          "sha256": "daf9600024d21b2e86e2d72fcd7d12ba6be7067c3c060286fea5a4cbea044653",
+          "bytes": 190
+        },
+        {
+          "locator": "Mishnah Berakhot 6:5",
+          "sha256": "9aeacb6ef616cbbe6c8c406d52b1212200fd79050a1ca479b103e4d03975358a",
+          "bytes": 326
+        },
+        {
+          "locator": "Mishnah Berakhot 6:6",
+          "sha256": "a12fab1b92a4eade65e95510c4ae646d31c3e605efda1d500f85ad82dcf707db",
+          "bytes": 361
+        },
+        {
+          "locator": "Mishnah Berakhot 6:7",
+          "sha256": "d0cfb05b91f18db37949cce7e3cf7e596643fb1182eac73a6b22ce6d73be4e99",
+          "bytes": 235
+        },
+        {
+          "locator": "Mishnah Berakhot 6:8",
+          "sha256": "bd8ef1cfbcfdc87e4cdf712315a669faa43ab7b829b8e26ee0421b6eaf4af612",
+          "bytes": 406
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-pesachim-10-en-1843-scan",
+      "path": "mishnah-pesachim-10-en-1843-scan.txt",
+      "title": "Mishnah – Pesachim, chapter X",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Eighteen Treatises from the Mishna (London: Sherwood, Gilbert, and Piper, 1843)",
+      "translator": "David Aaron de Sola and Morris Jacob Raphall",
+      "year": 1843,
+      "language": "en",
+      "scope": "Complete printed chapter X main text §§1–9, omitting translators’ footnotes and markers",
+      "locator": "Treatise XIV Pesachim, chapter X, printed pages 122–125, PDF pages 130–133",
+      "sourceUrl": "https://archive.org/download/b29341371/b29341371.pdf",
+      "sourceSha256": "562790dca525cdd3b744d10d691fa259f26c081a73133fd2d73395ecf8a98022",
+      "sourceVersion": "1843 printed scan, b29341371",
+      "sourceVersionUrl": "https://archive.org/details/b29341371",
+      "sourceScan": "https://archive.org/details/b29341371",
+      "rightsUrl": "https://wellcomecollection.org/works/vqz9gyx6",
+      "rights": "Public Domain Mark (Wellcome Collection)",
+      "bytes": 5942,
+      "sha256": "beb5c62862a64554531df4ce470d7c908c39afd7d52b4958c4b2bf9fdf44fea1",
+      "sections": [
+        {
+          "locator": "Treatise Pesachim, chapter X, § 1",
+          "sha256": "8703414c4546e23f77a8a642697ac514242938572a797e57ea55cff6ac61d0c5",
+          "bytes": 391
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 2",
+          "sha256": "f9285f6e1011567ad37b9dce82b1a0541dba42f7d0fc3a4a67e222c28792b868",
+          "bytes": 250
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 3",
+          "sha256": "2cd3ed4ee3c769415c2a660feefacf0ca54e3580f27c5d6fa26800ff59b55abb",
+          "bytes": 459
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 4",
+          "sha256": "3166ae44be5330712c3a6b5877e995dc1c1b8893f6ce36358b7d76118858a22e",
+          "bytes": 1098
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 5",
+          "sha256": "0f61965b85557750422164d2c41b1bc1246cc544228e99657f9588bc39a761d4",
+          "bytes": 1236
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 6",
+          "sha256": "c5e8243fa41aed7a29d8bfce7ff850bfdc85d38cfc65cbd0e1de0333cc4191fa",
+          "bytes": 896
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 7",
+          "sha256": "d2d85fccc0ad9dd31d1723ec8515708edafbe29ba13c9c8199d6a2a0efd6198e",
+          "bytes": 304
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 8",
+          "sha256": "47137eae9dbcd0adaebaea3aaec12896754e978d52e8e61eff2f6e3ce6cfdc29",
+          "bytes": 405
+        },
+        {
+          "locator": "Treatise Pesachim, chapter X, § 9",
+          "sha256": "81c97b98af153e217477e6c40c66f20b28a3c591792a52ae8c1bc9b2fe079dbb",
+          "bytes": 571
+        }
+      ],
+      "notes": "Main text hand transcribed and visually reviewed from all four scan pages. Line wraps and typographic spaces normalized; original translator bracketed glosses, wording and printed reference Exod. xii.27 retained. Footnotes are not transcribed. Printed section numbering is not silently mapped to another edition."
+    },
+    {
+      "id": "mishnah-pesachim-10-he",
+      "path": "mishnah-pesachim-10-he.txt",
+      "title": "Mishnah – Pesachim, chapter 10",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Pesachim 10:1–9",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Pesachim.10?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "31cd859b139151d94f117136690391923e281923f6d43c2d726b8294c56c48e1",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Pesachim?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 4163,
+      "sha256": "22a8d65ca4cba2f4a49b0611351599a465e1f1fd92d28f8de40838e02d14ccdc",
+      "sections": [
+        {
+          "locator": "Mishnah Pesachim 10:1",
+          "sha256": "b3c362ae4152241943cfbf0e5e67b0330209f90e8ad839628f6a94afe27a4ded",
+          "bytes": 232
+        },
+        {
+          "locator": "Mishnah Pesachim 10:2",
+          "sha256": "c247fb2b426cbbe49896fc7e1f734ed8a20447c441f432ff64157153666720d5",
+          "bytes": 214
+        },
+        {
+          "locator": "Mishnah Pesachim 10:3",
+          "sha256": "cc71b67d05988c498de12129e094dd3d5eda5c3250fe35f75958894e6e48a9a1",
+          "bytes": 325
+        },
+        {
+          "locator": "Mishnah Pesachim 10:4",
+          "sha256": "4e1db992cafb26e7dbce83bc9673c7541b831176a8098d6e85ec451ed36fae30",
+          "bytes": 745
+        },
+        {
+          "locator": "Mishnah Pesachim 10:5",
+          "sha256": "4b55243c94445ea40a9ba9362425aa43503aff7f1a620afa0c531486c5c64bf3",
+          "bytes": 1035
+        },
+        {
+          "locator": "Mishnah Pesachim 10:6",
+          "sha256": "45329dcb44ed6c9aeb141a8778be4a74786746f8e2c7097b277f242010e457e1",
+          "bytes": 627
+        },
+        {
+          "locator": "Mishnah Pesachim 10:7",
+          "sha256": "9bba54d1ec03e688d38ef912c4e1c48e3851dcb8a7b35d27e7952cbf6067aae2",
+          "bytes": 251
+        },
+        {
+          "locator": "Mishnah Pesachim 10:8",
+          "sha256": "4b4b7fbecbe6d2f0e23a280ba56b9748709903216da0fd52666e05031f871513",
+          "bytes": 192
+        },
+        {
+          "locator": "Mishnah Pesachim 10:9",
+          "sha256": "83b24360e944de31294e2891dedb1eb7ab4c63f4050c6dbf760a986bfd704987",
+          "bytes": 327
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-pesachim-4-en",
+      "path": "mishnah-pesachim-4-en.txt",
+      "title": "Mishnah – Pesachim, chapter 4",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Eighteen Treatises from the Mishna",
+      "translator": "David Aaron de Sola and Morris Jacob Raphall",
+      "year": 1843,
+      "language": "en",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Pesachim 4:1–9",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Pesachim.4?context=0&ven=Eighteen%20Treatises%20from%20the%20Mishna",
+      "sourceSha256": "36788904cd0a582ef09752a725573495e505151f389c381acd060045deb2d745",
+      "sourceVersion": "Eighteen Treatises from the Mishna",
+      "sourceVersionUrl": "http://www.sacred-texts.com/jud/etm/index.htm",
+      "sourceScan": "https://archive.org/details/b29341371",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Pesachim?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 5754,
+      "sha256": "e3b8e788a131caaf00ccdbd3181d43326e88c0622e231941b4794a71ebef8f19",
+      "sections": [
+        {
+          "locator": "Mishnah Pesachim 4:1",
+          "sha256": "b7bf52876d1f3b6ddecb2ddef0ce5286f6fe29742584c24d7ad3e55f26344d43",
+          "bytes": 619
+        },
+        {
+          "locator": "Mishnah Pesachim 4:2",
+          "sha256": "24a75569f8be541d2cbfe8aa3b7d3b52814b166611555d10c9375c9dea2e53cc",
+          "bytes": 477
+        },
+        {
+          "locator": "Mishnah Pesachim 4:3",
+          "sha256": "8daf5cc2b45697172f06f4095335ca3e419411d8240e6039639b16a142c2eb89",
+          "bytes": 521
+        },
+        {
+          "locator": "Mishnah Pesachim 4:4",
+          "sha256": "25866bf1198f21a81b7e9c3f4b50790d88a1c1ad374a9916c8692fa64cd04340",
+          "bytes": 548
+        },
+        {
+          "locator": "Mishnah Pesachim 4:5",
+          "sha256": "76543b6a5e58da6ec6c838db7f4b0c09ade60a1f8ad5260c595e09b73d79fe60",
+          "bytes": 673
+        },
+        {
+          "locator": "Mishnah Pesachim 4:6",
+          "sha256": "84fa99548e8b07715b6034597157583d3d73f2532238be18f41b3590984977bd",
+          "bytes": 429
+        },
+        {
+          "locator": "Mishnah Pesachim 4:7",
+          "sha256": "1c5b538d318a9377811e683c425feb14c6c1f9b4962e52e406f3a6e607f7684c",
+          "bytes": 546
+        },
+        {
+          "locator": "Mishnah Pesachim 4:8",
+          "sha256": "284bf6577dbb4e9449763a570734252fc9d73eefb5d4d0d101115f6da08893b4",
+          "bytes": 1044
+        },
+        {
+          "locator": "Mishnah Pesachim 4:9",
+          "sha256": "bf40361afecfb6b08292682e6d81402a579333cb700d125cbcaab0fac0dd53b6",
+          "bytes": 691
+        }
+      ],
+      "notes": "English translation first published 1843; Sefaria labels it 1845, and this archive is its digitized version, not a fully collated diplomatic transcription. It may differ from the linked 1843 scan."
+    },
+    {
+      "id": "mishnah-sanhedrin-1-he",
+      "path": "mishnah-sanhedrin-1-he.txt",
+      "title": "Mishnah – Sanhedrin, chapter 1",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Sanhedrin 1:1–6",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Sanhedrin.1?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "1716e47fa8d331e33e62d7adafaa63440df1563ee9b71a5aa06e2e8cc790b5f3",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Sanhedrin?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 3941,
+      "sha256": "da73e2d2e0b4a783497a4f3092bd5d06cd1f784d88f455bc828277c18f1aabfd",
+      "sections": [
+        {
+          "locator": "Mishnah Sanhedrin 1:1",
+          "sha256": "715195664c817a286940f1a712bade182cb73d6c74b982b9aadb978a69da6abf",
+          "bytes": 367
+        },
+        {
+          "locator": "Mishnah Sanhedrin 1:2",
+          "sha256": "7c5a69fc444507c6fccc26a5ff2819858bc92e1c024934f50a7813ecbd388134",
+          "bytes": 353
+        },
+        {
+          "locator": "Mishnah Sanhedrin 1:3",
+          "sha256": "1d9e8706c59aff2f1b4cf7a70a8943013ada1cb7f2b9bbe849bdc2f9b7ad3798",
+          "bytes": 431
+        },
+        {
+          "locator": "Mishnah Sanhedrin 1:4",
+          "sha256": "ccab97f623488804f360e033af1582e87e709a73075893dbd80071ba55a57237",
+          "bytes": 638
+        },
+        {
+          "locator": "Mishnah Sanhedrin 1:5",
+          "sha256": "08b54187e3cbbed4f4d1468eb0d1587661b47cbf2508ae80ea79fe5dc1017ab3",
+          "bytes": 678
+        },
+        {
+          "locator": "Mishnah Sanhedrin 1:6",
+          "sha256": "94c0c15913716f144290694991ae94e40fb77338e40f542e6ade042abfb1502c",
+          "bytes": 1331
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-sanhedrin-4-he",
+      "path": "mishnah-sanhedrin-4-he.txt",
+      "title": "Mishnah – Sanhedrin, chapter 4",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Sanhedrin 4:1–5",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Sanhedrin.4?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "74fa4f8233a92a3e844f0f3aea89d5144529bf853fd19e57f2e62b462b4dbf71",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Sanhedrin?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 4900,
+      "sha256": "7305a2969ab39441723cb2501ee67e1aa0d000cb66e8293c11e0fe0e784a2810",
+      "sections": [
+        {
+          "locator": "Mishnah Sanhedrin 4:1",
+          "sha256": "440ff1c908a1aa4a903f561a188c621e34837d8f8d03351416fdb220941e1d7b",
+          "bytes": 1557
+        },
+        {
+          "locator": "Mishnah Sanhedrin 4:2",
+          "sha256": "3ee929411719898f9f530ca1139bc601ae846445aff37f05afdbadbc71e2afa6",
+          "bytes": 298
+        },
+        {
+          "locator": "Mishnah Sanhedrin 4:3",
+          "sha256": "b59879fce24e34477582c1bc36ca11350ef1f421b85ee8a82e8458e9d43246d3",
+          "bytes": 457
+        },
+        {
+          "locator": "Mishnah Sanhedrin 4:4",
+          "sha256": "bc02b52ffa1718e7cb559de158b12f19ad513660640b81f5568bedf92c6f13cc",
+          "bytes": 476
+        },
+        {
+          "locator": "Mishnah Sanhedrin 4:5",
+          "sha256": "a83bb43a5bdd6aeddcf4eb80a09b7e0c13f2f3985e699188501bce63753bb0cf",
+          "bytes": 1993
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-shabbat-2-en",
+      "path": "mishnah-shabbat-2-en.txt",
+      "title": "Mishnah – Shabbat, chapter 2",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Eighteen Treatises from the Mishna",
+      "translator": "David Aaron de Sola and Morris Jacob Raphall",
+      "year": 1843,
+      "language": "en",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Shabbat 2:1–7",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Shabbat.2?context=0&ven=Eighteen%20Treatises%20from%20the%20Mishna",
+      "sourceSha256": "2f604d97b105d8492cc104f62c1c44fd22c761da3021fc8aa71b4ce9c4492902",
+      "sourceVersion": "Eighteen Treatises from the Mishna",
+      "sourceVersionUrl": "http://www.sacred-texts.com/jud/etm/index.htm",
+      "sourceScan": "https://archive.org/details/b29341371",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Shabbat?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 3148,
+      "sha256": "9acf5d0393ba2dc6c23a2660aa13583e5731d2b4bc9d4cc4ad8c0bb4ec31b0df",
+      "sections": [
+        {
+          "locator": "Mishnah Shabbat 2:1",
+          "sha256": "01d2fbfa6cf9a2965a4a4df902322c43d58bd74c3256653db2f247fc56efa24e",
+          "bytes": 612
+        },
+        {
+          "locator": "Mishnah Shabbat 2:2",
+          "sha256": "0e2b7ec9bf85716d160070b10bbb9198d783e0eca61a10f72042d711f9534c09",
+          "bytes": 318
+        },
+        {
+          "locator": "Mishnah Shabbat 2:3",
+          "sha256": "5622eca2a5b2c2f25b4d255f6b0568f5b519474b96083471ac025dedcfd9eeb4",
+          "bytes": 380
+        },
+        {
+          "locator": "Mishnah Shabbat 2:4",
+          "sha256": "c78da51710d63436a6161fcef9ad993483b98e7720f18f53619b69b9935e362a",
+          "bytes": 434
+        },
+        {
+          "locator": "Mishnah Shabbat 2:5",
+          "sha256": "31df0c9a7a9ee8cd2d973ffedfa77a19aeaa53775eadc6688db5d8ee1714d847",
+          "bytes": 355
+        },
+        {
+          "locator": "Mishnah Shabbat 2:6",
+          "sha256": "6dfe9c86c80d6840b5ca9ffc19284e23cdb6a229369abb03f2463264ab330ea9",
+          "bytes": 265
+        },
+        {
+          "locator": "Mishnah Shabbat 2:7",
+          "sha256": "2f765da78fdcff351714fc976f659d413f0cdb3ef9b9defb43db8d7544dd9cff",
+          "bytes": 631
+        }
+      ],
+      "notes": "English translation first published 1843; Sefaria labels it 1845, and this archive is its digitized version, not a fully collated diplomatic transcription. It may differ from the linked 1843 scan."
+    },
+    {
+      "id": "mishnah-shabbat-7-he",
+      "path": "mishnah-shabbat-7-he.txt",
+      "title": "Mishnah – Shabbat, chapter 7",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Shabbat 7:1–4",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Shabbat.7?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "450f789985b5f02b3c767d868afb6915a238b6909bd4c4339012b922c20ed3ca",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Shabbat?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 2319,
+      "sha256": "ddb195531561abd49158164a9a10cc21174ab05623f7fee7f59d1a94b53d0233",
+      "sections": [
+        {
+          "locator": "Mishnah Shabbat 7:1",
+          "sha256": "ef69915b06f67501093459ef730bb742a52d375d88bf81505d4cefb44242aad7",
+          "bytes": 506
+        },
+        {
+          "locator": "Mishnah Shabbat 7:2",
+          "sha256": "89fd98e170661c8b40e3b5092887bfc574e0e7d14f18b9bbdca44941cdb8c31a",
+          "bytes": 853
+        },
+        {
+          "locator": "Mishnah Shabbat 7:3",
+          "sha256": "1f66c6348ae856cee85c681289f834d78cfdb78c88111150b01350232750227e",
+          "bytes": 275
+        },
+        {
+          "locator": "Mishnah Shabbat 7:4",
+          "sha256": "c841754790781f2fd0f304448cf35535213242d2205309e571123619eb36f8a4",
+          "bytes": 598
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-shekalim-1-he",
+      "path": "mishnah-shekalim-1-he.txt",
+      "title": "Mishnah – Shekalim, chapter 1",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Shekalim 1:1–7",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Shekalim.1?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "2f70378ae8d307af6b85a3dbc6fcda1b5a4df1a48edfb1ab1bfa0c5a9d0b7352",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Shekalim?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 3118,
+      "sha256": "49dced8b1eb2cbae8a5477cb8a6f16c790985b0377d67dbf7f7a9944dc64277a",
+      "sections": [
+        {
+          "locator": "Mishnah Shekalim 1:1",
+          "sha256": "461906f6d12502fa87426c6acb926c0938837c61481f5d847c72f674a163f57f",
+          "bytes": 339
+        },
+        {
+          "locator": "Mishnah Shekalim 1:2",
+          "sha256": "a24f64169156008375fc9bb08567e8cacf82fafdaacee1517dc4a84fa1f783d0",
+          "bytes": 240
+        },
+        {
+          "locator": "Mishnah Shekalim 1:3",
+          "sha256": "c281beec2ae74ed5bd7a35108d93d07b87070aa1e6cb1fd53387723f603edba1",
+          "bytes": 461
+        },
+        {
+          "locator": "Mishnah Shekalim 1:4",
+          "sha256": "924ef675e163f6b5e2a3c8c549b38a1b5301ec9f8915a59971127787fbb7704e",
+          "bytes": 434
+        },
+        {
+          "locator": "Mishnah Shekalim 1:5",
+          "sha256": "47a3d583023b386203fc2fc08f4e9aa54405e6f4b39c0a49027f65993ff119ce",
+          "bytes": 640
+        },
+        {
+          "locator": "Mishnah Shekalim 1:6",
+          "sha256": "9367f217bd720dcfc942230ca91a14f472d82b430525d14116abee023474b3ae",
+          "bytes": 463
+        },
+        {
+          "locator": "Mishnah Shekalim 1:7",
+          "sha256": "e58837a5de0c5bd8ef35854c44212e71ba98560ee20cdae9da16fce868ad42fe",
+          "bytes": 381
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-shekalim-3-he",
+      "path": "mishnah-shekalim-3-he.txt",
+      "title": "Mishnah – Shekalim, chapter 3",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "translator": null,
+      "year": 1913,
+      "language": "he",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Shekalim 3:1–4",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Shekalim.3?context=0&vhe=Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913",
+      "sourceSha256": "95cb5bfb4a581872dc4452e8e8b12a37a2a8769577e9bb3b09b11319725eae1d",
+      "sourceVersion": "Mishnah, ed. Romm, Vilna 1913",
+      "sourceVersionUrl": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "sourceScan": "https://www.nli.org.il/he/books/NNL_ALEPH001741739",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Shekalim?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 2172,
+      "sha256": "232133faac773fedc00167a3bb8f79f202265179cbd8d6c95df8c82112eac379",
+      "sections": [
+        {
+          "locator": "Mishnah Shekalim 3:1",
+          "sha256": "bf01c220c1d1a8cfbba406a31f925ad040467f374628d6e4302667c5fa5575b2",
+          "bytes": 649
+        },
+        {
+          "locator": "Mishnah Shekalim 3:2",
+          "sha256": "81d01153669fafa0dcc77d7934bc9c15c5d4e2b20573f13fff256f6f46b6bd52",
+          "bytes": 745
+        },
+        {
+          "locator": "Mishnah Shekalim 3:3",
+          "sha256": "2758bd5e7d2f42b1c00d9ec6e69644ebc155c6e1240e4a2e3d4053278707ea63",
+          "bytes": 306
+        },
+        {
+          "locator": "Mishnah Shekalim 3:4",
+          "sha256": "d9dc803aa9e76f7d32910e7974a4d0b7af5978a9739601d451b6b2719421ed2d",
+          "bytes": 381
+        }
+      ],
+      "notes": "Original Hebrew only; source edition and digitization explicitly identified by Sefaria; linked NLI record could not be opened for page-level collation. No modern English translation is included."
+    },
+    {
+      "id": "mishnah-sukkah-4-en",
+      "path": "mishnah-sukkah-4-en.txt",
+      "title": "Mishnah – Sukkah, chapter 4",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Eighteen Treatises from the Mishna",
+      "translator": "David Aaron de Sola and Morris Jacob Raphall",
+      "year": 1843,
+      "language": "en",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Sukkah 4:1–10",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Sukkah.4?context=0&ven=Eighteen%20Treatises%20from%20the%20Mishna",
+      "sourceSha256": "3a7f4d2ef9dfc9daf7d33d70ac90073ea358e97b7f1edab55db2fcf67c007810",
+      "sourceVersion": "Eighteen Treatises from the Mishna",
+      "sourceVersionUrl": "http://www.sacred-texts.com/jud/etm/index.htm",
+      "sourceScan": "https://archive.org/details/b29341371",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Sukkah?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 5897,
+      "sha256": "b9c9f856a62bb141075c5e9fbe22f230ed2f3c728080ba256f54fd02c97d64a3",
+      "sections": [
+        {
+          "locator": "Mishnah Sukkah 4:1",
+          "sha256": "32741f7a48962251823c807f9f7aaf0dc8449699aaf14fdea4160059a1ef94c0",
+          "bytes": 505
+        },
+        {
+          "locator": "Mishnah Sukkah 4:2",
+          "sha256": "8d3f71db3277a5eeb464d4c157df2e668d3761c4c6853dfaee747a0b525718ab",
+          "bytes": 298
+        },
+        {
+          "locator": "Mishnah Sukkah 4:3",
+          "sha256": "27d4243bba73b6e6ccca5847b9b84fa3d51bff2ae6b5d1a5de55f03083d30620",
+          "bytes": 259
+        },
+        {
+          "locator": "Mishnah Sukkah 4:4",
+          "sha256": "d0cf77a1ebf1f90d7c9bfb215ddd06c23b87e91996b7405a5a94abcdccd60634",
+          "bytes": 800
+        },
+        {
+          "locator": "Mishnah Sukkah 4:5",
+          "sha256": "dd5ad8d62f708a3737277d208296d027c39873ba4fb3688e2d14ff4dbb5f9a01",
+          "bytes": 1054
+        },
+        {
+          "locator": "Mishnah Sukkah 4:6",
+          "sha256": "32be6afc5c82d1dad87495958514db92a1f25f506c0a75d1fd74cf79ebe49e6f",
+          "bytes": 441
+        },
+        {
+          "locator": "Mishnah Sukkah 4:7",
+          "sha256": "a20e51146b50db8de8117aed26a5dfabff6cecd213c9ffadc675a92b8ce50997",
+          "bytes": 102
+        },
+        {
+          "locator": "Mishnah Sukkah 4:8",
+          "sha256": "04d07522827862aa3ca6156be0d82270adf7a070c7cd9fb038e448d531ff9784",
+          "bytes": 578
+        },
+        {
+          "locator": "Mishnah Sukkah 4:9",
+          "sha256": "0879ea22c9ae94168cc7228f3b3c1ca5f15b464338947d3f86a93783a9acd34d",
+          "bytes": 1207
+        },
+        {
+          "locator": "Mishnah Sukkah 4:10",
+          "sha256": "ff0e03e2ec5df2d51c44cb4485aa68855c44da260e1376bab7dedeca67314827",
+          "bytes": 443
+        }
+      ],
+      "notes": "English translation first published 1843; Sefaria labels it 1845, and this archive is its digitized version, not a fully collated diplomatic transcription. It may differ from the linked 1843 scan."
+    },
+    {
+      "id": "mishnah-yoma-8-en",
+      "path": "mishnah-yoma-8-en.txt",
+      "title": "Mishnah – Yoma, chapter 8",
+      "author": "Rabbinic compilation (later Mishnah)",
+      "edition": "Eighteen Treatises from the Mishna",
+      "translator": "David Aaron de Sola and Morris Jacob Raphall",
+      "year": 1843,
+      "language": "en",
+      "scope": "Selected single chapter in this digitized version; not a complete tractate",
+      "locator": "Mishnah Yoma 8:1–8",
+      "sourceUrl": "https://www.sefaria.org/api/texts/Mishnah_Yoma.8?context=0&ven=Eighteen%20Treatises%20from%20the%20Mishna",
+      "sourceSha256": "459b3113683d80891b1075ea4ef7dbd8978f1141ba72dd07af75a3dacb53b462",
+      "sourceVersion": "Eighteen Treatises from the Mishna",
+      "sourceVersionUrl": "http://www.sacred-texts.com/jud/etm/index.htm",
+      "sourceScan": "https://archive.org/details/b29341371",
+      "rightsUrl": "https://www.sefaria.org/Mishnah_Yoma?tab=versions",
+      "rights": "Public Domain (exact Sefaria version metadata)",
+      "bytes": 4221,
+      "sha256": "c9cbeae01114933a81be3476a29d6f4182174eec5eac16c6dc4e9a6e1870ebc7",
+      "sections": [
+        {
+          "locator": "Mishnah Yoma 8:1",
+          "sha256": "42c21f6c89d863431ea1a45a44fa62461603d32b82714a28d95470e673816339",
+          "bytes": 350
+        },
+        {
+          "locator": "Mishnah Yoma 8:2",
+          "sha256": "abe2246cc411550c27e584b8d3773f4734009abfe601c7143ce5ea6626eaf193",
+          "bytes": 274
+        },
+        {
+          "locator": "Mishnah Yoma 8:3",
+          "sha256": "c1ecdf80a393ffb4d8521d00e22ad6858b9f744118c8f8d6a565d784e8d6d8d3",
+          "bytes": 425
+        },
+        {
+          "locator": "Mishnah Yoma 8:4",
+          "sha256": "bc1c692851c9e3d200fe1edb07ff817c81a6c53205bccef420d705d59aacf954",
+          "bytes": 218
+        },
+        {
+          "locator": "Mishnah Yoma 8:5",
+          "sha256": "0e143576cc902869e603342f2eb602ea505b9b727477e76222a535de675bd124",
+          "bytes": 309
+        },
+        {
+          "locator": "Mishnah Yoma 8:6",
+          "sha256": "69e86bc4a1d7a1cb17e1574a13830915f770a633e255b2c7a713fa7be132a6c4",
+          "bytes": 546
+        },
+        {
+          "locator": "Mishnah Yoma 8:7",
+          "sha256": "43bb714e09113253298cd860a298339ea0022b105aff816d204f154d8eda4d7e",
+          "bytes": 730
+        },
+        {
+          "locator": "Mishnah Yoma 8:8",
+          "sha256": "e15f75bd61e61653e3db9477cbaa327796d39f5d614bb430bba33281a44565a2",
+          "bytes": 1218
+        }
+      ],
+      "notes": "English translation first published 1843; Sefaria labels it 1845, and this archive is its digitized version, not a fully collated diplomatic transcription. It may differ from the linked 1843 scan."
+    }
+  ],
+  "linkOnly": [
+    {
+      "id": "dead-sea-scrolls",
+      "title": "Dead Sea Scrolls – manuscript catalog and images",
+      "sourceUrl": "https://www.deadseascrolls.org.il/",
+      "rightsUrl": "https://data-5.iaa-dss.appspot.com/terms?locale=en_US",
+      "reason": "IAA restricts redistribution of website text and images; no modern translation or scan is copied."
+    },
+    {
+      "id": "community-rule",
+      "title": "Community Rule (1QS), Israel Museum",
+      "sourceUrl": "https://dss.collections.imj.org.il/",
+      "reason": "Institutional manuscript resource; permission to redistribute its digitized material or modern translation not established."
+    },
+    {
+      "id": "sanhedrin-danby",
+      "title": "Tractate Sanhedrin, Mishnah and Tosefta (Herbert Danby, 1919)",
+      "sourceUrl": "https://archive.org/details/tractatesanhedri00danb",
+      "reason": "English historical edition, link for further reading. No unverified OCR or later commentary imported; selected original Hebrew from Romm edition is bundled."
+    }
+  ]
+}

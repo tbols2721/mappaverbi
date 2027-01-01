@@ -5,8 +5,18 @@ import { mkdir } from 'node:fs/promises'
 import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
+import {checkReadingModes} from './reading-modes-browser.mjs'
+import {checkReadingSize} from './reading-size-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
+import { checkCleanFlow } from './clean-flow-browser.mjs'
 import { checkHistoricalEvidence } from './historical-evidence-browser.mjs'
+import { checkChurchReader } from './church-reader-browser.mjs'
+import { checkPrivacySupport } from './privacy-support-browser.mjs'
+import { checkDictionary } from './dictionary-browser.mjs'
+import {checkPerspectivesShell} from './perspectives-shell-browser.mjs'
+import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
+import {checkRomanContext} from './roman-context-browser.mjs'
+import { checkDictionaryInline } from './dictionary-inline-browser.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
@@ -30,6 +40,19 @@ try{
   const click=async(name,scope)=>button(name,scope).click()
   const sheet=page.getByRole('dialog')
   const close=()=>click('Close',sheet)
+  const studySection=async(old,modern,scope=sheet)=>{
+    const group=scope.getByRole('group',{name:'Bible study section'})
+    if(await group.getByRole('button',{name:modern,exact:true}).count())return group.getByRole('button',{name:modern,exact:true}).click()
+    return click(old,scope)
+  }
+  const studyDetail=async(old,summary,scope=sheet)=>{
+    const detail=scope.getByText(summary,{exact:true}).locator('..')
+    if(await detail.count()){
+      if(await detail.getAttribute('open')===null)await detail.locator('summary').first().click()
+      await detail.locator(':scope > :not(summary)').first().waitFor()
+    }else await click(old,scope)
+  }
+
   const shot=async name=>page.screenshot({path:'test-results/'+(published?'published-':'')+name+'.png',animations:'disabled'})
   const heading=page.getByRole('heading',{level:1})
   await page.goto(url)
@@ -52,11 +75,11 @@ try{
   }
   await click('Study')
   await sheet.getByText('The shepherd and the host',{exact:true}).waitFor()
-  await click('Interpretation',sheet)
+  await studyDetail('Interpretation','Interpretation and theology')
   await sheet.getByText(/Christ and the refreshing water/).waitFor()
-  await click('Cross-references',sheet)
+  await studySection('Cross-references','Connections')
   await sheet.getByText('Cross-references for Psalm 22:2').waitFor()
-  await click('Commentaries',sheet)
+  await studySection('Commentaries','Sources')
   // Both the primary commentary and guided-study citation can refer to the same work.
   // The guided-study citation is present in both preview and published builds.
   const augustineSource=sheet.getByRole('link',{name:'Augustine · Exposition on Psalm 23',exact:true})
@@ -71,18 +94,19 @@ try{
   await jump.press('Enter')
   await button('Go to verse 16',sheet).click()
   await sheet.getByText(/This is the world God loves/).waitFor()
+  await studyDetail('Sources','Language and historical commentary')
   await sheet.getByText('Haydock’s commentary',{exact:true}).first().waitFor()
   assert.match(page.url(),/#study\/John.3.16\/drc\/guide\/14-21$/)
   await shot('verse-guide')
-  await click('Context',sheet)
+  await studyDetail('Context','Read in context')
   assert.equal(await sheet.locator('.context-line').count(),8)
   await click('Study John 3:17',sheet)
   await button('Go to verse 17',sheet).waitFor()
   assert.equal(await button('Go to verse 17',sheet).getAttribute('aria-current'),'true')
   await click('Study previous verse',sheet)
-  await click('History',sheet)
+  await studySection('History','History & map')
   await sheet.getByText('Historical setting · John',{exact:true}).waitFor()
-  await click('Cross-references',sheet)
+  await studySection('Cross-references','Connections')
   await click(/^Study Romans 8:32/,sheet)
   await sheet.locator('.choose-reference').filter({hasText:/Romans 8:32/}).waitFor()
   await click('Back',sheet)
@@ -93,7 +117,7 @@ try{
   await click(/^Study 2 Maccabees 12:38/,sheet)
   await click('Go to verse 46',sheet)
   await sheet.getByText('What this verse means',{exact:true}).waitFor()
-  await click('Commentaries',sheet)
+  await studySection('Commentaries','Sources')
   await sheet.getByText('Challoner’s note',{exact:true}).first().waitFor()
   await close()
   await click('Church')
@@ -235,11 +259,12 @@ try{
   await button('2 Maccabees 12:46').waitFor()
   await page.goto(url+'#study/Matt.16.18/drc/reading')
   await sheet.getByText('Peter, the rock and the keys',{exact:true}).waitFor()
-  await click('Cross-references',sheet)
+  await studySection('Cross-references','Connections')
   await sheet.getByText('Cross-references for Matthew 16:18').waitFor()
   await shot('bible-study')
   await close()
   await page.goto(url+'#study/Gen.4.4/drc/guide/1-16')
+  await studyDetail('Sources','Language and historical commentary')
   await sheet.getByText('Haydock’s commentary',{exact:true}).first().waitFor()
   await sheet.getByText(/In that culture, fat was considered/).waitFor()
   assert.equal(await sheet.locator('.study-verse').getAttribute('lang'),'en')
@@ -280,7 +305,7 @@ try{
   // These are independent offline deep links. Visiting a lesson must not change the reader.
   await page.goto(url+'#study/Deut.14.12/drc/guide/11-20')
   await sheet.getByText(/bearded vulture/).first().waitFor()
-  await click('History',sheet)
+  await studySection('History','History & map')
   await sheet.getByRole('heading',{name:'The Jordan crossing',exact:true}).waitFor()
   await click('Mount Nebo',sheet)
   await button('Study Deuteronomy 34:1',sheet).waitFor()
@@ -288,7 +313,7 @@ try{
   await click('Study Deuteronomy 34:1',sheet)
   await sheet.locator('.choose-reference').filter({hasText:/Deuteronomy 34:1/}).waitFor()
   await click('Back',sheet)
-  await click('Verse guide',sheet)
+  await studySection('Verse guide','Understand')
   await click(/Why were some birds unclean/,sheet)
   await sheet.getByRole('heading',{name:'What is a “grype”?',exact:true}).waitFor()
   await click('All editions',sheet)
@@ -408,6 +433,7 @@ try{
     await phone.screenshot({path:'test-results/'+(published?'published-':'')+'church-phone.png'})
   }
   await button('Close',mobile).tap()
+  if(!await button('Apostles',phone).isVisible())await phone.getByRole('navigation',{name:'Main'}).getByText('More',{exact:true}).tap()
   await button('Apostles',phone).tap()
   await button('Choose a person',mobile).tap()
   await mobile.locator('[data-id="andrew"]').tap()
@@ -420,12 +446,23 @@ try{
   await button('Go to verse 35',mobile).tap()
   await mobile.getByText(/The Gospel gives grief a place/).waitFor()
   await phone.screenshot({path:'test-results/'+(published?'published-':'')+'study-phone.png'})
-  for(const name of ['Context','History','Interpretation','Cross-references','Commentaries','Early Church','Verse guide']){
+  const mobileGroups=mobile.getByRole('group',{name:'Bible study section'})
+  if(await mobileGroups.getByRole('button',{name:'Understand',exact:true}).count()){
+    assert.equal(await mobileGroups.getByRole('button').count(),4)
+    for(const name of ['Understand','Connections','History & map','Sources']){
+      await button(name,mobileGroups).tap()
+      assert.ok(await mobile.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Study overflow in '+name)
+    }
+    await studyDetail('Early Church','Early Church sources and reception',mobile)
+    await button('Understand',mobileGroups).tap()
+    await studyDetail('Context','Read in context',mobile)
+    await studyDetail('Interpretation','Interpretation and theology',mobile)
+  }else for(const name of ['Context','History','Interpretation','Cross-references','Commentaries','Early Church','Verse guide']){
     await button(name,mobile).tap()
     assert.ok(await mobile.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Study overflow in '+name)
   }
   await button('Close',mobile).tap()
-  console.log('Verse guide, cross-reference drill-down, offline annotations, passage ranges and all seven mobile tabs passed.')
+  console.log('Verse guide, cross-reference drill-down, offline annotations, passage ranges and all mobile study sections passed.')
   await phone.goto(url+'#Deut.14.12/drc')
   await button(/Why were some birds unclean/,phone).tap()
   await mobile.getByText(/One possible identification is the bearded vulture/).waitFor()
@@ -444,6 +481,7 @@ try{
   assert.equal(await button('Go to verse 12',mobile).getAttribute('aria-current'),'true')
   await button('Close',mobile).tap()
   console.log('Guided reading, full chapter selection and multi-edition comparison on mobile passed.')
+  if(!await button('Rosary',phone).isVisible())await phone.getByRole('navigation',{name:'Main'}).getByText('More',{exact:true}).tap()
   await button('Rosary',phone).tap()
   await button(/Begin .* mysteries/,mobile).tap()
   await button('Next',mobile).tap()
@@ -469,8 +507,18 @@ try{
   console.log('3D Rosary selection, zoom, rotation, offline reload and no-WebGL guide passed.')
   await checkBrandCompatibility(browser,url)
   await checkInterfaces(browser,url)
+  if(!published)await checkReadingModes(browser,url)
+  if(!published)await checkReadingSize(browser,url)
   await checkStudyAlong(browser,url)
+  if(!published)await checkCleanFlow(browser,url)
   await checkHistoricalEvidence(browser,url)
+  await checkChurchReader(browser,url)
+  await checkPrivacySupport(browser,url)
+  await checkDictionary(browser,url)
+  await checkDictionaryInline(browser,url)
+  await checkRomanContext(browser,url)
+  await checkBaptistAtlas(browser,url)
+  if(!published)await checkPerspectivesShell(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')

@@ -1,0 +1,39 @@
+Canons I–IV of Constantinople
+Collection: Constantinople I (381)
+Document ID: council-constantinople-canons
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: pp. 172–179
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Complete selected historical translation body (not complete proceedings or apparatus).
+Editorial context: Four canons commonly attributed to the 381 council.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n213/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Canon I [canon-01]
+Printed locator: p. 172; ix.viii.i-p5
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n213/mode/1up
+
+The Faith of the Three Hundred and Eighteen Fathers assembled at Nice in Bithynia shall not be set aside, but shall remain firm. And every heresy shall be anathematized, particularly that of the Eunomians or [Anomæans, the Arians or] Eudoxians, and that of the Semi-Arians or Pneumatomachi, and that of the Sabellians, and that of the Marcellians, and that of the Photinians, and that of the Apollinarians.
+
+Canon II [canon-02]
+Printed locator: pp. 176–177; ix.viii.iii-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n217/mode/1up
+
+The bishops are not to go beyond their dioceses to churches lying outside of their bounds, nor bring confusion on the churches; but let the Bishop of Alexandria, according to the canons, alone administer the affairs of Egypt; and let the bishops of the East manage the East alone, the privileges of the Church in Antioch, which are mentioned in the canons of Nice, being preserved; and let the bishops of the Asian Diocese administer the Asian affairs only; and the Pontic bishops only Pontic matters; and the Thracian bishops only Thracian affairs. And let not bishops go beyond their dioceses for ordination or any other ecclesiastical ministrations, unless they be invited. And the aforesaid canon concerning dioceses being observed, it is evident that the synod of every province will administer the affairs of that particular province as was decreed at Nice. But the Churches of God in heathen nations must be governed according to the custom which has prevailed from the times of the Fathers.
+
+Canon III [canon-03]
+Printed locator: p. 178; ix.viii.iv-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n219/mode/1up
+
+The Bishop of Constantinople, however, shall have the prerogative of honour after the Bishop of Rome; because Constantinople is New Rome.
+
+Canon IV [canon-04]
+Printed locator: p. 179; ix.viii.v-p2
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n220/mode/1up
+
+Concerning Maximus the Cynic and the disorder which has happened in Constantinople on his account, it is decreed that Maximus never was and is not now a Bishop; that those who have been ordained by him are in no order whatever of the clergy; since all which has been done concerning him or by him, is declared to be invalid.

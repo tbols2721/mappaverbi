@@ -1,0 +1,21 @@
+Sentence from session XIII
+Collection: Constantinople III (680–681)
+Document ID: council-constantinople-iii-sentence
+Edition: Nicene and Post-Nicene Fathers, Second Series, Volume XIV: The Seven Ecumenical Councils (1900)
+Editors: Henry R. Percival (editor; various translators)
+Printed pages: pp. 342–343
+Rights: Public domain (1900 edition); historical translation public domain in the United States.
+Scope: Excerpt: source edition abbreviates or preserves only part of the selected text.
+Editorial context: An extract of the proceedings against the Monothelites; not complete session minutes.
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n383/mode/1up
+CCEL transcription: https://www.ccel.org/ccel/schaff/npnf214.xml
+Transcription SHA-256 at extraction: 4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4
+This edition preserves historical wording, including polemical passages. No endorsement or current legal/Church authority is implied.
+
+================================================================
+
+Text [text]
+Printed locator: pp. 342–343; xiii.viii-p4
+Original scan: https://archive.org/details/sevenecumenicalc00perc/page/n383/mode/1up
+
+The holy council said: After we had reconsidered, according to our promise which we had made to your highness, the doctrinal letters of Sergius, at one time patriarch of this royal god-protected city to Cyrus, who was then bishop of Phasis and to Honorius some time Pope of Old Rome, as well as the letter of the latter to the same Sergius, we find that these documents are quite foreign to the apostolic dogmas, to the declarations of the holy Councils, and to all the accepted Fathers, and that they follow the false teachings of the heretics; therefore we entirely reject them, and execrate them as hurtful to the soul. But the names of those men whose doctrines we execrate must also be thrust forth from the holy Church of God, namely, that of Sergius some time bishop of this God-preserved royal city who was the first to write on this impious doctrine; also that of Cyrus of Alexandria, of Pyrrhus, Paul, and Peter, who died bishops of this God-preserved city, and were like-minded with them; and that of Theodore sometime bishop of Pharan, all of whom the most holy and thrice blessed Agatho, Pope of Old Rome, in his suggestion to our most pious and God-preserved lord and mighty Emperor, rejected, because they were minded contrary to our orthodox faith, all of whom we define are to be subjected to anathema. And with these we define that there shall be expelled from the holy Church of God and anathematized Honorius who was some time Pope of Old Rome, because of what we found written by him to Sergius, that in all respects he followed his view and confirmed his impious doctrines. We have also examined the synodal letter of Sophronius of holy memory, some time Patriarch of the Holy City of Christ our God, Jerusalem, and have found it in accordance with the true faith and with the Apostolic teachings, and with those of the holy approved Fathers. Therefore we have received it as orthodox and as salutary to the holy Catholic and Apostolic Church, and have decreed that it is right that his name be inserted in the diptychs of the Holy Churches.

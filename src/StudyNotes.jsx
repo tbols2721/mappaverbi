@@ -1,3 +1,4 @@
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { Chart } from './Atlas.jsx'
 import { useState } from 'react'
 import { BookOpen, ChevronRight, Search } from 'lucide-react'
@@ -72,7 +73,7 @@ export function EditionReading({v,version}){
   const [k,verse]=choices[0]
   return <section>
     <span className="overline">Another translation · {k.toUpperCase()}</span>
-    <p className="quote" lang={k==='vul'?'la':'en'}>{verse[k]}</p>
+    <p className="quote" lang={k==='vul'?'la':'en'}><AnnotatedVerse verseId={verse.id} edition={k} text={verse[k]} enabled/></p>
     <button className="link" onClick={()=>open('compare',{start:v.id,edition:version})}>Compare editions <ChevronRight size={16}/></button>
   </section>
 }
@@ -96,8 +97,8 @@ export function InContext({v,version,passage,choose,full=false}){
     <h3>{passage.label}</h3>
     {before?.ci!==v.ci&&before?.b===v.b&&<button className="link" onClick={()=>choose(before)}>From {before.ref}</button>}
     <div className={full?'long-lines':''}>
-      {sample.map(x=><button key={x.id} className="context-line" onClick={()=>choose(x)} aria-current={x===v?'true':undefined}
-        aria-label={'Study '+x.ref}><span>{x.n}</span><span lang={version==='vul'?'la':'en'}>{x[version]}</span></button>)}
+      {sample.map(x=><div key={x.id} className="context-line" aria-current={x===v?'true':undefined}>
+        <button className="verse-number-control" aria-label={'Study '+x.ref} onClick={()=>choose(x)}>{x.n}</button><span lang={version==='vul'?'la':'en'}><AnnotatedVerse verseId={x.id} edition={version} text={x[version]} enabled={Math.abs(x.n-v.n)<=3}/></span></div>)}
     </div>
     {after?.ci!==v.ci&&after?.b===v.b&&<button className="link" onClick={()=>choose(after)}>Continue to {after.ref}</button>}
     <div className="bar">
@@ -107,10 +108,11 @@ export function InContext({v,version,passage,choose,full=false}){
   </section>
 }
 
-export function HistoricalMap({map}){
-  const {open,db}=useApp()
-  const [name,choose]=useState(map.pins[0][0])
+export function HistoricalMap({map,mapPlace}){
+  const {open,db,amend}=useApp()
   const names=map.pins.map(p=>p[0])
+  const name=names.includes(mapPlace)?mapPlace:names[0]
+  const choose=place=>amend({mapPlace:place})
   const [,ref,note]=map.pins.find(p=>p[0]===name)
   return <section className="history-map">
     <span className="overline">Biblical geography</span>
@@ -123,7 +125,7 @@ export function HistoricalMap({map}){
       <p>{note}</p>
       <button className="link" onClick={()=>open('study',{verse:ref,edition:'drc'})}>Study {db.get(ref).ref}<ChevronRight size={14}/></button>
     </div>
-    <button className="link" onClick={()=>open('atlas',{place:name})}>Open in atlas<ChevronRight size={14}/></button>
+    <button className="link" onClick={()=>open('atlas',{place:name})}>Expand interactive map<ChevronRight size={14}/></button>
     <small className="small">Approximate locations of related passages. A pin can show a region or a traditional site.</small>
   </section>
 }

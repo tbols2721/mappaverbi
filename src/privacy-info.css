@@ -1,0 +1,6 @@
+.privacy-info{margin:10px 0 18px}
+.privacy-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-wrap:anywhere}
+.privacy-card summary{font-weight:650;cursor:pointer;min-height:28px;align-content:center}
+.privacy-card section{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}
+.privacy-card h4{margin:5px 0 8px}
+.privacy-card .source{display:flex;width:fit-content;margin:8px 0;max-width:100%}

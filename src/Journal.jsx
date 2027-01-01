@@ -5,6 +5,8 @@ import { useApp, Sheet, Row, Source, Choice, Toggle } from './ui.jsx'
 import { restore, download, dateKey } from './storage.js'
 import { words } from './scripture.js'
 import { interfaces } from './interface.js'
+import { PrivacyInfo } from './PrivacyInfo.jsx'
+import './privacy-info.css'
 
 function Note({start,edition}) {
   const {s,db,row,lang,back,update}=useApp()
@@ -81,8 +83,9 @@ function Practice(){
   </Sheet>
 }
 function Appearance() {
-  const {s,update,row,lang}=useApp()
+  const {s,update,row,lang,interfaceMode,setInterfaceMode}=useApp()
   return <Sheet title="Reading appearance">
+    <h3>Appearance palette</h3><Choice label="Interface" value={interfaceMode} change={setInterfaceMode} options={interfaces}/>
     <h3>Background</h3><Choice label="Background" value={s.theme} change={theme=>update({theme})} options={{valley:'Valley',paper:'Paper',night:'Night'}}/>
     <h3>Typeface</h3><Choice label="Typeface" value={s.face} change={face=>update({face})} options={{serif:'Garamond',sans:'Sans serif'}}/>
     <h3>Text size</h3><Choice label="Size" value={s.size} change={v=>update({size:+v})} options={{'0.85':'Small','1':'Regular','1.2':'Large','1.45':'Extra large'}}/>
@@ -115,7 +118,7 @@ function SettingsPanel(){
   return <Sheet title="Settings">
     <Row icon={CalendarDays} title="Today and reading plans" onClick={()=>open('today')}/>
     <Row icon={Settings} title="Reading appearance" onClick={()=>open('appearance')}/>
-    <h3>Interface</h3>
+    <h3>Appearance palette</h3>
     <Choice label="Interface" value={interfaceMode} change={setInterfaceMode} options={interfaces}/>
     <h3>Listen</h3>
     <Choice label="Speech rate" options={{'0.75':'0.75×','1':'1×','1.25':'1.25×'}} value={s.rate} change={v=>update({rate:+v})}/>
@@ -124,7 +127,8 @@ function SettingsPanel(){
     <h3>Offline reading</h3>
     <p className="small">{nativePlatform()?'The library is built into this app and available offline.':(offline?'The offline library is ready.':'Offline library not yet confirmed. Stay connected for the first visit.')+' Use your browser’s Install or Add to Home Screen option where available.'}</p>
     <h3>Your data</h3>
-    <p className="small">Mappa Verbi stores notes, prayer position, reading history and settings on this device. These records and backups are unencrypted. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
+    <p className="small">Your journal and settings are local to this device. Notes and exported backups are not encrypted by the app. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
+    <PrivacyInfo/>
     <div className="actions"><button className="primary" onClick={backup}><Download/>Export backup</button>
       <label className="pill file">Import backup<input type="file" accept=".json,application/json" onChange={read}/></label></div>
     {pending&&<div className="alert">Replace the current journal, progress and settings with {pending.saved.length} saved verses and {Object.keys(pending.notes).length} notes?

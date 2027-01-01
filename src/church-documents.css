@@ -1,0 +1,23 @@
+.church-document {max-width:810px;margin-inline:auto;min-width:0;overflow-wrap:anywhere}
+.church-document>.link {display:inline-flex;align-items:center;gap:4px;margin-bottom:16px}
+.church-document>h3 {font:600 clamp(27px,4vw,42px)/1.16 var(--serif);margin:8px 0 12px}
+.church-document-meta,.church-section-meta {display:flex;flex-wrap:wrap;gap:6px 17px;color:var(--muted);font-size:13px}
+.church-document-meta {margin-bottom:14px}
+.church-source-details {border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:12px 0 18px}
+.church-source-details summary {cursor:pointer;font-weight:600;padding:4px 0}
+.church-source-details .source {display:flex;width:fit-content;margin:8px 0}
+.church-document-nav {display:flex;align-items:center;gap:8px;margin:20px 0}
+.church-document-nav .dropdown {flex:1;min-width:0}
+.church-document-text {border-block:1px solid var(--line);padding:18px 0;max-width:72ch}
+.church-document-text h4 {margin:10px 0;font-size:23px}
+.church-document-text p {font:400 clamp(19px,2.2vw,22px)/1.6 var(--bodytype);margin:0 0 1em}
+.church-document-footer {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}
+.church-source-list {margin:14px 0 24px}
+.father-study-card {border-bottom:1px solid var(--line);padding:14px 0;min-width:0;overflow-wrap:anywhere}
+.father-study-card h4 {margin:7px 0}
+.father-study-card p {margin:7px 0}
+.father-card-sources {margin:8px 0;font-size:13px}
+.father-card-sources summary {cursor:pointer;width:fit-content;padding-block:5px}
+.father-card-sources .source {display:flex;width:fit-content;margin:6px 0}
+.father-study-question {padding:10px 12px;border-left:2px solid var(--accent);background:var(--wash);border-radius:0 8px 8px 0}
+@media(max-width:540px){.church-document-text p{font-size:19px}.church-document-nav .icon{flex:none;width:40px;height:40px}.church-document-footer{align-items:flex-start}.church-document>h3{font-size:29px}}

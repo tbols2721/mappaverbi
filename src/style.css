@@ -31,7 +31,7 @@ nav svg,.utilities svg{width:clamp(22px,2.05vw,35px);height:auto}
 .location{gap:1.4vw;font-size:clamp(17px,min(1.7vw,3dvh),30px);font-weight:520;letter-spacing:-.02em}
 .location button{min-height:44px;gap:.4em;letter-spacing:inherit;padding:.18em .25em}
 .location svg{width:1.08em;height:auto;stroke-width:2}
-.location span{height:1.08em;width:1.5px;background:currentColor}
+.location>span{height:1.08em;width:1.5px;background:currentColor}
 .verse{font:400 var(--fit,calc(min(4.25vw,6.85dvh) * var(--scale)))/1.12 var(--bodytype);text-align:center;letter-spacing:-.018em;max-height:100%;width:55%;overflow-y:auto;overflow-wrap:anywhere;text-wrap:balance;scrollbar-width:thin;padding:.035em .05em .075em;scrollbar-color:currentColor transparent}
 [data-face=sans] .verse{line-height:1.22;letter-spacing:-.035em}
 .tools{width:min(44vw,860px);justify-content:space-around;gap:0}

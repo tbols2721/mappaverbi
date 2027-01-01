@@ -1,3 +1,6 @@
+import PerspectivesPanel from './PerspectivesPanel.jsx'
+import BaptistStudyEntry from './BaptistStudyEntry.jsx'
+import RomanContextEntry from './RomanContextEntry.jsx'
 import { ChurchLink, Reception } from './Reception.jsx'
 import { receptionFor } from './reception.js'
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
@@ -5,6 +8,8 @@ import { BookOpen,ChevronLeft,ChevronRight,Landmark,ScrollText } from 'lucide-re
 import { mapFor } from './bibleMaps.js'
 import { HistoricalMap } from './StudyNotes.jsx'
 import { RelatedPaths } from './Paths.jsx'
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
+import { RelatedStudy, StudyMapLink } from './RelatedStudy.jsx'
 import { useApp, Sheet, Choice, Refs, Row, Source } from './ui.jsx'
 import bookNotes from './bookNotes.js'
 import haydock from './haydock.json'
@@ -21,7 +26,9 @@ import { WorkspacePassage, ReferenceRail, ConnectionPanel, ComparedPassage, work
 
 const ccc='https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iii_the_holy_spirit%2C_interpreter_of_scripture.html'
 const archive='https://www.newadvent.org/fathers/'
-const options={guide:'Verse guide',context:'Context',setting:'History',reading:'Interpretation',links:'Cross-references',texts:'Commentaries',fathers:'Early Church'}
+// Keep legacy view tokens for shared links, but present four purposeful groups.
+const options={guide:'Understand',links:'Connections',setting:'History & map',texts:'Sources'}
+const viewGroup={guide:'guide',context:'guide',reading:'guide',links:'links',setting:'setting',texts:'texts',fathers:'texts'}
 let table
 function getTable(){
   return table??=fetch(file).then(r=>{
@@ -41,9 +48,17 @@ function Patristic({v,modern}){
   return texts.map(([title,url])=><div key={url}><Source href={archive+url+'.htm'}>{title}</Source></div>)
 }
 
-export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
-  const {db,row,lang,open,amend,go,interfaceMode}=useApp()
-  const workspace=interfaceMode!=='classic'
+function StudyDisclosure({id,title,initialOpen=false,children}){
+  const {panel,amend}=useApp()
+  const expanded=panel?.studyDisclosures?.[id]??initialOpen
+  return <details className="flow-study-section" open={expanded} onToggle={event=>{
+    if(event.currentTarget.open!==expanded)amend({studyDisclosures:{...panel?.studyDisclosures,[id]:event.currentTarget.open}})
+  }}><summary>{title}</summary>{expanded&&children}</details>
+}
+export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapPlace,embedded=false}){
+  const {db,row,lang,open,amend,go,interfaceMode,panel,mode}=useApp()
+  const workspace=false // Study is a single focused panel, regardless of theme.
+  const deep=mode==='deep'||embedded
   const [compareChoice,showCompare]=useState(null)
   const compareOpen=compareChoice??interfaceMode==='crimson'
   const v=db.get(verse)||row, version=edition||lang
@@ -84,17 +99,17 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
   const hayRefs=detail.links.filter(id=>id!==entry?.[1])
   function choose(x,tab='guide'){
     const keep=span.range&&x.ci===v.ci&&x.n>=from&&x.n<=to
-    amend({verse:x.id,edition:version,view:tab,from:keep?from:undefined,to:keep?to:undefined})
+    amend({verse:x.id,edition:version,view:tab,from:keep?from:undefined,to:keep?to:undefined,...(x.id!==v.id?{mapPlace:null,studyDisclosures:{}}:{}),...(['context','reading','fathers'].includes(tab)?{studyDisclosures:{...(x.id===v.id?panel?.studyDisclosures:{}),[tab]:true}}:{})})
   }
   const context={v,version,passage:span,choose}
   const numberNote=version==='vul'&&traditional&&traditional!==v?
     <small className="number-note">The Vulgate divides this saying differently. The study follows {traditional.ref} in Douay–Rheims.</small>:traditional&&modern&&traditional!==modern?
     <small className="number-note">Compare {traditional.ref} in Douay–Rheims with {modern.ref} in KJV. Numbering and verse boundaries vary by edition.</small>:null
-  const connection=workspace&&workspaceConnection(db,traditional,interfaceMode)
+  const connection=(embedded||workspace)&&workspaceConnection(db,traditional,embedded?'crimson':'emerald')
   const note=traditional&&guideFor(traditional)
   const related=note&&entryByID.get(note[8])
   const {sources,words}=parallels(data,db,v,version)
-  const selected=Object.hasOwn(options,view)?view:'setting'
+  const selected=Object.hasOwn(viewGroup,view)?view:'setting',group=viewGroup[selected]
   const hay=traditional?'https://haydockcommentary.com/'+haydock[v.b]+'-'+traditional.c:'https://haydockcommentary.com/'
   const shift=direction=>{const next=db.step(v,version,direction);if(next)choose(next,view)}
   const chapters=(source.endsWith('/0')&&source.includes('usccb.org/bible/')&&!['Esth','Dan','Joel','Mal','Bar','Tob','Sir','Jdt','1Macc','2Macc','Wis','Song','1Chr','2Chr','1Sam','2Sam','1Kgs','2Kgs','Ezra','Neh'].includes(book.code))
@@ -150,25 +165,23 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
     </section>
   }
   useEffect(()=>{
-    if(!workspace)return
+    if(embedded||!['study','deep'].includes(mode))return
     function keys(e){
       if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable=true]'))return
-      if(document.querySelector('dialog[open]'))return
+      if(!top.current?.closest('dialog[open]'))return
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1)}
       if(e.key.toLowerCase()==='v'){e.preventDefault();choose(v,'guide')}
-      if(e.key.toLowerCase()==='e'){e.preventDefault();top.current?.querySelector('.workspace-editions [aria-pressed=true]')?.focus()}
+      if(e.key.toLowerCase()==='e'){e.preventDefault();top.current?.querySelector('.choose-reference')?.focus()}
     }
     window.addEventListener('keydown',keys)
     return ()=>window.removeEventListener('keydown',keys)
-  },[workspace,v,version,view,from,to])
+  },[embedded,mode,v,version,view,from,to])
   function changeEdition(k){
     if(k===version)return
     const parallel=db.parallel(v,version,k)
     if(parallel?.[k])amend({verse:parallel.id,edition:k,view:selected,from:undefined,to:undefined})
   }
-  return <Sheet title={linked?v.ref:'Bible study'} wide workspace={workspace} interfaceControl>
-    <div ref={top} className={'bible-study'+(workspace?' study-workspace':'')}>
-      {workspace&&interfaceMode==='crimson'&&<ReferenceRail v={v} version={version} selected={selected} choose={choose} connection={connection}/>}
+  const body=<div ref={top} className={'bible-study'+(workspace?' study-workspace':'')}>
       <div className="study-main">
       <div className="bar study-steps">
         <button className="icon" aria-label="Study previous verse" disabled={!db.step(v,version,-1)} onClick={()=>shift(-1)}><ChevronLeft/></button>
@@ -184,7 +197,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         <strong>{span.label}</strong>
         {span.lines.map(x=><button className="number" key={x.id} aria-label={'Go to verse '+x.n} aria-current={x===v?'true':undefined} onClick={()=>choose(x,view)}>{x.n}</button>)}
       </div>}
-      {workspace?<WorkspacePassage v={v} version={version} span={span} choose={choose} view={view}/>:<p className="quote study-verse"  lang={version==='vul'?'la':'en'}>{v[version]}</p>}
+      {workspace?<WorkspacePassage v={v} version={version} span={span} choose={choose} view={view}/>:<p className="quote study-verse"  lang={version==='vul'?'la':'en'}><AnnotatedVerse verseId={v.id} edition={version} text={v[version]} enabled/></p>}
       {numberNote}
       <div className="actions study-actions">
         {linked&&<button className="primary" onClick={()=>go(v,version)}>Read verse</button>}
@@ -192,17 +205,19 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         <button className="pill" onClick={()=>open('compare',{start:v.id,edition:version})}>Compare</button>
         <button className="pill" onClick={()=>open('note',{start:v.id,edition:version})}>Note</button>
       </div>
-      <Choice label="Bible study section" options={options} value={selected} change={view=>amend({view,verse:v.id,edition:version})}/>
-      {workspace&&interfaceMode==='crimson'&&compareOpen&&<ComparedPassage connection={connection}/>}
+      <div className="flow-context-actions"><RelatedStudy verse={v.id} edition={version}/><StudyMapLink verse={v.id} edition={version}/></div>
+      {deep&&<details className="study-depth-note"><summary>Deep study</summary><p>Investigate the text, historical setting and different source perspectives. Editorial interpretation is separate from the historical record.</p></details>}
+      <Choice label="Bible study section" options={options} value={group} change={view=>amend({view,verse:v.id,edition:version})}/>
+      {workspace&&compareOpen&&<ComparedPassage connection={connection}/>}
       {volume?.failed&&<small role="alert">Some annotations could not load. Reconnect and reopen this study.</small>}
-      <div key={v.id+'-'+selected} className="notes-body">
-      {selected==='guide'&&<div className="guide-columns">
+      <div key={v.id+'-'+group} className="notes-body">
+      {group==='guide'&&<><div className="guide-columns">
         <div className="study-flow">
           {explanation()}
           <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>
           {note&&<section><span className="overline">Passage · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
-            <h3>{note[3]}</h3><p>{note[4]}</p><p>{note[5]}</p>
+            <h3>{note[3]}</h3><p>{note[4]}</p>
             <button className="link" onClick={()=>choose(v,'reading')}>Explore the interpretation</button></section>}
           {chapter&&(entry||named||!!detail.phrases.length)?chapterBackground():!chapter&&!note&&summary()}
           {companion()}
@@ -210,26 +225,38 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
             <button className="link" onClick={()=>choose(v,'setting')}>More history and sources</button></section>
           {!entry&&!named&&<section><h4>Catholic reading of {book.name}</h4><p>{reading}</p><Source href={source}>USCCB · Book context</Source></section>}
         </div>
-        <aside className="study-flow">
-          <InContext {...context}/>
-          {!!(entry||named)&&<LanguageNotes notes={detail} point={point}/>}
-          {!!entry&&<Historical notes={detail} point={point} hay={hay}/>}
-          {linked&&traditional?.vul&&version!=='vul'&&<section><span className="overline">Clementine Vulgate</span><p className="quote" lang="la">{traditional.vul}</p></section>}
-        </aside>
-      </div>}
-      {selected==='fathers'&&<Reception study={study} point={point} entry={entry} setting={setting} bookSource={source} verse={v} version={version} choose={choose}>
-        <Patristic v={traditional} modern={modern}/>
-      </Reception>}
-      {selected==='context'&&<div className="guide-columns">
+        {!!(entry||named||linked&&traditional?.vul&&version!=='vul')&&<aside className="study-flow study-depth-evidence">
+          <StudyDisclosure id="text-evidence" title="Language and historical commentary" initialOpen={deep}>
+            {!!(entry||named)&&<LanguageNotes notes={detail} point={point}/>}
+            {!!entry&&<Historical notes={detail} point={point} hay={hay}/>}
+            {linked&&traditional?.vul&&version!=='vul'&&<section><span className="overline">Clementine Vulgate</span><p className="quote" lang="la">{traditional.vul}</p></section>}
+          </StudyDisclosure>
+        </aside>}
+      </div>
+      <StudyDisclosure id="context" title="Read in context" initialOpen={selected==='context'||deep}><div className="guide-columns">
         <InContext {...context} full/>
         <aside className="study-flow">
-          {chapterBackground()}{summary()}{note&&<section><h3>{note[3]}</h3><p>{note[4]}</p></section>}
+
           {detail.introduction&&<section><h4>How the chapter unfolds</h4><p>{detail.introduction}</p><LanguageSource/></section>}
           <EditionReading v={v} version={version}/>
         </aside>
-      </div>}
-      {selected==='setting'&&<div className="people-columns">
+      </div></StudyDisclosure>
+      {deep&&<StudyDisclosure id="perspectives" title="Perspectives & law · reviewed sample"><PerspectivesPanel db={db} verseId={v.id} edition={version} onNavigate={({verseId,edition})=>open('study',{verse:verseId,edition,linked:true,overlay:true})}/></StudyDisclosure>}
+      <StudyDisclosure id="reading" title="Interpretation and theology" initialOpen={selected==='reading'}>
+        {note&&<><span className="overline">Passage study · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
+          <h3>Catholic interpretation of this passage</h3><p>{note[5]}</p><Refs ids={note[6]}/>
+          <Source href={links.ccc}>Catechism · §§{note[7]}</Source>
+          {related&&<Row title={related.entry.name} sub="Explore the Church’s teaching in its historical setting" icon={Landmark}
+            onClick={()=>open('church',{group:related.group,subject:related.entry.id})}/>}</>}
+        <h3>Reading {book.name} as a whole</h3><p>{reading}</p><Refs ids={topics}/>
+        <p className="small">The study notes are editorial. Begin with the author’s historical setting and literary form. Read the passage in the unity of Scripture and in the living Tradition of the Church.</p>
+        <Source href={ccc}>Catechism · §§109–119</Source>
+        <button className="link" onClick={()=>choose(v,'texts')}>Explore commentary sources</button>
+      </StudyDisclosure></>}
+      {group==='setting'&&<div className="people-columns">
         <section><h3>Historical setting · {book.name}</h3><p>{setting}</p>
+          <BaptistStudyEntry verse={v.id} edition={version}/>
+          <RomanContextEntry verse={v.id} edition={version} from={from} to={to} depth={embedded?'research':mode==='deep'?'deep':'study'}/>
           <ChurchLink study={study} onClick={()=>choose(v,'fathers')}/>
           <RelatedPaths verse={traditional}/>
           {chapterBackground()}{summary()}
@@ -237,30 +264,13 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
           {note&&<><h4>{note[3]}</h4><p>{note[4]}</p></>}
           <Source href={source}>USCCB · Book context</Source></section>
         <aside className="records"><h3>Catholic reading</h3><p>{note?note[5]:reading}</p>
-          <button className="link" onClick={()=>amend({view:'reading'})}>Explore the interpretation</button>
+          <button className="link" onClick={()=>choose(v,'reading')}>Explore the interpretation</button>
           <Refs ids={(note?note[6]:topics).slice(0,3)}/>
-          {map&&<HistoricalMap map={map}/>}</aside>
+          {map&&<HistoricalMap map={map} mapPlace={mapPlace}/>}</aside>
       </div>}
-      {selected==='reading'&&<>
-        <div className="guide-columns"><div className="study-flow">{explanation()}
-          {!!(entry||named)&&<LanguageNotes notes={detail} point={point}/>}
-        </div><aside className="study-flow">{entry&&<Comparison entry={entry}/>}
-          {!!entry&&<Historical notes={detail} point={point} hay={hay}/>}
-          {chapter&&(entry||named||!!detail.phrases.length)?chapterBackground():null}
-          {!entry&&(named||!!detail.phrases.length)?<EditionReading v={v} version={version}/>:null}
-        </aside></div>
-        {note&&<><span className="overline">Passage study · {db.chapters[traditional.ci].label}, verses {note[1]}–{note[2]}</span>
-          <h3>{note[3]}</h3><p>{note[5]}</p><Refs ids={note[6]}/>
-          <Source href={links.ccc}>Catechism · §§{note[7]}</Source>
-          {related&&<Row title={related.entry.name} sub="Explore the Church’s teaching in its historical setting" icon={Landmark}
-            onClick={()=>open('church',{group:related.group,subject:related.entry.id})}/>}</>}
-        <h3>Reading {book.name} as a whole</h3><p>{reading}</p><Refs ids={topics}/>
-        <p className="small">The study notes are editorial. Begin with the author’s historical setting and literary form. Read the passage in the unity of Scripture and in the living Tradition of the Church.</p>
-        <Source href={ccc}>Catechism · §§109–119</Source>
-        <h4>Read further</h4>{commentary()}
-      </>}
-      {selected==='links'&&<>
+      {group==='links'&&<>
         {entry&&<Comparison entry={entry}/>}
+        {embedded&&connection?.reverse&&<section><span className="overline">Editorial reciprocal reference · Douay–Rheims</span><ConnectionPanel v={v} connection={connection} mode="crimson" onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>{compareOpen&&<ComparedPassage connection={connection}/>}</section>}
         {!!hayRefs.length&&<section><h3>References in Haydock</h3><p className="small">The historical commentary cites these passages in the Douay–Rheims numbering.</p>
           {hayRefs.map(id=><Row key={id} title={db.get(id).ref} sub={db.get(id).drc} icon={BookOpen}
             onClick={()=>open('study',{verse:id,edition:'drc'})}/>)}</section>}
@@ -277,9 +287,10 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         <h3>Related to {book.name}</h3><Refs ids={topics}/>
         <div className="sources"><Source href="https://www.openbible.info/labs/cross-references/">OpenBible · Cross-references, adapted and ranked</Source><Source href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Source></div>
       </>}
-      {selected==='texts'&&<>
+      {group==='texts'&&<>
+        <StudyDisclosure id="commentary" title="Commentary extracts and sources" initialOpen={selected!=='fathers'}>
         <Historical notes={detail} point={point} hay={hay}/>
-        {!named&&explanation()}
+        {!named&&!(panel?.studyDisclosures?.fathers??selected==='fathers')&&explanation()}
         <h3>Read the commentaries</h3>{commentary()}
         <h3>In the study library</h3>
         {Object.entries(catalog).map(([group,items])=>items.filter(x=>x.refs?.includes(traditional?.id)).map(x=>
@@ -288,14 +299,17 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false}){
         <Row icon={BookOpen} title="Guided studies" sub="Explore Scripture with maps, historical notes and review questions" onClick={()=>open('paths')}/>
         <Row icon={BookOpen} title="Catholic study paths"  sub="Study the sacraments, Mary, the Church and other topics with the Catechism" onClick={()=>open('topics')}/>
         <div className="sources"><Source href={archive}>Church Fathers · Works by author</Source><Source href={ccc}>Catechism · Interpreting Scripture</Source></div>
-      </>}
+        </StudyDisclosure>
+      <StudyDisclosure id="fathers" title="Early Church sources and reception" initialOpen={selected==='fathers'||deep}><Reception study={study} point={point} entry={entry} setting={setting} bookSource={source} verse={v} version={version} choose={choose}>
+        <Patristic v={traditional} modern={modern}/>
+      </Reception></StudyDisclosure></>}
       </div>
-      {workspace&&interfaceMode==='emerald'&&<footer className="workspace-keys" aria-label="Keyboard shortcuts">
+      {workspace&&<footer className="workspace-keys" aria-label="Keyboard shortcuts">
         <span><kbd>←</kbd> <kbd>→</kbd> Change verse</span><span><kbd>E</kbd> Change edition</span>
         <span><kbd>V</kbd> Verse guide</span><span><kbd>/</kbd> Search</span><span><kbd>Ctrl/Cmd K</kbd> Search</span>
       </footer>}
       </div>
-      {workspace&&<ConnectionPanel v={v} connection={connection} mode={interfaceMode} onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>}
+      {workspace&&<ConnectionPanel v={v} connection={connection} mode="study" onCompare={()=>showCompare(!compareOpen)} compared={compareOpen} choose={choose}/>}
     </div>
-  </Sheet>
+  return embedded?body:<Sheet title={linked?v.ref:'Bible study'} wide workspace={workspace} interfaceControl>{body}</Sheet>
 }
