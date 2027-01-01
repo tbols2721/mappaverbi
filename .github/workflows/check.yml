@@ -25,6 +25,8 @@ jobs:
         run: bash .github/ci/secret-scan.sh
       - name: Self-test static scanner gate
         run: python3 .github/ci/test-sarif.py
+      - name: Validate original-language importer with offline synthetic fixtures
+        run: python3 -B tests/original_language_import_test.py Synthetic -v
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
