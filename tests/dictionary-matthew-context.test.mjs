@@ -30,7 +30,15 @@ test('Mary Magdalene is exactly the named person, not the Magadan place, in 15 a
   assert.equal(h.kind,'person');assert.match(h.description,/followed Jesus from Galilee.*crucifixion/)
   assert.match(h.profile.why,/death, burial and empty-tomb/)
   assert.ok(!hits(id,e).some(h=>h.entityId===magadan))
-  const profile=d.entry(mary,db,e).profile
+  const entry=d.entry(mary,db,e),profile=entry.profile
+  const sourceRef=id.replace('Matt.','Mat.')+'a'
+  assert.deepEqual(h.sourceRefs,[sourceRef])
+  const indexed=entry.references.find(r=>r.sourceRef===sourceRef)
+  assert.ok(indexed,[id,e,sourceRef].join(' '))
+  assert.equal(indexed.status,'verified')
+  assert.equal(indexed.available,true)
+  assert.equal(indexed.verseId,id)
+  assert.equal(indexed.surface,h.surface)
   assert.ok(profile.passages.every(r=>r.available))
   assert.match(profile.limit,/not identify her with any unnamed sinful woman/)
  }
