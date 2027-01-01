@@ -2,6 +2,21 @@ import assert from 'node:assert/strict'
 import {loadCorpus} from '../cli/reader.mjs'
 const db=loadCorpus(),id='Gen.33.19',person='person-shechem-gen33-19',place='place-shechem-gen12-6'
 export async function checkReadAnnotations(browser,url){
+ // A fresh persisted opt-out must keep the full dictionary out of Read startup.
+ const optout=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'block'}),plain=await optout.newPage(),loads=[]
+ try{
+  await plain.addInitScript(()=>{if(!localStorage.getItem('mappaverbi:read-notes:1'))localStorage.setItem('mappaverbi:read-notes:1','off')})
+  plain.on('request',r=>loads.push(r.url()))
+  await plain.goto(url+'#'+id+'/cpdv');await plain.locator('h1.verse').waitFor()
+  assert.equal(await plain.locator('.read-marker').count(),0)
+  assert.equal(await plain.getByRole('button',{name:'Names & places'}).getAttribute('aria-pressed'),'false')
+  assert.ok(!loads.some(x=>/\/(dictionaryData|dictionaryDeuterocanonical|ResearchDesk|churchDocuments)-/.test(x)))
+  await plain.getByRole('button',{name:'Names & places'}).click();await plain.locator('.read-marker').first().waitFor()
+  assert.ok(loads.some(x=>/\/dictionaryData-/.test(x)))
+  await plain.getByRole('button',{name:'Names & places'}).click();await plain.reload();await plain.locator('h1.verse').waitFor()
+  assert.equal(await plain.getByRole('button',{name:'Names & places'}).getAttribute('aria-pressed'),'false')
+  assert.equal(await plain.locator('.read-marker').count(),0)
+ }finally{await optout.close()}
  for(const [width,height,touch] of [[360,800,true],[393,852,true],[1440,920,false]]){
   const ctx=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'}),page=await ctx.newPage(),foreign=[],errors=[]
   const button=(name,within=page)=>within.getByRole('button',{name,exact:true}),dialog=page.getByRole('dialog',{name:/Annotation:/}),marker=()=>page.locator('h1.verse .read-marker[data-entity-id="'+person+'"]')

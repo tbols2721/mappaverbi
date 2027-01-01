@@ -80,7 +80,8 @@ function Actions() {
 export function Reader() {
   const {s,db,row,lang,go,open,interfaceMode,mode}=useApp()
   const start=useRef(null), verse=useRef(null)
-  const [namesEnabled,setNamesEnabled]=useState(true)
+  const [namesEnabled,setNamesEnabled]=useState(()=>{try{return localStorage.getItem('mappaverbi:read-notes:1')!=='off'}catch{return true}})
+  const toggleNames=()=>{const next=!namesEnabled;setNamesEnabled(next);try{localStorage.setItem('mappaverbi:read-notes:1',next?'on':'off')}catch{}}
   const [readerView,setReaderView]=useState('verse')
   const chapterRef=useRef(null)
   const chapterMode=mode==='read'&&readerView==='chapter'
@@ -121,14 +122,14 @@ export function Reader() {
   }
   return <div className="reader" style={{'--scale':s.size}}
     onTouchStart={e=>{start.current=e.touches.length===1?e.touches[0]:null}} onTouchEnd={end}>
-    <ReaderHeader namesEnabled={namesEnabled} onNamesToggle={mode==='read'?undefined:()=>setNamesEnabled(v=>!v)}/>
+    <ReaderHeader namesEnabled={namesEnabled} onNamesToggle={mode==='read'?undefined:toggleNames}/>
     <main className="reading">
       <div className="location">
         <button className="reader-passage-picker" aria-label={row.ref} aria-describedby="reader-picker-hint" onClick={()=>open('picker')}><span><span>{row.ref}</span><small id="reader-picker-hint">Book · Chapter · Verse</small></span><ChevronDown/></button>
         <span/>
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
-      {mode==='read'&&<div className="read-view-switch"><div className="read-view-segments" role="group" aria-label="Reading view">{['verse','chapter'].map(view=><button key={view} aria-pressed={readerView===view} onClick={()=>setReaderView(view)}>{view==='verse'?'Verse':'Chapter'}</button>)}</div><button className="read-annotation-toggle" aria-label="Names & places" aria-pressed={namesEnabled} onClick={()=>setNamesEnabled(v=>!v)}>✳ Notes</button></div>}
+      {mode==='read'&&<div className="read-view-switch"><div className="read-view-segments" role="group" aria-label="Reading view">{['verse','chapter'].map(view=><button key={view} aria-pressed={readerView===view} onClick={()=>setReaderView(view)}>{view==='verse'?'Verse':'Chapter'}</button>)}</div><button className="read-annotation-toggle" aria-label="Names & places" aria-pressed={namesEnabled} onClick={toggleNames}>✳ Notes</button></div>}
       {chapterMode?<div className="read-chapter-flow" ref={chapterRef} role="region" aria-label={db.chapters[row.ci].label+' · '+lang.toUpperCase()} tabIndex={0} lang={lang==='vul'?'la':'en'}>{chapterRows.map(v=><div key={v.id} data-selected={v.id===row.id} className={'read-chapter-row'+(v.id===row.id?' selected':'')}><button aria-label={'Select '+v.ref} aria-current={v.id===row.id?'true':undefined} onClick={()=>go(v,lang)}>{v.n}</button><span><ReaderText row={v} edition={lang} {...annotations}/></span></div>)}</div>:<h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{mode==='read'?<ReaderText row={row} edition={lang} {...annotations}/>:<AnnotatedVerse verseId={row.id} edition={lang} text={row[lang]} enabled={namesEnabled||['study','deep'].includes(mode)}/>}</h1>}
       <Actions/>

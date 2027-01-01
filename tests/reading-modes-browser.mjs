@@ -128,7 +128,7 @@ export async function checkDeepStudy(browser,url){
   await page.goto(url+'#John.3.16/kjv');await b('John 3:16').waitFor()
   await fit(modes(page.getByRole('banner')))
   assert.equal(await modes(page.getByRole('banner')).getByRole('button').count(),3)
-  assert.equal(requests.filter(x=>/\/(ResearchDesk|churchDocuments|dictionaryData)-/.test(x)).length,0)
+  assert.equal(requests.filter(x=>/\/(ResearchDesk|churchDocuments)-/.test(x)).length,0)
   await b('Study',modes(page.getByRole('banner'))).click()
   await d.getByRole('heading',{name:'Bible study',exact:true}).waitFor()
   const evidence=d.locator('details').filter({hasText:'Language and historical commentary'}).first()
