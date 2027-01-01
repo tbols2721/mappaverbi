@@ -15,8 +15,8 @@ for(const [b,book] of books.entries())for(const [c,chapter] of book.chapters.ent
 }
 const db={books,get:id=>rows.get(id)}
 const source=(id)=>({id,title:'Synthetic '+id,author:'Fixture author',workDate:'Unknown',edition:'Fixture edition',editionDate:'Unknown',genre:'commentary',tradition:'Fixture only',authority:'No scholarly authority',url:'https://example.invalid/'+id,rights:'Synthetic test only',checked:'2027-01-01'})
-const target=(ids,status='exact')=>({status,ids,limits:'Synthetic mapping only'})
-const scope=(id,book,ids,level='verse-range')=>({id,book,level,nativeScheme:'Fixture scheme',nativeLocator:'Fixture locator',targets:Object.fromEntries(editions.map(e=>[e,target(ids)]))})
+const target=(ids,status='exact',chapterIds=[])=>({status,ids,chapterIds,limits:'Synthetic mapping only'})
+const scope=(id,book,ids,level='verse-range')=>({id,book,level,nativeScheme:'Fixture scheme',nativeLocator:'Fixture locator',targets:Object.fromEntries(editions.map(e=>[e,target(ids,'exact',level==='chapter'?[...new Set(ids.map(id=>id.slice(0,id.lastIndexOf('.'))))]:[])]))})
 const claim=(id,scopeId,status='source-checked',sourceId='source-a')=>({id,scopeId,kind:'tradition-interpretation',statement:'Synthetic claim only.',eventDate:'Not applicable',limits:'This is not a real scholarly claim.',status,checked:'2027-01-01',revision:'r-1',evidence:[{sourceId,locator:'Fixture section 1',role:'direct-commentary',limits:'No evidence of historical proof'}]})
 const edge=(id,from,to,relation,kind,status='source-checked')=>({id,from:{kind,id:from},to:{kind,id:to},relation,status,checked:'2027-01-01',basis:[{sourceId:'source-a',locator:'Synthetic relation section'}],limits:'The fixture does not establish an actual relation'})
 const fixture=()=>{
@@ -111,10 +111,31 @@ test('reject false or malformed corpus targets, unknown fields and unsafe URLs',
  invalid(f=>f.sources[0].url='javascript:fixture')
  invalid(f=>f.sources[0].url='https://username:password@example.invalid')
  invalid(f=>f.sources[0].url='https:example.invalid')
+ invalid(f=>f.sources[0].url='https:///example.invalid')
+ invalid(f=>f.sources[0].url=String.raw`https://\example.invalid`)
+ invalid(f=>f.sources[0].url=String.raw`https://example.invalid\path`)
+ invalid(f=>f.sources[0].url='https://@example.invalid')
  invalid(f=>f.sources[0].url='https://example.invalid/ space')
  invalid(f=>f.sources[0].checked='2027-02-30')
  invalid(f=>f.claims[0].extra='unknown')
  invalid(f=>f.claims[0].statement='x'.repeat(2401))
+})
+test('exact chapter membership cannot spill into the next chapter; explicit split may span chapters',()=>{
+ // Previous implementation accepted this accidental John 3 -> John 4 attachment.
+ invalid(f=>f.scopes[2].targets.drc.ids.push('John.4.1'))
+ invalid(f=>{f.scopes[2].targets.drc.ids.push('John.4.1');f.scopes[2].targets.drc.chapterIds.push('John.4')})
+ invalid(f=>f.scopes[2].targets.drc.chapterIds=['John.4'])
+ invalid(f=>f.scopes[2].targets.drc.chapterIds=['John.3','John.3'])
+ invalid(f=>f.scopes[2].targets.drc.chapterIds=[])
+ invalid(f=>f.scopes[0].targets.drc.chapterIds=['Gen.33'])
+ const f=fixture()
+ // Synthetic split: two actual chapter coordinates. No claim of a real John split.
+ f.scopes[2].targets.drc=target(['John.3.14','John.4.1'],'split',['John.3','John.4'])
+ const v=createResearchEvidenceIndex(f,db)
+ assert.equal(v.at('John.4.1','drc','chapter').total,1)
+ assert.equal(v.at('John.4.1','web','chapter').total,0)
+ assert.deepEqual(v.scopeContext('john-chapter','drc').target.chapterIds,['John.3','John.4'])
+ assert.equal(v.scopeContext('john-chapter','web').target.status,'exact')
 })
 test('bounded pages, stable output and mutation isolation',()=>{
  const input=fixture(), v=createResearchEvidenceIndex(input,db)

@@ -26,7 +26,11 @@ const date=x=>{
   good(!Number.isNaN(n.getTime())&&n.toISOString().slice(0,10)===x,'date')
 }
 const url=x=>{
-  plain(x,2048);good(x.startsWith('https://')&&!/\s/u.test(x),'source URL')
+  plain(x,2048)
+  // URL canonicalization accepts triple slashes and raw backslashes as
+  // authority separators. Reject the ambiguous raw form before parsing.
+  const authority=/^https:\/\/([^/?#\\\s]+)(?:[/?#]|$)/u.exec(x)?.[1]
+  good(!!authority&&!authority.includes('@')&&!/[\\\s]/u.test(x),'source URL')
   let u
   try{u=new URL(x)}catch{good(false,'source URL')}
   good(u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password,'source URL')
@@ -77,20 +81,32 @@ export function createResearchEvidenceIndex(input,db){
     const targets={}
     for(const e of EDITIONS){
       const t=raw.targets[e]
-      record(t,['status','ids','limits'])
+      record(t,['status','ids','chapterIds','limits'])
       good(['exact','split','merged','unverified','absent'].includes(t.status),'mapping status')
-      list(t.ids,LIMITS.refs);plain(t.limits)
+      list(t.ids,LIMITS.refs);list(t.chapterIds,256);plain(t.limits)
       const mapped=['exact','split','merged'].includes(t.status)
       good(mapped===!!t.ids.length,'mapping availability')
       targetCount+=t.ids.length;good(targetCount<=LIMITS.targets,'aggregate targets')
       let prev=-1
+      const actualChapters=new Set()
       for(const v of t.ids){
         good(verseId(v),'reference')
         const row=db.get(v)
         good(hasText(row,e)&&row.id===v&&db.books[row.b]?.code===raw.book&&Number.isSafeInteger(row.i)&&row.i>prev,'reference availability or order')
         prev=row.i
+        actualChapters.add(v.slice(0,v.lastIndexOf('.')))
       }
-      targets[e]={...t,ids:[...t.ids]}
+      // A chapter target must declare the actual selected-edition chapter
+      // IDs. It may cover a subset of verses, but cannot silently attach an
+      // exact chapter claim to another chapter. Explicit split/merged
+      // mappings with stated limits can cover more than one chapter.
+      if(raw.level==='chapter'&&mapped){
+        const declaredOrder=[...actualChapters]
+        good(t.chapterIds.length===declaredOrder.length&&
+          t.chapterIds.every((chapter,i)=>chapter===declaredOrder[i]),'chapter target membership')
+        good(t.status!=='exact'||t.chapterIds.length===1,'exact chapter target crosses chapters')
+      }else good(!t.chapterIds.length,'unexpected chapter targets')
+      targets[e]={...t,ids:[...t.ids],chapterIds:[...t.chapterIds]}
     }
     const scope=freeze({...raw,targets})
     unique(maps.scope,scope)

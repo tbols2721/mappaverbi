@@ -86,15 +86,22 @@ bounded lowercase ASCII tokens. Records reject unknown keys.
 - sources: id, title, author, workDate, edition, editionDate, genre,
   tradition, authority, url, rights, checked. Work date and edition date
   are separate labels, including honest unknown values; checked is a valid
-  ISO calendar date. URL is explicit HTTPS with no credentials or whitespace.
+  ISO calendar date. URL is explicit HTTPS with a nonempty raw authority,
+  no credentials, whitespace, backslash, or extra authority slash.
   Checked metadata does not prove the source supports the claim; a source
   editor must establish the exact passage and rights.
 - scopes: id, level (book/chapter/verse-range), book, nativeScheme,
   nativeLocator, targets. Targets must include drc/vul/cpdv/kjv/web.
   Each has status (exact/split/merged/unverified/absent), ids (ordered native
   corpus row IDs with text in that edition, or empty for missing/unverified),
-  limits. The publisher provides explicit mappings. The validator checks
-  actual ID, book, edition presence and ordering, not semantic equivalence.
+  chapterIds (ordered actual book.chapter IDs for chapter scope only;
+  otherwise empty) and limits. Every mapped chapter target must match
+  the chapter IDs derived from its actual selected-edition rows. An exact
+  chapter has one declared chapter; cross-chapter targets require an
+  explicit split/merged status and stated limits. Unavailable/unverified
+  targets cannot declare chapters or verse IDs. The publisher provides
+  explicit mappings. The validator checks actual ID, book, edition presence,
+  chapter membership and ordering, not semantic equivalence.
   Do not use approximate reader numbering as evidence. A book or chapter
   target may contain a reviewed subset if scope limits state that fact;
   complete-scope coverage is a separate publication gate.
@@ -222,7 +229,11 @@ the Genesis end-of-book numbering shift, absent deuterocanonical editions,
 unreviewed mapping, source and type integrity, malformed inputs, duplicates,
 one-hop relationships, no implicit focus, draft isolation and immutable
 results. These tests do not validate the actual scholarly claims, rights,
-UI, deployed assets, or full coverage.
+UI, deployed assets, or full coverage. Regression fixtures reject an exact
+John 3 chapter mapping that accidentally includes John 4:1, wrong/missing
+chapter declarations, and ambiguous raw HTTPS URL authority syntax. A
+synthetic explicitly split chapter mapping demonstrates the only allowed
+cross-chapter shape without implying that John is actually split.
 
 ## Method sources
 
