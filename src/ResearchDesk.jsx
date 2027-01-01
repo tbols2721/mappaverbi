@@ -2,6 +2,7 @@ import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {BookOpen,ChevronLeft,ChevronRight,Search,MapPin,NotebookPen,Pin,Link2,Plus,X,Download,RotateCcw} from 'lucide-react'
 import {AppContext,useApp} from './ui.jsx'
 import {BibleStudy} from './BibleStudy.jsx'
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import {versions} from './scripture.js'
 import {download} from './storage.js'
 import {addResearchPane,initialResearch,paneTypes,readResearch,reference,removeResearchPane,resizeResearchPair,updateResearchPane,writeResearch} from './researchLayout.js'
@@ -28,8 +29,8 @@ function ReaderPane({pane,ref,choose,app}){
  }
  const prev=step(-1),next=step(1)
  return <><div className="research-chapterbar"><button className="icon" aria-label="Previous chapter" disabled={!prev} onClick={()=>choose({id:prev.id,edition:ref.edition})}><ChevronLeft/></button><h3>{chapter.label}</h3><button className="icon" aria-label="Next chapter" disabled={!next} onClick={()=>choose({id:next.id,edition:ref.edition})}><ChevronRight/></button></div>
- <ol className="research-verses" aria-label={chapter.label+' in '+ref.edition.toUpperCase()}>{lines.map(v=><li key={v.id} ref={v.id===row.id?selectedRef:null} className={v.id===row.id?'selected':''}><button aria-label={'Select '+v.ref} aria-current={v.id===row.id?'true':undefined} onClick={()=>choose({id:v.id,edition:ref.edition})}>{v.n}</button><span lang={ref.edition==='vul'?'la':'en'}>{v[ref.edition]}</span></li>)}</ol>
- <p className="small">Text: {versions[ref.edition]}. See edition and numbering information in Bible settings.</p></>
+ <ol className="research-verses" aria-label={chapter.label+' in '+ref.edition.toUpperCase()}>{lines.map(v=><li key={v.id} ref={v.id===row.id?selectedRef:null} className={v.id===row.id?'selected':''}><button aria-label={'Select '+v.ref} aria-current={v.id===row.id?'true':undefined} onClick={()=>choose({id:v.id,edition:ref.edition})}>{v.n}</button><span lang={ref.edition==='vul'?'la':'en'}><AnnotatedVerse verseId={v.id} edition={ref.edition} text={v[ref.edition]} enabled={Math.abs(v.n-row.n)<=3}/></span></li>)}</ol>
+ <p className="small">Names and places in the selected and nearby verses are interactive when verified. Text: {versions[ref.edition]}. See edition and numbering information in Bible settings.</p></>
 }
 function SearchPane({ref,choose,app}){
  const {db}=app

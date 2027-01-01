@@ -5,6 +5,7 @@ import { BookOpen,ChevronLeft,ChevronRight,Landmark,ScrollText } from 'lucide-re
 import { mapFor } from './bibleMaps.js'
 import { HistoricalMap } from './StudyNotes.jsx'
 import { RelatedPaths } from './Paths.jsx'
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { RelatedStudy, StudyMapLink } from './RelatedStudy.jsx'
 import { useApp, Sheet, Choice, Refs, Row, Source } from './ui.jsx'
 import bookNotes from './bookNotes.js'
@@ -192,7 +193,7 @@ export function BibleStudy({verse,edition,view='guide',from,to,linked=false,mapP
         <strong>{span.label}</strong>
         {span.lines.map(x=><button className="number" key={x.id} aria-label={'Go to verse '+x.n} aria-current={x===v?'true':undefined} onClick={()=>choose(x,view)}>{x.n}</button>)}
       </div>}
-      {workspace?<WorkspacePassage v={v} version={version} span={span} choose={choose} view={view}/>:<p className="quote study-verse"  lang={version==='vul'?'la':'en'}>{v[version]}</p>}
+      {workspace?<WorkspacePassage v={v} version={version} span={span} choose={choose} view={view}/>:<p className="quote study-verse"  lang={version==='vul'?'la':'en'}><AnnotatedVerse verseId={v.id} edition={version} text={v[version]} enabled/></p>}
       {numberNote}
       <div className="actions study-actions">
         {linked&&<button className="primary" onClick={()=>go(v,version)}>Read verse</button>}

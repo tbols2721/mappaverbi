@@ -1,7 +1,8 @@
-import { useRef, useLayoutEffect } from 'react'
+import { useRef, useLayoutEffect,useState } from 'react'
 import { Church, BookMarked, UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
 import { RelatedPaths } from './Paths.jsx'
 import { RelatedStudy } from './RelatedStudy.jsx'
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { useApp,ModeSwitch } from './ui.jsx'
 import { guides } from './verseGuides.js'
 import { BookOpenCheck, Compass, Link2 } from 'lucide-react'
@@ -10,7 +11,7 @@ const navigation=[
   ['Bible',BookOpen,'bible'],['Rosary',Cross,'rosary'],['Apostles',UsersRound,'apostles'],['Saints',Sunset,'saints'],
   ['Church',Church,'church'],['History',Landmark,'history'],['Atlas',MapIcon,'atlas'],['Journal',Notebook,'journal']
 ]
-export function ReaderHeader() {
+export function ReaderHeader({namesEnabled=false,onNamesToggle}) {
   const {open,stack,interfaceMode,mode,db,row,lang,panel,go}=useApp()
   const classic=interfaceMode==='classic'
   const current=db.get(panel?.verse)||row
@@ -35,7 +36,8 @@ export function ReaderHeader() {
       <button onClick={()=>open('atlas')}><MapIcon/>Atlas</button>
       <button onClick={()=>open('journal')}><Notebook/>Journal</button>
       {navigation.filter(([, ,name])=>!['bible','atlas','journal'].includes(name)).map(([label,Icon,name])=><button className="mode-nav-secondary" key={name} onClick={()=>open(name)}><Icon/>{label}</button>)}
-      <details className="reader-more"><summary>More</summary><div className="reader-more-menu">{navigation.filter(([, ,name])=>!['bible','atlas','journal'].includes(name)).map(([label,Icon,name])=><button key={name} onClick={event=>{event.currentTarget.closest('details').open=false;open(name)}}><Icon/>{label}</button>)}</div></details>
+      {onNamesToggle&&<button className="mode-nav-secondary" aria-pressed={namesEnabled} onClick={onNamesToggle}><BookOpen/>Names &amp; places</button>}
+      <details className="reader-more"><summary>More</summary><div className="reader-more-menu">{onNamesToggle&&<button aria-pressed={namesEnabled} onClick={event=>{event.currentTarget.closest('details').open=false;onNamesToggle()}}><BookOpen/>Names &amp; places</button>}{navigation.filter(([, ,name])=>!['bible','atlas','journal'].includes(name)).map(([label,Icon,name])=><button key={name} onClick={event=>{event.currentTarget.closest('details').open=false;open(name)}}><Icon/>{label}</button>)}</div></details>
     </nav>
   </header>
 }
@@ -76,6 +78,7 @@ function Actions() {
 export function Reader() {
   const {s,db,row,lang,go,open,interfaceMode,mode}=useApp()
   const start=useRef(null), verse=useRef(null)
+  const [namesEnabled,setNamesEnabled]=useState(false)
   const prev=db.step(row,lang,-1), next=db.step(row,lang,1)
   useLayoutEffect(()=>{
     const el=verse.current
@@ -106,7 +109,7 @@ export function Reader() {
   }
   return <div className="reader" style={{'--scale':s.size}}
     onTouchStart={e=>{start.current=e.touches.length===1?e.touches[0]:null}} onTouchEnd={end}>
-    <ReaderHeader/>
+    <ReaderHeader namesEnabled={namesEnabled} onNamesToggle={()=>setNamesEnabled(v=>!v)}/>
     <main className="reading">
       <div className="location">
         <button className="reader-passage-picker" aria-label={row.ref} aria-describedby="reader-picker-hint" onClick={()=>open('picker')}><span><span>{row.ref}</span><small id="reader-picker-hint">Book · Chapter · Verse</small></span><ChevronDown/></button>
@@ -114,14 +117,14 @@ export function Reader() {
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
       <h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
-        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{row[lang]}</h1>
+        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite"><AnnotatedVerse verseId={row.id} edition={lang} text={row[lang]} enabled={namesEnabled||mode==='study'}/></h1>
       <Actions/>
     </main>
     {mode==='study'&&<ReaderCompanion/>}
     <div className="reader-flow-links"><RelatedStudy verse={row.id} edition={lang} compact/><RelatedPaths compact verse={db.parallel(row,lang,'drc')}/></div>
     <footer className="pager">
       <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>
-      <button onClick={()=>open('chapter')}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>} Read chapter</button>
+      <button onClick={()=>open('chapter',{namesEnabled})}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>} Read chapter</button>
       <button disabled={!next} aria-label="Next verse" onClick={()=>go(next)}><ChevronRight/></button>
     </footer>
   </div>

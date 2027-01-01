@@ -1,4 +1,5 @@
 import { parallelsFor } from './parallel.js'
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { parseSpan } from './verseStudy.js'
 import { Dropdown } from './Dropdown.jsx'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -177,10 +178,12 @@ function Compare({start,edition,all=false}) {
     <div className="actions"><button className="link" onClick={()=>open('canon')}>How numbering works</button></div>
   </Sheet>
 }
-function Chapter({start,edition}) {
-  const {db,go,s,row,lang,update,open}=useApp()
+function Chapter({start,edition,namesEnabled,chapterNames,chapterCi}) {
+  const {db,go,s,row,lang,update,open,amend,mode}=useApp()
   const selected=start?db.get(start):row,k=edition||lang
-  const [ci,jump]=useState(selected.ci), chapter=db.chapters[ci]
+  const ci=db.chapters[chapterCi]?.rows.some(v=>v[k])?chapterCi:selected.ci,chapter=db.chapters[ci]
+  const jump=value=>amend({chapterCi:value})
+  const names=chapterNames??namesEnabled??mode==='study'
   const focus=useRef(null)
   const done=s.completed.includes(ci)
   function nearby(d) {
@@ -189,15 +192,14 @@ function Chapter({start,edition}) {
     return db.chapters[i]?.ci
   }
   useLayoutEffect(()=>{
-    const id=requestAnimationFrame(()=>focus.current?.scrollIntoView({block:'center'}))
-    return ()=>cancelAnimationFrame(id)
+    focus.current?.scrollIntoView({block:'center'})
   },[ci])
   const lines=chapter.rows.filter(v=>v[k])
   return <Sheet title={chapter.label+' · '+k.toUpperCase()}>
-    <button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:lines[0]).id,edition:k,from:lines[0].n,to:lines.at(-1).n})}><BookMarked/>Study this chapter</button>
+    <div className="actions"><button className="pill" onClick={()=>open('study',{verse:(ci===selected.ci?selected:lines[0]).id,edition:k,from:lines[0].n,to:lines.at(-1).n})}><BookMarked/>Study this chapter</button><button className="pill" aria-pressed={names} onClick={()=>amend({chapterNames:!names})}>Names &amp; places</button></div>
     {lines.map((v,i)=>{
       const current=v===selected
-      return <div className="chapter-verse" key={v.id}><button ref={current||(!i&&ci!==selected.ci)?focus:null} key={v.id} lang={k==='vul'?'la':'en'} className={'line '+(current?'current':'')} style={{fontSize:23*s.size}} onClick={()=>go(v,k)}><sup>{v.n}</sup>{v[k]}</button>
+      return <div className="chapter-verse" key={v.id}>{names?<div className={'line '+(current?'current':'')} lang={k==='vul'?'la':'en'} style={{fontSize:23*s.size}}><button ref={current||(!i&&ci!==selected.ci)?focus:null} className="verse-number-control" aria-label={'Read '+v.ref} onClick={()=>go(v,k)}>{v.n}</button><span><AnnotatedVerse verseId={v.id} edition={k} text={v[k]} enabled/></span></div>:<button ref={current||(!i&&ci!==selected.ci)?focus:null} key={v.id} lang={k==='vul'?'la':'en'} className={'line '+(current?'current':'')} style={{fontSize:23*s.size}} onClick={()=>go(v,k)}><sup>{v.n}</sup>{v[k]}</button>}
         <button className="icon study-line" aria-label={'Study '+v.ref} title="Study verse" onClick={()=>open('study',{verse:v.id,edition:k})}><BookMarked size={17}/><span>Study</span></button></div>
     })}
     <div className="bar pin"><button className="icon" aria-label="Previous chapter" disabled={nearby(-1)==null} onClick={()=>jump(nearby(-1))}><ChevronLeft/></button>

@@ -1,3 +1,4 @@
+import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { BookOpen, Link2, Clock3, Layers, NotebookPen, ArrowLeftRight, ChevronRight } from 'lucide-react'
 import { useApp, Source } from './ui.jsx'
 import { guides } from './verseGuides.js'
@@ -25,10 +26,9 @@ export function WorkspacePassage({v,version,span,choose,view}){
   const lines=span.lines.length>8?span.lines.filter(x=>Math.abs(v.n-x.n)<=2):span.lines
   return <section className="workspace-passage" aria-label="Reading passage">
     <span className="overline">{span.label} · {version.toUpperCase()}</span>
-    {lines.map(x=><button key={x.id} className="workspace-verse" aria-current={x===v?'true':undefined}
-      aria-label={'Study '+x.ref} onClick={()=>choose(x,view)}>
-      <span>{x.n}</span><span lang={version==='vul'?'la':'en'}>{x[version]}</span>
-    </button>)}
+    {lines.map(x=><div key={x.id} className="workspace-verse" aria-current={x===v?'true':undefined}>
+      <button className="verse-number-control" aria-label={'Study '+x.ref} onClick={()=>choose(x,view)}>{x.n}</button><span lang={version==='vul'?'la':'en'}><AnnotatedVerse verseId={x.id} edition={version} text={x[version]} enabled={Math.abs(x.n-v.n)<=3}/></span>
+    </div>)}
     {lines.length!==span.lines.length&&<button className="link" onClick={()=>choose(v,'context')}>See full selected passage</button>}
   </section>
 }
