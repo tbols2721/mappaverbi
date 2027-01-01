@@ -307,20 +307,25 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
 
 const root=createRoot(document.getElementById('root'))
 const isNative=nativePlatform()
-Promise.all([loadBible(),isNative?getNativeInterfaceStore().catch(()=>null):null,isNative?getNativeReadingModeStore().catch(()=>null):null]).then(async ([db,nativeStore,nativeModeStore])=>{
-  const initialInterface=nativeStore?await nativeStore.read():readInterface()
-  const initialMode=nativeModeStore?await nativeModeStore.read():readReadingMode()
-  root.render(<App db={db} nativeStore={nativeStore} nativeModeStore={nativeModeStore} initialInterface={initialInterface} initialMode={initialMode} isNative={isNative}/>)
-  if (import.meta.env.PROD && !nativePlatform() && 'serviceWorker' in navigator) {
-    const versionAtLoad=navigator.serviceWorker.controller
+if (import.meta.env.PROD && !isNative && 'serviceWorker' in navigator) {
+    let controller=navigator.serviceWorker.controller
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
-      if(!versionAtLoad||versionAtLoad===navigator.serviceWorker.controller)return
+      const previous=controller
+      controller=navigator.serviceWorker.controller
+      if(!previous||!controller||previous===controller)return
+      if(document.querySelector('.release-banner'))return
       const button=document.createElement('button')
       button.className='release-banner'
       button.textContent='New edition ready · Reload'
       button.onclick=()=>location.reload()
       document.body.append(button)
     })
+}
+Promise.all([loadBible(),isNative?getNativeInterfaceStore().catch(()=>null):null,isNative?getNativeReadingModeStore().catch(()=>null):null]).then(async ([db,nativeStore,nativeModeStore])=>{
+  const initialInterface=nativeStore?await nativeStore.read():readInterface()
+  const initialMode=nativeModeStore?await nativeModeStore.read():readReadingMode()
+  root.render(<App db={db} nativeStore={nativeStore} nativeModeStore={nativeModeStore} initialInterface={initialInterface} initialMode={initialMode} isNative={isNative}/>)
+  if (import.meta.env.PROD && !isNative && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
       window.addEventListener('pageshow',()=>reg.update().catch(()=>{}))
     }).catch(()=>{})

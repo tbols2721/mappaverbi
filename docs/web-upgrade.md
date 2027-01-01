@@ -1,0 +1,30 @@
+# Same-address web updates
+
+The installed web worker serves its cached reader HTML. A newer deployment cannot replace that HTML until its own preload succeeds. The worker revision includes the static inventory and the worker source. Installation rejects non-successful or redirected responses and verifies exact build-time length and SHA-256 for every precache file from the stored response before activation. For the intentionally packaged .gz files only, the build also derives an exact decoded digest and size (bounded to 16 MiB per decoded file) because Fetch transparently decodes HTTP Content-Encoding gzip. It accepts either complete known representation, not arbitrary decoded bytes. Verification reads one bounded file at a time; ordinary browser quota limits still apply to the initial preload. The v2 cache namespace and a separate activation marker distinguish genuinely activated generations from prepared or failed candidates. The active worker retains one previous activated complete cache for this exact registration scope. Old tabs can fetch only exact same-origin content-hashed assets (JavaScript, CSS and other Vite assets) from the previous build's recorded precache list, never arbitrary previous URLs or fixed-name files. For pre-fix workers that only preloaded their build list and did not record it separately, the exact existing cache entries are the compatibility list. A failed preload or post-preload operation does not trigger activation or remove the installed cache; the failed candidate attempts cleanup of its own revision. Even if that cleanup fails, an unactivated v2 cache is not a predecessor. Activation removes all older same-scope caches except the immediate previous activated release; newer candidate caches, separate scopes and unrelated caches are preserved. The pre-v2 compatibility path cannot prove which legacy generation was activated; the old worker normally retained only one complete same-scope cache.
+
+A successful worker activation shows a manual **New edition ready · Reload** button, including on the first tab that originally installed the app. There is no automatic page reload or local-storage deletion. Reload uses the current route and existing saved state.
+
+## Reproduce with two actual builds
+
+Use two independently built local production artifacts with distinct source identifiers, different hashed entry scripts and different hashed HistoricalArchive JavaScript chunks. Both artifacts must contain the corrected worker and first-install listener; an existing older deployed worker cannot retroactively be repaired during its first incomplete-network transition. The initial report used the previously reviewed Book/GIS and full-Matthew source trees in separate disposable checkouts, applying the three production-file corrections identically to both.
+
+In each checkout, with the project's supported Node version and locked dependencies:
+
+```sh
+npm ci --ignore-scripts --no-fund --no-audit
+MAPPAVERBI_BUILD_SOURCE="$(git rev-parse HEAD)" npm run build
+```
+
+Build identifiers identify the checkout used for the test; if applying a scratch patch before commit, record that separately and do not describe the resulting artifact as the released commit bytes. From the corrected checkout run:
+
+```sh
+CHROME_PATH=/path/to/chrome node tests/web-upgrade.browser.mjs /absolute/build-A/dist /absolute/build-B/dist
+```
+
+The fixture binds a loopback port and uses a new Playwright context, not a normal user's browser. It serves A and B successively under the same path, saves a synthetic note through the visible UI, then makes B's entry script unavailable. It requires a rejected install, usable A on reload and preserved verse, edition and note. It also rejects stale successful HTTP200 index/marker/hashed bytes, oversized bytes, altered HTTP-decoded gzip bytes, a redirect, injected post-preload manifest and activation-request failures, and an orphaned cache when synthetic cleanup fails. With B complete, serving the bundled gzip files through HTTP Content-Encoding gzip as Vite preview can do, it requires actual activation, a manual update banner, successful old-tab archive reading, correct B on deliberate reload, and offline recovery. It injects inert out-of-manifest and wrong-scope cache entries and requires no prior-cache response, and creates a future candidate cache while B installs to require no premature cleanup. Finally a synthetic C worker revision tests eviction of A, retention of B, and preservation of unrelated cache scopes. C is not an independently released app artifact. No live Pages deployment nor native package is changed. This explicit two-artifact test is separate from the single-artifact browser and migration suites; CI does not fabricate a prior production release.
+
+## Boundaries
+
+One previous generation is intentionally retained; a tab left open across two later activations may need to accept the manual reload. Fixed-name resources are not served from the older cache; this mechanism protects Vite's content-hashed paths, not arbitrary future runtime fetches. Expected build digests check byte coherence, not publisher authentication or trust in the worker script itself. The controller listener is registered at module startup; a navigation that receives an older shell but changes controller before its module runs can miss the banner and may need an ordinary manual reload. The existing source-marker and live-byte published-artifact checks remain separately required. Browser storage eviction, service-worker bypass by a hard refresh, first-ever uncached loading during a partial deployment, and a transition from the previously shipped uncorrected worker are not covered by the guarantee. Native APK upgrade and old-scope migration acceptance remain separate gates.
+
+References: [Service worker skipWaiting](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/skipWaiting), [CacheStorage.keys](https://developer.mozilla.org/en-US/docs/Web/API/CacheStorage/keys), [Vite deployment and stale chunk handling](https://v7.vite.dev/guide/build).
