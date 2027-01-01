@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { addressForShare, compressedAsset } from '../src/mobile.js'
+import { addressForShare, compressedAsset, validExportName } from '../src/mobile.js'
 
 test('mobile share URLs retain the existing public web deep links',()=>{
   for(const local of ['https://localhost/#Ps.22.2/drc','capacitor://localhost/#Ps.22.2/drc'])
@@ -37,4 +37,9 @@ test('native compressed asset names survive Android packaging without changing w
     assert.equal(compressedAsset(path,true),path+'.bin')
     assert.equal(compressedAsset(path,false),path+'.gz')
   }
+})
+
+test('native export allowlist accepts both brand prefixes, without path access',()=>{
+  for(const name of ['versevale-2026-12-31.json','mappaverbi-2027-01-01.json','versevale-John.3.16.png','mappaverbi-John.3.16.png'])assert.ok(validExportName(name),name)
+  for(const name of ['../mappaverbi-a.json','mappaverbi-../a.json','mappaverbi-a.exe','mappaverbi-a.json/','mappaverbi-a.json\n','other-a.json','mappaverbi-foo\\bar.json',null])assert.equal(validExportName(name),false,String(name))
 })

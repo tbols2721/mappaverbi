@@ -4,6 +4,7 @@ import { Bookmark, Check, Download, Share, Copy, BookMarked, CalendarDays, PenLi
 import { useApp, Sheet, Row, Source, Choice, Toggle } from './ui.jsx'
 import { restore, download, dateKey } from './storage.js'
 import { words } from './scripture.js'
+import { interfaces } from './interface.js'
 
 function Note({start,edition}) {
   const {s,db,row,lang,back,update}=useApp()
@@ -91,7 +92,7 @@ function Appearance() {
   </Sheet>
 }
 function SettingsPanel(){
-  const {s,db,update,open}=useApp()
+  const {s,db,update,open,interfaceMode,setInterfaceMode}=useApp()
   const [pending,prepare]=useState(null),[msg,status]=useState(''),[offline,ready]=useState(nativePlatform)
   useEffect(()=>{
     if(!nativePlatform() && 'serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>ready(!!reg.active))
@@ -108,12 +109,14 @@ function SettingsPanel(){
   }
   async function backup(){
     const {temporary,...data}=s
-    try {await download('versevale-'+dateKey()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}))}
+    try {await download('mappaverbi-'+dateKey()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}))}
     catch {status('Could not export the backup. Try again.')}
   }
   return <Sheet title="Settings">
     <Row icon={CalendarDays} title="Today and reading plans" onClick={()=>open('today')}/>
     <Row icon={Settings} title="Reading appearance" onClick={()=>open('appearance')}/>
+    <h3>Interface</h3>
+    <Choice label="Interface" value={interfaceMode} change={setInterfaceMode} options={interfaces}/>
     <h3>Listen</h3>
     <Choice label="Speech rate" options={{'0.75':'0.75×','1':'1×','1.25':'1.25×'}} value={s.rate} change={v=>update({rate:+v})}/>
     <Toggle checked={s.continuous} change={continuous=>update({continuous})}>Continue to the next verse</Toggle>
@@ -121,7 +124,7 @@ function SettingsPanel(){
     <h3>Offline reading</h3>
     <p className="small">{nativePlatform()?'The library is built into this app and available offline.':(offline?'The offline library is ready.':'Offline library not yet confirmed. Stay connected for the first visit.')+' Use your browser’s Install or Add to Home Screen option where available.'}</p>
     <h3>Your data</h3>
-    <p className="small">Versevale stores notes, prayer position, reading history and settings on this device. These records and backups are unencrypted. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
+    <p className="small">Mappa Verbi stores notes, prayer position, reading history and settings on this device. These records and backups are unencrypted. Other users of this profile and pages on the same web origin may access them. Export before clearing browser data or moving to another device.</p>
     <div className="actions"><button className="primary" onClick={backup}><Download/>Export backup</button>
       <label className="pill file">Import backup<input type="file" accept=".json,application/json" onChange={read}/></label></div>
     {pending&&<div className="alert">Replace the current journal, progress and settings with {pending.saved.length} saved verses and {Object.keys(pending.notes).length} notes?
@@ -129,7 +132,7 @@ function SettingsPanel(){
         update({...pending,temporary:false});prepare(null);status('Backup restored.')
       }}>Replace data</button></div></div>}
     {msg&&<p role="status">{msg}</p>}
-    <h3>Using Versevale</h3><p className="small">Swipe left or up to advance. Swipe right or down to go back. You can also use the arrow keys. Press / to search and Escape to close. Select the sunrise to open Today.</p>
+    <h3>Using Mappa Verbi</h3><p className="small">Swipe left or up to advance. Swipe right or down to go back. You can also use the arrow keys. Press / to search and Escape to close. Select the sunrise to open Today.</p>
     <p className="small">A personal Catholic study companion. For the liturgy, use the readings approved in your diocese.</p>
     <div className="sources"><Source href="./NOTICES.txt">Sources and licenses</Source><Source href="https://github.com/tbols2721/versevale">GitHub</Source></div>
   </Sheet>
@@ -168,7 +171,7 @@ function SharePanel(){
       const center=height*.232
       lines.forEach((line,i)=>ctx.fillText(line,540,center+(i-(lines.length-1)/2)*size*1.15,930))
       ctx.font='500 32px system-ui';ctx.fillText(ref,540,height*.488)
-      ctx.fillStyle='#fff7df';ctx.font='44px Vale, Georgia, serif';ctx.fillText('Versevale',540,height*.94)
+      ctx.fillStyle='#fff7df';ctx.font='44px Vale, Georgia, serif';ctx.fillText('Mappa Verbi',540,height*.94)
       mark(true)
     }).catch(()=>status('The image could not load. Copy the verse instead.'))
     return ()=>{stale=true}
@@ -182,7 +185,7 @@ function SharePanel(){
     <canvas className="poster" ref={canvas} aria-label={message}/>
     <div className="actions">
       <button className="primary" disabled={!ready} onClick={()=>canvas.current.toBlob(async blob=>{
-        if(blob) {try {await download('versevale-'+row.id+'.png',blob)}catch{status('Image could not be exported.')}}
+        if(blob) {try {await download('mappaverbi-'+row.id+'.png',blob)}catch{status('Image could not be exported.')}}
         else status('Image could not be created.')
       })}><Download/>Save PNG</button>
       <button className="pill" onClick={()=>copy(message)}><Copy/>Copy verse</button>

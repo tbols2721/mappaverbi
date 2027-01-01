@@ -1,11 +1,12 @@
 # MappaVerbi — Android and iPhone companion
 
-MappaVerbi is the native companion to the existing Versevale web project. Its
+MappaVerbi is the native companion to Mappa Verbi (formerly Versevale). Its
 launcher display name is MappaVerbi; the proposed Android application ID and
 iOS bundle identifier are both `io.github.tbols2721.mappaverbi` (under the GitHub
 owner's namespace). This is not an App Store or Google Play registration.
-The existing Versevale web title, repository, GitHub Pages path, source editions
-and public deep links are unchanged.
+The web title is now Mappa Verbi. The existing repository, GitHub Pages path, source
+editions and public deep links are unchanged. The native identifier, WebView origin,
+`versevale:1` storage key and schema 1 are unchanged.
 
 The app packages the same built React/Vite reader, scripture files, study
 guides, map data, fonts, images and attribution notices in each native bundle.
@@ -18,7 +19,8 @@ so the HTTP and cookie bridges cannot load; their native code remains bundled in
 the Capacitor runtime. Android tests check that both plugins are unavailable,
 without attempting a request. The Filesystem plugin still
 contains its deprecated download API; MappaVerbi does not invoke it, and uses
-only local cache file operations for user-initiated exports. The app does not make native network requests. This is not a guarantee of full
+only local cache file operations for user-initiated exports and one fixed
+app-private interface preference file. The app does not make native network requests. This is not a guarantee of full
 native network isolation: framework or plugin networking code still exists, and
 iOS does not expose an Android-style Internet permission.
 Android's application manifest omits the Internet permission, disallows cleartext
@@ -28,15 +30,21 @@ connections only to its own bundled origin. Source links can open the system
 browser on the user's action and require internet access there.
 
 Notes, reading position and progress use the same existing local WebView state
-schema in each app's separate sandbox. Existing web data is not copied
+schema in each app's separate sandbox. The interface choice is stored separately
+in a fixed app-private, non-cloud Library file; it contains only Classic,
+Emerald or Crimson (seven ASCII bytes in lowercase). The native reader shows
+the new selection only after the local write and read-back succeed. Missing or
+invalid content falls back to the existing localStorage preference or Classic.
+This does not change backup schema 1 or guarantee durability after power loss.
+Existing web data is not copied
 automatically. Use explicit backup import/export to move it. Native exports and
 PNG sharing use the OS share sheet and a dedicated private cache directory;
 the current file stays available to the chosen receiver until a future export
 clears old files or the OS purges cache. Backups remain unencrypted; a receiving
 app or cloud destination may retain data after the user chooses it. iOS device
 backup policy is managed by iOS; do not treat app-local notes as extra encrypted
-vault data. Browser export behavior remains unchanged. Native copy/link sharing
-uses the existing public Versevale URL, not the internal WebView URL. Android
+vault data. Browser export content remains unchanged; new filenames use `mappaverbi-`. Native copy/link sharing
+uses the existing public Pages URL (`/versevale/`), not the internal WebView URL. Android
 Back closes the current sheet, or minimizes the reader at its root. Speech
 availability and voices depend on the device WebView and OS.
 
@@ -79,7 +87,7 @@ account, real device or live production deployment is used.
 
 The Capacitor-generated project scaffold and runtime are governed by their
 upstream MIT notice ([copy](CAPACITOR-LICENSE.txt)); no new license is granted
-for Versevale's content. Existing scripture/source notices remain intact.
+for the project's content. Existing scripture/source notices remain intact.
 See [Capacitor installing](https://capacitorjs.com/docs/v8/getting-started),
 [Android](https://capacitorjs.com/docs/v8/android),
 [iOS](https://capacitorjs.com/docs/v8/ios),

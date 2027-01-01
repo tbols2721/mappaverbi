@@ -21,6 +21,8 @@ import './additions.css'
 import './rosary.css'
 import './study.css'
 import './paths.css'
+import './interface.css'
+import { readInterface, writeInterface, validInterface, getNativeInterfaceStore } from './interface.js'
 
 const panels={paths:Paths,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
@@ -34,10 +36,22 @@ function loadState(db) {
   } catch { return {...defaults, temporary:true} }
 }
 
-function App({db}) {
+function App({db,nativeStore,initialInterface,isNative}) {
   const [s,set] = useState(()=>({...loadState(db),...fromHash(db)}))
+  const [interfaceMode,chooseInterface]=useState(initialInterface)
   const [stack,setStack]=useState(()=>[inPage(db,location.hash)].filter(Boolean))
   const [toast,tell]=useState('')
+  const setInterfaceMode=useCallback(value=>{
+    const mode=validInterface(value)
+    if(!isNative){
+      chooseInterface(mode);writeInterface(mode);return
+    }
+    if(!nativeStore){tell('Could not save interface preference. Try again.');return}
+    nativeStore.save(mode).then(saved=>{
+      if(saved)chooseInterface(mode)
+      else tell('Could not save interface preference. Try again.')
+    })
+  },[isNative,nativeStore])
   const [speaking,playing]=useState(false)
   const speech=useRef(null)
   const {id,lang}=s
@@ -81,7 +95,7 @@ function App({db}) {
   useEffect(()=>{
     if (location.hash!==address) history.replaceState(null,'',address)
     const title={learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
-    document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Versevale'
+    document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Mappa Verbi'
   },[address,row,lang])
   useEffect(()=>{
     const timer=setTimeout(()=>{
@@ -106,11 +120,15 @@ function App({db}) {
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('pagehide',stop)}
   },[db,go,stop])
   useEffect(()=>{
-    if (panel) return
+    const inlineStudy=panel?.name==='study'&&interfaceMode!=='classic'
+    if (panel&&!inlineStudy) return
     function keydown(e) {
+      if(interfaceMode!=='classic'&&(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open('search');return}
       if (e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return
+      if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]'))return
       if (e.key==='/') {e.preventDefault();open('search')}
-      if (e.key==='Escape') stop()
+      if (e.key==='Escape') {if(inlineStudy)setStack(old=>old.slice(0,-1));else stop();return}
+      if(inlineStudy)return // The study workspace owns its verse navigation.
       if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
         if (e.target.closest('.verse') && e.target.scrollHeight>e.target.clientHeight) return
         e.preventDefault()
@@ -119,7 +137,7 @@ function App({db}) {
     }
     window.addEventListener('keydown',keydown)
     return ()=>window.removeEventListener('keydown',keydown)
-  },[db,panel,row,lang,open,go,stop])
+  },[db,panel,row,lang,open,go,stop,interfaceMode])
   useEffect(()=>handleAndroidBack(()=>setStack(old=>old.slice(0,-1)),!panel),[panel])
   function listen(at=row) {
     if (speaking) return stop()
@@ -156,9 +174,9 @@ function App({db}) {
     }
     speak(at)
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,update,tell,listen,speaking,interfaceMode,setInterfaceMode}
   return <AppContext.Provider value={app}>
-    <div className={'app '+s.theme} data-face={s.face}>
+    <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode}>
       <Reader/>
       {Panel && <Panel key={stack.length+panel.name} {...panel}/>}
       {(toast||s.temporary) && <div role="status" className="toast">{toast||'Temporary session · Export before leaving'}</div>}
@@ -167,8 +185,10 @@ function App({db}) {
 }
 
 const root=createRoot(document.getElementById('root'))
-loadBible().then(db=>{
-  root.render(<App db={db}/>)
+const isNative=nativePlatform()
+Promise.all([loadBible(),isNative?getNativeInterfaceStore().catch(()=>null):null]).then(async ([db,nativeStore])=>{
+  const initialInterface=nativeStore?await nativeStore.read():readInterface()
+  root.render(<App db={db} nativeStore={nativeStore} initialInterface={initialInterface} isNative={isNative}/>)
   if (import.meta.env.PROD && !nativePlatform() && 'serviceWorker' in navigator) {
     const versionAtLoad=navigator.serviceWorker.controller
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -184,5 +204,5 @@ loadBible().then(db=>{
     }).catch(()=>{})
   }
 }).catch(()=>root.render(<main className="error">
-  <h1>Versevale</h1><p>Scripture could not load. Use a recent browser and reconnect for the first visit.</p>
+  <h1>Mappa Verbi</h1><p>Scripture could not load. Use a recent browser and reconnect for the first visit.</p>
   <button className="primary" onClick={()=>location.reload()}>Try again</button></main>))

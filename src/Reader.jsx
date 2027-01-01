@@ -2,26 +2,62 @@ import { useRef, useLayoutEffect } from 'react'
 import { Church, BookMarked, UsersRound, BookOpen, Cross, Sunset, Landmark, Map as MapIcon, Notebook, Search, Settings, ChevronDown, Volume2, Bookmark, Pencil, Columns2, Share, ChevronLeft, ChevronRight, Square, Check } from 'lucide-react'
 import { RelatedPaths } from './Paths.jsx'
 import { useApp } from './ui.jsx'
+import { interfaces } from './interface.js'
+import { guides } from './verseGuides.js'
+import { BookOpenCheck, Compass, Link2 } from 'lucide-react'
 
 const navigation=[
   ['Bible',BookOpen,'bible'],['Rosary',Cross,'rosary'],['Apostles',UsersRound,'apostles'],['Saints',Sunset,'saints'],
   ['Church',Church,'church'],['History',Landmark,'history'],['Atlas',MapIcon,'atlas'],['Journal',Notebook,'journal']
 ]
 function Header() {
-  const {open,stack}=useApp()
-  return <header>
-    <button className="brand" onClick={()=>open('today')} title="Today, reading plans and sources">
-      <img src="./sunrise.png" alt=""/>Versevale</button>
-    <nav aria-label="Main">{navigation.map(([label,Icon,name])=>
-      <button key={name} onClick={()=>open(name)} aria-current={(stack[0]?.name||'bible')===name?'page':undefined}>
-        <Icon/>{label}
-      </button>)}</nav>
-    <div className="utilities">
-      <button aria-label="Search Scripture" title="Search Scripture (/)" onClick={()=>open('search')}><Search/></button>
-      <button className="type" aria-label="Reading appearance" onClick={()=>open('appearance')}>Aa</button>
-      <button aria-label="Settings" onClick={()=>open('settings')}><Settings/></button>
+  const {open,stack,interfaceMode,setInterfaceMode,db,row,lang,panel,go}=useApp()
+  const classic=interfaceMode==='classic'
+  const current=db.get(panel?.verse)||row
+  const version=panel?.edition||lang
+  const read=()=>go(current,version)
+  const study=()=>open('study',{verse:current.id,edition:version})
+  return <header className="reader-header">
+    <div className="masthead">
+      <button className="brand" onClick={()=>open('today')} title="Today, reading plans and sources">
+        {classic?<img src="./sunrise.png" alt=""/>:<MapIcon aria-hidden="true"/>}Mappa Verbi</button>
+      {!classic&&<span className="interface-caption">{interfaceMode==='emerald'?'Emerald terminal':'Crimson signal'}</span>}
+      <div className="interface-switcher" role="group" aria-label="Interface">
+        {Object.entries(interfaces).map(([key,label])=><button key={key} aria-pressed={interfaceMode===key} onClick={()=>setInterfaceMode(key)}>{label}</button>)}
+      </div>
+      <div className="utilities">
+        <button className="header-search" aria-label="Search Scripture" title="Search Scripture (/)" onClick={()=>open('search')}><Search/>{!classic&&<span>Search Scripture <kbd>/</kbd></span>}</button>
+        <button className="type" aria-label="Reading appearance" onClick={()=>open('appearance')}>Aa</button>
+        <button aria-label="Settings" onClick={()=>open('settings')}><Settings/></button>
+      </div>
     </div>
+    <nav aria-label="Main">
+      {!classic&&<>
+        <button onClick={read} aria-current={!panel?'page':undefined}><BookOpen/>Read</button>
+        <button onClick={study} aria-current={panel?.name==='study'?'page':undefined}><BookOpenCheck/>Bible study</button>
+        <button onClick={()=>open('paths')} aria-current={panel?.name==='paths'?'page':undefined}><Compass/>Learn</button>
+      </>}
+      {navigation.map(([label,Icon,name])=>
+      <button key={name} onClick={()=>open(name)} aria-current={(stack[0]?.name||(classic?'bible':'read'))===name?'page':undefined}>
+        <Icon/>{label}
+      </button>)}
+    </nav>
   </header>
+}
+function ReaderCompanion(){
+  const {db,row,lang,open}=useApp()
+  const traditional=db.parallel(row,lang,'drc')
+  const entry=guides[traditional?.id]
+  const other=entry&&db.get(entry[1])
+  return <aside className="reader-companion" aria-label="Study context">
+    <span className="overline">Study context</span>
+    {entry?<><h2>What this verse means</h2><p>{entry[0]}</p>
+      {other?.drc&&<><hr/><span className="overline">Why these verses belong together</span>
+        <h3>{other.ref}</h3><p className="quote">{other.drc}</p><p>{entry[2]}</p>
+        <button className="pill" onClick={()=>open('study',{verse:other.id,edition:'drc'})}><Link2/>Study {other.ref}</button></>}</>:
+      <><h2>{row.ref}</h2><p>Read the surrounding passage and explore the available annotations and cross-references.</p></>}
+    <button className="primary" onClick={()=>open('study',{verse:row.id,edition:lang})}><BookOpen/>Bible study</button>
+  </aside>
 }
 function Actions() {
   const {s,open,row,lang,listen,speaking,update,tell}=useApp()
@@ -43,7 +79,7 @@ function Actions() {
     <button key={label} onClick={action} aria-pressed={active}><Icon fill={active?'currentColor':'none'}/>{label}</button>)}</div>
 }
 export function Reader() {
-  const {s,db,row,lang,go,open}=useApp()
+  const {s,db,row,lang,go,open,interfaceMode}=useApp()
   const start=useRef(null), verse=useRef(null)
   const prev=db.step(row,lang,-1), next=db.step(row,lang,1)
   useLayoutEffect(()=>{
@@ -63,7 +99,7 @@ export function Reader() {
     document.fonts.ready.then(resize)
     window.addEventListener('resize',resize)
     return ()=>window.removeEventListener('resize',resize)
-  },[row,lang,s.size,s.face])
+  },[row,lang,s.size,s.face,interfaceMode])
   function end(e){
     const first=start.current, last=e.changedTouches[0]
     start.current=null
@@ -86,6 +122,7 @@ export function Reader() {
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{row[lang]}</h1>
       <Actions/>
     </main>
+    {interfaceMode!=='classic'&&<ReaderCompanion/>}
     <RelatedPaths compact verse={db.parallel(row,lang,'drc')}/>
     <footer className="pager">
       <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>

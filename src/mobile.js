@@ -26,10 +26,12 @@ export async function shareText(data) {
   }
   return navigator.share(data)
 }
+// Both old and new export names are accepted; no broader path access.
+export const validExportName = filename => typeof filename==='string' && /^(?:versevale|mappaverbi)-[A-Za-z0-9_.-]+\.(json|png)(?![\s\S])/.test(filename)
 let exporting=false
 export async function shareNativeFile(filename, blob) {
   if (!nativePlatform()) throw new Error('Native export is unavailable.')
-  if (exporting || !/^versevale-[A-Za-z0-9_.-]+\.(json|png)$/.test(filename))
+  if (exporting || !validExportName(filename))
     throw new Error('Invalid or concurrent export.')
   exporting=true
   try {
@@ -37,7 +39,7 @@ export async function shareNativeFile(filename, blob) {
       import('@capacitor/filesystem'),import('@capacitor/share')
     ])
     // Dedicated, private cache directory. Keep the current file available to
-    // the chosen receiver; remove older Versevale exports before the next one.
+    // the chosen receiver; remove older app exports before the next one.
     try {
       const {files}=await Filesystem.readdir({path:'exports',directory:Directory.Cache})
       for (const file of files) if (file.type==='directory' && /^\d+-[a-f0-9]{16}$/.test(file.name))

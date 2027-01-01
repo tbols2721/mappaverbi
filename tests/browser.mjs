@@ -2,10 +2,13 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
+import { checkBrandCompatibility } from './branding.mjs'
+import { checkInterfaces } from './interfaces.mjs'
 
 // Use fresh contexts so the released app cannot inherit the preview's cache.
 const published=process.argv.includes('--published')
-const server=published ? null : await preview({preview:{host:'127.0.0.1',port:4173,strictPort:false}})
+// Exercise the same legacy project path locally, not just the server root.
+const server=published ? null : await preview({base:'/versevale/',preview:{host:'127.0.0.1',port:4173,strictPort:false}})
 const url=published ? 'https://tbols2721.github.io/versevale/' : server.resolvedUrls.local[0]
 console.log('Testing',url)
 let browser
@@ -27,7 +30,9 @@ try{
   const heading=page.getByRole('heading',{level:1})
   await page.goto(url)
   await button('Psalm 22:2').waitFor()
-  assert.match(await page.title(),/Versevale/)
+  // The main push also checks the independently published site, which may still
+  // show the old edition during rollout. Local candidate must use the new brand.
+  assert.match(await page.title(),published ? /Mappa Verbi|Versevale/ : /Mappa Verbi/)
   assert.match(await heading.textContent(),/place of pasture/)
   await page.evaluate(()=>document.fonts.ready)
   await shot('reading')
@@ -460,6 +465,10 @@ try{
   await plain.getByText(/Hold the crucifix/).waitFor()
   await plain.close()
   console.log('3D Rosary selection, zoom, rotation, offline reload and no-WebGL guide passed.')
+  await checkBrandCompatibility(browser,url,published)
+  // The existing public release remains unchanged until explicitly deployed.
+  // Test the new opt-in interfaces against the exact local production build.
+  if(!published)await checkInterfaces(browser,url)
   assert.deepEqual(errors,[])
   console.log('Tap, click, keyboard, church and Bible study tests passed.')
   console.log('All 22 profiles, links between sections, reader, study guide, maps, Rosary, persistence, PNG and offline checks passed.')

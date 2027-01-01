@@ -1,5 +1,5 @@
 {
-  "name": "versevale",
+  "name": "mappaverbi",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "mobile:sync": "npm run build && node scripts/mobile-bundle.mjs && cap sync",
-    "test:android": "node tests/mobile-android.mjs"
+    "test:android": "node tests/mobile-android.mjs",
+    "cli": "node cli/mappaverbi.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.7.2",
