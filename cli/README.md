@@ -92,7 +92,7 @@ the same bundled study cards as the web and mobile apps.
 ```sh
 npm run cli -- study-along list
 npm run cli -- study-along S1E1
-npm run cli -- --json study-along S1E8
+npm --silent run cli -- --json study-along S1E8
 ```
 
 Inside the interactive reader, use `sa` to list the episodes, or `sa S1E3` to
