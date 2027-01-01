@@ -1,4 +1,5 @@
 import {pilotBook} from './MeaningEntry.jsx'
+import {CompareCardHeader,useCompareOrder} from './CompareOrder.jsx'
 import { parallelsFor } from './parallel.js'
 import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { parseSpan } from './verseStudy.js'
@@ -132,16 +133,18 @@ function Version() {
     <div className="sources"><Source href="https://www.usccb.org/offices/new-american-bible/approved-translations-bible">USCCB editions</Source><Source href="./NOTICES.txt">Text credits</Source></div>
   </Sheet>
 }
-function AllReadings({row,lang,diff,highlight}){
+function AllReadings({row,lang,diff,highlight,ordering}){
   const {db,open,go}=useApp()
   const readings=parallelsFor(db,row,lang,diff)
   const base=readings.find(r=>r.base)
-  const missing=readings.filter(r=>!r.verse?.[r.lang])
-  return <section className="all-readings">
+  const ordered=ordering.order.map(k=>readings.find(r=>r.lang===k))
+  const visible=ordered.filter(r=>r.verse?.[r.lang]).map(r=>r.lang)
+  const missing=ordered.filter(r=>!r.verse?.[r.lang])
+  return <section className="all-readings" data-compare-group="all">
     {base?.verse&&<Toggle checked={diff} change={highlight}>Highlight English differences from {base.lang.toUpperCase()}</Toggle>}
-    {readings.filter(r=>r.verse?.[r.lang]).map(({lang:k,verse:v,tokens})=>
-      <article key={k} data-version={k}>
-        <div><span className="overline">{k.toUpperCase()} · {v.ref}</span>
+    {ordered.filter(r=>r.verse?.[r.lang]).map(({lang:k,verse:v,tokens})=>
+      <article key={k} data-version={k} data-compare-edition={k} data-dragging={ordering.drag?.from===k} data-drop-target={ordering.drag?.to===k&&ordering.drag?.from!==k}>
+        <div><CompareCardHeader edition={k} active={k===lang} reference={v.ref} control={ordering.control(k,visible)}/>
           <h4>{versions[k]}</h4>
           <p className="quote" lang={k==='vul'?'la':'en'}>{tokens?tokens.map((t,i)=>t.changed?<mark key={i}>{t.text}</mark>:t.text):v[k]}</p>
         </div>
@@ -159,15 +162,19 @@ function Compare({start,edition,all=false}) {
   const row=start?db.get(start):current,lang=edition||chosen
   const [target,choose]=useState(all?'all':other(lang)), [offset,shift]=useState(null)
   const [diff,highlight]=useState(false)
+  const ordering=useCompareOrder(lang)
+  const pair=ordering.order.filter(k=>k===lang||k===target)
   const right=target==='all'?null:offset||db.parallel(row,lang,target)
   const texts=right&&diff?differences(row[lang],right[target]):null
   return <Sheet title="Compare editions" wide>
-    <Choice label="Compare with" value={target} options={{...Object.fromEntries(Object.keys(versions).filter(k=>k!==lang).map(k=>[k,k.toUpperCase()])),all:'All editions'}}
+    <Choice label="Compare with" value={target} options={{...Object.fromEntries(ordering.order.filter(k=>k!==lang).map(k=>[k,k.toUpperCase()])),all:'All editions'}}
       change={k=>{choose(k);shift(null)}}/>
-    {target==='all'?<AllReadings row={row} lang={lang} diff={diff} highlight={highlight}/>:<>
-    <div className="split">{[row,right].map((v,i)=>{
-      const k=i?target:lang
-      return <section key={k}><small>{versions[k]}</small>
+    <p className="compare-order-hint">Drag the grip to reorder cards. Tap it for move controls. Reading edition stays unchanged.</p>
+    <p className="compare-order-live" role="status" aria-live="polite">{ordering.announcement}</p>
+    {target==='all'?<AllReadings row={row} lang={lang} diff={diff} highlight={highlight} ordering={ordering}/>:<>
+    <div className="split" data-compare-group="pair">{pair.map(k=>{
+      const i=k===lang?0:1,v=i?right:row
+      return <section key={k} data-compare-edition={k} data-dragging={ordering.drag?.from===k} data-drop-target={ordering.drag?.to===k&&ordering.drag?.from!==k}><CompareCardHeader edition={k} active={k===lang} control={ordering.control(k,pair)}/><small>{versions[k]}</small>
         {v?<><h3>{v.ref}</h3><p className="quote" lang={k==='vul'?'la':'en'}>{texts?texts[i].map((t,j)=>t.changed?<mark key={j}>{t.text}</mark>:t.text):v[k]}</p>
         <button className="link" onClick={()=>open('study',{verse:v.id,edition:k})}>Study {v.ref} · {k.toUpperCase()}</button>
         {i===1&&<div className="actions">
