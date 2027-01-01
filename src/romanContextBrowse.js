@@ -2,6 +2,7 @@
 import {romanContextCards,romanContextSources,romanContextCategories,romanContextConfidenceLabels} from './romanContextData.js'
 import {romanMaterialCards,romanMaterialSources} from './romanMaterialContext.js'
 import {legalContextCards,legalContextSources} from './legalContextData.js'
+import {romanSourceContextCatalog} from './romanSourceContextData.js'
 import {romanMapPlaces} from './atlasRomanData.js'
 import {places,layers} from './places.js'
 import {versions} from './scripture.js'
@@ -11,11 +12,32 @@ export const contextCategories=Object.freeze({...romanContextCategories,
   language:'Languages and names',religion:'Jewish and Roman religious life',routes:'Transport and travel',
   torah:'Torah provisions', 'second-temple':'Second Temple and later rabbinic evidence','roman-law':'Roman legal evidence'})
 export const contextConfidenceLabels=romanContextConfidenceLabels
-export const romanContextCatalog=Object.freeze({
-  cards:Object.freeze([...romanContextCards,...romanMaterialCards]),
-  sources:Object.freeze({...romanContextSources,...romanMaterialSources})
+// New documentary comparisons use existing categories and the same resolver.
+export const contextEvidenceTypeLabels=Object.freeze({
+  'disputed-inscription':'Disputed inscription identification',
+  'artifact-and-later-literary-witness':'Artifact and later literary witness',
+  'near-contemporary-literary-witness':'Near-contemporary literary witness',
+  'later-documentary-transmission':'Documents transmitted by a later author',
+  'contemporary-documentary-witness':'Contemporary document',
+  'contemporary-documentary-analogy':'Contemporary documentary comparison',
+  'later-documentary-analogy':'Later documentary comparison',
+  'contemporary-material-witness':'Contemporary material evidence'
 })
-export const legalContextCatalog=Object.freeze({cards:legalContextCards,sources:legalContextSources})
+const isLegalSource=card=>card.category==='roman-law'||card.category==='second-temple'
+function sourceSubset(cards,baseSources) {
+  const additional=Object.fromEntries(cards.flatMap(card=>card.sourceRefs.map(cite=>[cite.id,romanSourceContextCatalog.sources[cite.id]])))
+  return Object.freeze({...baseSources,...additional})
+}
+const romanAdditional=romanSourceContextCatalog.cards.filter(card=>!isLegalSource(card))
+const legalAdditional=romanSourceContextCatalog.cards.filter(isLegalSource)
+export const romanContextCatalog=Object.freeze({
+  cards:Object.freeze([...romanContextCards,...romanMaterialCards,...romanAdditional]),
+  sources:sourceSubset(romanAdditional,{...romanContextSources,...romanMaterialSources})
+})
+export const legalContextCatalog=Object.freeze({
+  cards:Object.freeze([...legalContextCards,...legalAdditional]),
+  sources:sourceSubset(legalAdditional,legalContextSources)
+})
 const owns=(obj,k)=>obj!=null&&Object.hasOwn(obj,k)
 const hasText=(row,edition)=>typeof row?.[edition]==='string'&&Boolean(row[edition].trim())
 const validEdition=edition=>typeof edition==='string'&&owns(versions,edition)

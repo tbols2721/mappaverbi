@@ -79,16 +79,20 @@ reviewed same-number native rows and parallel mapping. No inferred offset
 or fallback is allowed. The map is a semantic reference relation, not a
 claim that textual variants or doctrinal language are identical.
 
-Integration should append the source supplement into the existing Roman
-and legal context catalogs without changing their IDs. A small adapter may
-place `roman-law` and `second-temple` cards in the historical-law catalog,
-other records in Roman context, reusing shared source identities in both
-where necessary. Continue to resolve passages in the chosen edition. The
-data is independent of historical document reader pages, modes, routes,
+The adapter appends six cards to the existing Roman catalog and three
+(`roman-law` and `second-temple`) to the existing legal catalog without
+changing prior card IDs. Shared source identities remain the same object.
+It resolves passages in the chosen edition; total Roman and legal card counts
+are now 62 and 15 respectively. The later Roman category is date-neutral so
+the AD 104 example is not described as first-century. The
+data remains independent of historical document reader pages, modes, routes,
 storage and release settings. No new map pin, boundary polygon, coordinate
 or itinerary was added; a document found in one city does not give a
-biblical event a precise location. Existing source-click and progressive
-disclosure controls can present these records without adding another mode.
+biblical event a precise location. Existing source-click and progressive disclosure controls present these
+records without adding another mode. Study remains one compact matching
+Roman card; Deep and Research disclose the grouped Roman/legal records.
+Evidence type appears in card metadata; source dates appear in the citation
+disclosure, separate from the card period and inference limit.
 
 Focused local verification:
 
@@ -100,10 +104,10 @@ npm test
 
 Tests check unique card/source identity, source URLs without credentials,
 source-role bounds, explicit native edition maps and actual passage matching
-using the unchanged resolver with the exact bundled corpus. The combined
-catalogues need a separate integration review and exact browser acceptance
-when imported by the application, not a claim that these records have
-already been deployed or displayed.
+using the unchanged resolver with the exact bundled corpus. The integrated browser tests cover compact Study, Deep legal and later
+Roman context, native ranges, Back/scroll, citation metadata, offline reload
+and desktop Research. Source and browser checks do not establish that an
+APK or Pages deployment has been published; those have separate exact gates.
 
 ## Deliberately excluded or deferred
 

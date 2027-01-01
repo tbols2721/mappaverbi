@@ -2,13 +2,15 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {romanSourceContextCards as cards,romanSourceContextSources as sources,romanSourceContextCatalog as catalog} from '../src/romanSourceContextData.js'
 import {romanContextCatalog,legalContextCatalog,contextCategories,contextConfidenceLabels,contextMatches,resolveContextReference,safeContextCite} from '../src/romanContextBrowse.js'
-import {romanContextSources} from '../src/romanContextData.js'
+import {romanContextCards,romanContextSources} from '../src/romanContextData.js'
+import {romanMaterialCards,romanMaterialSources} from '../src/romanMaterialContext.js'
+import {legalContextCards,legalContextSources} from '../src/legalContextData.js'
 import {loadCorpus} from '../cli/reader.mjs'
 const db=loadCorpus()
 const editions=['drc','vul','cpdv','kjv','web']
 const byID=new Map(cards.map(c=>[c.id,c]))
 const get=id=>byID.get('roman-source-'+id)
-const prior=[...romanContextCatalog.cards,...legalContextCatalog.cards]
+const prior=[...romanContextCards,...romanMaterialCards,...legalContextCards]
 const oldIDs=new Set(prior.map(c=>c.id))
 const oldTitles=new Set(prior.map(c=>c.title))
 const knownRoles=new Set(['disputed-inscription','artifact-and-later-literary-witness','near-contemporary-literary-witness','later-documentary-transmission','contemporary-documentary-witness','contemporary-documentary-analogy','later-documentary-analogy','contemporary-material-witness'])
@@ -39,7 +41,7 @@ test('Nine distinct documentary comparisons have precise evidence classes and bo
   assert.equal(catalog.sources['roman-context-claudius-letter'],romanContextSources['roman-context-claudius-letter'])
 })
 test('All new sources are inert link-only citations, no copied images/text or automatic external fetch',()=>{
-  const oldSources={...romanContextCatalog.sources,...legalContextCatalog.sources}
+  const oldSources={...romanContextSources,...romanMaterialSources,...legalContextSources}
   const oldUrls=new Set(Object.values(oldSources).map(s=>s.url))
   const urls=new Set()
   const hosts=new Set(['epigraphy.packhum.org','artsandculture.google.com','lexundria.com','www.earlychristianwritings.com','papyri.info','www.attalus.org','www.ascsa.edu.gr','doi.org','www.sbl-site.org','archaeologie.uni-muenster.de','www.metmuseum.org'])

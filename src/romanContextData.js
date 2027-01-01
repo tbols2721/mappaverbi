@@ -32,7 +32,7 @@ export const romanContextSources=Object.freeze({
   'roman-context-pilate':source('Israel Museum · Pontius Pilate inscription','https://www.imj.org.il/en/node/6580989','artifact','Caesarea dedication; surviving inscription'),
   'roman-context-pilate-milan':source('Archaeological Museum of Milan · Epigraph of Pontius Pilate','https://www.comune.milano.it/en/web/museo-archeologico-milano/le-collezioni-del-museo/cesarea-marittima/epigrafe-di-ponzio-pilato','institutional','Catalogue of cast, official title and original discovery'),
   'roman-context-pilate-study':source('Joan E. Taylor · Pontius Pilate and the Imperial Cult in Roman Judaea','https://www.cambridge.org/core/journals/new-testament-studies/article/abs/pontius-pilate-and-the-imperial-cult-in-roman-judaea/EE98624114D0CE312959BC7264677667','scholarship','New Testament Studies 52 (2006), 555–582'),
-  'roman-context-claudius-letter':source('British Library · Papyrus 2248, letter of Claudius','https://searcharchives.bl.uk/catalog/040-002105459','artifact','P.Lond. VI 1912v, columns 3–6; letter to Alexandria (AD 41)'),
+  'roman-context-claudius-letter':Object.freeze({...source('British Library · Papyrus 2248, letter of Claudius','https://searcharchives.bl.uk/catalog/040-002105459','artifact','P.Lond. VI 1912v, columns 3–6; letter to Alexandria (AD 41)'),sourceDate:'AD 41; prefectural publication order dated 10 November'}),
   'roman-context-suet-claudius':source('Suetonius · Life of Claudius','https://lexundria.com/suet_cl/25/r','ancient-text','J. C. Rolfe, Loeb Classical Library, volume II (1920 printing)'),
   'roman-context-suet-nero':source('Suetonius · Life of Nero','https://lexundria.com/suet_nero/16.2/r','ancient-text','J. C. Rolfe, Loeb Classical Library, volume II (1920 printing)'),
   'roman-context-tacitus':source('Tacitus · Annals 15.44','https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi1351.phi005.perseus-eng2%3A15.44/','ancient-text','Alfred John Church and William Jackson Brodribb (nineteenth-century translation)'),
@@ -62,7 +62,7 @@ export const romanContextCategories=Object.freeze({
   administration:'Government, taxes and legal authority',
   gospels:'The historical setting of Jesus’ ministry',
   acts:'The world of Acts and Paul',
-  'later-rome':'Later first-century context'
+  'later-rome':'Later Roman context'
 })
 export const romanContextConfidenceLabels=Object.freeze({
   'attested-context':'Independently attested context',
