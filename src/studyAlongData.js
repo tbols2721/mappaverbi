@@ -199,7 +199,22 @@ export const studyAlongEpisodes = [
 // Exact row resolution for a named edition. Do not call editionFor(), parallel()
 // or step(): Study Along must not silently choose a different passage or edition.
 // All current ranges are within a chapter; a malformed range fails closed.
+// An explicitly absent mapping is distinct from a missing verse in the
+// corpus. Never silently resolve the base label in an incompatible numbering.
+export function referenceForEdition(reference, edition) {
+  if (typeof edition !== 'string' || !Object.hasOwn(versions, edition)) throw new RangeError('Unknown Study Along edition.')
+  if (!reference || typeof reference !== 'object') throw new RangeError('Invalid Study Along reference.')
+  if (!Object.hasOwn(reference,'editionRanges')) return reference
+  const mapping=reference.editionRanges
+  if(!mapping || !Object.hasOwn(mapping,edition)) throw new RangeError('Missing Study Along edition mapping.')
+  const selected=mapping[edition]
+  if(selected===null)return null
+  if(!selected || typeof selected.label!=='string' || !selected.label.trim())throw new RangeError('Invalid Study Along edition mapping.')
+  return selected
+}
 export function resolveStudyAlongReference(db, reference, edition) {
+  reference=referenceForEdition(reference,edition)
+  if(reference===null)return {available:false,rows:[],missingIds:[]}
   if (typeof edition !== 'string' || !Object.hasOwn(versions, edition)) throw new RangeError('Unknown Study Along edition.')
   const pattern = /^(?:[1-3])?[A-Za-z]+\.[1-9]\d*\.[1-9]\d*$/
   if (!reference || typeof reference.startId !== 'string' || typeof reference.endId !== 'string' ||
