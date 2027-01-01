@@ -44,6 +44,8 @@ function Directory(){
       <Badge id="chosen"/><span><span className="overline">Independent companion · Six seasons and specials</span><strong>The Chosen Study Along</strong><span className="path-description">Scripture, historical context and prayer research</span></span><ChevronRight size={18}/></button>
     <button className="study-trail along-invite" onClick={()=>open('studyAlong',{section:'prayers'})}>
       <Badge id="prayers"/><span><span className="overline">Historical and Scripture research</span><strong>Prayer library</strong><span className="path-description">Dated prayer traditions, Scripture and evidence limits</span></span><ChevronRight size={18}/></button>
+    <button className="study-trail" onClick={()=>open('historicalEvidence')}>
+      <Badge id="history"/><span><span className="overline">Independent historical catalogue</span><strong>Historical evidence</strong><span className="path-description">Ancient witnesses, manuscripts, archaeology and what each establishes</span></span><ChevronRight size={18}/></button>
     <input type="search" aria-label="Search guided studies" placeholder="Search by topic, Scripture or place" value={filter} onChange={e=>change(e.target.value)}/>
     <div className="path-catalog">
       {results.map(p=>{
