@@ -229,7 +229,11 @@ async function run(){
     const s2=await chooseEpisode(2,2)
     const episodeOptions=await along.getByRole('combobox',{name:'Choose episode'}).locator('option').count()
     assert.equal(episodeOptions,8)
-    const s2Link=along.locator('.along-official-links').getByRole('link',{name:studyAlongSources[s2.episodeSource].label,exact:true})
+    // The cleaner interface collapses viewing sources by default. Expand
+    // the local disclosure, inspect real accessible links, never activate one.
+    const sourcePanel=along.locator('details.along-official-links')
+    if(await sourcePanel.getAttribute('open')===null)await sourcePanel.locator('summary').click()
+    const s2Link=sourcePanel.getByRole('link',{name:studyAlongSources[s2.episodeSource].label,exact:true})
     assert.equal(await s2Link.getAttribute('href'),studyAlongSources[s2.episodeSource].url)
     assert.equal(await s2Link.getAttribute('target'),'_blank')
     assert.match(await s2Link.getAttribute('rel'),/noopener/)
@@ -240,7 +244,12 @@ async function run(){
     const special=await chooseEpisode(0,1)
     assert.equal(special.id,'chosen-special-shepherd')
     assert.equal(await along.getByRole('combobox',{name:'Choose episode'}).locator('option').count(),4)
-    assert.equal(await along.locator('.along-official-links a').first().getAttribute('href'),studyAlongSources[special.episodeSource].url)
+    if(await sourcePanel.getAttribute('open')===null)await sourcePanel.locator('summary').click()
+    const specialLink=sourcePanel.getByRole('link',{name:studyAlongSources[special.episodeSource].label,exact:true})
+    assert.equal(await specialLink.getAttribute('href'),studyAlongSources[special.episodeSource].url)
+    assert.equal(await specialLink.getAttribute('target'),'_blank')
+    assert.match(await specialLink.getAttribute('rel'),/noopener/)
+    assert.match(await specialLink.getAttribute('rel'),/noreferrer/)
     await markStudied()
     studiedIds=[studyAlongEpisodes[0].id,s2.id,s6.id,special.id]
     assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),studyAlongProgressKey),studiedIds)
