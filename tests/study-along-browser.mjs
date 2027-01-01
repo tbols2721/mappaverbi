@@ -12,6 +12,21 @@ export async function checkStudyAlong(browser,url){
   const along=modal('Study Along')
   try{
     await page.goto(url)
+    await button('Psalm 22:2').waitFor()
+    // The existing reader records its initial verse and activity date after
+    // startup. Wait for those observable baseline writes before snapshotting
+    // all legacy schema-1 state, rather than excluding any field or sleeping.
+    await page.waitForFunction(()=>{
+      const raw=localStorage.getItem('versevale:1')
+      if(!raw)return false
+      const state=JSON.parse(raw),now=new Date()
+      const today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+      return state.id==='Ps.22.2'&&state.lang==='drc'
+        &&state.history?.[0]?.id==='Ps.22.2'&&state.history[0].lang==='drc'
+        &&state.days?.includes(today)
+    },undefined,{timeout:10000})
+    const old=await page.evaluate(()=>localStorage.getItem('versevale:1'))
+    assert.notEqual(old,null)
     await button('Bible').click()
     await button(/^Guided studies/).click()
     await button(/The Chosen Study Along/).click()
@@ -20,7 +35,6 @@ export async function checkStudyAlong(browser,url){
     assert.equal(await along.locator('.along-spoilers').getAttribute('open'),null)
     const episodeGroup=along.getByRole('group',{name:'Choose episode'})
     assert.equal(await episodeGroup.getByRole('button').count(),8)
-    const old=await page.evaluate(()=>localStorage.getItem('versevale:1'))
     for(const episode of studyAlongEpisodes){
       await episodeGroup.getByRole('button',{name:new RegExp('Episode '+episode.episode+'\\b')}).click()
       await along.getByRole('heading',{name:episode.title,exact:true}).waitFor()
