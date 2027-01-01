@@ -3,7 +3,7 @@ import {studyAlongEpisodes as seasonOne,studyAlongSources as seasonOneSources,
   studyAlongRelationLabels,resolveStudyAlongReference,referenceForEdition} from './studyAlongData.js'
 import {sources as sources12,episodes as episodes2,additionalCards} from './studyAlongSeasons12.js'
 import {sources as sources34,episodes as episodes34} from './studyAlongSeasons34.js'
-import {sources as sources56,episodes as episodes56} from './studyAlongSeasons56.js'
+import {studyAlongSources56 as sources56,studyAlongEpisodes56 as episodes56} from './studyAlongSeasons56.js'
 import {studyAlongSpecialsSources,studyAlongSpecialsEpisodes,prayerGlossary,prayerGlossaryEvidenceLabels} from './studyAlongSpecials.js'
 export {studyAlongRelationLabels,resolveStudyAlongReference,referenceForEdition,prayerGlossary,prayerGlossaryEvidenceLabels}
 function combineSources(...maps){
