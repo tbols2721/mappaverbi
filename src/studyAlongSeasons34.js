@@ -41,7 +41,7 @@ const torahBless=jewish('berakhot-11b','Babylonian Talmud Berakhot 11b · Torah 
 const water=jewish('oc-583-2','Shulchan Arukh, Orach Chayim 583:2 · Rema on the New Year','https://www.sefaria.org/Shulchan_Arukh%2C_Orach_Chayim.583.2')
 const food=jewish('berakhot-6-1','Mishnah Berakhot 6:1 · Food blessings','https://www.sefaria.org/Mishnah_Berakhot.6.1')
 const speech=jewish('berakhot-17a','Babylonian Talmud Berakhot 17a · Concluding supplication','https://www.sefaria.org/Berakhot.17a?lang2=en&with=Tzelach')
-const immersion=jewish('pesachim-7b','Babylonian Talmud Pesachim 7b · Immersion blessing','https://www.sefaria.org/Pesachim.7b.13')
+const immersion=jewish('pesachim-7b','Babylonian Talmud Pesachim 7b · Immersion blessing','https://www.sefaria.org/Pesachim.7b')
 const mourning=jewish('moed-katan-20a','Babylonian Talmud Moed Katan 20a · Mourning','https://www.sefaria.org/Moed_Katan.20a?lang=bi')
 const evening=jewish('berakhot-1-4-5','Mishnah Berakhot 1:4–5 · Evening remembrance','https://www.sefaria.org/Mishnah_Berakhot.1.4-5')
 const covenant=jewish('shabbat-137b','Babylonian Talmud Shabbat 137b · Covenant blessing','https://www.sefaria.org/Shabbat.137b?lang2=en&with=all')
