@@ -53,13 +53,15 @@ try {
   // Verify new reader/atlas interfaces in the installed offline WebView.
   const interfaceMode=async(label,value)=>{
     await btn(label,page.getByRole('banner')).click()
-    assert.equal(await page.locator('.app').getAttribute('data-interface'),value)
+    await page.waitForFunction(mode=>document.querySelector('.app')?.dataset.interface===mode,value,{timeout:10000})
   }
   await interfaceMode('Emerald','emerald')
   await btn('Atlas').click()
   await sheet.getByRole('heading',{name:'Covenant at Sinai'}).waitFor()
-  const canvas=await sheet.locator('.atlas-map canvas').boundingBox()
-  assert.ok(canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
+  const map=sheet.locator('.atlas-map canvas')
+  await map.waitFor({state:'visible'})
+  const canvas=await map.boundingBox()
+  assert.ok(canvas&&canvas.width>=200&&canvas.height>=300,JSON.stringify(canvas))
   await btn('Exodus 14 · Crossing',sheet).click()
   await btn('Connections',sheet).click()
   await page.getByRole('region',{name:'Bible study'}).getByText(/Cross-references for Exodus 14:21/).waitFor()
