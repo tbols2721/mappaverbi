@@ -19,7 +19,7 @@ export async function checkReadingSize(browser,url){
  try{
   await page.addInitScript(({key,defaults})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({...defaults,id:'John.3.16',lang:'kjv'}))},{key,defaults})
   await page.goto(url+'#John.11.35/kjv');await button(page,'John 11:35').waitFor()
-  const readRegular=await px(page.locator('.verse'));assert.equal(requests.filter(x=>/\/(RomanContext|ResearchDesk|churchDocuments|dictionaryData)-/.test(x)).length,0)
+  const readRegular=await px(page.locator('.verse'));assert.equal(requests.filter(x=>/\/(RomanContext|ResearchDesk|churchDocuments)-/.test(x)).length,0)
   await size(banner,'Extra large','Close');const readLarge=await px(page.locator('.verse'));assert.ok(readLarge>readRegular,`${readRegular}→${readLarge}`)
   await page.goto(url+'#John.3.16/kjv');await button(page,'John 3:16').waitFor()
   await button(modes(banner),'Study').click();await dialog.getByRole('heading',{name:'Bible study',exact:true}).waitFor()

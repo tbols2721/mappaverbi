@@ -5,6 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { verifyPublishedArtifact } from './published-artifact.mjs'
 import { checkBrandCompatibility } from './branding.mjs'
 import { checkInterfaces } from './interfaces.mjs'
+import {checkReadAnnotations} from './read-annotations-browser.mjs'
 import {checkMeaningPilot} from './meaning-pilot-browser.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
 import {checkReadingSize} from './reading-size-browser.mjs'
@@ -521,6 +522,7 @@ try{
   await checkChurchReader(browser,url)
   await checkPrivacySupport(browser,url)
   await checkDictionary(browser,url)
+  await checkReadAnnotations(browser,url)
   await checkDictionaryInline(browser,url)
   await checkMaccabeanDiplomacy(browser,url)
   await checkRomanContext(browser,url)

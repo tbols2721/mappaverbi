@@ -1,0 +1,50 @@
+.read-view-switch{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--ink);min-width:0}
+.read-view-segments{display:flex;padding:3px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.read-view-segments button{min-height:36px;min-width:76px;padding:6px 12px;font:650 13px system-ui;border-radius:16px;color:var(--muted)}
+.read-view-segments button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.read-annotation-toggle{min-height:44px;padding:5px 10px;border-radius:20px;background:var(--paper);border:1px solid var(--line);font:600 12px system-ui;gap:5px}
+.read-annotation-toggle[aria-pressed=true]{color:var(--accent)}
+.reader .reading:has(.read-view-switch){grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(3px,.75dvh,10px)}
+.read-marker{display:inline-flex;position:relative;vertical-align:super;line-height:1;min-width:24px;min-height:24px;margin-inline:-3px 0;padding:0 5px;color:var(--gold);font:700 .55em/1 system-ui;user-select:none}
+.read-marker:before{content:'*'}
+.read-marker:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.read-chapter-flow{width:min(90%,820px);height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:8px 12px;min-height:0;min-width:0;color:var(--ink);background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);border-radius:12px;user-select:text}
+.read-chapter-row{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:7px;padding:9px 4px;font:400 calc(1.45rem*var(--scale,1))/1.5 var(--bodytype);overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.read-chapter-row.selected{background:var(--tint);border-radius:6px;box-shadow:inset 3px 0 var(--accent)}
+.read-chapter-row>button{font:650 12px system-ui;min-height:36px;color:var(--accent)}
+.read-note-scrim{position:fixed;inset:0;z-index:100;background:transparent}
+.read-note-popover{position:fixed;z-index:101;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 30px #0003;padding:14px 17px;overflow:auto;overscroll-behavior:contain;width:auto;overflow-wrap:anywhere;text-align:left;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+.read-note-popover.hover{pointer-events:none}.read-note-popover h2{font:600 1.35rem/1.2 var(--bodytype);margin:4px 0 9px}.read-note-popover p{font:400 1rem/1.4 var(--bodytype);margin:0 0 8px}.read-popover-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted)}.read-popover-head button{min-width:44px;height:44px;border-radius:100%;background:var(--wash);font-size:24px;line-height:1}.read-popover-provenance{color:var(--muted);display:block}.read-popover-sources{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.read-popover-sources a{min-height:44px;display:inline-flex;align-items:center}.read-note-popover .pill{min-height:44px}
+@media(max-width:600px){.read-marker{min-width:36px;min-height:36px;margin-inline:-9px -4px}.read-view-switch{gap:7px}.read-view-segments button{min-height:38px;min-width:65px}.read-chapter-row{font-size:calc(1.25rem*var(--scale,1))}}
+/* Keep the marker next to its exact name, never detached on a line of its own. */
+.read-occurrence{white-space:nowrap}
+/* In Classic Read, keep the actual controls in flow. A short viewport may
+   scroll instead of placing contextual links over the verse pager. The
+   scenery remains the reader background; non-Read layouts are unchanged. */
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch){height:auto;min-height:100dvh;overflow:visible;padding-bottom:14px}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-header{flex-shrink:0}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reading{position:relative;top:auto;height:clamp(300px,48dvh,570px);flex-shrink:0;margin-top:clamp(4px,2dvh,18px)}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-flow-links{position:static;flex-shrink:0;margin:8px auto}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .pager{position:static;flex-shrink:0;margin-top:auto;padding:5px 10px}
+.app[data-mode=read][data-interface=classic] .reader:has(.read-chapter-flow) .reading{height:clamp(390px,64dvh,680px)}
+.app[data-mode=read] .reader:has(.read-chapter-flow) .reader-flow-links{display:none}
+.app:not([data-interface=classic]) .read-chapter-flow{height:min(55dvh,620px);min-height:180px}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+ /* Keep the bottom navigation visible while the reading content scrolls in
+    its own viewport above it, including on short native WebViews. */
+ .app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch){--read-nav-space:calc(76px + max(0px,env(safe-area-inset-bottom) - 10px));height:calc(100dvh - var(--read-nav-space));min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:0}
+ .app[data-mode=read][data-interface=classic] .reader:has(.read-view-switch) .reader-header nav.mode-navigation{position:fixed;bottom:0;left:0;right:auto;transform:none;width:100%;height:var(--read-nav-space);padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--paper);z-index:2}
+ .app[data-mode=read][data-interface=classic].valley .reader:has(.read-view-switch) .reader-header nav.mode-navigation{background:#002a26}
+}
+@media(max-height:550px){.read-view-switch{gap:4px}.read-view-segments button,.read-annotation-toggle{min-height:32px}}
+.app[data-mode=read][data-interface=classic].valley .reader:has(.read-view-switch) .tools{background:color-mix(in srgb,var(--paper) 91%,transparent);border:1px solid var(--line);border-radius:16px;padding:3px 5px;color:var(--ink)}
+.read-view-switch button,.read-marker,.read-note-popover button,.reader:has(.read-view-switch) h1.verse{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.read-marker{min-width:32px;margin-inline:-7px -6px}}
+
+.read-occurrence.long{white-space:normal}
+
+@media(pointer:coarse){.read-view-segments button,.read-annotation-toggle{min-height:44px}}
+
+/* Bound the source card and every flex child at 200% text and narrow widths. */
+.read-note-popover .read-popover-head small,.read-note-popover .read-popover-sources a,.read-note-popover .pill{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.read-note-popover .read-popover-head button{flex-shrink:0}
