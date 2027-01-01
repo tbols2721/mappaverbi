@@ -37,7 +37,8 @@ do not run upstream scripts, install packages, or use an existing user
 working tree. The tool verifies all 72 input files by exact raw hash/length
 before using each file.
 
-From the MappaVerbi source root, with Python 3.10 or later:
+From the MappaVerbi source root on Linux with Python 3.10 or later and
+mounted procfs (for regular-inode descriptor reopening):
 
 ```sh
 python3 -B scripts/original_language_import.py \
@@ -48,7 +49,9 @@ python3 -B scripts/original_language_import.py \
 Without `--output`, stdout is the deterministic manifest and no data
 files are written. To generate an experimental pack, explicitly select
 a **new directory outside every Git working tree**, in an existing
-scratch parent that you own. For example, add
+scratch parent that you own and that other users cannot modify. Input paths
+may be absolute or relative without parent-traversal components; do not use
+symbolic links in any source path component. For example, add
 `--output /path/to/scratch/pack`. The tool refuses existing output
 directories, verifies source bytes as it reads them, creates temporary
 output in that parent, and publishes the complete new directory only
@@ -109,8 +112,17 @@ python3 -B -m unittest discover -s tests -p original_language_import_test.py -v
   64 MiB aggregate source bytes, 128 MiB aggregate generated content,
   12 XML nesting levels, 500,000 XML nodes per file, 256 verse nodes
   or Greek words per verse, 100,000 Greek rows per book and 4,096
-  characters per field. The validator is for explicitly authorized
-  trusted local source files, not a public uploads endpoint. A future
+  characters per field. XML streaming preflight is followed by a complete
+  tree validation (including text and tails that can arrive in later
+  parser chunks). Every source directory component is opened with
+  descriptor-relative no-follow traversal; directory identities are
+  checked again after reads or listings. Linux O_PATH checks the final
+  regular inode before it is reopened through the kernel-held descriptor
+  under /proc/self/fd; size, identity and timestamps are checked before
+  and after reading and against the original directory entry. FIFOs and
+  device files are refused before opening for I/O. The validator is for
+  explicitly authorized local source files and a trusted, owner-writable
+  scratch output parent, not a public uploads endpoint. A future
   user-import surface needs its own adversarial archive/path/race review.
 * Text fields remain inert JSON; no HTML injection, runtime execution,
   network dependency, AI glosses, guessed join keys, or translation

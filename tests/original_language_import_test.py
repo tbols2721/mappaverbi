@@ -75,8 +75,61 @@ class Synthetic(unittest.TestCase):
             (root/"link").symlink_to(root/"a")
             self.assertEqual(m.bounded_read(root,"a"),b'hello')
             for path in ("link","../a","/etc/passwd"):
-                with self.subTest(path=path),self.assertRaises(ValueError):
+                with self.subTest(path=path),self.assertRaises((ValueError,OSError)):
                     m.bounded_read(root,path)
+    def test_xml_tail_after_chunk_boundary(self):
+        prefix=f'<osis xmlns="{m.OSIS}"><!--'
+        suffix="--><w/>"
+        raw=(prefix+"x"*(8192-len(prefix)-len(suffix))+suffix+"y"*4097+"</osis>").encode()
+        self.assertEqual(raw[8192:8192+4097],b"y"*4097)
+        with self.assertRaisesRegex(ValueError,"XML text too long"):
+            m.xml(raw,m.OSIS)
+        # The exact maximum at the same boundary is allowed.
+        accepted=m.xml(raw[:8192]+b"y"*4096+b"</osis>",m.OSIS)
+        self.assertEqual(len(accepted[0].tail),4096)
+        # Exact independent-review reproducer: ordinary preceding nodes,
+        # not comment padding, with the final word end at character 8192.
+        head=f'<osis xmlns="{m.OSIS}">'
+        fixed=head + ("<a>"+"x"*1000+"</a>")*7
+        fill=8192-len(fixed)-len("<a></a><w>word</w>")
+        review_raw=(fixed+"<a>"+"x"*fill+"</a><w>word</w>"+"x"*(m.MAX_FIELD+1)+"</osis>").encode()
+        self.assertEqual(review_raw[8192:8192+4097],b"x"*4097)
+        with self.assertRaisesRegex(ValueError,"XML text too long"):
+            m.xml(review_raw,m.OSIS)
+
+    def test_ancestor_symlink_fifo_and_path_replacement(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)
+            real=p/"real";root=real/"source"
+            root.mkdir(parents=True)
+            (root/"file").write_bytes(b"test")
+            (p/"alias").symlink_to(real,target_is_directory=True)
+            with self.assertRaises((ValueError,OSError)):
+                m.bounded_read(p/"alias"/"source","file")
+            with self.assertRaises((ValueError,OSError)):
+                m.directory_names(p/"alias"/"source")
+            os.mkfifo(root/"pipe")
+            with self.assertRaisesRegex(ValueError,"regular file"):
+                m.bounded_read(root,"pipe")
+            original=m.os.open
+            def swap(path,*args,**kwargs):
+                if str(path).startswith("/proc/self/fd/"):
+                    (root/"file").rename(root/"old")
+                    (root/"file").write_bytes(b"evil")
+                return original(path,*args,**kwargs)
+            with patch.object(m.os,"open",side_effect=swap),self.assertRaisesRegex(ValueError,"source changed"):
+                m.bounded_read(root,"file")
+            self.assertEqual((root/"old").read_bytes(),b"test")
+            self.assertEqual((root/"file").read_bytes(),b"evil")
+            def swap_directory(path,*args,**kwargs):
+                if str(path).startswith("/proc/self/fd/"):
+                    root.rename(real/"former")
+                    root.mkdir()
+                    (root/"file").write_bytes(b"evil")
+                return original(path,*args,**kwargs)
+            with patch.object(m.os,"open",side_effect=swap_directory),self.assertRaisesRegex(ValueError,"directory identity changed"):
+                m.bounded_read(root,"file")
+
     def test_xml_limits(self):
         deep=(f'<osis xmlns="{m.OSIS}">'+"<x>"*12+"</x>"*12+"</osis>").encode()
         with self.assertRaises(ValueError):

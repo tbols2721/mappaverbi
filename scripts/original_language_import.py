@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+from contextlib import ExitStack, contextmanager
 import hashlib
 import json
 import os
@@ -69,22 +70,76 @@ def stable_json(obj):
     return (json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
 
 
+def identity(info):
+    return (info.st_dev, info.st_ino, stat.S_IFMT(info.st_mode))
+
+
+def file_snapshot(info):
+    return (*identity(info), info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+@contextmanager
+def directory_fd(path):
+    """Open every path component without following a user-controlled symlink.
+
+    Retain ancestor descriptors until the operation is complete; validate the
+    original directory identities against each parent descriptor on exit.
+    """
+    path = Path(path)
+    need(".." not in path.parts, "parent-traversal components refused")
+    path = path.absolute()
+    need(path.anchor == "/", "absolute POSIX path required")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    with ExitStack() as stack:
+        fd = os.open("/", flags)
+        stack.callback(os.close, fd)
+        chain = []
+        for part in path.parts[1:]:
+            parent = fd
+            fd = os.open(part, flags, dir_fd=parent)
+            stack.callback(os.close, fd)
+            initial = os.fstat(fd)
+            need(stat.S_ISDIR(initial.st_mode), "source ancestor must be directory")
+            chain.append((parent, part, fd, identity(initial)))
+        yield fd
+        for parent, part, child, initial in chain:
+            need(identity(os.fstat(child)) == initial and
+                 identity(os.stat(part, dir_fd=parent, follow_symlinks=False)) == initial,
+                 "source directory identity changed")
+
+
+def directory_names(path):
+    with directory_fd(path) as fd:
+        return set(os.listdir(fd))
+
+
 def bounded_read(root, rel):
-    root = Path(root)
-    need(root.is_dir() and not root.is_symlink(), "source root must be a real directory")
     parts = Path(rel).parts
     need(parts and not Path(rel).is_absolute() and ".." not in parts, "invalid lock path")
-    path = root
-    for part in parts:
-        path /= part
-        need(not path.is_symlink(), "symbolic links are not accepted")
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(fd, "rb") as stream:
-        info = os.fstat(stream.fileno())
-        need(stat.S_ISREG(info.st_mode) and info.st_size <= MAX_FILE, "source must be bounded regular file")
-        data = stream.read(MAX_FILE+1)
-        need(len(data) <= MAX_FILE and len(data) == info.st_size, "source length changed or over limit")
-        return data
+    path = Path(root).joinpath(*parts)
+    need(".." not in Path(root).parts, "parent-traversal components refused")
+    need(hasattr(os, "O_PATH"), "Linux O_PATH required for regular-only descriptor reads")
+    with directory_fd(path.parent) as parent:
+        # O_PATH obtains a reference without opening a device or FIFO for I/O.
+        # NOFOLLOW makes a final symlink itself (not its target) the descriptor.
+        handle = os.open(path.name, os.O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=parent)
+        with ExitStack() as stack:
+            stack.callback(os.close, handle)
+            info = os.fstat(handle)
+            need(stat.S_ISREG(info.st_mode) and info.st_size <= MAX_FILE, "source must be bounded regular file")
+            initial = file_snapshot(info)
+            # Reopen the verified kernel-held regular inode, not the path.
+            # Linux procfs provides the intentional descriptor link.
+            fd = os.open(f"/proc/self/fd/{handle}", os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+            with os.fdopen(fd, "rb") as stream:
+                need(file_snapshot(os.fstat(stream.fileno())) == initial, "source changed before read")
+                data = stream.read(MAX_FILE+1)
+                need(len(data) <= MAX_FILE and len(data) == info.st_size, "source length changed or over limit")
+                need(file_snapshot(os.fstat(stream.fileno())) == initial and
+                     file_snapshot(os.fstat(handle)) == initial and
+                     file_snapshot(os.stat(path.name, dir_fd=parent, follow_symlinks=False)) == initial,
+                     "source changed during read")
+                return data
 
 
 def utf8(data):
@@ -95,15 +150,19 @@ def utf8(data):
 def xml(data, namespace):
     raw = utf8(data)
     need(not re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", raw, re.I), "DTD/entity declaration refused")
-    # Parse events before building a tree: bound depth and nodes even for hostile XML.
+    # Bounded streaming preflight. End-event text or tails may not be
+    # complete until subsequent chunks, so the final tree must be checked too.
     parser = ET.XMLPullParser(events=("start", "end"))
     depth = count = 0
+    root = None
     for offset in range(0, len(raw), 8192):
         parser.feed(raw[offset:offset+8192])
         for event, node in parser.read_events():
             if event == "start":
                 depth += 1
                 count += 1
+                if root is None:
+                    root = node
                 need(depth <= MAX_DEPTH and count <= MAX_NODES, "XML depth or node limit exceeded")
                 need(node.tag.startswith("{" + namespace + "}"), "unexpected XML namespace")
                 need(all(len(k) <= MAX_FIELD and len(v) <= MAX_FIELD for k,v in node.attrib.items()), "XML attribute too long")
@@ -111,8 +170,21 @@ def xml(data, namespace):
                 depth -= 1
                 need(all(len(s or "") <= MAX_FIELD for s in (node.text, node.tail)), "XML text too long")
     parser.close()
-    need(depth == 0, "unbalanced XML")
-    return ET.fromstring(raw)
+    need(depth == 0 and root is not None, "unbalanced XML")
+    # Reuse the completed tree rather than allocating a second parse.
+    # Recheck all attributes, namespace, text and tails after all chunks.
+    pending = [(root, 1)]
+    final_count = 0
+    while pending:
+        node, depth = pending.pop()
+        final_count += 1
+        need(depth <= MAX_DEPTH and final_count <= MAX_NODES, "XML depth or node limit exceeded")
+        need(node.tag.startswith("{" + namespace + "}"), "unexpected XML namespace")
+        need(all(len(k) <= MAX_FIELD and len(v) <= MAX_FIELD for k,v in node.attrib.items()), "XML attribute too long")
+        need(all(len(s or "") <= MAX_FIELD for s in (node.text, node.tail)), "XML text too long")
+        pending.extend((child, depth+1) for child in node)
+    need(final_count == count, "XML event/tree count mismatch")
+    return root
 
 
 def name(el):
@@ -260,8 +332,8 @@ def import_sources(roots, output=None):
     need(set(lock["sources"]) == set(expected_files()), "unexpected source set")
     for source, paths in expected_files().items():
         need(set(lock["sources"][source]["files"]) == paths, "unexpected lock file set")
-    need({p.name for p in (Path(roots["oshb"])/"wlc").iterdir()} == {Path(p).name for p in expected_files()["oshb"] if p.startswith("wlc/")}, "unexpected OSHB source file")
-    need({p.name for p in Path(roots["morphgnt"]).glob("*.txt")} == {p for p in expected_files()["morphgnt"] if p.endswith(".txt")}, "unexpected Greek source file")
+    need(directory_names(Path(roots["oshb"])/"wlc") == {Path(p).name for p in expected_files()["oshb"] if p.startswith("wlc/")}, "unexpected OSHB source file")
+    need({p for p in directory_names(roots["morphgnt"]) if p.endswith(".txt")} == {p for p in expected_files()["morphgnt"] if p.endswith(".txt")}, "unexpected Greek source file")
     total=0
     def read(source,rel):
         nonlocal total
