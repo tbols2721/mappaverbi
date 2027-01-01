@@ -1,3 +1,4 @@
+import { shareAddress, copyText } from './mobile.js'
 import { Dropdown } from './Dropdown.jsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Link2, MapPin, Map as MapIcon, LibraryBig } from 'lucide-react'
@@ -119,8 +120,8 @@ export function Apostles({person='peter',view='life',place}){
     status('')
   },[person,view])
   async function share(){
-    const url=new URL(profilePath({person,view}),location.href).href
-    try {await navigator.clipboard.writeText(url);status('Copied')}
+    const url=shareAddress(profilePath({person,view}))
+    try {await copyText(url);status('Copied')}
     catch {status(url)}
   }
   return <Sheet title="Apostles and witnesses" wide>

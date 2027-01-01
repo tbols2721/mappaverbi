@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { loadBible, versions } from './scripture.js'
 import { defaults, key, restore, dateKey } from './storage.js'
+import { nativePlatform, handleAndroidBack } from './mobile.js'
 import { AppContext } from './ui.jsx'
 import { Paths } from './Paths.jsx'
 import { Reader } from './Reader.jsx'
@@ -119,6 +120,7 @@ function App({db}) {
     window.addEventListener('keydown',keydown)
     return ()=>window.removeEventListener('keydown',keydown)
   },[db,panel,row,lang,open,go,stop])
+  useEffect(()=>handleAndroidBack(()=>setStack(old=>old.slice(0,-1)),!panel),[panel])
   function listen(at=row) {
     if (speaking) return stop()
     if (!window.speechSynthesis) return tell('Speech is unavailable in this browser.')
@@ -167,7 +169,7 @@ function App({db}) {
 const root=createRoot(document.getElementById('root'))
 loadBible().then(db=>{
   root.render(<App db={db}/>)
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  if (import.meta.env.PROD && !nativePlatform() && 'serviceWorker' in navigator) {
     const versionAtLoad=navigator.serviceWorker.controller
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
       if(!versionAtLoad||versionAtLoad===navigator.serviceWorker.controller)return

@@ -1,3 +1,4 @@
+import { shareAddress, copyText } from './mobile.js'
 import {useState,useLayoutEffect,useRef} from 'react'
 import {BookOpen, ChevronRight, ChevronLeft, Check, Compass, Copy, MapPin, Layers, Bird, KeyRound, Waves, Wheat, Sprout, Sun, Scroll, Flower2, NotebookPen} from 'lucide-react'
 import {useApp, Sheet, Source} from './ui.jsx'
@@ -153,7 +154,7 @@ function Guided({p,step}){
     <div ref={top} className="guided">
       <div className="path-tools">
         <button className="link" onClick={browse}><Compass size={16}/>All studies</button>
-        <button className="link" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);show('Copied')}catch{show('Use the address bar')}}}><Copy size={15}/>{copied||'Copy link'}</button>
+        <button className="link" onClick={async()=>{try{await copyText(shareAddress());show('Copied')}catch{show('Use the address bar')}}}><Copy size={15}/>{copied||'Copy link'}</button>
       </div>
       <div className="path-title"><Badge id={p.id}/><div>
         <span className="overline">{p.topic} · {step===n?'Review':'Reading '+(step+1)+' of '+n}</span>

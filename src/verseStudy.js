@@ -1,3 +1,4 @@
+import { compressedAsset } from './mobile.js'
 import { catholic, versions, words } from './scripture.js'
 import haydockIndex from './haydockIndex.json' with {type:'json'}
 import languageIndex from './languageIndex.json' with {type:'json'}
@@ -38,7 +39,7 @@ export function coordinates(db,row,edition){
 
 const cache=new Map()
 async function decode(path){
-  const response=await fetch('./study/'+path+'.gz')
+  const response=await fetch(compressedAsset('./study/'+path))
   if(!response.ok)throw Error('Study file unavailable')
   const bytes=new Uint8Array(await response.arrayBuffer())
   if(bytes[0]!==31||bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes))

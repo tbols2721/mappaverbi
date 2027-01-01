@@ -6,3 +6,11 @@ test-results/
 .env*
 *.log
 .DS_Store
+
+# Native signing and developer account material
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+google-services.json
+mobile-dist/

@@ -1,0 +1,67 @@
+// Platform adapters only. The browser edition keeps its original behavior.
+import { Capacitor } from '@capacitor/core'
+export const nativePlatform = () => Capacitor.isNativePlatform()
+const publicBase = 'https://tbols2721.github.io/versevale/'
+export const compressedAsset = (path,native=nativePlatform()) => path+(native?'.bin':'.gz')
+export function addressForShare(href,hash,isNative) {
+  return (isNative ? publicBase : href.split('#')[0]) + hash
+}
+export function shareAddress(hash=location.hash) {
+  return addressForShare(location.href,hash,nativePlatform())
+}
+export async function copyText(text) {
+  if (nativePlatform()) {
+    const { Clipboard } = await import('@capacitor/clipboard')
+    return Clipboard.write({string:text})
+  }
+  return navigator.clipboard.writeText(text)
+}
+export function canShare() {
+  return nativePlatform() || typeof navigator.share==='function'
+}
+export async function shareText(data) {
+  if (nativePlatform()) {
+    const { Share } = await import('@capacitor/share')
+    return Share.share(data)
+  }
+  return navigator.share(data)
+}
+let exporting=false
+export async function shareNativeFile(filename, blob) {
+  if (!nativePlatform()) throw new Error('Native export is unavailable.')
+  if (exporting || !/^versevale-[A-Za-z0-9_.-]+\.(json|png)$/.test(filename))
+    throw new Error('Invalid or concurrent export.')
+  exporting=true
+  try {
+    const [{Filesystem,Directory},{Share}] = await Promise.all([
+      import('@capacitor/filesystem'),import('@capacitor/share')
+    ])
+    // Dedicated, private cache directory. Keep the current file available to
+    // the chosen receiver; remove older Versevale exports before the next one.
+    try {
+      const {files}=await Filesystem.readdir({path:'exports',directory:Directory.Cache})
+      for (const file of files) if (file.type==='directory' && /^\d+-[a-f0-9]{16}$/.test(file.name))
+        await Filesystem.rmdir({path:'exports/'+file.name,directory:Directory.Cache,recursive:true})
+    } catch { /* cache may not exist yet */ }
+    const nonce=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('')
+    const path='exports/'+Date.now()+'-'+nonce+'/'+filename
+    const data=await new Promise((resolve,reject)=>{
+      const reader=new FileReader()
+      reader.onerror=()=>reject(new Error('Could not read export.'))
+      reader.onload=()=>resolve(String(reader.result).split(',')[1])
+      reader.readAsDataURL(blob)
+    })
+    const {uri}=await Filesystem.writeFile({path,data,directory:Directory.Cache,recursive:true})
+    await Share.share({title:filename,files:[uri]})
+  } finally {exporting=false}
+}
+export function handleAndroidBack(back, atRoot) {
+  if (Capacitor.getPlatform()!=='android') return ()=>{}
+  let disposed=false,handle
+  import('@capacitor/app').then(({App})=>App.addListener('backButton',()=>{
+    if (disposed)return
+    if (atRoot)App.minimizeApp().catch(()=>{})
+    else back()
+  })).then(listener=>{if(disposed)listener.remove();else handle=listener}).catch(()=>{})
+  return ()=>{disposed=true;handle?.remove()}
+}

@@ -1,0 +1,23 @@
+{
+  "appId": "io.github.tbols2721.mappaverbi",
+  "appName": "MappaVerbi",
+  "webDir": "mobile-dist",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "cleartext": false,
+    "allowNavigation": []
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "disabled": true
+    },
+    "CapacitorCookies": {
+      "disabled": true
+    }
+  }
+}

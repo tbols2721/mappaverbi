@@ -1,3 +1,4 @@
+import { nativePlatform, shareNativeFile } from './mobile.js'
 import { courseById } from './guidedStudies.js'
 import { initialId, versions } from './scripture.js'
 
@@ -59,7 +60,8 @@ export function restore(raw, db) {
   return {...result,notes,practice,studies,paths}
 }
 
-export function download(filename, blob) {
+export async function download(filename, blob) {
+  if (nativePlatform()) return shareNativeFile(filename,blob)
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
