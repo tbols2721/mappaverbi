@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "John.3.16",
+  "lang": "drc",
+  "theme": "paper",
+  "size": 1,
+  "face": "serif",
+  "saved": [{"id":"Tob.1.1","lang":"vul"}],
+  "notes": {"John.3.16":{"lang":"drc","text":"Synthetic legacy note","at":42}},
+  "history": [{"id":"Ps.22.2","lang":"drc"}],
+  "completed": [535,1144],
+  "days": ["2026-12-30"],
+  "rosary": {"set":"Joyful","step":5},
+  "rosaryStone": "lapis",
+  "prayerLatin": false,
+  "fatima": true,
+  "rate": 1,
+  "continuous": false,
+  "practice": {"Tob.1.1":{"level":2,"due":1798646400000}},
+  "studies": {"leo-1":true},
+  "paths": {"food":{"step":2,"done":false}}
+}

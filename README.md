@@ -1,6 +1,12 @@
-# Versevale
+# Mappa Verbi
 
-[Open Versevale](https://tbols2721.github.io/versevale/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
+[Open Mappa Verbi](https://tbols2721.github.io/versevale/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
+
+## Name and data compatibility
+
+Mappa Verbi (MappaVerbi on Android and iPhone) was previously called Versevale. The web address remains `https://tbols2721.github.io/versevale/`; saved and shared links remain valid. The browser storage key `versevale:1`, backup schema 1, chapter ordering, and native application identifier remain unchanged. Older `versevale-*.json` backups can still be imported. New exports use the `mappaverbi-` filename prefix. No automatic copying between browser profiles or native apps occurs.
+
+The GitHub repository name and Pages project path remain unchanged. [GitHub's repository rename documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository) excludes project-site URLs from automatic redirects. A future repository or site rename needs an independently verified old-link compatibility plan before any cutover.
 
 ## Guided studies
 
@@ -47,7 +53,7 @@ The offline source index connects 18,007 Scripture numbers with 8,819 sections i
 
 - To rebuild the index, pass the downloads directory from the [pinned ThML archive](https://github.com/kyle-mirich/church-fathers-schaff-set/tree/7297825d520102f640c86b5798282e7570456c68/ccel_fathers_complete/downloads) to `node scripts/patristic.mjs`. The script extracts bibliographic identifiers, expands same-chapter ranges and removes duplicate section matches. It does not import the text of the works.
 - Historical sources include the [Challoner revision](https://www.gutenberg.org/ebooks/8300) and the [1883 Haydock edition](https://github.com/cmahte/ENG-B-Haydock1883-pd-PSFM/tree/0332c84aedf35638a0d87b0185cc01eb14a65492). The latter supplies 18,813 linked references.
-- Translation notes use separate data files in `public/study/language-*.gz`. Source material © 2026 by unfoldingWord. The original work by unfoldingWord is available from https://www.unfoldingword.org/utn. Versevale selects, abridges, reformats, indexes and compresses observations and phrase glosses from a [pinned transcription](https://github.com/ding0t/en_tn/tree/b37199ee5efa8aff74cffd0f1994c44865b6a217). The adapted files retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
+- Translation notes use separate data files in `public/study/language-*.gz`. Source material © 2026 by unfoldingWord. The original work by unfoldingWord is available from https://www.unfoldingword.org/utn. Mappa Verbi selects, abridges, reformats, indexes and compresses observations and phrase glosses from a [pinned transcription](https://github.com/ding0t/en_tn/tree/b37199ee5efa8aff74cffd0f1994c44865b6a217). The adapted files retain the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). No endorsement is implied.
 
 ## Church history
 
@@ -102,7 +108,7 @@ The letter and notes use [Charles Lett Feltoe’s 1895 translation](https://gith
 | King James Version | English | 66 |
 | World English Bible | English | 66 |
 
-Numbering follows each source. Parallel passages are approximate where editions divide chapters or verses differently. Check the surrounding chapter before citing a passage. Versevale claims no ecclesiastical approval.
+Numbering follows each source. Parallel passages are approximate where editions divide chapters or verses differently. Check the surrounding chapter before citing a passage. Mappa Verbi claims no ecclesiastical approval.
 
 See the [source directory](src/links.json) and [credits, data revisions and rights notices](public/NOTICES.txt). Special rights apply to the King James Version in the United Kingdom.
 

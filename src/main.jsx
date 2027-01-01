@@ -81,7 +81,7 @@ function App({db}) {
   useEffect(()=>{
     if (location.hash!==address) history.replaceState(null,'',address)
     const title={learn:'Guided studies',church:'Fathers, popes and councils',study:'Bible study',apostles:'Apostles and witnesses',rosary:'Holy Rosary'}[address.slice(1).split('/')[0]]
-    document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Versevale'
+    document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Mappa Verbi'
   },[address,row,lang])
   useEffect(()=>{
     const timer=setTimeout(()=>{
@@ -184,5 +184,5 @@ loadBible().then(db=>{
     }).catch(()=>{})
   }
 }).catch(()=>root.render(<main className="error">
-  <h1>Versevale</h1><p>Scripture could not load. Use a recent browser and reconnect for the first visit.</p>
+  <h1>Mappa Verbi</h1><p>Scripture could not load. Use a recent browser and reconnect for the first visit.</p>
   <button className="primary" onClick={()=>location.reload()}>Try again</button></main>))

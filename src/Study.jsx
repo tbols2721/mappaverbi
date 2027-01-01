@@ -204,7 +204,7 @@ function Today(){
   const {s,db,open}=useApp()
   const today=new Date()
   const current=saints.filter(x=>x.day===dateKey(today).slice(5))
-  return <Sheet title="Today in Versevale">
+  return <Sheet title="Today in Mappa Verbi">
     <span className="overline">{today.toLocaleDateString('en-US',{month:'long',day:'numeric',weekday:'long'})}</span>
     <h3>Prayer and reading</h3>
     <Source href="https://bible.usccb.org/">Today’s Mass readings · USCCB</Source>
