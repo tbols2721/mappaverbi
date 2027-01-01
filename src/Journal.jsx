@@ -137,7 +137,7 @@ function SettingsPanel(){
       }}>Replace data</button></div></div>}
     {msg&&<p role="status">{msg}</p>}
     <h3>Using Mappa Verbi</h3><p className="small">Swipe left or up to advance. Swipe right or down to go back. You can also use the arrow keys. Press / to search and Escape to close. Select the sunrise to open Today.</p>
-    <p className="small">A personal Catholic study companion. For the liturgy, use the readings approved in your diocese.</p>
+    <p className="small">A personal Bible reading, study and historical research companion. For Catholic liturgy, use the readings approved in your diocese.</p>
     <div className="sources"><Source href="./NOTICES.txt">Sources and licenses</Source><Source href="https://github.com/tbols2721/mappaverbi">GitHub</Source></div>
   </Sheet>
 }

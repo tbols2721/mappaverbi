@@ -17,6 +17,7 @@ export async function checkPrivacySupport(browser,url){
     })
     await page.getByRole('button',{name:'Settings',exact:true}).tap()
     const dialog=page.getByRole('dialog')
+    await dialog.getByText('A personal Bible reading, study and historical research companion. For Catholic liturgy, use the readings approved in your diocese.',{exact:true}).waitFor()
     const privacy=dialog.locator('details.privacy-card').first(),support=dialog.locator('details.privacy-card').last()
     // Capture only fresh synthetic profile keys, never existing user storage.
     const before=await page.evaluate(()=>JSON.stringify({journal:JSON.parse(localStorage.getItem('versevale:1')),interface:localStorage.getItem('mappaverbi:interface:1'),studyAlong:localStorage.getItem('mappaverbi:study-along:1')}))
