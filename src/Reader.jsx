@@ -120,7 +120,7 @@ export function Reader() {
     if (Math.abs(y)>Math.abs(x) && verse.current.scrollHeight>verse.current.clientHeight+2) return
     go((Math.abs(x)>Math.abs(y)?x:y)>0?next:prev)
   }
-  return <div className="reader" style={{'--scale':s.size}}
+  return <div className="reader" inert={annotations.active?.pinned?true:undefined} style={{'--scale':s.size}}
     onTouchStart={e=>{start.current=e.touches.length===1?e.touches[0]:null}} onTouchEnd={end}>
     <ReaderHeader namesEnabled={namesEnabled} onNamesToggle={mode==='read'?undefined:toggleNames}/>
     <main className="reading">

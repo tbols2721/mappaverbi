@@ -219,6 +219,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     if(mode==='research')return
     if (panel&&!inlineStudy) return
     function keydown(e) {
+      if(document.querySelector('.read-note-popover.pinned'))return
       if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();open('search');return}
       if (e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return
       if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable=true]'))return

@@ -13,7 +13,7 @@
 .read-chapter-row.selected{background:var(--tint);border-radius:6px;box-shadow:inset 3px 0 var(--accent)}
 .read-chapter-row>button{font:650 12px system-ui;min-height:36px;color:var(--accent)}
 .read-note-scrim{position:fixed;inset:0;z-index:100;background:transparent}
-.read-note-popover{position:fixed;z-index:101;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 30px #0003;padding:14px 17px;overflow:auto;overscroll-behavior:contain;width:auto;overflow-wrap:anywhere;text-align:left;max-width:calc(100vw - 24px)}
+.read-note-popover{position:fixed;z-index:101;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 30px #0003;padding:14px 17px;overflow:auto;overscroll-behavior:contain;width:auto;overflow-wrap:anywhere;text-align:left;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
 .read-note-popover.hover{pointer-events:none}.read-note-popover h2{font:600 1.35rem/1.2 var(--bodytype);margin:4px 0 9px}.read-note-popover p{font:400 1rem/1.4 var(--bodytype);margin:0 0 8px}.read-popover-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted)}.read-popover-head button{min-width:44px;height:44px;border-radius:100%;background:var(--wash);font-size:24px;line-height:1}.read-popover-provenance{color:var(--muted);display:block}.read-popover-sources{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.read-popover-sources a{min-height:44px;display:inline-flex;align-items:center}.read-note-popover .pill{min-height:44px}
 @media(max-width:600px){.read-marker{min-width:36px;min-height:36px;margin-inline:-9px -4px}.read-view-switch{gap:7px}.read-view-segments button{min-height:38px;min-width:65px}.read-chapter-row{font-size:calc(1.25rem*var(--scale,1))}}
 /* Keep the marker next to its exact name, never detached on a line of its own. */
@@ -31,3 +31,5 @@
 @media(max-width:600px){.read-marker{min-width:32px;margin-inline:-7px -6px}}
 
 .read-occurrence.long{white-space:normal}
+
+@media(pointer:coarse){.read-view-segments button,.read-annotation-toggle{min-height:44px}}
