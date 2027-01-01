@@ -9,7 +9,7 @@ export async function checkVerseMeaning(url,browser){
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>requests.push(r.url()))
   await p.goto(url+'#Ps.24.15/drc')
   await p.getByRole('button',{name:'Psalm 24:15',exact:true}).waitFor()
-  assert.ok(!requests.some(x=>/\/VerseMeaningCard-|\/psalms-|\/matthew(?:[0-9]+(?:genealogy)?)?-|\/mark[0-9]+-/.test(x)))
+  assert.ok(!requests.some(x=>/\/VerseMeaningCard-|\/psalms-|\/matthew(?:[0-9]+(?:genealogy)?)?-|\/mark[0-9]+-|\/luke[0-9]+-/.test(x)))
   await p.getByRole('button',{name:'Study',exact:true}).tap()
   const dialog=p.getByRole('dialog'),guide=dialog.getByRole('region',{name:'What this verse means'})
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'psalm25-15')
@@ -128,6 +128,59 @@ export async function checkVerseMeaning(url,browser){
   await dialog.getByRole('group',{name:'Reading mode'}).getByRole('button',{name:'Deep study',exact:true}).tap()
   await guide.waitFor()
   assert.equal(await guide.getAttribute('data-verse-guide'),'mark16-19')
+  // A fresh Read view never fetches Luke commentary. Study explicitly
+  // requests the exact native guide, including wording differences.
+  await p.goto(url+'#Luke.2.2/drc')
+  await p.getByRole('button',{name:'Luke 2:2',exact:true}).waitFor()
+  assert.ok(!requests.some(x=>/\/luke[0-9]+-/.test(x)),'Read must not fetch Luke guide shards')
+  const lukeCases=[
+   ['Luke.2.2','drc','luke2-2',/apparent chronology is unresolved/],
+   ['Luke.2.22','vul','luke2-22',/does not specify his or her/],
+   ['Luke.2.22','cpdv','luke2-22',/her purification/],
+   ['Luke.17.36','kjv','luke17-36',/WEB is explicitly unavailable/],
+   ['Luke.17.37','web','luke17-37',/vultures/],
+   ['Luke.22.43','drc','luke22-43',/probable nonoriginal but ancient text/],
+   ['Luke.23.34','kjv','luke23-34',/No collective blame/],
+   ['Luke.24.51','web','luke24-51',/no forced chronology/]
+  ]
+  for(const [ref,edition,id,claim] of lukeCases){
+   await p.goto(url+'#study/'+ref+'/'+edition+'/guide')
+   await guide.waitFor()
+   assert.equal(await guide.getAttribute('data-verse-guide'),id)
+   assert.match(await guide.textContent(),claim)
+   assert.match(await guide.textContent(),new RegExp(ref.replace(/\./g,'[ .:]')+' · '+edition.toUpperCase()))
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
+  }
+  await p.goto(url+'#Luke.17.35/web')
+  await p.getByRole('button',{name:'Luke 17:35',exact:true}).tap()
+  const lukePicker=p.getByRole('dialog',{name:'Choose a passage',exact:true})
+  const lukeVerse=lukePicker.getByRole('combobox',{name:'Verse',exact:true})
+  assert.ok(await lukeVerse.locator('option[value="Luke.17.36"]').evaluate(option=>option.disabled))
+  await lukePicker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption('kjv')
+  assert.equal(await lukeVerse.locator('option[value="Luke.17.36"]').evaluate(option=>option.disabled),false)
+  await lukeVerse.selectOption('Luke.17.36')
+  await lukePicker.getByRole('button',{name:'Read selected verse',exact:true}).tap()
+  await p.getByRole('button',{name:'Luke 17:36',exact:true}).waitFor()
+  assert.equal(new URL(p.url()).hash,'#Luke.17.36/kjv')
+  await p.getByRole('button',{name:'Study',exact:true}).tap()
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'luke17-36')
+  await p.goto(url+'#study/Luke.2.2/drc/guide')
+  await guide.waitFor()
+  await guide.getByText(/Compare named readings/).tap()
+  await guide.getByLabel('Choose a source').selectOption('0')
+  const josephus=guide.getByRole('link',{name:/Josephus/})
+  await josephus.waitFor()
+  assert.equal(await josephus.getAttribute('href'),'https://lexundria.com/j_aj/18/wst')
+  assert.equal(await josephus.getAttribute('rel'),'noopener noreferrer')
+  for(const view of [{width:320,height:640},{width:393,height:852},{width:852,height:393}]){
+   await p.setViewportSize(view)
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Luke guide overflow at 200%')
+   await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'))
+  }
+  await p.setViewportSize({width:393,height:852})
+  await guide.getByRole('heading').scrollIntoViewIfNeeded()
+  await p.screenshot({path:'test-results/luke-verse-meaning-mobile.png',animations:'disabled'})
   await p.goto(url+'#study/Matt.1.25/web/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'matthew1-25')
   assert.match(await guide.textContent(),/does not, by itself, prove or disprove/)
@@ -185,6 +238,9 @@ export async function checkVerseMeaning(url,browser){
   await p.goto(url+'#study/Mark.16.19/drc/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'mark16-19')
   assert.match(await guide.textContent(),/traditional longer ending/)
+  await p.goto(url+'#study/Luke.24.51/web/guide')
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'luke24-51')
+  assert.match(await guide.textContent(),/no forced chronology/)
  }finally{await cached.close()}
  const research=await browser.newContext({viewport:{width:1440,height:920},serviceWorkers:'block',reducedMotion:'reduce'})
  const researchErrors=[],researchExternal=[]
@@ -237,7 +293,18 @@ export async function checkVerseMeaning(url,browser){
   await guide(evidence).waitFor()
   assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'mark9-2')
   assert.match(await guide(evidence).textContent(),/Mark 9:1 · DRC/)
-  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Luke 1:1')
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Luke 17:36')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor()
+  assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'luke17-36')
+  assert.match(await guide(evidence).textContent(),/WEB is explicitly unavailable/)
+  await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('web')
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Luke 17:36')
+  await evidence.getByText('Unavailable in WEB.',{exact:true}).waitFor()
+  assert.ok(await evidence.getByRole('button',{name:'Go',exact:true}).isDisabled())
+  assert.equal(await guide(evidence).count(),0)
+  await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('drc')
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('John 1:1')
   await evidence.getByRole('button',{name:'Go',exact:true}).click()
   await evidence.getByText(/expanded phrase-by-phrase explanation has not yet/).waitFor()
   assert.equal(await guide(evidence).count(),0)

@@ -68,6 +68,17 @@ const markChapter=(chapter,length,artifact)=>{
    })),status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed,publication:null}
  })
 }
+// Exact Luke intake witness: docs/luke-full-native-ledger.json. All
+// selectable native rows match their chapter and verse, except the single
+// unavailable WEB 17:36. Do not borrow another edition or adjacent row.
+const lukeLengths=[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]
+const lukeReview=chapterReview('04d358cd056978fe263582971b5ce37d8b2211cd','Luke 1–24 source locators, textual variants, original editorial explanations, exact native witness hashes and explicitly unavailable WEB Luke 17:36.')
+const lukeChapter=(chapter,length)=>Array.from({length},(_,i)=>{
+ const n=i+1
+ return {id:'luke'+chapter+'-'+n,book:'Luke',shard:'luke'+chapter,
+ refs:Object.fromEntries(meaningEditions.map(e=>[e,chapter===17&&n===36&&e==='web'?null:'Luke.'+chapter+'.'+n])),
+ status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed:lukeReview,publication:null}
+})
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -81,7 +92,8 @@ export const verseMeaningManifest=frozen([
  ...laterChapter(20,34,jerusalemReview),...laterChapter(21,46,jerusalemReview),...laterChapter(22,46,jerusalemReview),
  ...laterChapter(23,39,discourseReview),...laterChapter(24,51,discourseReview),...laterChapter(25,46,discourseReview),
  ...laterChapter(26,75,passionReview),...laterChapter(27,66,passionReview),...laterChapter(28,20,passionReview),
- ...markLengths.flatMap((length,i)=>markChapter(i+1,length,markReviews[i]))
+ ...markLengths.flatMap((length,i)=>markChapter(i+1,length,markReviews[i])),
+ ...lukeLengths.flatMap((length,i)=>lukeChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -125,7 +137,13 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  mark1:()=>import('./verseMeaning/mark1.js'),mark2:()=>import('./verseMeaning/mark2.js'),mark3:()=>import('./verseMeaning/mark3.js'),mark4:()=>import('./verseMeaning/mark4.js'),
  mark5:()=>import('./verseMeaning/mark5.js'),mark6:()=>import('./verseMeaning/mark6.js'),mark7:()=>import('./verseMeaning/mark7.js'),mark8:()=>import('./verseMeaning/mark8.js'),
  mark9:()=>import('./verseMeaning/mark9.js'),mark10:()=>import('./verseMeaning/mark10.js'),mark11:()=>import('./verseMeaning/mark11.js'),mark12:()=>import('./verseMeaning/mark12.js'),
- mark13:()=>import('./verseMeaning/mark13.js'),mark14:()=>import('./verseMeaning/mark14.js'),mark15:()=>import('./verseMeaning/mark15.js'),mark16:()=>import('./verseMeaning/mark16.js')}
+ mark13:()=>import('./verseMeaning/mark13.js'),mark14:()=>import('./verseMeaning/mark14.js'),mark15:()=>import('./verseMeaning/mark15.js'),mark16:()=>import('./verseMeaning/mark16.js'),
+ luke1:()=>import('./verseMeaning/luke1.js'),luke2:()=>import('./verseMeaning/luke2.js'),luke3:()=>import('./verseMeaning/luke3.js'),luke4:()=>import('./verseMeaning/luke4.js'),
+ luke5:()=>import('./verseMeaning/luke5.js'),luke6:()=>import('./verseMeaning/luke6.js'),luke7:()=>import('./verseMeaning/luke7.js'),luke8:()=>import('./verseMeaning/luke8.js'),
+ luke9:()=>import('./verseMeaning/luke9.js'),luke10:()=>import('./verseMeaning/luke10.js'),luke11:()=>import('./verseMeaning/luke11.js'),luke12:()=>import('./verseMeaning/luke12.js'),
+ luke13:()=>import('./verseMeaning/luke13.js'),luke14:()=>import('./verseMeaning/luke14.js'),luke15:()=>import('./verseMeaning/luke15.js'),luke16:()=>import('./verseMeaning/luke16.js'),
+ luke17:()=>import('./verseMeaning/luke17.js'),luke18:()=>import('./verseMeaning/luke18.js'),luke19:()=>import('./verseMeaning/luke19.js'),luke20:()=>import('./verseMeaning/luke20.js'),
+ luke21:()=>import('./verseMeaning/luke21.js'),luke22:()=>import('./verseMeaning/luke22.js'),luke23:()=>import('./verseMeaning/luke23.js'),luke24:()=>import('./verseMeaning/luke24.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

@@ -106,6 +106,8 @@ jobs:
           test -f "$app/public/study/patristic.bin"
           # Explicitly validate every Mark lazy source shard reached the unsigned iPhone app.
           python3 -c 'import pathlib,re,sys; found=[int(m.group(1)) for p in pathlib.Path(sys.argv[1]).glob("mark*-*.js") if (m:=re.fullmatch(r"mark([0-9]+)-[^.]+[.]js",p.name)) and p.stat().st_size>0]; assert sorted(found)==list(range(1,17)), found' "$app/public/assets"
+          # All 24 Luke source shards must be packaged; no network fallback.
+          python3 -c 'import pathlib,re,sys; found=[int(m.group(1)) for p in pathlib.Path(sys.argv[1]).glob("luke*-*.js") if (m:=re.fullmatch(r"luke([0-9]+)-[^.]+[.]js",p.name)) and p.stat().st_size>0]; assert sorted(found)==list(range(1,25)), found' "$app/public/assets"
           test -f "$app/PrivacyInfo.xcprivacy"
           python3 -c 'import json,sys; plugins=json.load(open(sys.argv[1]))["plugins"]; assert all(plugins[name]["disabled"] is True for name in ("CapacitorHttp","CapacitorCookies"))' "$app/capacitor.config.json"
           /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist" | grep -Fx io.github.tbols2721.mappaverbi

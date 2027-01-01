@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": 1,
+  "baseline": "437c19fe7828a5af01711ba4ec7f6408c0673ad7",
+  "editorialParent": "ef691a8a232a5b918046ed62bdcc190f03762898",
+  "scope": "Source-only observation of exact native annotation rows; no global linking proposals, no runtime changes.",
+  "counts": {
+    "4": {
+      "drc": {
+        "rows": 44,
+        "annotatedRows": 15,
+        "mentions": 23
+      },
+      "vul": {
+        "rows": 44,
+        "annotatedRows": 12,
+        "mentions": 13
+      },
+      "cpdv": {
+        "rows": 44,
+        "annotatedRows": 17,
+        "mentions": 26
+      },
+      "kjv": {
+        "rows": 44,
+        "annotatedRows": 16,
+        "mentions": 25
+      },
+      "web": {
+        "rows": 44,
+        "annotatedRows": 16,
+        "mentions": 25
+      }
+    },
+    "5": {
+      "drc": {
+        "rows": 39,
+        "annotatedRows": 14,
+        "mentions": 21
+      },
+      "vul": {
+        "rows": 39,
+        "annotatedRows": 8,
+        "mentions": 8
+      },
+      "cpdv": {
+        "rows": 39,
+        "annotatedRows": 14,
+        "mentions": 21
+      },
+      "kjv": {
+        "rows": 39,
+        "annotatedRows": 15,
+        "mentions": 21
+      },
+      "web": {
+        "rows": 39,
+        "annotatedRows": 15,
+        "mentions": 22
+      }
+    },
+    "6": {
+      "drc": {
+        "rows": 49,
+        "annotatedRows": 7,
+        "mentions": 22
+      },
+      "vul": {
+        "rows": 49,
+        "annotatedRows": 3,
+        "mentions": 4
+      },
+      "cpdv": {
+        "rows": 49,
+        "annotatedRows": 7,
+        "mentions": 23
+      },
+      "kjv": {
+        "rows": 49,
+        "annotatedRows": 7,
+        "mentions": 20
+      },
+      "web": {
+        "rows": 49,
+        "annotatedRows": 7,
+        "mentions": 23
+      }
+    }
+  },
+  "selected": {
+    "Luke.4.16": {
+      "drc": {
+        "textSha256": "d2ff9464f4c4dfc204397d5158e791d1e06476d57d2366839a7246d497a6f33f",
+        "textLength": 150,
+        "mentions": [
+          {
+            "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+            "surface": "Nazareth",
+            "start": 15,
+            "end": 23
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "084451eea9fd9ee09932aee48cc9cdd6990de77960bbea450117e002d852324f",
+        "textLength": 123,
+        "mentions": [
+          {
+            "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+            "surface": "Nazareth",
+            "start": 9,
+            "end": 17
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "f0e79e4fccc71fa5e1636142dddc1e71ff6f7315def6e735df0bb70476b168db",
+        "textLength": 154,
+        "mentions": [
+          {
+            "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+            "surface": "Nazareth",
+            "start": 15,
+            "end": 23
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "a4466699dc72b630eb71491fed0b0a9291414fda01753e75ba7ffb734d589407",
+        "textLength": 151,
+        "mentions": [
+          {
+            "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+            "surface": "Nazareth",
+            "start": 15,
+            "end": 23
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "480fe0dc0147b7e45471e042a0023b88fabfc4bab78a8b948afdff953de42876",
+        "textLength": 142,
+        "mentions": [
+          {
+            "id": "place-step-9f540bf1e0c1dbad5d88f8d9",
+            "surface": "Nazareth",
+            "start": 11,
+            "end": 19
+          }
+        ]
+      }
+    },
+    "Luke.4.17": {
+      "drc": {
+        "textSha256": "36dde2eac21c287ac330664627d6960eb0a78030764d3a1ebada7375a094784b",
+        "textLength": 128,
+        "mentions": []
+      },
+      "vul": {
+        "textSha256": "4e9a7f594217acdc4e6e0fba1f6e2be199be0abb606cdac8db41f17f5b502c59",
+        "textLength": 98,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "029be78d75d342576091f0fa753281cd465c028176707edd81b33a85921d17df",
+        "textLength": 123,
+        "mentions": [
+          {
+            "id": "person-step-538c7cd892e906d4948b8a8b",
+            "surface": "Isaiah",
+            "start": 28,
+            "end": 34
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "05c9ba02fee636e9ab284da34b10fa86cfe365b8a64cea4c5e8123329f5c8ad8",
+        "textLength": 138,
+        "mentions": [
+          {
+            "id": "person-step-538c7cd892e906d4948b8a8b",
+            "surface": "Esaias",
+            "start": 57,
+            "end": 63
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "e3c154307c78fe495ac34e19db811ddfe92dbbf4786465655ebb6c5f719a934b",
+        "textLength": 111,
+        "mentions": [
+          {
+            "id": "person-step-538c7cd892e906d4948b8a8b",
+            "surface": "Isaiah",
+            "start": 24,
+            "end": 30
+          }
+        ]
+      }
+    },
+    "Luke.4.22": {
+      "drc": {
+        "textSha256": "69da3de503dde9d0d18d5bd24d36a9144050cd33fc2e0537957ecb005dc0e72c",
+        "textLength": 147,
+        "mentions": [
+          {
+            "id": "person-step-2b7de82c667a8e7c830d33bb",
+            "surface": "Joseph",
+            "start": 140,
+            "end": 146
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "d8aaded498e56b7e63472d21532823e4989f68c047a494d9c12d81222436bf25",
+        "textLength": 138,
+        "mentions": [
+          {
+            "id": "person-step-2b7de82c667a8e7c830d33bb",
+            "surface": "Joseph",
+            "start": 131,
+            "end": 137
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "a388b7270254530dfc53655326a843ec2fb35d3527d02c7599a67a980abe68dd",
+        "textLength": 154,
+        "mentions": [
+          {
+            "id": "person-step-2b7de82c667a8e7c830d33bb",
+            "surface": "Joseph",
+            "start": 146,
+            "end": 152
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "fabe5764dcbb5905b2356c1fce5819dbb235beac09fc4517a5f8ba802e07c2b9",
+        "textLength": 135,
+        "mentions": [
+          {
+            "id": "person-step-2b7de82c667a8e7c830d33bb",
+            "surface": "Joseph",
+            "start": 122,
+            "end": 128
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "f849e5b611564097a92842aed9e0f5f98dd7f856d8e99f880b45b48ffce26e97",
+        "textLength": 134,
+        "mentions": [
+          {
+            "id": "person-step-2b7de82c667a8e7c830d33bb",
+            "surface": "Joseph",
+            "start": 120,
+            "end": 126
+          }
+        ]
+      }
+    },
+    "Luke.4.23": {
+      "drc": {
+        "textSha256": "efa944b26d582184df714a96b6f2e59cbe4e4796c62c61ba7866e7a721f44726",
+        "textLength": 177,
+        "mentions": []
+      },
+      "vul": {
+        "textSha256": "47e0635e8f18e7787852185fc6450cfae127108896587e613d2f8c6a33d11734",
+        "textLength": 138,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "c4cb56095d63a45777cde289aa5911a041463268ddd33fdfd8a0885b7a7ed4be",
+        "textLength": 195,
+        "mentions": [
+          {
+            "id": "place-step-e9e3d4ca133be6e7084667cc",
+            "surface": "Capernaum",
+            "start": 150,
+            "end": 159
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "c2fbd627b2457946874efa1cb97383250dc4939d360f43ef8700a6187128b795",
+        "textLength": 161,
+        "mentions": [
+          {
+            "id": "place-step-e9e3d4ca133be6e7084667cc",
+            "surface": "Capernaum",
+            "start": 122,
+            "end": 131
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "e7a1c9c85bdfee87a973179dcb3d79a43242260ebe9d698184b61083c34e042d",
+        "textLength": 160,
+        "mentions": [
+          {
+            "id": "place-step-e9e3d4ca133be6e7084667cc",
+            "surface": "Capernaum",
+            "start": 117,
+            "end": 126
+          }
+        ]
+      }
+    },
+    "Luke.4.25": {
+      "drc": {
+        "textSha256": "deeab2e802666e843a436e072e924f19e1fb5a31680bcedeb6ef77abbf757032",
+        "textLength": 185,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elias",
+            "start": 61,
+            "end": 66
+          },
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 70,
+            "end": 76
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "537f9f77288212601af84a641e4bfc29c8c798cdc81d765aac36a7860177fa8e",
+        "textLength": 165,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "0632dc2ac42281e67872498f7550ccd9cc6d08c5c1a7043004a66b90915ed485",
+        "textLength": 201,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elijah",
+            "start": 62,
+            "end": 68
+          },
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 72,
+            "end": 78
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "caa889111d18916f48207917be0233facb358b2d5c1c0fa4d3fbecf540971714",
+        "textLength": 178,
+        "mentions": [
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 47,
+            "end": 53
+          },
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elias",
+            "start": 69,
+            "end": 74
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "e104607af4c00aa90b41bf03899fc78a0e28ef0ac5b2088d30429188a8faea95",
+        "textLength": 174,
+        "mentions": [
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 48,
+            "end": 54
+          },
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elijah",
+            "start": 70,
+            "end": 76
+          }
+        ]
+      }
+    },
+    "Luke.4.26": {
+      "drc": {
+        "textSha256": "3201296ecb35482ed47751da2a073353a91666e3ec89f39d3e5d0ce026b49aa8",
+        "textLength": 78,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elias",
+            "start": 24,
+            "end": 29
+          },
+          {
+            "id": "place-step-42b7df8e28e9b131c4346d2b",
+            "surface": "Sarepta",
+            "start": 43,
+            "end": 50
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 54,
+            "end": 59
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "10e8aaca9b70e57d59ec8703c0053cf3443a122434e3f798f42642143af05094",
+        "textLength": 83,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elias",
+            "start": 32,
+            "end": 37
+          },
+          {
+            "id": "place-step-42b7df8e28e9b131c4346d2b",
+            "surface": "Sarepta",
+            "start": 47,
+            "end": 54
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "6fdfb427cfa684c0bcc5cd37f25c62acd887581b9eff0af103aa10973d36dc7c",
+        "textLength": 95,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elijah",
+            "start": 25,
+            "end": 31
+          },
+          {
+            "id": "place-step-42b7df8e28e9b131c4346d2b",
+            "surface": "Zarephath",
+            "start": 48,
+            "end": 57
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 61,
+            "end": 66
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "aabf6bd48a6cb3c77d097a7b90f3ba4613d48bbf2a319b0dd9d19f611cfef3c7",
+        "textLength": 104,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elias",
+            "start": 26,
+            "end": 31
+          },
+          {
+            "id": "place-step-42b7df8e28e9b131c4346d2b",
+            "surface": "Sarepta",
+            "start": 48,
+            "end": 55
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 67,
+            "end": 72
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "c13d283b1d7ae62ac69f4a9b847b294a34b45520ef008ab1055bae72907f5b0f",
+        "textLength": 103,
+        "mentions": [
+          {
+            "id": "person-step-b53990e6e50394d73c2c015a",
+            "surface": "Elijah",
+            "start": 0,
+            "end": 6
+          },
+          {
+            "id": "place-step-42b7df8e28e9b131c4346d2b",
+            "surface": "Zarephath",
+            "start": 43,
+            "end": 52
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 69,
+            "end": 74
+          }
+        ]
+      }
+    },
+    "Luke.4.27": {
+      "drc": {
+        "textSha256": "277c04b325444979f6c1b7f32df9c1854f19ff133f6cb14d68eb3ec7144eb209",
+        "textLength": 125,
+        "mentions": [
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 30,
+            "end": 36
+          },
+          {
+            "id": "person-step-9d1f864f5ce93c895109ba8e",
+            "surface": "Eliseus",
+            "start": 52,
+            "end": 59
+          },
+          {
+            "id": "person-step-a59f56844e3cfc65b31b2bd6",
+            "surface": "Naaman",
+            "start": 107,
+            "end": 113
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "2e210aac351b490b78ad560e106a44236c86b4d8a53e8689250e295db9a82b5a",
+        "textLength": 99,
+        "mentions": [
+          {
+            "id": "person-step-a59f56844e3cfc65b31b2bd6",
+            "surface": "Naaman",
+            "start": 86,
+            "end": 92
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "7b76791f5f3a7412729578d00d73dffe84cd96ac6f97381a056d34222c19903d",
+        "textLength": 121,
+        "mentions": [
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 30,
+            "end": 36
+          },
+          {
+            "id": "person-step-9d1f864f5ce93c895109ba8e",
+            "surface": "Elisha",
+            "start": 55,
+            "end": 61
+          },
+          {
+            "id": "person-step-a59f56844e3cfc65b31b2bd6",
+            "surface": "Naaman",
+            "start": 102,
+            "end": 108
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "1198681d77aec56e9b2717d698940532ef60b9712d9a52fc443f29e1764db5a8",
+        "textLength": 123,
+        "mentions": [
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 24,
+            "end": 30
+          },
+          {
+            "id": "person-step-9d1f864f5ce93c895109ba8e",
+            "surface": "Eliseus",
+            "start": 46,
+            "end": 53
+          },
+          {
+            "id": "person-step-a59f56844e3cfc65b31b2bd6",
+            "surface": "Naaman",
+            "start": 105,
+            "end": 111
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "fd09d318f106a405140313138250f2f6281228ad496a5a18e0ba025fa7421ee0",
+        "textLength": 129,
+        "mentions": [
+          {
+            "id": "person-step-cd45282aad98e6aca49779b9",
+            "surface": "Israel",
+            "start": 26,
+            "end": 32
+          },
+          {
+            "id": "person-step-9d1f864f5ce93c895109ba8e",
+            "surface": "Elisha",
+            "start": 48,
+            "end": 54
+          },
+          {
+            "id": "person-step-a59f56844e3cfc65b31b2bd6",
+            "surface": "Naaman",
+            "start": 109,
+            "end": 115
+          }
+        ]
+      }
+    },
+    "Luke.4.31": {
+      "drc": {
+        "textSha256": "a1aacc3eaa3a2e9dda9f1ef80616360b794a66847d14ada231910ffa529fb540",
+        "textLength": 98,
+        "mentions": [
+          {
+            "id": "place-step-b5a8b9e5f226d97d9a573366",
+            "surface": "Galilee",
+            "start": 44,
+            "end": 51
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "77d10a624a378c9ec1a00d1f8bc0a08448f7d2bf4d8a5574f5f0f445b4ca5e6d",
+        "textLength": 76,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "b60deffc33a56ada11589d7b89daa560024c2c6570a65b4110b64f7931083be8",
+        "textLength": 91,
+        "mentions": [
+          {
+            "id": "place-step-e9e3d4ca133be6e7084667cc",
+            "surface": "Capernaum",
+            "start": 20,
+            "end": 29
+          },
+          {
+            "id": "place-step-b5a8b9e5f226d97d9a573366",
+            "surface": "Galilee",
+            "start": 41,
+            "end": 48
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "ba9b0eb61709cd49fc723648d3b23164dc4e886395ea6ad00b6901255c1b16d1",
+        "textLength": 83,
+        "mentions": [
+          {
+            "id": "place-step-e9e3d4ca133be6e7084667cc",
+            "surface": "Capernaum",
+            "start": 17,
+            "end": 26
+          },
+          {
+            "id": "place-step-b5a8b9e5f226d97d9a573366",
+            "surface": "Galilee",
+            "start": 38,
+            "end": 45
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "17d3b31693820b6a56118bb46d258b8b65ef35b07e604610e28d75e316ec0ef0",
+        "textLength": 86,
+        "mentions": [
+          {
+            "id": "place-step-e9e3d4ca133be6e7084667cc",
+            "surface": "Capernaum",
+            "start": 16,
+            "end": 25
+          },
+          {
+            "id": "place-step-b5a8b9e5f226d97d9a573366",
+            "surface": "Galilee",
+            "start": 37,
+            "end": 44
+          }
+        ]
+      }
+    },
+    "Luke.5.1": {
+      "drc": {
+        "textSha256": "74966b9f77f72dd421687b3a50c20ab751b1ed41491dadd630c1a0b547bf61e7",
+        "textLength": 123,
+        "mentions": []
+      },
+      "vul": {
+        "textSha256": "add048abbb6134e7efa036debf6473cbe896b2b4f06970141e09e702eafe25bb",
+        "textLength": 109,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "86953c7c8f21075b862d9a9aacd5625b8e394e08ac0d9af36e6f5389980e9fd9",
+        "textLength": 144,
+        "mentions": []
+      },
+      "kjv": {
+        "textSha256": "ebbc2e0a675d364062057b262a284ac36a52cd6955d2531574fffa41319177f9",
+        "textLength": 118,
+        "mentions": [
+          {
+            "id": "place-step-c3fd66fb6870f43cc875e931",
+            "surface": "Gennesaret",
+            "start": 107,
+            "end": 117
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "d735bb0ccf81f9b6f4f4e731ab01db30fa6523063006955ea0218c44cd84a0ca",
+        "textLength": 108,
+        "mentions": [
+          {
+            "id": "place-step-c3fd66fb6870f43cc875e931",
+            "surface": "Gennesaret",
+            "start": 97,
+            "end": 107
+          }
+        ]
+      }
+    },
+    "Luke.5.8": {
+      "drc": {
+        "textSha256": "fc2f99186375fa4a13465a9fbdbd191050d27310aee671d14e06e039da59b7b8",
+        "textLength": 112,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 11,
+            "end": 16
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 17,
+            "end": 22
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 44,
+            "end": 49
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "241259aa7a3213169d3e4529901db3969e20c4f318a1f8b66f74196ae616ff23",
+        "textLength": 104,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 17,
+            "end": 22
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "443ee26610347ebfa8dcdc17820a51f64178e58867e05a8fc7ce8c65d078d4e4",
+        "textLength": 126,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 9,
+            "end": 14
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 15,
+            "end": 20
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 65,
+            "end": 70
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "ba4e3b77ac7a2b07b0004c7c2f92ae9b4011e5588f10ea7a9e72367390cb5b7e",
+        "textLength": 109,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 5,
+            "end": 10
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 11,
+            "end": 16
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 41,
+            "end": 46
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "b9735ab3ef86b0543f96bc1e1781597832db2067df3ffe9f0f7d4a786fc4d1de",
+        "textLength": 114,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 4,
+            "end": 9
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 10,
+            "end": 15
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 46,
+            "end": 51
+          }
+        ]
+      }
+    },
+    "Luke.5.10": {
+      "drc": {
+        "textSha256": "585c3803acb598fd9a19b18041dc6e04c3ce0d7e60f867b7bcf8be176db29f97",
+        "textLength": 154,
+        "mentions": [
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 17,
+            "end": 22
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 27,
+            "end": 31
+          },
+          {
+            "id": "person-step-73073a21ae8b70b1f57a8916",
+            "surface": "Zebedee",
+            "start": 45,
+            "end": 52
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 85,
+            "end": 90
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "0d1b4b34ef4f4c6bf389d1d9f151aa597931da70e1e6eea15449832ac01fcbc5",
+        "textLength": 147,
+        "mentions": [
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 95,
+            "end": 100
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "345ff67193bda21335ba50ddb8ebddbc27b512b947d20727d7a6a01903c18fa2",
+        "textLength": 175,
+        "mentions": [
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 25,
+            "end": 30
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 35,
+            "end": 39
+          },
+          {
+            "id": "person-step-73073a21ae8b70b1f57a8916",
+            "surface": "Zebedee",
+            "start": 53,
+            "end": 60
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 96,
+            "end": 101
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "45f958c1664eae8d30796f52627c87949dad30e7f971c3af33f2b60e96897e17",
+        "textLength": 160,
+        "mentions": [
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 16,
+            "end": 21
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 27,
+            "end": 31
+          },
+          {
+            "id": "person-step-73073a21ae8b70b1f57a8916",
+            "surface": "Zebedee",
+            "start": 45,
+            "end": 52
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 90,
+            "end": 95
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "d78d63f5d6cfbc1419e8c784f3f52e7dd90e23c3b2024dd5faab088ec07feacc",
+        "textLength": 166,
+        "mentions": [
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 17,
+            "end": 22
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 27,
+            "end": 31
+          },
+          {
+            "id": "person-step-73073a21ae8b70b1f57a8916",
+            "surface": "Zebedee",
+            "start": 41,
+            "end": 48
+          },
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 80,
+            "end": 85
+          }
+        ]
+      }
+    },
+    "Luke.5.27": {
+      "drc": {
+        "textSha256": "1d5a54cb56588a9292a0039f2b65fa66e937a99f9d43d89c6355f62b55825c87",
+        "textLength": 133,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Levi",
+            "start": 63,
+            "end": 67
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "963759cacc094e60ff1f4250dabf02bee8bfdf0d44f3fef0ea727d188fc2f4b5",
+        "textLength": 98,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Levi",
+            "start": 46,
+            "end": 50
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "21706e258ea966bcb3d64f93777917a5c578a65bebaf2c4d0590b3ca4a4e2cfc",
+        "textLength": 139,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Levi",
+            "start": 70,
+            "end": 74
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "c89b374ee9686473b81776cf33839ba95cc3b36263238a6e4108f9817f97038c",
+        "textLength": 136,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Levi",
+            "start": 64,
+            "end": 68
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "d84638aaaaac7cdaaf1bbe6b124d392d05cbb3cc1507e4bcfa78b9153ef8c0f2",
+        "textLength": 122,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Levi",
+            "start": 61,
+            "end": 65
+          }
+        ]
+      }
+    },
+    "Luke.6.3": {
+      "drc": {
+        "textSha256": "8393f177e1c275faf86726fc1e7077c39368187f8ae19447424e50a69a732b73",
+        "textLength": 135,
+        "mentions": [
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 4,
+            "end": 9
+          },
+          {
+            "id": "person-step-9a228b4f1e01022d029b8489",
+            "surface": "David",
+            "start": 72,
+            "end": 77
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "f6cdb173f5067239deb1841dd6c2e35892f2927679a7e424243ade38d9f6a9cf",
+        "textLength": 112,
+        "mentions": [
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 14,
+            "end": 19
+          },
+          {
+            "id": "person-step-9a228b4f1e01022d029b8489",
+            "surface": "David",
+            "start": 63,
+            "end": 68
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "34be81250b4ff892dc54a2ba53549487d84d7b255077ff3943ba56ecc1e21a63",
+        "textLength": 124,
+        "mentions": [
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 24,
+            "end": 29
+          },
+          {
+            "id": "person-step-9a228b4f1e01022d029b8489",
+            "surface": "David",
+            "start": 66,
+            "end": 71
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "02e73cd96cee5cfa7440646b8dd980e5bdf8fb9a8fd1593675ddf36b60d35091",
+        "textLength": 139,
+        "mentions": [
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 4,
+            "end": 9
+          },
+          {
+            "id": "person-step-9a228b4f1e01022d029b8489",
+            "surface": "David",
+            "start": 70,
+            "end": 75
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "c4114b6f62f2c5ab3df433e515c579f5c1543037d4d82fec9c7b3aefe4dd61f6",
+        "textLength": 113,
+        "mentions": [
+          {
+            "id": "person-step-c3bf99855080c4f3ec093537",
+            "surface": "Jesus",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "id": "person-step-9a228b4f1e01022d029b8489",
+            "surface": "David",
+            "start": 52,
+            "end": 57
+          }
+        ]
+      }
+    },
+    "Luke.6.14": {
+      "drc": {
+        "textSha256": "848acd7be53e080a632844d5addc408e37dea351584bbce34f117637876ea9de",
+        "textLength": 94,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 24,
+            "end": 29
+          },
+          {
+            "id": "person-step-40e93ea387135070cad60f5b",
+            "surface": "Andrew",
+            "start": 35,
+            "end": 41
+          },
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 55,
+            "end": 60
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 65,
+            "end": 69
+          },
+          {
+            "id": "person-step-b071fa86f1542ece948d074a",
+            "surface": "Philip",
+            "start": 71,
+            "end": 77
+          },
+          {
+            "id": "person-step-979baef8b94af43ccab54da9",
+            "surface": "Bartholomew",
+            "start": 82,
+            "end": 93
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "69064293551b34fe2cbb0482e4d25e6d785ee097696a53967f21cf7610eb7307",
+        "textLength": 108,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "848acd7be53e080a632844d5addc408e37dea351584bbce34f117637876ea9de",
+        "textLength": 94,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 24,
+            "end": 29
+          },
+          {
+            "id": "person-step-40e93ea387135070cad60f5b",
+            "surface": "Andrew",
+            "start": 35,
+            "end": 41
+          },
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 55,
+            "end": 60
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 65,
+            "end": 69
+          },
+          {
+            "id": "person-step-b071fa86f1542ece948d074a",
+            "surface": "Philip",
+            "start": 71,
+            "end": 77
+          },
+          {
+            "id": "person-step-979baef8b94af43ccab54da9",
+            "surface": "Bartholomew",
+            "start": 82,
+            "end": 93
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "f4471f8397c74253e46229e433a00faa3bcf5f639fadd9efcdeae8823d72f825",
+        "textLength": 98,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 27,
+            "end": 32
+          },
+          {
+            "id": "person-step-40e93ea387135070cad60f5b",
+            "surface": "Andrew",
+            "start": 39,
+            "end": 45
+          },
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 59,
+            "end": 64
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 69,
+            "end": 73
+          },
+          {
+            "id": "person-step-b071fa86f1542ece948d074a",
+            "surface": "Philip",
+            "start": 75,
+            "end": 81
+          },
+          {
+            "id": "person-step-979baef8b94af43ccab54da9",
+            "surface": "Bartholomew",
+            "start": 86,
+            "end": 97
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "4587cf1917cc6ab1c0e8226730d1ffd548b3256f4e6a1a352442b2e9b1cebf1b",
+        "textLength": 87,
+        "mentions": [
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Simon",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "id": "person-step-85d9ea56672b7bae98facee8",
+            "surface": "Peter",
+            "start": 26,
+            "end": 31
+          },
+          {
+            "id": "person-step-40e93ea387135070cad60f5b",
+            "surface": "Andrew",
+            "start": 33,
+            "end": 39
+          },
+          {
+            "id": "person-step-3c5969f14e9e74d4c32a9556",
+            "surface": "James",
+            "start": 54,
+            "end": 59
+          },
+          {
+            "id": "person-step-4b7891151261c239a7aadd8e",
+            "surface": "John",
+            "start": 61,
+            "end": 65
+          },
+          {
+            "id": "person-step-b071fa86f1542ece948d074a",
+            "surface": "Philip",
+            "start": 67,
+            "end": 73
+          },
+          {
+            "id": "person-step-979baef8b94af43ccab54da9",
+            "surface": "Bartholomew",
+            "start": 75,
+            "end": 86
+          }
+        ]
+      }
+    },
+    "Luke.6.15": {
+      "drc": {
+        "textSha256": "d8cbf9ffa5b2ce711d0daab05088c1b34dcbe13e0955642eb20ee45f93f979da",
+        "textLength": 78,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Matthew",
+            "start": 0,
+            "end": 7
+          },
+          {
+            "id": "person-step-1cc0e38f93a965d60b26a0a8",
+            "surface": "Thomas",
+            "start": 12,
+            "end": 18
+          },
+          {
+            "id": "person-step-042dd7ae8d525dbdcf85d692",
+            "surface": "James",
+            "start": 20,
+            "end": 25
+          },
+          {
+            "id": "person-step-d0df046b28b7489d1e71d81a",
+            "surface": "Alpheus",
+            "start": 37,
+            "end": 44
+          },
+          {
+            "id": "person-step-6163a7de89c5fafa9d9dab27",
+            "surface": "Simon",
+            "start": 50,
+            "end": 55
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "6f53cb7f0e911ce52b6d722b061df8fac19d6e2ae8d73924cdc76c81f2a6530f",
+        "textLength": 69,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "6be381e369c3169c3a608f7a9dfb3b5c9ae81796c4b2ece37b6a4a4a325663c5",
+        "textLength": 74,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Matthew",
+            "start": 0,
+            "end": 7
+          },
+          {
+            "id": "person-step-1cc0e38f93a965d60b26a0a8",
+            "surface": "Thomas",
+            "start": 12,
+            "end": 18
+          },
+          {
+            "id": "person-step-042dd7ae8d525dbdcf85d692",
+            "surface": "James",
+            "start": 20,
+            "end": 25
+          },
+          {
+            "id": "person-step-d0df046b28b7489d1e71d81a",
+            "surface": "Alphaeus",
+            "start": 29,
+            "end": 37
+          },
+          {
+            "id": "person-step-6163a7de89c5fafa9d9dab27",
+            "surface": "Simon",
+            "start": 43,
+            "end": 48
+          },
+          {
+            "id": "person-step-6163a7de89c5fafa9d9dab27",
+            "surface": "Zealot",
+            "start": 67,
+            "end": 73
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "441ad231f924d06955af4e7fe4992d583d93d9dc48689cf0459303541baea006",
+        "textLength": 72,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Matthew",
+            "start": 0,
+            "end": 7
+          },
+          {
+            "id": "person-step-1cc0e38f93a965d60b26a0a8",
+            "surface": "Thomas",
+            "start": 12,
+            "end": 18
+          },
+          {
+            "id": "person-step-042dd7ae8d525dbdcf85d692",
+            "surface": "James",
+            "start": 20,
+            "end": 25
+          },
+          {
+            "id": "person-step-6163a7de89c5fafa9d9dab27",
+            "surface": "Simon",
+            "start": 51,
+            "end": 56
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "47e29aac82fb74aadce46aada53158878b2b54c2c850ff2b4df1d23430429617",
+        "textLength": 76,
+        "mentions": [
+          {
+            "id": "person-step-255f76116ff10402b112e00e",
+            "surface": "Matthew",
+            "start": 0,
+            "end": 7
+          },
+          {
+            "id": "person-step-1cc0e38f93a965d60b26a0a8",
+            "surface": "Thomas",
+            "start": 9,
+            "end": 15
+          },
+          {
+            "id": "person-step-042dd7ae8d525dbdcf85d692",
+            "surface": "James",
+            "start": 17,
+            "end": 22
+          },
+          {
+            "id": "person-step-d0df046b28b7489d1e71d81a",
+            "surface": "Alphaeus",
+            "start": 34,
+            "end": 42
+          },
+          {
+            "id": "person-step-6163a7de89c5fafa9d9dab27",
+            "surface": "Simon",
+            "start": 44,
+            "end": 49
+          },
+          {
+            "id": "person-step-6163a7de89c5fafa9d9dab27",
+            "surface": "Zealot",
+            "start": 69,
+            "end": 75
+          }
+        ]
+      }
+    },
+    "Luke.6.16": {
+      "drc": {
+        "textSha256": "d9741b0473d571df2ca2b452ccdad6ae23ca3d29c4df0b571f29ea72ae961d75",
+        "textLength": 71,
+        "mentions": [
+          {
+            "id": "person-step-57f3b56bbceee33d0ce412c2",
+            "surface": "James",
+            "start": 24,
+            "end": 29
+          },
+          {
+            "id": "person-step-0083e1701c415e639b65a359",
+            "surface": "Iscariot",
+            "start": 41,
+            "end": 49
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "32866951926f93e7b670479c59671339dc37db3df4ca0ddbb21ede419ab38dc2",
+        "textLength": 56,
+        "mentions": []
+      },
+      "cpdv": {
+        "textSha256": "e1d1769b9dba4b110988fe5f3aa35b3189a7b5ef25bc914f68e602aa93ee274f",
+        "textLength": 57,
+        "mentions": [
+          {
+            "id": "person-step-57f3b56bbceee33d0ce412c2",
+            "surface": "James",
+            "start": 12,
+            "end": 17
+          },
+          {
+            "id": "person-step-0083e1701c415e639b65a359",
+            "surface": "Iscariot",
+            "start": 29,
+            "end": 37
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "63fab4506856ac34b7378dc5003fc6b2679edfa5d0c7c6184360bcbc4621db88",
+        "textLength": 79,
+        "mentions": [
+          {
+            "id": "person-step-57f3b56bbceee33d0ce412c2",
+            "surface": "James",
+            "start": 25,
+            "end": 30
+          },
+          {
+            "id": "person-step-0083e1701c415e639b65a359",
+            "surface": "Iscariot",
+            "start": 42,
+            "end": 50
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "2c0e390c8072f823ecc5c16788460d2e2edc4a66efcbe7dd197cb351dc8d6ea6",
+        "textLength": 70,
+        "mentions": [
+          {
+            "id": "person-step-57f3b56bbceee33d0ce412c2",
+            "surface": "James",
+            "start": 17,
+            "end": 22
+          },
+          {
+            "id": "person-step-0083e1701c415e639b65a359",
+            "surface": "Iscariot",
+            "start": 34,
+            "end": 42
+          }
+        ]
+      }
+    },
+    "Luke.6.17": {
+      "drc": {
+        "textSha256": "b76307d82bf090f683812cb00a7131bdb6d7210f2a2595e8e99433f94f34270b",
+        "textLength": 195,
+        "mentions": [
+          {
+            "id": "place-step-12c43a87ff58460a6e7955c1",
+            "surface": "Judea",
+            "start": 133,
+            "end": 138
+          },
+          {
+            "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+            "surface": "Jerusalem",
+            "start": 143,
+            "end": 152
+          },
+          {
+            "id": "place-step-9cd16c41249ccfc788c0a6d6",
+            "surface": "Tyre",
+            "start": 180,
+            "end": 184
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 189,
+            "end": 194
+          }
+        ]
+      },
+      "vul": {
+        "textSha256": "83b568638ef4f98ec06ea936b396916a29c895e2be3a9b3dcb6e6cd6b3f63dba",
+        "textLength": 169,
+        "mentions": [
+          {
+            "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+            "surface": "Jerusalem",
+            "start": 125,
+            "end": 134
+          }
+        ]
+      },
+      "cpdv": {
+        "textSha256": "8610e0ce3f157fe9b621ed2a22d15548c989c38f1e0093aa0e2b357c8081c7f5",
+        "textLength": 190,
+        "mentions": [
+          {
+            "id": "place-step-12c43a87ff58460a6e7955c1",
+            "surface": "Judea",
+            "start": 133,
+            "end": 138
+          },
+          {
+            "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+            "surface": "Jerusalem",
+            "start": 143,
+            "end": 152
+          },
+          {
+            "id": "place-step-9cd16c41249ccfc788c0a6d6",
+            "surface": "Tyre",
+            "start": 175,
+            "end": 179
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 184,
+            "end": 189
+          }
+        ]
+      },
+      "kjv": {
+        "textSha256": "3f9d842ce38f1f832d9901886e4ab6c0bfa08dd0a5362cea47c2492d45d13130",
+        "textLength": 252,
+        "mentions": [
+          {
+            "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+            "surface": "Jerusalem",
+            "start": 140,
+            "end": 149
+          },
+          {
+            "id": "place-step-9cd16c41249ccfc788c0a6d6",
+            "surface": "Tyre",
+            "start": 177,
+            "end": 181
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 186,
+            "end": 191
+          }
+        ]
+      },
+      "web": {
+        "textSha256": "7abee8b15cd07efcf2e0e524f7cd95780b62545bd1c3b2e11005d8cb45b38732",
+        "textLength": 236,
+        "mentions": [
+          {
+            "id": "place-step-12c43a87ff58460a6e7955c1",
+            "surface": "Judea",
+            "start": 123,
+            "end": 128
+          },
+          {
+            "id": "place-step-dd9d8721dd5f0fafd19c3ef6",
+            "surface": "Jerusalem",
+            "start": 133,
+            "end": 142
+          },
+          {
+            "id": "place-step-9cd16c41249ccfc788c0a6d6",
+            "surface": "Tyre",
+            "start": 164,
+            "end": 168
+          },
+          {
+            "id": "place-step-b197ab23ace8a2ab7a9d9fb5",
+            "surface": "Sidon",
+            "start": 173,
+            "end": 178
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2246 @@
+[
+  {
+    "id": "luke4-1",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.1",
+      "vul": "Luke.4.1",
+      "cpdv": "Luke.4.1",
+      "kjv": "Luke.4.1",
+      "web": "Luke.4.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-2",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.2",
+      "vul": "Luke.4.2",
+      "cpdv": "Luke.4.2",
+      "kjv": "Luke.4.2",
+      "web": "Luke.4.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-3",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.3",
+      "vul": "Luke.4.3",
+      "cpdv": "Luke.4.3",
+      "kjv": "Luke.4.3",
+      "web": "Luke.4.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-4",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.4",
+      "vul": "Luke.4.4",
+      "cpdv": "Luke.4.4",
+      "kjv": "Luke.4.4",
+      "web": "Luke.4.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-5",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.5",
+      "vul": "Luke.4.5",
+      "cpdv": "Luke.4.5",
+      "kjv": "Luke.4.5",
+      "web": "Luke.4.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-6",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.6",
+      "vul": "Luke.4.6",
+      "cpdv": "Luke.4.6",
+      "kjv": "Luke.4.6",
+      "web": "Luke.4.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-7",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.7",
+      "vul": "Luke.4.7",
+      "cpdv": "Luke.4.7",
+      "kjv": "Luke.4.7",
+      "web": "Luke.4.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-8",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.8",
+      "vul": "Luke.4.8",
+      "cpdv": "Luke.4.8",
+      "kjv": "Luke.4.8",
+      "web": "Luke.4.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-9",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.9",
+      "vul": "Luke.4.9",
+      "cpdv": "Luke.4.9",
+      "kjv": "Luke.4.9",
+      "web": "Luke.4.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-10",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.10",
+      "vul": "Luke.4.10",
+      "cpdv": "Luke.4.10",
+      "kjv": "Luke.4.10",
+      "web": "Luke.4.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-11",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.11",
+      "vul": "Luke.4.11",
+      "cpdv": "Luke.4.11",
+      "kjv": "Luke.4.11",
+      "web": "Luke.4.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-12",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.12",
+      "vul": "Luke.4.12",
+      "cpdv": "Luke.4.12",
+      "kjv": "Luke.4.12",
+      "web": "Luke.4.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-13",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.13",
+      "vul": "Luke.4.13",
+      "cpdv": "Luke.4.13",
+      "kjv": "Luke.4.13",
+      "web": "Luke.4.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-14",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.14",
+      "vul": "Luke.4.14",
+      "cpdv": "Luke.4.14",
+      "kjv": "Luke.4.14",
+      "web": "Luke.4.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-15",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.15",
+      "vul": "Luke.4.15",
+      "cpdv": "Luke.4.15",
+      "kjv": "Luke.4.15",
+      "web": "Luke.4.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-16",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.16",
+      "vul": "Luke.4.16",
+      "cpdv": "Luke.4.16",
+      "kjv": "Luke.4.16",
+      "web": "Luke.4.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-17",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.17",
+      "vul": "Luke.4.17",
+      "cpdv": "Luke.4.17",
+      "kjv": "Luke.4.17",
+      "web": "Luke.4.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-18",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.18",
+      "vul": "Luke.4.18",
+      "cpdv": "Luke.4.18",
+      "kjv": "Luke.4.18",
+      "web": "Luke.4.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-19",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.19",
+      "vul": "Luke.4.19",
+      "cpdv": "Luke.4.19",
+      "kjv": "Luke.4.19",
+      "web": "Luke.4.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-20",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.20",
+      "vul": "Luke.4.20",
+      "cpdv": "Luke.4.20",
+      "kjv": "Luke.4.20",
+      "web": "Luke.4.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-21",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.21",
+      "vul": "Luke.4.21",
+      "cpdv": "Luke.4.21",
+      "kjv": "Luke.4.21",
+      "web": "Luke.4.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-22",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.22",
+      "vul": "Luke.4.22",
+      "cpdv": "Luke.4.22",
+      "kjv": "Luke.4.22",
+      "web": "Luke.4.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-23",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.23",
+      "vul": "Luke.4.23",
+      "cpdv": "Luke.4.23",
+      "kjv": "Luke.4.23",
+      "web": "Luke.4.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-24",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.24",
+      "vul": "Luke.4.24",
+      "cpdv": "Luke.4.24",
+      "kjv": "Luke.4.24",
+      "web": "Luke.4.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-25",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.25",
+      "vul": "Luke.4.25",
+      "cpdv": "Luke.4.25",
+      "kjv": "Luke.4.25",
+      "web": "Luke.4.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-26",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.26",
+      "vul": "Luke.4.26",
+      "cpdv": "Luke.4.26",
+      "kjv": "Luke.4.26",
+      "web": "Luke.4.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-27",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.27",
+      "vul": "Luke.4.27",
+      "cpdv": "Luke.4.27",
+      "kjv": "Luke.4.27",
+      "web": "Luke.4.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-28",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.28",
+      "vul": "Luke.4.28",
+      "cpdv": "Luke.4.28",
+      "kjv": "Luke.4.28",
+      "web": "Luke.4.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-29",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.29",
+      "vul": "Luke.4.29",
+      "cpdv": "Luke.4.29",
+      "kjv": "Luke.4.29",
+      "web": "Luke.4.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-30",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.30",
+      "vul": "Luke.4.30",
+      "cpdv": "Luke.4.30",
+      "kjv": "Luke.4.30",
+      "web": "Luke.4.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-31",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.31",
+      "vul": "Luke.4.31",
+      "cpdv": "Luke.4.31",
+      "kjv": "Luke.4.31",
+      "web": "Luke.4.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-32",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.32",
+      "vul": "Luke.4.32",
+      "cpdv": "Luke.4.32",
+      "kjv": "Luke.4.32",
+      "web": "Luke.4.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-33",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.33",
+      "vul": "Luke.4.33",
+      "cpdv": "Luke.4.33",
+      "kjv": "Luke.4.33",
+      "web": "Luke.4.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-34",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.34",
+      "vul": "Luke.4.34",
+      "cpdv": "Luke.4.34",
+      "kjv": "Luke.4.34",
+      "web": "Luke.4.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-35",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.35",
+      "vul": "Luke.4.35",
+      "cpdv": "Luke.4.35",
+      "kjv": "Luke.4.35",
+      "web": "Luke.4.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-36",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.36",
+      "vul": "Luke.4.36",
+      "cpdv": "Luke.4.36",
+      "kjv": "Luke.4.36",
+      "web": "Luke.4.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-37",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.37",
+      "vul": "Luke.4.37",
+      "cpdv": "Luke.4.37",
+      "kjv": "Luke.4.37",
+      "web": "Luke.4.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-38",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.38",
+      "vul": "Luke.4.38",
+      "cpdv": "Luke.4.38",
+      "kjv": "Luke.4.38",
+      "web": "Luke.4.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-39",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.39",
+      "vul": "Luke.4.39",
+      "cpdv": "Luke.4.39",
+      "kjv": "Luke.4.39",
+      "web": "Luke.4.39"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-40",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.40",
+      "vul": "Luke.4.40",
+      "cpdv": "Luke.4.40",
+      "kjv": "Luke.4.40",
+      "web": "Luke.4.40"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-41",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.41",
+      "vul": "Luke.4.41",
+      "cpdv": "Luke.4.41",
+      "kjv": "Luke.4.41",
+      "web": "Luke.4.41"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-42",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.42",
+      "vul": "Luke.4.42",
+      "cpdv": "Luke.4.42",
+      "kjv": "Luke.4.42",
+      "web": "Luke.4.42"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-43",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.43",
+      "vul": "Luke.4.43",
+      "cpdv": "Luke.4.43",
+      "kjv": "Luke.4.43",
+      "web": "Luke.4.43"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke4-44",
+    "book": "Luke",
+    "shard": "luke4",
+    "refs": {
+      "drc": "Luke.4.44",
+      "vul": "Luke.4.44",
+      "cpdv": "Luke.4.44",
+      "kjv": "Luke.4.44",
+      "web": "Luke.4.44"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-1",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.1",
+      "vul": "Luke.5.1",
+      "cpdv": "Luke.5.1",
+      "kjv": "Luke.5.1",
+      "web": "Luke.5.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-2",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.2",
+      "vul": "Luke.5.2",
+      "cpdv": "Luke.5.2",
+      "kjv": "Luke.5.2",
+      "web": "Luke.5.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-3",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.3",
+      "vul": "Luke.5.3",
+      "cpdv": "Luke.5.3",
+      "kjv": "Luke.5.3",
+      "web": "Luke.5.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-4",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.4",
+      "vul": "Luke.5.4",
+      "cpdv": "Luke.5.4",
+      "kjv": "Luke.5.4",
+      "web": "Luke.5.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-5",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.5",
+      "vul": "Luke.5.5",
+      "cpdv": "Luke.5.5",
+      "kjv": "Luke.5.5",
+      "web": "Luke.5.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-6",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.6",
+      "vul": "Luke.5.6",
+      "cpdv": "Luke.5.6",
+      "kjv": "Luke.5.6",
+      "web": "Luke.5.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-7",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.7",
+      "vul": "Luke.5.7",
+      "cpdv": "Luke.5.7",
+      "kjv": "Luke.5.7",
+      "web": "Luke.5.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-8",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.8",
+      "vul": "Luke.5.8",
+      "cpdv": "Luke.5.8",
+      "kjv": "Luke.5.8",
+      "web": "Luke.5.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-9",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.9",
+      "vul": "Luke.5.9",
+      "cpdv": "Luke.5.9",
+      "kjv": "Luke.5.9",
+      "web": "Luke.5.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-10",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.10",
+      "vul": "Luke.5.10",
+      "cpdv": "Luke.5.10",
+      "kjv": "Luke.5.10",
+      "web": "Luke.5.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-11",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.11",
+      "vul": "Luke.5.11",
+      "cpdv": "Luke.5.11",
+      "kjv": "Luke.5.11",
+      "web": "Luke.5.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-12",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.12",
+      "vul": "Luke.5.12",
+      "cpdv": "Luke.5.12",
+      "kjv": "Luke.5.12",
+      "web": "Luke.5.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-13",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.13",
+      "vul": "Luke.5.13",
+      "cpdv": "Luke.5.13",
+      "kjv": "Luke.5.13",
+      "web": "Luke.5.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-14",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.14",
+      "vul": "Luke.5.14",
+      "cpdv": "Luke.5.14",
+      "kjv": "Luke.5.14",
+      "web": "Luke.5.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-15",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.15",
+      "vul": "Luke.5.15",
+      "cpdv": "Luke.5.15",
+      "kjv": "Luke.5.15",
+      "web": "Luke.5.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-16",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.16",
+      "vul": "Luke.5.16",
+      "cpdv": "Luke.5.16",
+      "kjv": "Luke.5.16",
+      "web": "Luke.5.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-17",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.17",
+      "vul": "Luke.5.17",
+      "cpdv": "Luke.5.17",
+      "kjv": "Luke.5.17",
+      "web": "Luke.5.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-18",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.18",
+      "vul": "Luke.5.18",
+      "cpdv": "Luke.5.18",
+      "kjv": "Luke.5.18",
+      "web": "Luke.5.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-19",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.19",
+      "vul": "Luke.5.19",
+      "cpdv": "Luke.5.19",
+      "kjv": "Luke.5.19",
+      "web": "Luke.5.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-20",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.20",
+      "vul": "Luke.5.20",
+      "cpdv": "Luke.5.20",
+      "kjv": "Luke.5.20",
+      "web": "Luke.5.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-21",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.21",
+      "vul": "Luke.5.21",
+      "cpdv": "Luke.5.21",
+      "kjv": "Luke.5.21",
+      "web": "Luke.5.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-22",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.22",
+      "vul": "Luke.5.22",
+      "cpdv": "Luke.5.22",
+      "kjv": "Luke.5.22",
+      "web": "Luke.5.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-23",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.23",
+      "vul": "Luke.5.23",
+      "cpdv": "Luke.5.23",
+      "kjv": "Luke.5.23",
+      "web": "Luke.5.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-24",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.24",
+      "vul": "Luke.5.24",
+      "cpdv": "Luke.5.24",
+      "kjv": "Luke.5.24",
+      "web": "Luke.5.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-25",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.25",
+      "vul": "Luke.5.25",
+      "cpdv": "Luke.5.25",
+      "kjv": "Luke.5.25",
+      "web": "Luke.5.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-26",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.26",
+      "vul": "Luke.5.26",
+      "cpdv": "Luke.5.26",
+      "kjv": "Luke.5.26",
+      "web": "Luke.5.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-27",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.27",
+      "vul": "Luke.5.27",
+      "cpdv": "Luke.5.27",
+      "kjv": "Luke.5.27",
+      "web": "Luke.5.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-28",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.28",
+      "vul": "Luke.5.28",
+      "cpdv": "Luke.5.28",
+      "kjv": "Luke.5.28",
+      "web": "Luke.5.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-29",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.29",
+      "vul": "Luke.5.29",
+      "cpdv": "Luke.5.29",
+      "kjv": "Luke.5.29",
+      "web": "Luke.5.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-30",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.30",
+      "vul": "Luke.5.30",
+      "cpdv": "Luke.5.30",
+      "kjv": "Luke.5.30",
+      "web": "Luke.5.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-31",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.31",
+      "vul": "Luke.5.31",
+      "cpdv": "Luke.5.31",
+      "kjv": "Luke.5.31",
+      "web": "Luke.5.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-32",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.32",
+      "vul": "Luke.5.32",
+      "cpdv": "Luke.5.32",
+      "kjv": "Luke.5.32",
+      "web": "Luke.5.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-33",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.33",
+      "vul": "Luke.5.33",
+      "cpdv": "Luke.5.33",
+      "kjv": "Luke.5.33",
+      "web": "Luke.5.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-34",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.34",
+      "vul": "Luke.5.34",
+      "cpdv": "Luke.5.34",
+      "kjv": "Luke.5.34",
+      "web": "Luke.5.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-35",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.35",
+      "vul": "Luke.5.35",
+      "cpdv": "Luke.5.35",
+      "kjv": "Luke.5.35",
+      "web": "Luke.5.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-36",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.36",
+      "vul": "Luke.5.36",
+      "cpdv": "Luke.5.36",
+      "kjv": "Luke.5.36",
+      "web": "Luke.5.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-37",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.37",
+      "vul": "Luke.5.37",
+      "cpdv": "Luke.5.37",
+      "kjv": "Luke.5.37",
+      "web": "Luke.5.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-38",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.38",
+      "vul": "Luke.5.38",
+      "cpdv": "Luke.5.38",
+      "kjv": "Luke.5.38",
+      "web": "Luke.5.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke5-39",
+    "book": "Luke",
+    "shard": "luke5",
+    "refs": {
+      "drc": "Luke.5.39",
+      "vul": "Luke.5.39",
+      "cpdv": "Luke.5.39",
+      "kjv": "Luke.5.39",
+      "web": "Luke.5.39"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-1",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.1",
+      "vul": "Luke.6.1",
+      "cpdv": "Luke.6.1",
+      "kjv": "Luke.6.1",
+      "web": "Luke.6.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-2",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.2",
+      "vul": "Luke.6.2",
+      "cpdv": "Luke.6.2",
+      "kjv": "Luke.6.2",
+      "web": "Luke.6.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-3",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.3",
+      "vul": "Luke.6.3",
+      "cpdv": "Luke.6.3",
+      "kjv": "Luke.6.3",
+      "web": "Luke.6.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-4",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.4",
+      "vul": "Luke.6.4",
+      "cpdv": "Luke.6.4",
+      "kjv": "Luke.6.4",
+      "web": "Luke.6.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-5",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.5",
+      "vul": "Luke.6.5",
+      "cpdv": "Luke.6.5",
+      "kjv": "Luke.6.5",
+      "web": "Luke.6.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-6",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.6",
+      "vul": "Luke.6.6",
+      "cpdv": "Luke.6.6",
+      "kjv": "Luke.6.6",
+      "web": "Luke.6.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-7",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.7",
+      "vul": "Luke.6.7",
+      "cpdv": "Luke.6.7",
+      "kjv": "Luke.6.7",
+      "web": "Luke.6.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-8",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.8",
+      "vul": "Luke.6.8",
+      "cpdv": "Luke.6.8",
+      "kjv": "Luke.6.8",
+      "web": "Luke.6.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-9",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.9",
+      "vul": "Luke.6.9",
+      "cpdv": "Luke.6.9",
+      "kjv": "Luke.6.9",
+      "web": "Luke.6.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-10",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.10",
+      "vul": "Luke.6.10",
+      "cpdv": "Luke.6.10",
+      "kjv": "Luke.6.10",
+      "web": "Luke.6.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-11",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.11",
+      "vul": "Luke.6.11",
+      "cpdv": "Luke.6.11",
+      "kjv": "Luke.6.11",
+      "web": "Luke.6.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-12",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.12",
+      "vul": "Luke.6.12",
+      "cpdv": "Luke.6.12",
+      "kjv": "Luke.6.12",
+      "web": "Luke.6.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-13",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.13",
+      "vul": "Luke.6.13",
+      "cpdv": "Luke.6.13",
+      "kjv": "Luke.6.13",
+      "web": "Luke.6.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-14",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.14",
+      "vul": "Luke.6.14",
+      "cpdv": "Luke.6.14",
+      "kjv": "Luke.6.14",
+      "web": "Luke.6.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-15",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.15",
+      "vul": "Luke.6.15",
+      "cpdv": "Luke.6.15",
+      "kjv": "Luke.6.15",
+      "web": "Luke.6.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-16",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.16",
+      "vul": "Luke.6.16",
+      "cpdv": "Luke.6.16",
+      "kjv": "Luke.6.16",
+      "web": "Luke.6.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-17",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.17",
+      "vul": "Luke.6.17",
+      "cpdv": "Luke.6.17",
+      "kjv": "Luke.6.17",
+      "web": "Luke.6.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-18",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.18",
+      "vul": "Luke.6.18",
+      "cpdv": "Luke.6.18",
+      "kjv": "Luke.6.18",
+      "web": "Luke.6.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-19",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.19",
+      "vul": "Luke.6.19",
+      "cpdv": "Luke.6.19",
+      "kjv": "Luke.6.19",
+      "web": "Luke.6.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-20",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.20",
+      "vul": "Luke.6.20",
+      "cpdv": "Luke.6.20",
+      "kjv": "Luke.6.20",
+      "web": "Luke.6.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-21",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.21",
+      "vul": "Luke.6.21",
+      "cpdv": "Luke.6.21",
+      "kjv": "Luke.6.21",
+      "web": "Luke.6.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-22",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.22",
+      "vul": "Luke.6.22",
+      "cpdv": "Luke.6.22",
+      "kjv": "Luke.6.22",
+      "web": "Luke.6.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-23",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.23",
+      "vul": "Luke.6.23",
+      "cpdv": "Luke.6.23",
+      "kjv": "Luke.6.23",
+      "web": "Luke.6.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-24",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.24",
+      "vul": "Luke.6.24",
+      "cpdv": "Luke.6.24",
+      "kjv": "Luke.6.24",
+      "web": "Luke.6.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-25",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.25",
+      "vul": "Luke.6.25",
+      "cpdv": "Luke.6.25",
+      "kjv": "Luke.6.25",
+      "web": "Luke.6.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-26",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.26",
+      "vul": "Luke.6.26",
+      "cpdv": "Luke.6.26",
+      "kjv": "Luke.6.26",
+      "web": "Luke.6.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-27",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.27",
+      "vul": "Luke.6.27",
+      "cpdv": "Luke.6.27",
+      "kjv": "Luke.6.27",
+      "web": "Luke.6.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-28",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.28",
+      "vul": "Luke.6.28",
+      "cpdv": "Luke.6.28",
+      "kjv": "Luke.6.28",
+      "web": "Luke.6.28"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-29",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.29",
+      "vul": "Luke.6.29",
+      "cpdv": "Luke.6.29",
+      "kjv": "Luke.6.29",
+      "web": "Luke.6.29"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-30",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.30",
+      "vul": "Luke.6.30",
+      "cpdv": "Luke.6.30",
+      "kjv": "Luke.6.30",
+      "web": "Luke.6.30"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-31",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.31",
+      "vul": "Luke.6.31",
+      "cpdv": "Luke.6.31",
+      "kjv": "Luke.6.31",
+      "web": "Luke.6.31"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-32",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.32",
+      "vul": "Luke.6.32",
+      "cpdv": "Luke.6.32",
+      "kjv": "Luke.6.32",
+      "web": "Luke.6.32"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-33",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.33",
+      "vul": "Luke.6.33",
+      "cpdv": "Luke.6.33",
+      "kjv": "Luke.6.33",
+      "web": "Luke.6.33"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-34",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.34",
+      "vul": "Luke.6.34",
+      "cpdv": "Luke.6.34",
+      "kjv": "Luke.6.34",
+      "web": "Luke.6.34"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-35",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.35",
+      "vul": "Luke.6.35",
+      "cpdv": "Luke.6.35",
+      "kjv": "Luke.6.35",
+      "web": "Luke.6.35"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-36",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.36",
+      "vul": "Luke.6.36",
+      "cpdv": "Luke.6.36",
+      "kjv": "Luke.6.36",
+      "web": "Luke.6.36"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-37",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.37",
+      "vul": "Luke.6.37",
+      "cpdv": "Luke.6.37",
+      "kjv": "Luke.6.37",
+      "web": "Luke.6.37"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-38",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.38",
+      "vul": "Luke.6.38",
+      "cpdv": "Luke.6.38",
+      "kjv": "Luke.6.38",
+      "web": "Luke.6.38"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-39",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.39",
+      "vul": "Luke.6.39",
+      "cpdv": "Luke.6.39",
+      "kjv": "Luke.6.39",
+      "web": "Luke.6.39"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-40",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.40",
+      "vul": "Luke.6.40",
+      "cpdv": "Luke.6.40",
+      "kjv": "Luke.6.40",
+      "web": "Luke.6.40"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-41",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.41",
+      "vul": "Luke.6.41",
+      "cpdv": "Luke.6.41",
+      "kjv": "Luke.6.41",
+      "web": "Luke.6.41"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-42",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.42",
+      "vul": "Luke.6.42",
+      "cpdv": "Luke.6.42",
+      "kjv": "Luke.6.42",
+      "web": "Luke.6.42"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-43",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.43",
+      "vul": "Luke.6.43",
+      "cpdv": "Luke.6.43",
+      "kjv": "Luke.6.43",
+      "web": "Luke.6.43"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-44",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.44",
+      "vul": "Luke.6.44",
+      "cpdv": "Luke.6.44",
+      "kjv": "Luke.6.44",
+      "web": "Luke.6.44"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-45",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.45",
+      "vul": "Luke.6.45",
+      "cpdv": "Luke.6.45",
+      "kjv": "Luke.6.45",
+      "web": "Luke.6.45"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-46",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.46",
+      "vul": "Luke.6.46",
+      "cpdv": "Luke.6.46",
+      "kjv": "Luke.6.46",
+      "web": "Luke.6.46"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-47",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.47",
+      "vul": "Luke.6.47",
+      "cpdv": "Luke.6.47",
+      "kjv": "Luke.6.47",
+      "web": "Luke.6.47"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-48",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.48",
+      "vul": "Luke.6.48",
+      "cpdv": "Luke.6.48",
+      "kjv": "Luke.6.48",
+      "web": "Luke.6.48"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "luke6-49",
+    "book": "Luke",
+    "shard": "luke6",
+    "refs": {
+      "drc": "Luke.6.49",
+      "vul": "Luke.6.49",
+      "cpdv": "Luke.6.49",
+      "kjv": "Luke.6.49",
+      "web": "Luke.6.49"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-01",
+    "reviewed": null,
+    "publication": null
+  }
+]
