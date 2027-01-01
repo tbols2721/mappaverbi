@@ -200,7 +200,7 @@ try{
   await button('Psalm 22:2').waitFor()
   await click('Compare')
   await sheet.getByText(/in loco pascuæ/).waitFor()
-  await click('KJV',sheet)
+  await sheet.getByRole('combobox',{name:'Bible 2',exact:true}).selectOption('kjv')
   await sheet.getByRole('heading',{name:'Psalm 23:2',exact:true}).waitFor()
   await button('Study Psalm 23:2 · KJV',sheet).waitFor()
   await sheet.getByRole('checkbox').check()

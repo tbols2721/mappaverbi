@@ -1,13 +1,12 @@
 import {pilotBook} from './MeaningEntry.jsx'
-import {CompareCardHeader,useCompareOrder} from './CompareOrder.jsx'
-import { parallelsFor } from './parallel.js'
+import {CompareWorkspace as Compare} from './CompareWorkspace.jsx'
 import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import { parseSpan } from './verseStudy.js'
 import { Dropdown } from './Dropdown.jsx'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, CalendarDays, Search, ScrollText, ChevronLeft, ChevronRight, LibraryBig, Bookmark, Check, ArrowLeft, Languages, Cross, BookMarked } from 'lucide-react'
 import { Sheet, useApp, Source, Row, Refs, Choice, Toggle } from './ui.jsx'
-import { versions, catholic, other, differences, editionFor } from './scripture.js'
+import { versions, catholic, editionFor } from './scripture.js'
 
 const canon='https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iv_the_canon_of_scripture.html'
 const readings='https://bible.usccb.org/daily-bible-reading'
@@ -133,60 +132,6 @@ function Version() {
     <p className="small">Book and verse divisions vary. Read the full chapter when comparing. These texts are for personal study. The CPDV is a private translation. No Church approval is claimed for this app.</p>
     <div className="actions"><button className="pill" onClick={()=>open('canon')}>Canon & numbering</button><Source href="https://bible.usccb.org/bible">NABRE online</Source></div>
     <div className="sources"><Source href="https://www.usccb.org/offices/new-american-bible/approved-translations-bible">USCCB editions</Source><Source href="./NOTICES.txt">Text credits</Source></div>
-  </Sheet>
-}
-function AllReadings({row,lang,diff,highlight,ordering}){
-  const {db,open,go}=useApp()
-  const readings=parallelsFor(db,row,lang,diff)
-  const base=readings.find(r=>r.base)
-  const ordered=ordering.order.map(k=>readings.find(r=>r.lang===k))
-  const visible=ordered.filter(r=>r.verse?.[r.lang]).map(r=>r.lang)
-  const missing=ordered.filter(r=>!r.verse?.[r.lang])
-  return <section className="all-readings" data-compare-group="all">
-    {base?.verse&&<Toggle checked={diff} change={highlight}>Highlight English differences from {base.lang.toUpperCase()}</Toggle>}
-    {ordered.filter(r=>r.verse?.[r.lang]).map(({lang:k,verse:v,tokens})=>
-      <article key={k} data-version={k} data-compare-edition={k} data-dragging={ordering.drag?.from===k} data-drop-target={ordering.drag?.to===k&&ordering.drag?.from!==k}>
-        <div><CompareCardHeader edition={k} active={k===lang} reference={v.ref} control={ordering.control(k,visible)}/>
-          <h4>{versions[k]}</h4>
-          <p className="quote" lang={k==='vul'?'la':'en'}>{tokens?tokens.map((t,i)=>t.changed?<mark key={i}>{t.text}</mark>:t.text):v[k]}</p>
-        </div>
-        <div className="actions">
-          <button className="pill" aria-label={'Study '+v.ref+' · '+k.toUpperCase()} onClick={()=>open('study',{verse:v.id,edition:k})}>Study</button>
-          <button className="link" onClick={()=>go(v,k)}>Read in {k.toUpperCase()}</button>
-        </div>
-      </article>)}
-    {missing.length>0&&<p className="small">No separate parallel here in {missing.map(r=>r.lang.toUpperCase()).join(' or ')}. Canon and verse divisions vary by edition.</p>}
-    <p className="small">Numbers follow each edition. Check the chapter when verses divide differently. Highlights compare individual English words, ignoring punctuation.</p>
-  </section>
-}
-function Compare({start,edition,all=false}) {
-  const {db,row:current,lang:chosen,go,open}=useApp()
-  const row=start?db.get(start):current,lang=edition||chosen
-  const [target,choose]=useState(all?'all':other(lang)), [offset,shift]=useState(null)
-  const [diff,highlight]=useState(false)
-  const ordering=useCompareOrder(lang)
-  const pair=ordering.order.filter(k=>k===lang||k===target)
-  const right=target==='all'?null:offset||db.parallel(row,lang,target)
-  const texts=right&&diff?differences(row[lang],right[target]):null
-  return <Sheet title="Compare editions" wide>
-    <Choice label="Compare with" value={target} options={{...Object.fromEntries(ordering.order.filter(k=>k!==lang).map(k=>[k,k.toUpperCase()])),all:'All editions'}}
-      change={k=>{choose(k);shift(null)}}/>
-    <p className="compare-order-hint">Drag the grip to reorder cards. Tap it for move controls. Reading edition stays unchanged.</p>
-    <p className="compare-order-live" role="status" aria-live="polite">{ordering.announcement}</p>
-    {target==='all'?<AllReadings row={row} lang={lang} diff={diff} highlight={highlight} ordering={ordering}/>:<>
-    <div className="split" data-compare-group="pair">{pair.map(k=>{
-      const i=k===lang?0:1,v=i?right:row
-      return <section key={k} data-compare-edition={k} data-dragging={ordering.drag?.from===k} data-drop-target={ordering.drag?.to===k&&ordering.drag?.from!==k}><CompareCardHeader edition={k} active={k===lang} control={ordering.control(k,pair)}/><small>{versions[k]}</small>
-        {v?<><h3>{v.ref}</h3><p className="quote" lang={k==='vul'?'la':'en'}>{texts?texts[i].map((t,j)=>t.changed?<mark key={j}>{t.text}</mark>:t.text):v[k]}</p>
-        <button className="link" onClick={()=>open('study',{verse:v.id,edition:k})}>Study {v.ref} · {k.toUpperCase()}</button>
-        {i===1&&<div className="actions">
-          {[-1,1].map(d=><button className="pill" key={d} aria-label={d<0?'Earlier parallel':'Later parallel'} disabled={!db.step(v,k,d)} onClick={()=>shift(db.step(v,k,d))}>{d<0?<ChevronLeft/>:<ChevronRight/>}</button>)}
-          <button className="primary" onClick={()=>go(v,k)}>Read in {k.toUpperCase()}</button></div>}</>:
-        <p className="alert">This edition has no separate text at this reference. Check its book list and surrounding verses.</p>}
-      </section>})}</div>
-    {right&&lang!=='vul'&&target!=='vul'&&<Toggle checked={diff} change={highlight}>Highlight wording differences</Toggle>}
-    <small>References follow each edition. Numbering and verse divisions vary. Use the arrows to adjust the second passage.</small></>}
-    <div className="actions"><button className="link" onClick={()=>open('canon')}>How numbering works</button></div>
   </Sheet>
 }
 function Chapter({start,edition,namesEnabled,chapterNames,chapterCi}) {
