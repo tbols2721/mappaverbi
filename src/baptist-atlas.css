@@ -45,3 +45,8 @@
  .baptist-controls select{flex:1}
  .baptist-atlas .atlas-map-title{padding:6px 12px}
 }
+@media(pointer:coarse),(max-width:760px){
+ .baptist-toolbar .atlas-toggle{min-height:44px;display:flex;align-items:center}
+ .baptist-context .atlas-source-details>summary{min-height:44px;align-content:center}
+ .baptist-context .atlas-source-details .source{min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere;gap:6px}
+}
