@@ -2,6 +2,21 @@
 
 [Open Mappa Verbi](https://tbols2721.github.io/mappaverbi/) to read Scripture, pray the Rosary and study the early Church in its Roman setting. This independent Catholic study tool runs in your browser without an account.
 
+## Android installation
+
+After the first signed build is published, download the latest installable
+[MappaVerbi Android APK](https://github.com/tbols2721/mappaverbi/releases/latest/download/MappaVerbi.apk)
+from [GitHub Releases](https://github.com/tbols2721/mappaverbi/releases).
+Each release includes the APK, SHA-256 checksum and exact source/version/signer
+metadata. A newer successfully checked main commit gets a new immutable version
+tag. The highest Android version remains the stable latest download.
+
+An existing debug APK uses a different signing certificate and cannot be
+updated in place using the new release key. Export your existing Bible journal
+backup before changing signing lineage; do not uninstall the old app merely
+to test an update. Subsequent APKs signed by the same release identity can
+update in place. See [Android release policy](release/README.md).
+
 ## Name and data compatibility
 
 Mappa Verbi (MappaVerbi on Android and iPhone) was previously called Versevale. The canonical web address is `https://tbols2721.github.io/mappaverbi/`. Existing hash routes are unchanged. The old project URL is `https://tbols2721.github.io/versevale/`; GitHub does not automatically redirect a renamed project's Pages URL. The old Pages URL may stop working; use the new address with the same hash route. No legacy redirect site is required for this rebuild. The browser storage key `versevale:1`, backup schema 1, chapter ordering, and native application identifier remain unchanged. Older `versevale-*.json` backups can still be imported. New exports use the `mappaverbi-` filename prefix. No automatic copying between browser profiles or native apps occurs.

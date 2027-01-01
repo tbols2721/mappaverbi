@@ -1,0 +1,300 @@
+name: Android installable release
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Recover/publish this already checked main source'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+# Keep each successfully checked main update queued, rather than replacing
+# pending releases with newer pushes. Queue capacity is 100; rerun an exact
+# cancelled/failed run after resolving its blocker. PRs have separate groups.
+concurrency:
+  group: mappaverbi-android-release-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  queue: max
+
+jobs:
+  gate:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      meta: ${{ steps.gate.outputs.meta }}
+      action: ${{ steps.gate.outputs.action }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: gate
+        name: Require exact successful checked main and calculate monotonic release version
+        run: |
+          set -euo pipefail
+          bash .github/ci/verify-checked-main.sh
+          meta=$(python3 .github/ci/android_release_policy.py version "$(git rev-list --first-parent --count HEAD)" "$COMMIT")
+          echo "meta=$meta" >> "$GITHUB_OUTPUT"
+          gh api --paginate "repos/$REPO/releases?per_page=100" | jq -s '.' > "$RUNNER_TEMP/releases.json"
+          printf '%s\n' "$meta" > "$RUNNER_TEMP/meta.json"
+          plan=$(python3 .github/ci/android_release_policy.py plan "$RUNNER_TEMP/meta.json" "$RUNNER_TEMP/releases.json")
+          # Read-only token may not see drafts; only skip signing for a
+          # complete published release. The write-only publication step
+          # rechecks all draft/resume state before touching assets.
+          if [[ "$(jq -r .action <<< "$plan")" == existing ]]; then
+            echo action=existing >> "$GITHUB_OUTPUT"
+          else
+            echo action=sign >> "$GITHUB_OUTPUT"
+          fi
+
+  unsigned:
+    name: Validate unsigned and synthetic-signed APK upgrade
+    needs: gate
+    if: >-
+      !cancelled() && (github.event_name == 'pull_request' ||
+        (needs.gate.result == 'success' && needs.gate.outputs.action == 'sign'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      artifact: ${{ steps.meta.outputs.artifact }}
+    env:
+      COMMIT: ${{ github.sha }}
+      META_JSON: ${{ needs.gate.outputs.meta }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a
+      - name: Install pinned SDK build and signing tools
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK root missing}}"
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" --install 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+      - id: meta
+        name: Bind exact source and deterministic Android version
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$COMMIT" ]]
+          count=$(git rev-list --first-parent --count HEAD)
+          meta=$(python3 .github/ci/android_release_policy.py version "$count" "$COMMIT")
+          if [[ -n "$META_JSON" ]]; then
+            [[ "$(jq -cS . <<< "$meta")" == "$(jq -cS . <<< "$META_JSON")" ]]
+          fi
+          mkdir -p "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/mappa-upgrade"
+          printf '%s\n' "$meta" > "$RUNNER_TEMP/candidate/release-build.json"
+          python3 .github/ci/android_release_policy.py version "$((count-1))" "$COMMIT" > "$RUNNER_TEMP/mappa-upgrade/previous.json"
+          echo "artifact=mappaverbi-unsigned-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo "CODE=$(jq -r .versionCode <<< "$meta")" >> "$GITHUB_ENV"
+          echo "VERSION=$(jq -r .versionName <<< "$meta")" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm audit --audit-level=high --registry=https://registry.npmjs.org
+      - name: Test release policy and package exact native source
+        env:
+          MAPPAVERBI_BUILD_SOURCE: ${{ github.sha }}
+        run: |
+          python3 -B -m unittest discover -s .github/ci -p 'test_android_release_policy.py'
+          npm run mobile:sync -- android
+      - name: Build and verify lower and current unsigned release APKs
+        run: |
+          set -euo pipefail
+          prev="$RUNNER_TEMP/mappa-upgrade/previous.json"
+          (cd android && ./gradlew --no-daemon --console=plain :app:assembleRelease \
+            -PmappaverbiVersionCode="$(jq -r .versionCode "$prev")" -PmappaverbiVersionName="$(jq -r .versionName "$prev")")
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/mappa-upgrade/previous-unsigned.apk"
+          (cd android && ./gradlew --no-daemon --console=plain :app:assembleRelease \
+            -PmappaverbiVersionCode="$CODE" -PmappaverbiVersionName="$VERSION")
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/candidate/"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          policy=.github/ci/android_release_policy.py
+          python3 "$policy" verify-apk "$tools" "$RUNNER_TEMP/mappa-upgrade/previous-unsigned.apk" "$prev"
+          python3 "$policy" verify-apk "$tools" "$RUNNER_TEMP/candidate/app-release-unsigned.apk" "$RUNNER_TEMP/candidate/release-build.json"
+          (cd "$RUNNER_TEMP/candidate" && sha256sum app-release-unsigned.apk > app-release-unsigned.apk.sha256)
+      - name: Ephemeral synthetic signer and actual APK negative checks
+        run: |
+          set -euo pipefail
+          umask 077
+          fixture=$(mktemp -d "$RUNNER_TEMP/mappa-sign-fixture.XXXXXX")
+          trap 'rm -rf "$fixture"' EXIT
+          # This is a disposable test identity, not the production key.
+          export FIXTURE_PASSWORD=synthetic-test-only
+          keytool -genkeypair -storetype PKCS12 -keystore "$fixture/test.p12" \
+            -alias mappaverbi-fixture -keyalg RSA -keysize 2048 -validity 1 \
+            -dname 'CN=Disposable CI fixture, O=Not a release signer' \
+            -storepass:env FIXTURE_PASSWORD -keypass:env FIXTURE_PASSWORD >/dev/null 2>&1
+          keytool -exportcert -storetype PKCS12 -keystore "$fixture/test.p12" -alias mappaverbi-fixture \
+            -storepass:env FIXTURE_PASSWORD | sha256sum | cut -d' ' -f1 > "$fixture/cert.sha256"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          policy=.github/ci/android_release_policy.py
+          sign() {
+            "$tools/apksigner" sign --ks "$fixture/test.p12" --ks-type PKCS12 --ks-key-alias mappaverbi-fixture \
+              --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+              --ks-pass env:FIXTURE_PASSWORD --key-pass env:FIXTURE_PASSWORD --out "$2" "$1"
+          }
+          prev="$RUNNER_TEMP/mappa-upgrade"
+          candidate="$RUNNER_TEMP/candidate"
+          sign "$prev/previous-unsigned.apk" "$prev/previous.apk"
+          sign "$candidate/app-release-unsigned.apk" "$prev/current.apk"
+          unset FIXTURE_PASSWORD
+          python3 "$policy" verify-apk "$tools" "$prev/previous.apk" "$prev/previous.json" --cert "$fixture/cert.sha256"
+          python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --cert "$fixture/cert.sha256"
+          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json" --cert release/signing-cert.sha256; then echo 'Wrong cert accepted'; exit 1; fi
+          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$prev/previous.json" --cert "$fixture/cert.sha256"; then echo 'Wrong version accepted'; exit 1; fi
+          if python3 "$policy" verify-apk "$tools" "$prev/current.apk" "$candidate/release-build.json"; then echo 'Signed APK accepted as unsigned'; exit 1; fi
+          if python3 "$policy" verify-apk "$tools" "$candidate/app-release-unsigned.apk" "$candidate/release-build.json" --cert "$fixture/cert.sha256"; then echo 'Unsigned APK accepted as signed'; exit 1; fi
+          echo 'Actual APK signer and version negative cases passed.'
+      - name: Enable KVM on hosted ephemeral runner
+        run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -no-audio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: timeout --signal=TERM --kill-after=15s 6m python3 .github/ci/android_release_upgrade.py "$RUNNER_TEMP/mappa-upgrade/previous.apk" "$RUNNER_TEMP/mappa-upgrade/current.apk" "$CODE"
+      - name: Retain exact unsigned candidate only (never fixture keys/APKs)
+        if: github.ref == 'refs/heads/main' && needs.gate.result == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.meta.outputs.artifact }}
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
+          retention-days: 7
+
+  sign:
+    name: Sign exact tested release with dedicated identity
+    needs: [gate, unsigned]
+    if: github.ref == 'refs/heads/main' && needs.gate.outputs.action == 'sign'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    environment: mappaverbi-release
+    outputs:
+      artifact: ${{ steps.signed.outputs.artifact }}
+    env:
+      META_JSON: ${{ needs.gate.outputs.meta }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install exact signing tools
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK root missing}}"
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" --install 'build-tools;36.0.0'
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: ${{ needs.unsigned.outputs.artifact }}
+          path: ${{ runner.temp }}/candidate
+      - name: Verify exact unsigned artifact before accessing signing key
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/candidate"
+          [[ "$(jq -cS . "$candidate/release-build.json")" == "$(jq -cS . <<< "$META_JSON")" ]]
+          (cd "$candidate" && sha256sum -c --strict app-release-unsigned.apk.sha256)
+          python3 .github/ci/android_release_policy.py verify-apk "$ANDROID_HOME/build-tools/36.0.0" \
+            "$candidate/app-release-unsigned.apk" "$candidate/release-build.json"
+      - id: signed
+        name: Sign and validate exact public certificate, then remove private key
+        env:
+          MAPPAVERBI_KEYSTORE: ${{ secrets.MAPPAVERBI_RELEASE_KEYSTORE_B64 }}
+          MAPPAVERBI_PASSWORD: ${{ secrets.MAPPAVERBI_RELEASE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ -n "$MAPPAVERBI_KEYSTORE" && -n "$MAPPAVERBI_PASSWORD" ]] || { echo 'Dedicated signing environment unavailable; no release'; exit 1; }
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/mappaverbi-key.XXXXXX.p12")
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$MAPPAVERBI_KEYSTORE" | base64 --decode > "$key"
+          unset MAPPAVERBI_KEYSTORE
+          cert=$(keytool -exportcert -storetype PKCS12 -keystore "$key" -alias mappaverbi-release \
+            -storepass:env MAPPAVERBI_PASSWORD | sha256sum | cut -d' ' -f1)
+          [[ "$cert" == "$(cat release/signing-cert.sha256)" ]] || { echo 'Release signer does not match public pin'; exit 1; }
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          mkdir -p "$RUNNER_TEMP/signed"
+          "$tools/apksigner" sign --ks "$key" --ks-type PKCS12 --ks-key-alias mappaverbi-release \
+            --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+            --ks-pass env:MAPPAVERBI_PASSWORD --key-pass env:MAPPAVERBI_PASSWORD \
+            --out "$RUNNER_TEMP/signed/MappaVerbi.apk" "$RUNNER_TEMP/candidate/app-release-unsigned.apk"
+          unset MAPPAVERBI_PASSWORD
+          rm -f "$key"
+          policy=.github/ci/android_release_policy.py
+          meta="$RUNNER_TEMP/candidate/release-build.json"
+          python3 "$policy" manifest "$RUNNER_TEMP/signed" "$meta" release/signing-cert.sha256
+          python3 "$policy" verify-distribution "$tools" "$RUNNER_TEMP/signed" "$meta" release/signing-cert.sha256
+          echo "artifact=mappaverbi-signed-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.signed.outputs.artifact }}
+          path: ${{ runner.temp }}/signed/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish immutable checked Android version
+    needs: [gate, unsigned, sign]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.gate.result == 'success' &&
+      ((needs.gate.outputs.action == 'sign' && needs.unsigned.result == 'success' && needs.sign.result == 'success') ||
+       (needs.gate.outputs.action == 'existing' && needs.unsigned.result == 'skipped' && needs.sign.result == 'skipped'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      COMMIT: ${{ github.sha }}
+      META_JSON: ${{ needs.gate.outputs.meta }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned verification tools
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK root missing}}"
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" --install 'build-tools;36.0.0'
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: needs.gate.outputs.action == 'sign'
+        with:
+          name: ${{ needs.sign.outputs.artifact }}
+          path: ${{ runner.temp }}/signed
+      - name: Release exact checked commit without overwriting any asset or tag
+        run: bash .github/ci/android_release_publish.sh
