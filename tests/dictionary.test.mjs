@@ -6,11 +6,13 @@ import {mappedID} from '../src/numbering.js'
 import {loadDictionary,dictionaryEntities,lookupDictionary,dictionaryEntry,annotationsForVerse,validDictionaryId} from '../src/dictionary.js'
 import data from '../src/dictionaryData.json' with {type:'json'}
 import {reviewedMentions} from '../src/dictionaryManual.js'
+import {curatedEntities,curatedReferenceExtensions} from '../src/dictionaryDeuterocanonical.js'
 
 const db=loadCorpus(), dictionary=await loadDictionary(), editions=Object.keys(versions)
 const HAMOR='person-hamor-gen33-19', PERSON='person-shechem-gen33-19', PLACE='place-shechem-gen12-6'
 const rawById=new Map(data.entries.map(e=>[e.id,e]))
 const allIds=new Set(dictionary.entities.map(e=>e.id))
+const allCurated=[...curatedEntities,...curatedReferenceExtensions]
 const rawSourceShape=/^(?:LXX\.)?[1-4]?[A-Za-z]{2,8}\.[1-9]\d*\.(?:0|[1-9]\d*)[a-e]?$/
 const codeMap=Object.fromEntries(
   'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' ').map((k,i)=>[k,'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(' ')[i]]))
@@ -146,6 +148,11 @@ test('All five actual editions: every emitted annotation has exact selected vers
       const raw=rawById.get(hit.entityId)
       if(hit.mapping==='reviewed-exact-occurrence'){
         assert.ok(reviewedMentions.some(m=>m.verseId===row.id&&m.edition===edition&&m.entityId===hit.entityId&&m.start===hit.start&&m.end===hit.end))
+      }else if(hit.mapping==='curated-exact-occurrence'){
+        assert.ok(allCurated.some(e=>e.id===hit.entityId&&e.references.some(r=>{
+          const m=r.editions[edition]
+          return r.kind==='direct'&&hit.sourceRefs.includes(r.sourceRef)&&m?.verseId===row.id&&m.start===hit.start&&m.end===hit.end
+        })))
       }else{
         assert.equal(hit.mapping,'source-reference-and-unique-surface')
         assert.ok(hit.sourceRefs.length)
@@ -166,8 +173,14 @@ test('Geography requires explicit source crosswalk and conservative open-license
   let links=0,points=0
   for(const e of dictionary.entities){
     if(!e.geography)continue
-    links++
     assert.equal(e.kind,'place')
+    if(!rawById.has(e.id)){
+      assert.ok(['uncertain','unlocated'].includes(e.geography.status))
+      assert.equal(e.geography.point,undefined)
+      assert.ok(e.sources.some(s=>s.id===e.geography.sourceId&&s.url===e.geography.url))
+      continue
+    }
+    links++
     assert.match(e.geography.sourceId,/^a[0-9a-f]{6}$/)
     assert.ok(e.geography.url.endsWith(e.geography.sourceId)&&e.geography.linkedSourceKey&&e.geography.sharedVerse)
     if(e.geography.point){
@@ -183,4 +196,49 @@ test('Geography requires explicit source crosswalk and conservative open-license
   }
   assert.equal(links,data.coverage.geography.linkedPlaces)
   assert.equal(points,data.coverage.geography.approximatePoints)
+})
+
+test('Selected Catholic records extend exact existing identities and provide 228 reviewed direct plus 81 contextual edition references',()=>{
+  assert.equal(dictionary.entities.length,4112)
+  assert.equal(dictionary.coverage.curatedCatholic.entities,52)
+  assert.equal(dictionary.coverage.curatedCatholic.existingIdentityExtensions,15)
+  assert.equal(dictionary.lookup('Tobit').entries[0].id,'person-dc-tobit')
+  assert.ok(dictionary.lookup('Tobias').entries.some(e=>e.id==='person-dc-tobit'))
+  assert.ok(dictionary.lookup('Tobias').entries.some(e=>e.id==='person-dc-tobias'))
+  assert.ok(!dictionary.entities.some(e=>e.id==='person-dc-baruch'))
+  const baruchId='person-step-85e7094b249ef7cf8cd535c3'
+  const baruch=dictionary.entry(baruchId,db,'drc',{limit:100})
+  assert.ok(baruch.references.some(r=>r.sourceRef==='Jer.32.12'))
+  assert.ok(baruch.references.some(r=>r.sourceRef==='Bar.1.1'&&r.available))
+  assert.ok(baruch.sources.some(s=>s.id==='step-tipnr')&&baruch.sources.some(s=>s.id==='drc'))
+  const jamnia=dictionary.entry('place-step-d18b0677286df679e978482e',db,'cpdv',{limit:100})
+  assert.ok(jamnia.aliases.includes('Jamnia')&&jamnia.sources.some(s=>s.id==='tel-yavneh'))
+  assert.ok(jamnia.references.some(r=>r.sourceRef==='2Macc.12.40'&&r.status==='verified'))
+  let verified=0,context=0
+  for(const curated of allCurated)for(const r of curated.references)for(const edition of editions){
+    let found
+    for(let offset=0;;offset+=100){
+      const page=dictionary.entry(curated.id,db,edition,{limit:100,offset})
+      found=page.references.find(x=>x.sourceRef===r.sourceRef&&x.sourceScheme===r.sourceScheme)
+      if(found||offset+100>=page.referenceTotal)break
+    }
+    assert.ok(found,curated.id+' '+r.sourceRef)
+    if(edition==='kjv'||edition==='web'){
+      assert.equal(found.status,'unavailable')
+      assert.equal(found.verseId,undefined)
+    }else if(r.kind==='direct'){
+      assert.equal(found.status,'verified',curated.id+' '+r.sourceRef+' '+edition)
+      assert.equal(found.verseId,r.editions[edition].verseId)
+      verified++
+    }else{
+      assert.equal(found.status,'contextual-verified-reference')
+      assert.equal(found.surface,undefined)
+      context++
+    }
+  }
+  assert.equal(verified,228)
+  assert.equal(context,81)
+  const tobit=visible('Tob.1.1','cpdv')
+  assert.ok(tobit.some(a=>a.entityId==='person-dc-tobit'))
+  assert.equal(visible('Tob.1.1','kjv').length,0)
 })

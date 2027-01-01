@@ -351,8 +351,10 @@ Modified to retain factual source identity keys, proper-name forms, reference
 fields and explicit disambiguation; generated descriptions, other source prose
 and Bible translation text are not included. Current local edition occurrence
 checks and original contextual notes are separate. Source scope is 66 books;
-the Catholic deuterocanonical books and additions require separate reviewed
-coverage. See docs/dictionary-source-audit.md and dictionary-coverage.json.
+a separate selected Catholic deuterocanonical/additions subset uses
+original compact statements and exact public-domain edition references.
+Coverage is not exhaustive. See docs/dictionary-source-audit.md,
+dictionary-deuterocanonical-provenance.md and dictionary-coverage.json.
 
 Biblical location crosswalk · OpenBible.info Bible Geocoding Data
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

@@ -11,7 +11,7 @@ const bookCodes=Object.freeze(Object.fromEntries(
 const versePattern=/^(?:[1-3])?[A-Za-z]+\.[1-9]\d*\.[1-9]\d*$/
 const sourcePattern=/^(LXX\.)?([1-4]?[A-Za-z]{2,8})\.([1-9]\d*)\.(0|[1-9]\d*)([a-e]?)$/
 const MAX_QUERY=120,MAX_PAGE=100,MAX_OFFSET=10000
-const bookOrder=new Map(Object.values(bookCodes).map((b,i)=>[b,i]))
+const bookOrder=new Map('Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Tob Jdt Esth Job Ps Prov Eccl Song Wis Sir Isa Jer Lam Bar Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal 1Macc 2Macc Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(' ').map((b,i)=>[b,i]))
 const own=(obj,key)=>typeof key==='string'&&Object.hasOwn(obj,key)
 const validEdition=e=>own(versions,e)
 const validVerse=id=>typeof id==='string'&&id.length<=40&&versePattern.test(id)
@@ -86,9 +86,19 @@ function page(opts,defaultLimit){
   return {limit,offset}
 }
 function invalidSearch(opts){return Object.freeze({entries:freezeArray([]),total:0,...page(opts,30)})}
-function metadata(entry,provenance){
+function joinedSources(...lists){
+  const map=new Map()
+  for(const source of lists.flat())if(source?.id){
+    const previous=map.get(source.id)
+    if(previous&&(previous.url!==source.url||previous.label!==source.label||previous.license!==source.license))
+      throw new Error('Conflicting dictionary source ID')
+    if(!previous)map.set(source.id,Object.freeze({...source}))
+  }
+  return freezeArray([...map.values()])
+}
+function metadata(entry,provenance,extension){
   const reviewed=own(reviewedEntities,entry.id)?reviewedEntities[entry.id]:null
-  const aliases=freezeArray([...new Set([...entry.aliases,...(reviewed?.aliases||[])])].sort(sortText))
+  const aliases=freezeArray([...new Set([...entry.aliases,...(reviewed?.aliases||[]),...(extension?.aliases||[])])].sort(sortText))
   const references=new Set(entry.readings.flatMap(r=>r.refs))
   const first=entry.sourceKey.split('@')[1]?.match(/^[1-4]?[A-Za-z]{2,8}\.\d+\.\d+[a-e]?/)?.[0]
   const firstLabel=first&&sourceReference(first)?.label
@@ -96,19 +106,66 @@ function metadata(entry,provenance){
     (entry.name.startsWith('Unnamed person')?'Unnamed individual in the source index.':
     (entry.kind==='person'?'Person':'Place')+' record in the STEP Bible source index'+(firstLabel?' (identity anchor '+firstLabel+')':'')+'.')+
     ' See the source-labelled passages; no additional biography or identification is asserted.')
-  const sources=freezeArray(entry.geography?[provenance[0],provenance[1]]:[provenance[0]])
+  const sources=joinedSources(entry.geography?[provenance[0],provenance[1]]:[provenance[0]],extension?.sources||[])
   const geography=entry.geography&&Object.freeze({...entry.geography,
     ...(entry.geography.point?{point:freezeArray([...entry.geography.point]),coordinateSource:Object.freeze({...entry.geography.coordinateSource})}:{})})
   return Object.freeze({id:entry.id,kind:entry.kind,name:entry.name,title:entry.name,aliases,description,
-    sourceKey:entry.sourceKey,sourceType:entry.sourceType,referenceCount:references.size,
+    sourceKey:entry.sourceKey,sourceType:entry.sourceType,referenceCount:references.size+(extension?.references.length||0),
     ...(firstLabel?{anchor:firstLabel}:{}),sources,...(geography?{geography}:{}),
     related:freezeArray((reviewed?.related||[]).map(r=>Object.freeze({...r})))})
 }
-function createDictionary(data){
+function curatedReference(ref){
+  if(!ref||!validVerse(ref.sourceRef)||!['direct','context'].includes(ref.kind)||
+    !['Mappa-DRC','Mappa-CPDV','Mappa-VUL'].includes(ref.sourceScheme)||
+    typeof ref.sourceLabel!=='string'||ref.sourceLabel.length>100||
+    !ref.editions||Object.keys(ref.editions).length!==5||!Object.keys(versions).every(e=>own(ref.editions,e)))
+    throw new Error('Invalid curated dictionary reference')
+  for(const [edition,m] of Object.entries(ref.editions)){
+    if(m===null)continue
+    if(!validEdition(edition)||!validVerse(m?.verseId))throw new Error('Invalid curated edition reference')
+    if(ref.kind==='direct'&&(!Number.isInteger(m.start)||!Number.isInteger(m.end)||!Number.isInteger(m.textLength)||
+      m.start<0||m.end<=m.start||m.end>m.textLength||m.textLength>16384||
+      typeof m.surface!=='string'||m.surface.length!==m.end-m.start||m.surface.length>80))
+      throw new Error('Invalid curated named occurrence')
+  }
+  return ref
+}
+function curatedSources(sources){
+  if(!Array.isArray(sources)||!sources.length||sources.length>20)throw new Error('Invalid curated provenance')
+  for(const source of sources){
+    const url=new URL(source.url)
+    if(typeof source.id!=='string'||typeof source.label!=='string'||url.protocol!=='https:'||url.username||url.password||
+      !['public domain','link-only'].includes(source.license))throw new Error('Invalid curated source link')
+  }
+  return sources
+}
+function curatedMeta(entry){
+  if(!validDictionaryId(entry.id)||!entry.id.startsWith(entry.kind+'-dc-')||!['person','place'].includes(entry.kind)||
+    typeof entry.name!=='string'||!Array.isArray(entry.aliases)||typeof entry.description!=='string'||
+    entry.sourceKey!=='local-dc:'+entry.id||!Array.isArray(entry.references)||!entry.references.length||
+    (entry.geography&&(entry.kind!=='place'||entry.geography.point||!['uncertain','unlocated'].includes(entry.geography.status))))
+    throw new Error('Invalid curated dictionary entity')
+  const sources=joinedSources(curatedSources(entry.sources))
+  if(entry.geography&&!sources.some(s=>s.id===entry.geography.sourceId&&s.url===entry.geography.url))
+    throw new Error('Missing curated geography source')
+  return Object.freeze({id:entry.id,kind:entry.kind,name:entry.name,title:entry.name,
+    aliases:freezeArray([...new Set([entry.name,...entry.aliases])].sort(sortText)),description:entry.description,
+    anchor:entry.anchor,sourceKey:entry.sourceKey,sourceType:'Curated Catholic reference',
+    referenceCount:entry.references.length,sources,related:freezeArray((entry.related||[]).map(r=>Object.freeze({...r}))),
+    ...(entry.geography?{geography:Object.freeze({...entry.geography})}:{})})
+}
+function createDictionary(data,curatedEntities=[],extensions=[]){
   if(data.schema!==1||!Array.isArray(data.entries)||data.entries.length!==4060||
     !Array.isArray(data.blockers)||data.provenance?.length!==2||data.coverage?.sourceBookCount!==66)throw new Error('Unsupported dictionary catalogue')
   const provenance=freezeArray(data.provenance.map(x=>Object.freeze({...x})))
-  const rawById=new Map(),metaById=new Map(),sourceIndex=new Map(),manualIndex=new Map()
+  const rawById=new Map(),metaById=new Map(),sourceIndex=new Map(),manualIndex=new Map(),curatedById=new Map()
+  const extensionById=new Map()
+  for(const extension of extensions){
+    if(!validDictionaryId(extension.id)||extensionById.has(extension.id)||!Array.isArray(extension.references)||!extension.references.length||
+      !Array.isArray(extension.aliases))throw new Error('Invalid curated dictionary extension')
+    curatedSources(extension.sources)
+    extensionById.set(extension.id,extension)
+  }
   const add=(id,item)=>{
     if(!sourceIndex.has(id))sourceIndex.set(id,[])
     sourceIndex.get(id).push(item)
@@ -117,21 +174,36 @@ function createDictionary(data){
     if(!validDictionaryId(entry.id)||rawById.has(entry.id)||!Array.isArray(entry.readings)||
       !Array.isArray(entry.aliases)||typeof entry.name!=='string')throw new Error('Invalid dictionary identity')
     rawById.set(entry.id,entry)
-    metaById.set(entry.id,metadata(entry,provenance))
+    metaById.set(entry.id,metadata(entry,provenance,extensionById.get(entry.id)))
     for(const reading of entry.readings)for(const ref of reading.refs){
       const source=sourceReference(ref)
       if(source?.sourceId)add(source.sourceId,{entityId:entry.id,kind:reading.kind,forms:reading.forms,source})
     }
   }
+  for(const id of extensionById.keys())if(!rawById.has(id))throw new Error('Unknown canonical dictionary extension identity')
+  for(const entity of curatedEntities){
+    if(metaById.has(entity.id)||curatedById.has(entity.id))throw new Error('Duplicate curated dictionary identity')
+    curatedById.set(entity.id,entity)
+    metaById.set(entity.id,curatedMeta(entity))
+  }
   for(const blocker of data.blockers)for(const ref of blocker.refs){
     const source=sourceReference(ref)
     if(source?.sourceId)add(source.sourceId,{entityId:null,kind:'blocker',forms:blocker.forms.map(s=>[s,[]]),source})
   }
-  for(const mention of reviewedMentions){
-    if(!rawById.has(mention.entityId))throw new Error('Unknown reviewed dictionary target')
+  function addReviewed(mention){
+    if(!metaById.has(mention.entityId))throw new Error('Unknown reviewed dictionary target')
     const key=mention.verseId+'|'+mention.edition
     if(!manualIndex.has(key))manualIndex.set(key,[])
     manualIndex.get(key).push(mention)
+  }
+  for(const mention of reviewedMentions)addReviewed(mention)
+  const curatedBookCounts={}
+  for(const record of [...curatedEntities,...extensions])for(const rawRef of record.references){
+    const ref=curatedReference(rawRef),book=ref.sourceRef.split('.')[0]
+    curatedBookCounts[book]=(curatedBookCounts[book]||0)+1
+    if(ref.kind==='direct')for(const [edition,m] of Object.entries(ref.editions)){
+      if(m)addReviewed({...m,edition,entityId:record.id,sourceRef:ref.sourceRef,mapping:'curated-exact-occurrence'})
+    }
   }
   const entities=freezeArray([...metaById.values()].sort((a,b)=>sortText(normal(a.name),normal(b.name))||sortText(a.kind,b.kind)||sortText(a.id,b.id)))
   function lookup(query='',opts={}){
@@ -158,17 +230,25 @@ function createDictionary(data){
     const row=db.get(id), text=row?.[edition]
     if(typeof text!=='string'||text.length>16384)return freezeArray([])
     const manual=manualIndex.get(id+'|'+edition)||[], manualIds=new Set(manual.map(x=>x.entityId))
-    const fixed=[]
+    const fixedCandidates=[]
     for(const m of manual){
       // Never fall back to guessed matching if a reviewed corpus row drifts.
       if(text.length===m.textLength&&Number.isInteger(m.start)&&Number.isInteger(m.end)&&m.start>=0&&m.end<=text.length&&m.start<m.end&&
         text.slice(m.start,m.end)===m.surface&&spansFor(text,m.surface).length===1){
-        fixed.push(annotation(metaById.get(m.entityId),m,new Set([m.sourceRef]),'reviewed-exact-occurrence'))
+        fixedCandidates.push(annotation(metaById.get(m.entityId),m,new Set([m.sourceRef]),m.mapping||'reviewed-exact-occurrence'))
       }
     }
+    // Conflicting reviewed occurrences must not introduce overlapping links.
+    const fixedMap=new Map()
+    for(const m of fixedCandidates.filter(m=>!fixedCandidates.some(x=>x.entityId!==m.entityId&&overlaps(x,m)))){
+      const key=m.entityId+':'+m.start+':'+m.end,previous=fixedMap.get(key)
+      if(!previous)fixedMap.set(key,m)
+      else fixedMap.set(key,Object.freeze({...m,sourceRefs:freezeArray([...new Set([...previous.sourceRefs,...m.sourceRefs])].sort(sortText))}))
+    }
+    const fixed=[...fixedMap.values()]
     const sourceId=sourceForVerse(db,id,edition)
     if(!sourceId)return freezeArray(fixed.sort((a,b)=>a.start-b.start))
-    const potentials=[],blocked=[]
+    const potentials=[],blocked=manual.flatMap(m=>spansFor(text,m.surface).map(span=>({entityId:m.entityId,span})))
     for(const hit of sourceIndex.get(sourceId)||[]){
       const {entityId,kind,forms,source}=hit
       const meta=entityId&&metaById.get(entityId)
@@ -207,22 +287,36 @@ function createDictionary(data){
     return freezeArray(result.sort((a,b)=>a.start-b.start||a.end-b.end))
   }
   function entry(id,db,edition='drc',opts={}){
-    if(!validDictionaryId(id)||!rawById.has(id)||!validEdition(edition))return undefined
+    if(!validDictionaryId(id)||!metaById.has(id)||!validEdition(edition))return undefined
     const raw=rawById.get(id),meta=metaById.get(id),grouped=new Map()
-    for(const reading of raw.readings)for(const ref of reading.refs){
+    for(const reading of raw?.readings||[])for(const ref of reading.refs){
       if(!grouped.has(ref))grouped.set(ref,{kinds:new Set(),original:null})
       const record=grouped.get(ref)
       record.kinds.add(reading.kind)
       if(reading.refExpansions?.[ref])record.original=reading.refExpansions[ref]
     }
+    const curated=curatedById.get(id)||extensionById.get(id)
     const refList=[...grouped].map(([ref,{kinds,original}])=>({ref,kinds,original,source:sourceReference(ref)}))
-      .sort((a,b)=>{
+    for(const checked of curated?.references||[])refList.push({ref:checked.sourceRef,checked,source:{sourceId:checked.sourceRef}})
+    refList.sort((a,b)=>{
         const x=a.source?.sourceId?.split("."),y=b.source?.sourceId?.split(".")
         if(x&&y)return (bookOrder.get(x[0])??99)-(bookOrder.get(y[0])??99)||Number(x[1])-Number(y[1])||Number(x[2])-Number(y[2])||sortText(a.ref,b.ref)
         return x?-1:y?1:sortText(a.ref,b.ref)
       })
     const {limit,offset}=page(opts,60)
-    const references=refList.slice(offset,offset+limit).map(({ref,kinds,source,original})=>{
+    const references=refList.slice(offset,offset+limit).map(({ref,kinds,source,original,checked})=>{
+      if(checked){
+        const base={sourceRef:ref,sourceScheme:checked.sourceScheme,sourceLabel:checked.sourceLabel,kind:checked.kind,edition,available:false}
+        const selected=checked.editions[edition]
+        if(!selected)return Object.freeze({...base,status:'unavailable'})
+        if(!safeDb(db))return Object.freeze({...base,status:'source-only'})
+        const row=db.get(selected.verseId)
+        if(!present(row,edition))return Object.freeze({...base,status:'unavailable'})
+        if(checked.kind==='context')return Object.freeze({...base,status:'contextual-verified-reference',available:true,verseId:row.id,label:row.ref})
+        const match=annotationsForVerse(db,row.id,edition).find(x=>x.entityId===id&&x.sourceRefs.includes(ref)&&x.mapping==='curated-exact-occurrence')
+        if(match)return Object.freeze({...base,status:'verified',available:true,verseId:row.id,label:row.ref,surface:match.surface,mapping:match.mapping})
+        return Object.freeze({...base,status:'ambiguous-or-drifted',candidateVerseId:row.id,label:row.ref})
+      }
       const kind=kinds.has('direct')?'direct':kinds.has('context')?'context':'variant'
       const base={sourceRef:ref,sourceScheme:source?.scheme||'STEP-English',sourceLabel:source?.label||ref,...(original?{sourceOriginal:original}:{}),kind,edition,available:false}
       if(!source?.sourceId)return Object.freeze({...base,status:'unverified-versification'})
@@ -239,11 +333,11 @@ function createDictionary(data){
     })
     return Object.freeze({...meta,edition,references:freezeArray(references),referenceTotal:refList.length,referenceOffset:offset,referenceLimit:limit})
   }
-  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage}),provenance})
+  return Object.freeze({entities,lookup,entry,annotationsForVerse,coverage:deepFreeze({...data.coverage,curatedCatholic:{entities:curatedEntities.length,people:curatedEntities.filter(e=>e.kind==='person').length,places:curatedEntities.filter(e=>e.kind==='place').length,existingIdentityExtensions:extensions.length,sourceBookReferenceCounts:curatedBookCounts,scope:'Selected reviewed Catholic named entities and addition passages; not complete coverage'}}),provenance})
 }
 let promise
 export function loadDictionary(){
-  return promise??=import('./dictionaryData.json',{with:{type:'json'}}).then(({default:data})=>createDictionary(data))
+  return promise??=Promise.all([import('./dictionaryData.json',{with:{type:'json'}}),import('./dictionaryDeuterocanonical.js')]).then(([{default:data},{curatedEntities,curatedReferenceExtensions}])=>createDictionary(data,curatedEntities,curatedReferenceExtensions))
 }
 export async function dictionaryEntities(){return (await loadDictionary()).entities}
 export async function lookupDictionary(query,opts){return (await loadDictionary()).lookup(query,opts)}

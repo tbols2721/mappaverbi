@@ -7,8 +7,9 @@ Testament books ([Catechism §120](https://www.vatican.va/content/catechism/en/p
 The bundled Douay–Rheims, Clementine Vulgate and CPDV contain 73 books;
 the bundled KJV and WEB contain 66. The imported STEP proper-name source
 covers the 66-book canon, **not the seven additional Catholic books or all
-Catholic portions of Esther and Daniel**. The dictionary must not claim
-complete Catholic named-entity coverage.
+Catholic portions of Esther and Daniel**. A separate reviewed Catholic subset
+adds 52 local identities and 15 reference extensions to existing STEP IDs.
+The dictionary must not claim complete Catholic named-entity coverage.
 
 ## Pinned source inputs and reuse
 
@@ -101,9 +102,15 @@ records per-book actual occurrences, verified selected-edition status,
 source-reference counts, map coverage and unresolved source keys. The raw
 source count is not a measure of the fraction of every possible Biblical name.
 
-The Catholic deuterocanonical books (Tobit, Judith, Wisdom, Sirach,
-Baruch, 1–2 Maccabees) and the Greek additions to Esther and Daniel need
-separate curation and validation. Helpful historical discovery sources
+The selected Catholic subset adds 52 identities (47 persons, 5 places) and
+15 extensions to existing STEP source identities, including 103 named or
+contextual source anchors across Tobit, Judith, Wisdom, Sirach, Baruch,
+1–2 Maccabees, and additions to Esther and Daniel. The source-only curation
+was reviewed against each of the three bundled Catholic editions: 228
+exact named occurrences and 81 contextual references. KJV and WEB entries
+are explicitly unavailable. See [Catholic subset provenance](dictionary-deuterocanonical-provenance.md).
+Remaining names, uncertain identifications and occurrence mappings still
+need separate curation and validation. Helpful historical discovery sources
 include the original [William Smith 1863 preface](https://en.wikisource.org/wiki/Page:A_Dictionary_Of_The_Bible,_Comprising_Its_Antiquities,_Biography,_And_Natural_History-_Volume_1,_A_-_Juttah_1863_(IA_1863ADictionaryOfTheBibleV1).pdf/13),
 which states the coverage aim includes the Apocrypha, and the Catholic
 Vigouroux [dictionary catalogue](https://gallica.bnf.fr/selections/fr/html/ouvrages-de-reference-en-philosophie-et-sciences-religieuses).

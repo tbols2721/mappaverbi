@@ -1,6 +1,6 @@
 {
   "scope": "Counts of named occurrences verified by the current dictionary against the bundled edition text; no complete-entity denominator is established.",
-  "entities": 4060,
+  "entities": 4112,
   "sourceCoverage": {
     "geography": {
       "ambiguousSourceLinks": 49,
@@ -160,23 +160,41 @@
         "reason": "ambiguous-or-unmatched-source-key",
         "sourceKey": "pine|Asher@Gen.30.13-Rev(?)"
       }
-    ]
+    ],
+    "curatedCatholic": {
+      "entities": 52,
+      "people": 47,
+      "places": 5,
+      "existingIdentityExtensions": 15,
+      "sourceBookReferenceCounts": {
+        "Tob": 23,
+        "Jdt": 12,
+        "Wis": 1,
+        "Sir": 3,
+        "Bar": 5,
+        "1Macc": 23,
+        "2Macc": 17,
+        "Esth": 7,
+        "Dan": 12
+      },
+      "scope": "Selected reviewed Catholic named entities and addition passages; not complete coverage"
+    }
   },
   "totals": {
     "drc": {
       "readableVerses": 35808,
-      "annotatedVerses": 9569,
-      "occurrences": 14013
+      "annotatedVerses": 9631,
+      "occurrences": 14089
     },
     "vul": {
       "readableVerses": 35809,
-      "annotatedVerses": 5627,
-      "occurrences": 7326
+      "annotatedVerses": 5689,
+      "occurrences": 7402
     },
     "cpdv": {
       "readableVerses": 35812,
-      "annotatedVerses": 11548,
-      "occurrences": 22456
+      "annotatedVerses": 11610,
+      "occurrences": 22532
     },
     "kjv": {
       "readableVerses": 31102,
@@ -193,35 +211,39 @@
     "drc": {
       "ambiguous": 131,
       "contextual-source": 2025,
+      "contextual-verified-reference": 27,
       "source-segment": 4201,
       "surface-mismatch": 11267,
       "unavailable": 15,
       "unverified-versification": 501,
-      "verified": 13681
+      "verified": 13757
     },
     "vul": {
       "ambiguous": 48,
       "contextual-source": 2026,
+      "contextual-verified-reference": 27,
       "source-segment": 4201,
       "surface-mismatch": 17727,
       "unavailable": 13,
       "unverified-versification": 501,
-      "verified": 7305
+      "verified": 7381
     },
     "cpdv": {
       "ambiguous": 173,
       "contextual-source": 2025,
+      "contextual-verified-reference": 27,
       "source-segment": 4201,
       "surface-mismatch": 2820,
       "unavailable": 15,
       "unverified-versification": 501,
-      "verified": 22086
+      "verified": 22162
     },
     "kjv": {
       "ambiguous": 93,
       "contextual-source": 2033,
       "source-segment": 4215,
       "surface-mismatch": 1715,
+      "unavailable": 103,
       "unverified-versification": 147,
       "verified": 23618
     },
@@ -230,7 +252,7 @@
       "contextual-source": 2026,
       "source-segment": 4215,
       "surface-mismatch": 1023,
-      "unavailable": 9,
+      "unavailable": 112,
       "unverified-versification": 147,
       "verified": 24267
     }
@@ -801,21 +823,21 @@
       "editions": {
         "drc": {
           "readableVerses": 298,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 11,
+          "occurrences": 14,
+          "distinctEntities": 12
         },
         "vul": {
           "readableVerses": 298,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 11,
+          "occurrences": 14,
+          "distinctEntities": 12
         },
         "cpdv": {
           "readableVerses": 298,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 11,
+          "occurrences": 14,
+          "distinctEntities": 12
         },
         "kjv": {
           "readableVerses": 0,
@@ -836,21 +858,21 @@
       "editions": {
         "drc": {
           "readableVerses": 346,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 7,
+          "occurrences": 9,
+          "distinctEntities": 9
         },
         "vul": {
           "readableVerses": 346,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 7,
+          "occurrences": 9,
+          "distinctEntities": 9
         },
         "cpdv": {
           "readableVerses": 346,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 7,
+          "occurrences": 9,
+          "distinctEntities": 9
         },
         "kjv": {
           "readableVerses": 0,
@@ -871,21 +893,21 @@
       "editions": {
         "drc": {
           "readableVerses": 275,
-          "annotatedVerses": 30,
-          "occurrences": 37,
-          "distinctEntities": 14
+          "annotatedVerses": 35,
+          "occurrences": 43,
+          "distinctEntities": 19
         },
         "vul": {
           "readableVerses": 275,
-          "annotatedVerses": 30,
-          "occurrences": 34,
-          "distinctEntities": 12
+          "annotatedVerses": 35,
+          "occurrences": 40,
+          "distinctEntities": 17
         },
         "cpdv": {
           "readableVerses": 275,
-          "annotatedVerses": 97,
-          "occurrences": 161,
-          "distinctEntities": 45
+          "annotatedVerses": 102,
+          "occurrences": 167,
+          "distinctEntities": 47
         },
         "kjv": {
           "readableVerses": 167,
@@ -1081,21 +1103,21 @@
       "editions": {
         "drc": {
           "readableVerses": 439,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 1,
+          "occurrences": 1,
+          "distinctEntities": 1
         },
         "vul": {
           "readableVerses": 439,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 1,
+          "occurrences": 1,
+          "distinctEntities": 1
         },
         "cpdv": {
           "readableVerses": 439,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 1,
+          "occurrences": 1,
+          "distinctEntities": 1
         },
         "kjv": {
           "readableVerses": 0,
@@ -1116,21 +1138,21 @@
       "editions": {
         "drc": {
           "readableVerses": 1591,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 3,
+          "occurrences": 3,
+          "distinctEntities": 2
         },
         "vul": {
           "readableVerses": 1592,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 3,
+          "occurrences": 3,
+          "distinctEntities": 2
         },
         "cpdv": {
           "readableVerses": 1591,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 3,
+          "occurrences": 3,
+          "distinctEntities": 2
         },
         "kjv": {
           "readableVerses": 0,
@@ -1256,21 +1278,21 @@
       "editions": {
         "drc": {
           "readableVerses": 213,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 5,
+          "occurrences": 5,
+          "distinctEntities": 4
         },
         "vul": {
           "readableVerses": 213,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 5,
+          "occurrences": 5,
+          "distinctEntities": 4
         },
         "cpdv": {
           "readableVerses": 213,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 5,
+          "occurrences": 5,
+          "distinctEntities": 4
         },
         "kjv": {
           "readableVerses": 0,
@@ -1326,21 +1348,21 @@
       "editions": {
         "drc": {
           "readableVerses": 531,
-          "annotatedVerses": 92,
-          "occurrences": 116,
-          "distinctEntities": 22
+          "annotatedVerses": 97,
+          "occurrences": 125,
+          "distinctEntities": 28
         },
         "vul": {
           "readableVerses": 531,
-          "annotatedVerses": 49,
-          "occurrences": 55,
-          "distinctEntities": 11
+          "annotatedVerses": 54,
+          "occurrences": 64,
+          "distinctEntities": 17
         },
         "cpdv": {
           "readableVerses": 531,
-          "annotatedVerses": 127,
-          "occurrences": 221,
-          "distinctEntities": 33
+          "annotatedVerses": 132,
+          "occurrences": 230,
+          "distinctEntities": 36
         },
         "kjv": {
           "readableVerses": 357,
@@ -1781,21 +1803,21 @@
       "editions": {
         "drc": {
           "readableVerses": 929,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 15,
+          "occurrences": 19,
+          "distinctEntities": 17
         },
         "vul": {
           "readableVerses": 929,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 15,
+          "occurrences": 19,
+          "distinctEntities": 17
         },
         "cpdv": {
           "readableVerses": 929,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 15,
+          "occurrences": 19,
+          "distinctEntities": 17
         },
         "kjv": {
           "readableVerses": 0,
@@ -1816,21 +1838,21 @@
       "editions": {
         "drc": {
           "readableVerses": 558,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 10,
+          "occurrences": 10,
+          "distinctEntities": 9
         },
         "vul": {
           "readableVerses": 558,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 10,
+          "occurrences": 10,
+          "distinctEntities": 9
         },
         "cpdv": {
           "readableVerses": 558,
-          "annotatedVerses": 0,
-          "occurrences": 0,
-          "distinctEntities": 0
+          "annotatedVerses": 10,
+          "occurrences": 10,
+          "distinctEntities": 9
         },
         "kjv": {
           "readableVerses": 0,
