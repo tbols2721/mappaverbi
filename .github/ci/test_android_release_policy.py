@@ -25,6 +25,12 @@ class PolicyTests(unittest.TestCase):
     def test_badging_rejects_wrong_package_debug_and_versions(self):
         good=f"package: name='{APP_ID}' versionCode='1010' versionName='1.0.1010'\nsdkVersion:'24'\n"
         parse_badging(good,"1.0.1010",1010)
+        parse_badging(good.replace("sdkVersion", "minSdkVersion"),"1.0.1010",1010)
+        for bad in [good.replace("sdkVersion:'24'", "minSdkVersion:'23'"),
+                    good+"minSdkVersion:'24'\n", good+"minSdkVersion:'23'\n",
+                    good.replace("sdkVersion:'24'", "minSdkVersion:'25'"),
+                    good.replace("sdkVersion", "targetSdkVersion")]:
+            with self.assertRaises(ValueError): parse_badging(bad,"1.0.1010",1010)
         for bad in [good.replace(APP_ID,"other"),good.replace("1010","1011"),good+"application-debuggable\n",good.replace("'24'","'23'")]:
             with self.assertRaises(ValueError): parse_badging(bad,"1.0.1010",1010)
 

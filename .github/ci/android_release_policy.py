@@ -64,7 +64,10 @@ def parse_badging(text, version, code):
     packages = re.findall(r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", text, re.M)
     require(packages == [(APP_ID, str(code), version)], "APK identity/version mismatch")
     require("application-debuggable" not in text, "Release APK is debuggable")
-    require(re.search(r"^sdkVersion:'24'$", text, re.M), "APK min SDK mismatch")
+    # AOSP changed this output label from sdkVersion to minSdkVersion in
+    # d228691c8c4e. Accept exactly one of those labels, still requiring 24.
+    min_sdks = re.findall(r"^(?:sdkVersion|minSdkVersion):'(.*?)'$", text, re.M)
+    require(min_sdks == ["24"], "APK min SDK mismatch")
 
 
 def parse_signer(text, expected):
