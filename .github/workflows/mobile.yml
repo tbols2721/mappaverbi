@@ -76,7 +76,7 @@ jobs:
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader -no-snapshot -no-audio -no-boot-anim -camera-back none
           disable-animations: true
-          script: npm run test:android
+          script: timeout --signal=TERM --kill-after=15s 6m npm run test:android
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: mappaverbi-android-debug

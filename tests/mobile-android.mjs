@@ -45,7 +45,8 @@ async function run(){
     assert.equal((await shell('settings get global airplane_mode_on')).trim(),'1')
   })
   async function open(label,reference){
-    await shell('am start -W -n '+id+'/.MainActivity')
+    const launch=await shell('am start -W -n '+id+'/.MainActivity')
+    assert.doesNotMatch(launch,/Error:|Exception:/i)
     const webview=await stage(label+' WebView discovery',65000,()=>device.webView({pkg:id},{timeout:60000}))
     const page=await stage(label+' connect CDP page',30000,()=>webview.page())
     page.setDefaultTimeout(30000)
@@ -118,10 +119,16 @@ async function run(){
     await sheet.getByText('Copied.',{exact:true}).waitFor()
     await btn('Close',sheet).click()
   })
+  const priorPid=(await shell('pidof '+id)).trim()
+  assert.match(priorPid,/^\d+(?:\s+\d+)*$/)
   await interfaceMode('Crimson','crimson')
   // No arbitrary delay: force-stop immediately after the acknowledged value.
   await shell('am force-stop '+id)
+  assert.equal((await shell('pidof '+id)).trim(),'','app process did not stop')
   page=await open('force-stop relaunch','2 Maccabees 12:46')
+  const relaunchedPid=(await shell('pidof '+id)).trim()
+  assert.match(relaunchedPid,/^\d+(?:\s+\d+)*$/)
+  assert.notEqual(relaunchedPid,priorPid,'app process was not relaunched')
   await stage('confirmed persisted Crimson after force-stop',15000,async()=>{
     assert.equal(await page.locator('.app').getAttribute('data-interface'),'crimson')
   })
@@ -152,4 +159,5 @@ try{await run()}catch(error){
 }
 // An unresolved transport or child connection must not keep CI alive after
 // the bounded cleanup. Exit only after every required assertion and cleanup.
+if(!failed)console.log('[android] COMPLETE: all native assertions and bounded cleanup passed')
 process.exit(failed?1:0)
