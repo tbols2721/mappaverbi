@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react'
+import {lazy,Suspense,useMemo,useState} from 'react'
 import {BookOpen,ChevronLeft,ChevronRight,MapPin,Search} from 'lucide-react'
 import {Sheet,Source,useApp} from './ui.jsx'
 import {versions} from './scripture.js'
@@ -9,6 +9,9 @@ import {exactParts} from './dictionaryDisplay.js'
 import {groupIdentityParts,entityPresentation,entityPassages,entitySources} from './entityPresentation.js'
 import './dictionary.css'
 
+// Explicit identities only. Do not load the dossier with the concise popup.
+import {hasEntityDossier} from './entityDossierRegistry.js'
+const EntityDossier=lazy(()=>import('./EntityDossier.jsx').catch(()=>({default:()=> <p role="status">Detailed profile unavailable. The concise profile and exact Scripture links remain available.</p>})))
 const kinds={all:'People and places',person:'People',place:'Places'}
 const reasons={
   'verified':'Verified named occurrence','contextual-verified-reference':'Verified contextual passage',
@@ -56,6 +59,7 @@ function Detail({entry,service,onList,preview,originHit,originVerse}){
     {presentation.contextPending&&<p className="small">General identity profile. This occurrence’s contextual relevance is not yet researched.</p>}
     {presentation.reviewed?<><p className="entity-identity">{presentation.description}</p>{presentation.context.map(text=><p className="entity-context" key={text}>{text}</p>)}</>:<p className="entity-unresearched"><strong>Profile not yet researched.</strong> This is a source-indexed identity. The verified references below let you read the relevant biblical passages directly.</p>}
     {presentation.why.length>0&&<div className="entity-why"><strong>Why here?</strong>{presentation.why.map(text=><p key={text}>{text}</p>)}</div>}
+    {!preview&&hasEntityDossier(entry.id)&&<Suspense fallback={<p role="status">Loading detailed offline profile…</p>}><EntityDossier entryId={entry.id} edition={edition}/></Suspense>}
     {suggested.length>0&&<section className="entity-suggested"><h4>{presentation.reviewed?'Related Scripture':'Indexed passages to explore'}</h4>{suggested.map(r=><button className="dictionary-result" key={r.id} onClick={()=>open('study',{verse:r.id,edition,linked:true})}><BookOpen size={18}/><span><strong>{r.label}</strong><small>{r.detail||(entry.profile?'Profile reference':'Verified indexed occurrence')} · {edition.toUpperCase()}</small></span><ChevronRight size={17}/></button>)}</section>}
     {entry.profile?.passages?.some(r=>!r.available)&&<section><h4>Unavailable in this edition</h4>{entry.profile.passages.filter(r=>!r.available).map(r=><p key={r.id} className="small">{r.label} · {r.id} (no substitute verse inferred)</p>)}</section>}
     {!preview&&presentation.limit&&<p className="small">{presentation.limit}</p>}
@@ -76,7 +80,7 @@ function Detail({entry,service,onList,preview,originHit,originVerse}){
       {sourceLinks.map(s=><div key={s.id}><Source href={s.url}>{s.label}</Source><small>{s.license}</small></div>)}
       <p className="small">Source links open only when selected. The catalogue does not assert additional identities or biographies.</p>
     </section>
-    <details className="dictionary-references" open={!entry.profile||!preview}><summary>Source-index references · {entry.referenceTotal}</summary>
+    <details className="dictionary-references" open={!hasEntityDossier(entry.id)&&(!entry.profile||!preview)}><summary>Source-index references · {entry.referenceTotal}</summary>
       <label>Reference edition<select aria-label="Dictionary reference edition" value={edition} onChange={e=>amend({studyEdition:e.target.value,dictionaryRefOffset:0})}>
         {Object.entries(versions).map(([key,label])=><option key={key} value={key}>{typeof label==='string'?label:label.label||key.toUpperCase()}</option>)}
       </select></label>
