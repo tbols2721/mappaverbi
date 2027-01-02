@@ -6,7 +6,7 @@ import {studyAlongProgressKey} from '../src/studyAlongProgress.js'
 import {readFileSync} from 'node:fs'
 import {webcrypto} from 'node:crypto'
 import {archiveById,verifyArchiveBytes} from '../src/historicalArchiveData.js'
-import {nativeButtonBounds,maxHierarchyBytes} from './native-ui-bounds.mjs'
+import {dispatchWebViewTouch} from './webview-touch.mjs'
 const id='io.github.tbols2721.mappaverbi'
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
 
@@ -1015,9 +1015,12 @@ async function run(){
       // On the failed exact main, a CDP click delivered pointerdown but no
       // pointerup/click, even with an observed IME dismissal. Complete the
       // editor focus separately (without changing the draft or saving),
-      // require a settled viewport and use one physical-coordinate native tap
-      // derived from the actual Android accessibility node, never a guessed
-      // offset, forced click, retry tap or programmatic submission.
+      // require a settled viewport and use one genuine CDP WebView touch
+      // sequence. This is synthetic WebView input, not a physical Android
+      // tap or TalkBack test. The isolated diagnostic 53236974346 observed
+      // a visible/hit-tested Save button but no accessibility descendant
+      // (7 app hierarchy nodes, 1 WebView, 0 buttons and 0 matching labels).
+      // No guessed screen offset, forced click, retry or JS handler call.
       await finishTanakhKeyboard(tanakh,note,'Native synthetic JPS note')
       await note.blur()
       assert.equal(await note.evaluate(el=>document.activeElement===el),false)
@@ -1041,39 +1044,29 @@ async function run(){
       },null,{timeout:5000})
       const dom=await geometry.jsonValue()
       console.log('[android] synthetic Tanakh stable Save geometry: '+JSON.stringify(dom))
-      // Use the existing Android platform's UI hierarchy and ADB native touch.
-      // The Playwright Android driver APK is not installed on hosted runners.
-      // AOSP emits a success line only after a fresh dump; never consume stale
-      // output, dump any real device, log the hierarchy, or accept a guessed tap.
-      const hierarchyPath='/data/local/tmp/mappa-synthetic-tanakh-save.xml'
-      async function measuredBounds(){
-        await shell('rm -f '+hierarchyPath)
-        try{
-          const result=await shell('uiautomator dump '+hierarchyPath)
-          assert.ok(result.trim()==='UI hierchary dumped to: '+hierarchyPath||result.trim()==='UI hierarchy dumped to: '+hierarchyPath,'Native hierarchy dump did not succeed')
-          const size=(await shell('wc -c < '+hierarchyPath)).trim()
-          assert.match(size,/^[1-9][0-9]{0,5}$/,'Invalid native hierarchy size')
-          assert.ok(Number(size)<=maxHierarchyBytes,'Oversized native hierarchy')
-          const xml=await shell('cat '+hierarchyPath)
-          assert.equal(Buffer.byteLength(xml,'utf8'),Number(size),'Native hierarchy changed or truncated')
-          return nativeButtonBounds(xml,id,'Save note')
-        }finally{await shell('rm -f '+hierarchyPath)}
-      }
-      const bounds=await measuredBounds()
-      const factor=dom.dpr*dom.scale
-      assert.ok(Number.isFinite(factor)&&factor>0&&Math.abs(bounds.width-dom.width*factor)<=4&&Math.abs(bounds.height-dom.height*factor)<=4,'Native Save bounds do not match fully visible WebView action')
-      assert.deepEqual(await measuredBounds(),bounds,'Native Save bounds moved before tap')
-      const finalGeometry=await save.evaluate(el=>{
-        const b=el.getBoundingClientRect(),v=window.visualViewport
-        return {x:b.x,y:b.y,width:b.width,height:b.height,visualTop:v?.offsetTop||0,visualLeft:v?.offsetLeft||0,visualHeight:v?.height||innerHeight,visualWidth:v?.width||innerWidth,scale:v?.scale||1,dpr:devicePixelRatio,hit:el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),resizes:window.__syntheticTanakhSaveEvents.resizes,scrolls:window.__syntheticTanakhSaveEvents.scrolls}
-      })
-      assert.deepEqual(finalGeometry,dom,'WebView Save bounds moved before native tap')
-      console.log('[android] synthetic Tanakh measured native Save bounds: '+JSON.stringify(bounds))
-      await shell('input tap '+Math.floor(bounds.x+bounds.width/2)+' '+Math.floor(bounds.y+bounds.height/2))
+      // A CDP session targets the existing isolated native WebView page;
+      // no new browser, emulator APK, network connection or test dependency.
+      const cdp=await page.context().newCDPSession(page)
+      try{
+        assert.equal(await imeShown(),false,'Native editor keyboard must remain hidden before touch')
+        const before=await page.evaluate(()=>window.__syntheticTanakhSaveEvents)
+        assert.deepEqual([before.pointerdown,before.pointerup,before.click,before.pointercancel],[0,0,0,0])
+        const finalGeometry=await save.evaluate(el=>{
+          if(el.disabled||document.activeElement instanceof HTMLTextAreaElement)return null
+          const b=el.getBoundingClientRect(),v=window.visualViewport
+          return {x:b.x,y:b.y,width:b.width,height:b.height,visualTop:v?.offsetTop||0,visualLeft:v?.offsetLeft||0,visualHeight:v?.height||innerHeight,visualWidth:v?.width||innerWidth,scale:v?.scale||1,dpr:devicePixelRatio,hit:el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),resizes:window.__syntheticTanakhSaveEvents.resizes,scrolls:window.__syntheticTanakhSaveEvents.scrolls}
+        })
+        assert.deepEqual(finalGeometry,dom,'WebView Save bounds moved before synthetic touch')
+        // CDP Input.dispatchTouchEvent uses main-frame viewport CSS pixels.
+        // Do not convert to Android screen pixels or infer physical offsets.
+        const point=await dispatchWebViewTouch(cdp,dom)
+        console.log('[android] synthetic Tanakh CDP WebView touch center: '+JSON.stringify(point))
+      }finally{await cdp.detach()}
       await page.waitForFunction(()=>window.__syntheticTanakhSaveEvents?.click===1,null,{timeout:3000})
       const delivered=await page.evaluate(()=>window.__syntheticTanakhSaveEvents)
       assert.equal(delivered.pointerdown,1);assert.equal(delivered.pointerup,1);assert.equal(delivered.pointercancel,0)
-      assert.deepEqual(delivered.sequence.filter(e=>e.target==='save').map(e=>[e.type,e.trusted]),[['pointerdown',true],['pointerup',true],['click',true]])
+      assert.deepEqual(delivered.sequence.map(e=>[e.type,e.target,e.trusted]),[['pointerdown','save',true],['pointerup','save',true],['click','save',true]])
+      assert.deepEqual(delivered.sequence.slice(0,2).map(e=>e.pointer),['touch','touch'])
       await tanakh.getByText('Tanakh note saved on this device.').waitFor()
       const saved=latestTanakhSlot(await tanakhSlotWitness())
       assert.ok(saved?.nativePosition&&saved.noteMatches,'Latest native slot must contain actual acknowledged synthetic note')
