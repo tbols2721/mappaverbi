@@ -1018,6 +1018,28 @@ async function run(){
     await pick('Deuteronomy 29:1','cpdv','John','11','John.11.57','John 11:57')
     assert.deepEqual(externalRequests,[],'Deuteronomy expanded guides stay local')
   })
+  await stage('Genesis exact native offsets, unavailable picker and Android Back offline',45000,async()=>{
+    async function pick(current,edition,book,chapter,ref,label){
+      await btn(current).click();const picker=page.getByRole('dialog',{name:'Choose a passage',exact:true})
+      await picker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption(edition)
+      await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption(book)
+      await picker.getByRole('combobox',{name:'Chapter',exact:true}).selectOption(chapter)
+      const verse=picker.getByRole('combobox',{name:'Verse',exact:true})
+      if(edition==='drc'&&book==='Gen'&&chapter==='49')assert.ok(await verse.locator('option[value="Gen.49.33"]').evaluate(option=>option.disabled))
+      await verse.selectOption(ref);await btn('Read selected verse',picker).click()
+      await btn(label).waitFor();assert.equal(new URL(page.url()).hash,'#'+ref+'/'+edition)
+    }
+    await pick('John 11:57','drc','Gen','49','Gen.49.32','Genesis 49:32')
+    for(const [edition,id] of [['drc','genesis49-33'],['kjv','genesis49-32']]){
+      if(edition==='kjv')await pick('Genesis 49:32','kjv','Gen','49','Gen.49.32','Genesis 49:32')
+      await btn('Study').click();const study=page.getByRole('dialog',{name:'Bible study',exact:true}),guide=study.getByRole('region',{name:'What this verse means'})
+      await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),id)
+      assert.match(await guide.textContent(),new RegExp('Genesis 49:32 · '+edition.toUpperCase()))
+      await shell('input keyevent 4');await study.waitFor({state:'hidden'});assert.equal(new URL(page.url()).hash,'#Gen.49.32/'+edition)
+    }
+    await pick('Genesis 49:32','cpdv','John','11','John.11.57','John 11:57')
+    assert.deepEqual(externalRequests,[],'Genesis expanded guides stay local')
+  })
   await stage('Direct distraction-free Book reading, edition anchor and Android Back offline',45000,async()=>{
     if(await page.locator('.app').getAttribute('data-mode')!=='read'){
       await btn('Read',page.getByRole('group',{name:'Reading mode',exact:true})).click()

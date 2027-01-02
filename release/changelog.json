@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1058,
-    "title": "Study every verse of Deuteronomy",
+    "versionCode": 1059,
+    "title": "Study every verse of Genesis",
     "changes": [
       {
         "category": "Study",
-        "text": "Explore 959 original source-reviewed guides across all 34 chapters of Deuteronomy, with historical context, named interpretations where available and clear interpretive limits."
+        "text": "Study 1,533 source-reviewed Genesis guides in 50 chapters. Every available native Pentateuch verse now has a guide, not exhaustive commentary."
       },
       {
         "category": "Sources",
-        "text": "Preserve 4,795 exact selectable native edition references across the five bundled editions. External Hebrew and NABRE source numbering stays distinct from local references."
+        "text": "7,656 exact Genesis references; nine edition gaps for KJV/WEB-only clauses. Named readings and variants stay distinct."
       },
       {
         "category": "Reading",
-        "text": "Open Deuteronomy guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
+        "text": "Open Genesis guides offline in Study and Research. Read, Book, Jewish Bible and journal stay unchanged."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1058,
+      "source": "ff997e91289a610ffe84e34f0b664e6828b2d92b",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T08:37:44Z",
+      "title": "Study every verse of Deuteronomy",
+      "changes": [
+        {
+          "category": "Study",
+          "text": "Explore 959 original source-reviewed guides across all 34 chapters of Deuteronomy, with historical context, named interpretations where available and clear interpretive limits."
+        },
+        {
+          "category": "Sources",
+          "text": "Preserve 4,795 exact selectable native edition references across the five bundled editions. External Hebrew and NABRE source numbering stays distinct from local references."
+        },
+        {
+          "category": "Reading",
+          "text": "Open Deuteronomy guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
+        }
+      ]
+    },
     {
       "versionCode": 1057,
       "source": "d942595a1b512dc8d46f96f90f4b5ba7637a73ae",

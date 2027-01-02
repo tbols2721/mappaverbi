@@ -16,6 +16,7 @@ import {checkLeviticusMeaning} from './leviticus-meaning-browser.mjs'
 import {checkNumbersMeaning} from './numbers-meaning-browser.mjs'
 import {checkExodusMeaning} from './exodus-meaning-browser.mjs'
 import {checkDeuteronomyMeaning} from './deuteronomy-meaning-browser.mjs'
+import {checkGenesisMeaning} from './genesis-meaning-browser.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
 import {checkReadingSize} from './reading-size-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
@@ -535,6 +536,7 @@ try{
   await checkNumbersMeaning(url,browser)
   await checkExodusMeaning(url,browser)
   await checkDeuteronomyMeaning(url,browser)
+  await checkGenesisMeaning(url,browser)
   if(!published)await checkReadingSize(browser,url)
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)
