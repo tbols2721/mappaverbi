@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1056,
-    "title": "Study every verse of Numbers",
+    "versionCode": 1057,
+    "title": "Study every verse of Exodus",
     "changes": [
       {
         "category": "Study",
-        "text": "Explore 1,290 original source-reviewed guides across all 36 chapters of Numbers, with historical context, named interpretations where available and clear interpretive limits."
+        "text": "Explore 1,213 original source-reviewed guides across all 40 chapters of Exodus, with historical context, named interpretations where available and clear interpretive limits."
       },
       {
         "category": "Sources",
-        "text": "Preserve 6,440 exact selectable native edition references, including split and combined verses and cross-chapter offsets. Ten unavailable guide-edition combinations remain unmapped."
+        "text": "Preserve 6,059 exact selectable native edition references. Six unavailable guide-edition combinations for the separate KJV and WEB Exodus 40:14–15 clauses remain unmapped; the Latin-family editions combine them in 40:13."
       },
       {
         "category": "Reading",
-        "text": "Use the existing offline Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
+        "text": "Open Exodus guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1056,
+      "source": "bb1a8caafaed4e13bc89acde192d37a96695d9bd",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T07:24:24Z",
+      "title": "Study every verse of Numbers",
+      "changes": [
+        {
+          "category": "Study",
+          "text": "Explore 1,290 original source-reviewed guides across all 36 chapters of Numbers, with historical context, named interpretations where available and clear interpretive limits."
+        },
+        {
+          "category": "Sources",
+          "text": "Preserve 6,440 exact selectable native edition references, including split and combined verses and cross-chapter offsets. Ten unavailable guide-edition combinations remain unmapped."
+        },
+        {
+          "category": "Reading",
+          "text": "Use the existing offline Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
+        }
+      ]
+    },
     {
       "versionCode": 1055,
       "source": "677e398da7f16caa927d732a14e874258cede701",

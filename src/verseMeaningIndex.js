@@ -176,6 +176,19 @@ const numbersChapter=(chapter,length)=>{
    return [e,'Num.'+chapter+'.'+v]
   })),status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed,publication:null}))
 }
+// Exodus compact exact native crosswalk, verified against all source ledger rows.
+// Chapter40 Latin-family combines KJV/WEB 13–15 into its native verse13.
+const exodusLengths=[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]
+const exodusReview={date:'2027-01-02',artifact:'90a1cc8954adbb7d001d1dd85e044e624fcadc27',scope:'Final consolidated independent agent review of Exodus source locators, interpretation boundaries and all native crosswalk rows, including corrected source postimages; not human scholarly or owner review.'}
+const exodusChapter=(chapter,length)=>Array.from({length},(_,i)=>{
+ const n=i+1
+ return {id:'exodus'+chapter+'-'+n,book:'Exod',shard:'exodus'+chapter,
+ refs:Object.fromEntries(meaningEditions.map(e=>{
+  const latin=latinEditions.has(e)
+  if(chapter===40&&latin&&(n===14||n===15))return [e,null]
+  return [e,'Exod.'+chapter+'.'+(chapter===40&&latin&&n>=16?n-2:n)]
+ })),status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed:exodusReview,publication:null}
+})
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -194,7 +207,8 @@ export const verseMeaningManifest=frozen([
  ...johnLengths.flatMap((length,i)=>johnChapter(i+1,length)),
  ...actsLengths.flatMap((length,i)=>actsChapter(i+1,length)),
  ...leviticusLengths.flatMap((length,i)=>leviticusChapter(i+1,length)),
- ...numbersLengths.flatMap((length,i)=>numbersChapter(i+1,length))
+ ...numbersLengths.flatMap((length,i)=>numbersChapter(i+1,length)),
+ ...exodusLengths.flatMap((length,i)=>exodusChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -273,7 +287,17 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  numbers21:()=>import('./verseMeaning/numbers21.js'),numbers22:()=>import('./verseMeaning/numbers22.js'),numbers23:()=>import('./verseMeaning/numbers23.js'),numbers24:()=>import('./verseMeaning/numbers24.js'),
  numbers25:()=>import('./verseMeaning/numbers25.js'),numbers26:()=>import('./verseMeaning/numbers26.js'),numbers27:()=>import('./verseMeaning/numbers27.js'),numbers28:()=>import('./verseMeaning/numbers28.js'),
  numbers29:()=>import('./verseMeaning/numbers29.js'),numbers30:()=>import('./verseMeaning/numbers30.js'),numbers31:()=>import('./verseMeaning/numbers31.js'),numbers32:()=>import('./verseMeaning/numbers32.js'),
- numbers33:()=>import('./verseMeaning/numbers33.js'),numbers34:()=>import('./verseMeaning/numbers34.js'),numbers35:()=>import('./verseMeaning/numbers35.js'),numbers36:()=>import('./verseMeaning/numbers36.js')}
+ numbers33:()=>import('./verseMeaning/numbers33.js'),numbers34:()=>import('./verseMeaning/numbers34.js'),numbers35:()=>import('./verseMeaning/numbers35.js'),numbers36:()=>import('./verseMeaning/numbers36.js'),
+ exodus1:()=>import('./verseMeaning/exodus1.js'),exodus2:()=>import('./verseMeaning/exodus2.js'),exodus3:()=>import('./verseMeaning/exodus3.js'),exodus4:()=>import('./verseMeaning/exodus4.js'),
+ exodus5:()=>import('./verseMeaning/exodus5.js'),exodus6:()=>import('./verseMeaning/exodus6.js'),exodus7:()=>import('./verseMeaning/exodus7.js'),exodus8:()=>import('./verseMeaning/exodus8.js'),
+ exodus9:()=>import('./verseMeaning/exodus9.js'),exodus10:()=>import('./verseMeaning/exodus10.js'),exodus11:()=>import('./verseMeaning/exodus11.js'),exodus12:()=>import('./verseMeaning/exodus12.js'),
+ exodus13:()=>import('./verseMeaning/exodus13.js'),exodus14:()=>import('./verseMeaning/exodus14.js'),exodus15:()=>import('./verseMeaning/exodus15.js'),exodus16:()=>import('./verseMeaning/exodus16.js'),
+ exodus17:()=>import('./verseMeaning/exodus17.js'),exodus18:()=>import('./verseMeaning/exodus18.js'),exodus19:()=>import('./verseMeaning/exodus19.js'),exodus20:()=>import('./verseMeaning/exodus20.js'),
+ exodus21:()=>import('./verseMeaning/exodus21.js'),exodus22:()=>import('./verseMeaning/exodus22.js'),exodus23:()=>import('./verseMeaning/exodus23.js'),exodus24:()=>import('./verseMeaning/exodus24.js'),
+ exodus25:()=>import('./verseMeaning/exodus25.js'),exodus26:()=>import('./verseMeaning/exodus26.js'),exodus27:()=>import('./verseMeaning/exodus27.js'),exodus28:()=>import('./verseMeaning/exodus28.js'),
+ exodus29:()=>import('./verseMeaning/exodus29.js'),exodus30:()=>import('./verseMeaning/exodus30.js'),exodus31:()=>import('./verseMeaning/exodus31.js'),exodus32:()=>import('./verseMeaning/exodus32.js'),
+ exodus33:()=>import('./verseMeaning/exodus33.js'),exodus34:()=>import('./verseMeaning/exodus34.js'),exodus35:()=>import('./verseMeaning/exodus35.js'),exodus36:()=>import('./verseMeaning/exodus36.js'),
+ exodus37:()=>import('./verseMeaning/exodus37.js'),exodus38:()=>import('./verseMeaning/exodus38.js'),exodus39:()=>import('./verseMeaning/exodus39.js'),exodus40:()=>import('./verseMeaning/exodus40.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)
