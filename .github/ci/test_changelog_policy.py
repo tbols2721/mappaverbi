@@ -11,9 +11,9 @@ class ChangelogPolicyTests(unittest.TestCase):
         self.config=p.config()
         self.version=self.config["current"]["versionCode"]
         self.meta={"source":"a"*40,"versionCode":self.version,"versionName":f"1.0.{self.version}"}
-        self.payload=dict(schema=1,mode="release",source=self.meta["source"],sourceDate="2027-01-01",
+        self.payload=dict(schema=self.config["schema"],mode="release",source=self.meta["source"],sourceDate="2027-01-01",
                           versionCode=self.version,versionName=self.meta["versionName"],
-                          current=self.config["current"],history=self.config["history"],preview=None)
+                          current=self.config["current"],history=self.config["history"],preview=None,skippedVersions=self.config["skippedVersions"])
 
     def verify(self,payload=None,meta=None,mode="release",duplicate=False):
         data=io.BytesIO()
@@ -29,7 +29,7 @@ class ChangelogPolicyTests(unittest.TestCase):
 
     def test_current_exact(self):
         self.assertEqual(self.verify(self.payload),self.payload)
-        for key,value in [("mode","fixture"),("source","b"*40),("versionCode",1044),("versionCode",float(self.version)),("sourceDate","2027-01-02"),("preview",self.config["current"]),("current",None),("history",[])]:
+        for key,value in [("mode","fixture"),("source","b"*40),("versionCode",1044),("versionCode",float(self.version)),("sourceDate","2027-01-02"),("preview",self.config["current"]),("current",None),("history",[]),("skippedVersions",[])]:
             bad=copy.deepcopy(self.payload);bad[key]=value
             with self.subTest(key=key),self.assertRaises(ValueError): self.verify(bad)
 
@@ -81,7 +81,8 @@ class ChangelogPolicyTests(unittest.TestCase):
         newer["current"]=dict(newer["current"],versionCode=self.version+1,title="New checked version")
         meta=dict(self.meta,source="c"*40,versionCode=self.version+1,versionName=f"1.0.{self.version+1}")
         answers={("rev-parse",meta["source"]+"^{commit}"):meta["source"],
-                 ("rev-list","--first-parent","origin/main"):meta["source"]+"\n"+previous["source"],
+                 ("rev-list","--first-parent","origin/main"):meta["source"]+"\n"+previous["source"]+"\n"+self.config["skippedVersions"][0]["source"],
+                 ("rev-list","--first-parent","--count",self.config["skippedVersions"][0]["source"]):"49",
                  ("rev-list","--first-parent","--count",meta["source"]):str(meta["versionCode"]-1000),
                  ("show",meta["source"]+":release/changelog.json"):json.dumps(newer)}
         git=lambda *args:answers[args]
@@ -104,12 +105,60 @@ class ChangelogPolicyTests(unittest.TestCase):
         newer["current"]=dict(newer["current"],versionCode=self.version+1,title="Next version")
         sha=self.meta["source"]
         answers={("rev-parse",sha+"^{commit}"):sha,
-                 ("rev-list","--first-parent","origin/main"):sha,
+                 ("rev-list","--first-parent","origin/main"):sha+"\n"+self.config["skippedVersions"][0]["source"],
+                 ("rev-list","--first-parent","--count",self.config["skippedVersions"][0]["source"]):"49",
                  ("rev-list","--first-parent","--count",sha):str(self.version-1000),
                  ("show",sha+":release/changelog.json"):json.dumps(self.config),
                  ("show","-s","--format=%ct",sha):"1798761600"} # 2027-01-01 UTC
         self.assertEqual(p.checked_history_config(self.meta,newer,lambda *args:answers[args]),self.config)
         answers[("show","-s","--format=%ct",sha)]="1798675200"
         with self.assertRaises(ValueError): p.checked_history_config(self.meta,newer,lambda *args:answers[args])
+
+
+    def test_skipped_version_strict(self):
+        skip=self.config["skippedVersions"][0]
+        self.assertEqual(skip["versionCode"],1049)
+        self.assertEqual(skip["source"],"55325e1702dd60885a141d5d0579195ce794bd72")
+        variants=[
+            ("versionCode",1048),("versionCode",1050),("versionCode",1049.0),("versionCode","1049"),("versionCode",True),
+            ("source",[skip["source"]]),("source",self.config["history"][0]["source"]),
+            ("source","bad"),("reason","https://example.test"),("publishedAt","2027-01-01T00:00:00Z"),("release","fake"),
+        ]
+        for key,value in variants:
+            changed=copy.deepcopy(self.config);changed["skippedVersions"][0][key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(ValueError): p.validate_config(changed)
+            bad=copy.deepcopy(self.payload);bad["skippedVersions"][0][key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(ValueError): self.verify(bad)
+        for mode in ("missing","empty","duplicate","uncovered"):
+            changed=copy.deepcopy(self.config)
+            if mode=="missing": del changed["skippedVersions"]
+            if mode=="empty": changed["skippedVersions"]=[]
+            if mode=="duplicate": changed["skippedVersions"].append(skip)
+            if mode=="uncovered": changed["history"].pop(3)
+            with self.subTest(mode=mode),self.assertRaises(ValueError): p.validate_config(changed)
+        bad=copy.deepcopy(self.payload);bad["skippedVersions"][0]["reason"]="Changed but syntactically valid"
+        with self.assertRaises(ValueError): self.verify(bad)
+        prior=dict(self.config,schema=1,current=dict(self.config["current"],versionCode=1048),
+                   history=self.config["history"][1:])
+        del prior["skippedVersions"]
+        self.assertEqual(p.validate_config(prior),prior)
+        record=self.config["history"][0]
+        oldmeta=dict(source=record["source"],versionCode=1048,versionName="1.0.1048")
+        oldpayload=dict(schema=1,mode="release",source=record["source"],sourceDate=record["sourceDate"],
+                        versionCode=1048,versionName="1.0.1048",current={k:record[k] for k in ("versionCode","title","changes")},
+                        history=self.config["history"][1:],preview=None)
+        self.assertEqual(self.verify(oldpayload,oldmeta),oldpayload)
+        skippedmeta=dict(source=skip["source"],versionCode=1049,versionName="1.0.1049")
+        with self.assertRaisesRegex(ValueError,"skipped"):
+            self.verify(self.payload,skippedmeta)
+        with self.assertRaisesRegex(ValueError,"skipped"):
+            p.checked_history_config(skippedmeta,self.config,
+              lambda *args:skip["source"] if args[0] in ("rev-parse","rev-list") else "")
+        for wrong in ("48","50"):
+            answers={("rev-parse",self.meta["source"]+"^{commit}"):self.meta["source"],
+                     ("rev-list","--first-parent","origin/main"):self.meta["source"]+"\n"+skip["source"],
+                     ("rev-list","--first-parent","--count",skip["source"]):wrong}
+            with self.assertRaisesRegex(ValueError,"skipped source/version"):
+                p.checked_history_config(self.meta,self.config,lambda *args:answers[args])
 
 if __name__=="__main__": unittest.main()

@@ -997,29 +997,71 @@ async function run(){
       await note.fill('Native synthetic JPS note')
       assert.equal(await note.inputValue(),'Native synthetic JPS note')
       await page.evaluate(()=>{
-        const events={pointerdown:0,pointerup:0,click:0}
+        const events={pointerdown:0,pointerup:0,click:0,pointercancel:0,blur:0,resizes:0,scrolls:0,sequence:[]}
         window.__syntheticTanakhSaveEvents=events
-        for(const type of Object.keys(events))document.addEventListener(type,e=>{
-          if(e.target instanceof Element&&e.target.closest('.tanakh-reader')&&e.target.closest('button')?.textContent?.trim()==='Save note')events[type]=Math.min(9,events[type]+1)
+        for(const type of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(type,e=>{
+          const target=e.target instanceof Element?e.target:null
+          const inReader=!!target?.closest('.tanakh-reader')
+          const isSave=inReader&&target.closest('button')?.textContent?.trim()==='Save note'
+          if(isSave)events[type]=Math.min(9,events[type]+1)
+          // Capture document-wide delivery, never text, input values or paths.
+          if(events.sequence.length<12)events.sequence.push({type,target:isSave?'save':inReader?'reader-other':'outside',trusted:e.isTrusted,pointer:['touch','mouse','pen'].includes(e.pointerType)?e.pointerType:'other'})
         },true)
+        document.addEventListener('blur',e=>{if(e.target instanceof HTMLTextAreaElement)events.blur=Math.min(9,events.blur+1)},true)
+        window.visualViewport?.addEventListener('resize',()=>{events.resizes=Math.min(99,events.resizes+1)})
+        document.addEventListener('scroll',()=>{events.scrolls=Math.min(99,events.scrolls+1)},true)
       })
-      // Reuse the existing proven native Note precondition: an observed IME
-      // can consume a tap instead of dispatching Save. Never guess, double tap,
-      // force a click, relax receipt checks, or use programmatic submission.
+      // On the failed exact main, a CDP click delivered pointerdown but no
+      // pointerup/click, even with an observed IME dismissal. Complete the
+      // editor focus separately (without changing the draft or saving),
+      // require a settled viewport and use one physical-coordinate native tap
+      // derived from the actual Android accessibility node, never a guessed
+      // offset, forced click, retry tap or programmatic submission.
       await finishTanakhKeyboard(tanakh,note,'Native synthetic JPS note')
+      await note.blur()
+      assert.equal(await note.evaluate(el=>document.activeElement===el),false)
+      assert.equal(await note.inputValue(),'Native synthetic JPS note')
+      assert.equal(await imeShown(),false,'Native editor keyboard must be fully hidden')
       await save.scrollIntoViewIfNeeded()
+      await page.evaluate(()=>{window.__syntheticTanakhSaveGeometry=null})
       const geometry=await page.waitForFunction(()=>{
         const r=document.querySelector('.tanakh-reader'),el=[...(r?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()==='Save note')
-        if(!el||el.disabled)return false
+        if(!el||el.disabled||document.activeElement===r.querySelector('textarea'))return false
         const box=el.getBoundingClientRect(),v=window.visualViewport,top=v?.offsetTop||0,left=v?.offsetLeft||0,h=v?.height||innerHeight,w=v?.width||innerWidth
         const hit=el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))
-        const value={x:box.x,y:box.y,width:box.width,height:box.height,visualTop:top,visualHeight:h,hit}
-        const prior=window.__syntheticTanakhSaveGeometry;window.__syntheticTanakhSaveGeometry=value
-        return box.width>0&&box.height>0&&box.top>=top-1&&box.bottom<=top+h+1&&box.left>=left-1&&box.right<=left+w+1&&hit&&prior&&Object.keys(value).every(k=>value[k]===prior[k])?value:false
+        const value={x:box.x,y:box.y,width:box.width,height:box.height,visualTop:top,visualLeft:left,visualHeight:h,visualWidth:w,scale:v?.scale||1,dpr:devicePixelRatio,hit,resizes:window.__syntheticTanakhSaveEvents.resizes,scrolls:window.__syntheticTanakhSaveEvents.scrolls}
+        const prior=window.__syntheticTanakhSaveGeometry,now=performance.now()
+        const visible=box.width>0&&box.height>=48&&box.top>=top-1&&box.bottom<=top+h+1&&box.left>=left-1&&box.right<=left+w+1&&hit
+        if(!visible||!prior||!Object.keys(value).every(k=>value[k]===prior.value[k])){
+          window.__syntheticTanakhSaveGeometry={value,since:now}
+          return false
+        }
+        return now-prior.since>=350?value:false
       },null,{timeout:5000})
-      console.log('[android] synthetic Tanakh stable Save geometry: '+JSON.stringify(await geometry.jsonValue()))
-      await save.click()
+      const dom=await geometry.jsonValue()
+      console.log('[android] synthetic Tanakh stable Save geometry: '+JSON.stringify(dom))
+      // Playwright 1.58.2 AndroidDevice.info exposes the accessibility widget's
+      // real display bounds, and AndroidInput.tap dispatches a native tap.
+      const nativeSelector={pkg:id,text:/^Save note$/,enabled:true,clickable:true}
+      const native=await device.info(nativeSelector)
+      assert.equal(native.pkg,id);assert.equal(native.text,'Save note')
+      assert.equal(native.enabled,true);assert.equal(native.clickable,true)
+      const bounds=native.bounds
+      assert.ok(bounds&&Object.values(bounds).length===4&&Object.values(bounds).every(Number.isSafeInteger)&&bounds.x>=0&&bounds.y>=0&&bounds.width>0&&bounds.height>0,'Native Save bounds unavailable')
+      const factor=dom.dpr*dom.scale
+      assert.ok(Number.isFinite(factor)&&factor>0&&Math.abs(bounds.width-dom.width*factor)<=4&&Math.abs(bounds.height-dom.height*factor)<=4,'Native Save bounds do not match fully visible WebView action')
+      assert.deepEqual((await device.info(nativeSelector)).bounds,bounds,'Native Save bounds moved before tap')
+      const finalGeometry=await save.evaluate(el=>{
+        const b=el.getBoundingClientRect(),v=window.visualViewport
+        return {x:b.x,y:b.y,width:b.width,height:b.height,visualTop:v?.offsetTop||0,visualLeft:v?.offsetLeft||0,visualHeight:v?.height||innerHeight,visualWidth:v?.width||innerWidth,scale:v?.scale||1,dpr:devicePixelRatio,hit:el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),resizes:window.__syntheticTanakhSaveEvents.resizes,scrolls:window.__syntheticTanakhSaveEvents.scrolls}
+      })
+      assert.deepEqual(finalGeometry,dom,'WebView Save bounds moved before native tap')
+      console.log('[android] synthetic Tanakh measured native Save bounds: '+JSON.stringify(bounds))
+      await device.input.tap({x:Math.floor(bounds.x+bounds.width/2),y:Math.floor(bounds.y+bounds.height/2)})
       await page.waitForFunction(()=>window.__syntheticTanakhSaveEvents?.click===1,null,{timeout:3000})
+      const delivered=await page.evaluate(()=>window.__syntheticTanakhSaveEvents)
+      assert.equal(delivered.pointerdown,1);assert.equal(delivered.pointerup,1);assert.equal(delivered.pointercancel,0)
+      assert.deepEqual(delivered.sequence.filter(e=>e.target==='save').map(e=>[e.type,e.trusted]),[['pointerdown',true],['pointerup',true],['click',true]])
       await tanakh.getByText('Tanakh note saved on this device.').waitFor()
       const saved=latestTanakhSlot(await tanakhSlotWitness())
       assert.ok(saved?.nativePosition&&saved.noteMatches,'Latest native slot must contain actual acknowledged synthetic note')

@@ -18,13 +18,29 @@ function entry(e,historical){
  if(historical)need(typeof e.source==='string'&&sha.test(e.source)&&date(e.sourceDate)&&instant(e.publishedAt)&&e.sourceDate<=e.publishedAt.slice(0,10),'invalid historical provenance')
  return e
 }
+function validateCoverage(x){
+ const latest=x.current.versionCode,earliest=x.history.at(-1).versionCode
+ need(earliest<=x.introducedVersionCode,'history does not cover changelog introduction')
+ const covered=new Set(x.history.map(e=>e.versionCode)),sources=new Set(x.history.map(e=>e.source))
+ const skips=x.schema===2?x.skippedVersions:[]
+ need(Array.isArray(skips)&&skips.length<=60,'invalid skipped version count')
+ let previous=latest
+ for(const e of skips){
+  need(keys(e,'versionCode|source|reason')&&code(e.versionCode)&&e.versionCode<previous&&e.versionCode>earliest&&typeof e.source==='string'&&sha.test(e.source)&&plain(e.reason,360),'invalid skipped version')
+  need(!covered.has(e.versionCode)&&!sources.has(e.source),'duplicate or overlapping skipped version')
+  covered.add(e.versionCode);sources.add(e.source);previous=e.versionCode
+ }
+ // Every integer in this bounded retained interval must occur exactly once.
+ // Count plus strict range and uniqueness proves completeness without looping over an attacker-supplied range.
+ need(covered.size===latest-earliest,'unexplained version gap')
+}
 export function validateChangelog(x){
- need(keys(x,'schema|introducedVersionCode|current|history')&&x.schema===1&&code(x.introducedVersionCode),'invalid schema')
+ need((keys(x,'schema|introducedVersionCode|current|history')&&x.schema===1||keys(x,'schema|introducedVersionCode|current|history|skippedVersions')&&x.schema===2)&&code(x.introducedVersionCode),'invalid schema')
  entry(x.current,false)
  need(x.current.versionCode>=x.introducedVersionCode&&Array.isArray(x.history)&&x.history.length>=1&&x.history.length<=60,'invalid version or history size')
  let previous=x.current.versionCode;const sources=new Set()
  for(const e of x.history){entry(e,true);need(e.versionCode<previous&&!sources.has(e.source),'duplicate or non-descending history');previous=e.versionCode;sources.add(e.source)}
- need(x.history[0].versionCode===x.current.versionCode-1,'current entry must follow latest verified version')
+ validateCoverage(x)
  return x
 }
 export function parseCanonical(raw){
@@ -36,11 +52,15 @@ export function parseCanonical(raw){
 }
 export const readChangelog=()=>parseCanonical(readFileSync(canonical,'utf8'))
 const version=v=>'1.0.'+v
-function gitInfo(source){
+function gitInfo(source,skippedVersions=[]){
  const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:10000,cwd:fileURLToPath(new URL('../',import.meta.url))}).trim()
  need(git('rev-parse','HEAD')===source,'source is not exact checkout HEAD')
  need(git('rev-parse','--is-shallow-repository')==='false','release requires full first-parent history')
  const count=Number(git('rev-list','--first-parent','--count','HEAD'))
+ if(skippedVersions.length){
+  const firstParents=new Set(git('rev-list','--first-parent','HEAD').split('\n'))
+  for(const e of skippedVersions)need(firstParents.has(e.source)&&1000+Number(git('rev-list','--first-parent','--count',e.source))===e.versionCode,'skipped source/version is not exact checked first-parent')
+ }
  const timestamp=Number(git('show','-s','--format=%ct','HEAD'))
  need(Number.isInteger(count)&&count>=1&&Number.isInteger(timestamp)&&timestamp>0,'invalid checked source metadata')
  return {versionCode:1000+count,sourceDate:new Date(timestamp*1000).toISOString().slice(0,10)}
@@ -54,19 +74,22 @@ export function buildChangelog(config=readChangelog(),env=process.env,readGit=gi
  let current=null,versionCode=null,sourceDate=null
  if(mode==='release'){
   need(source!==null&&!env.MAPPAVERBI_CHANGELOG_FIXTURE_CODE,'release needs exact source and no fixture code')
-  const checked=readGit(source);need(code(checked.versionCode)&&date(checked.sourceDate),'invalid checked build metadata')
+  need(!(config.skippedVersions||[]).some(e=>e.source===source),'skipped source cannot be released')
+  const checked=readGit(source,config.skippedVersions||[]);need(code(checked.versionCode)&&date(checked.sourceDate),'invalid checked build metadata')
   need(checked.versionCode===config.current.versionCode,'curate exactly one version-matched current entry before release')
   versionCode=checked.versionCode;sourceDate=checked.sourceDate;current=config.current
  }else if(mode==='fixture'){
   need(source!==null&&typeof env.MAPPAVERBI_CHANGELOG_FIXTURE_CODE==='string'&&/^[0-9]{4,10}$/.test(env.MAPPAVERBI_CHANGELOG_FIXTURE_CODE),'fixture needs source and actual native fixture code')
   versionCode=Number(env.MAPPAVERBI_CHANGELOG_FIXTURE_CODE);need(code(versionCode),'invalid fixture code')
  }else need(!env.MAPPAVERBI_CHANGELOG_FIXTURE_CODE,'unexpected fixture code')
- return {schema:1,mode,source,sourceDate,versionCode,versionName:versionCode===null?null:version(versionCode),current,history:config.history,preview:mode==='release'?null:config.current}
+ return {schema:config.schema,mode,source,sourceDate,versionCode,versionName:versionCode===null?null:version(versionCode),current,history:config.history,preview:mode==='release'?null:config.current,...(config.schema===2?{skippedVersions:config.skippedVersions}:{})}
 }
 export function renderRepository(config=readChangelog()){
  const heading='# Changelog\n\nGenerated from release/changelog.json. Update the canonical JSON, then run node scripts/changelog.mjs --write.\n\nCurrent entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.\n\n'
+ validateChangelog(config)
+ const skipped=(config.skippedVersions||[]).map(e=>'- '+version(e.versionCode)+' — Not published. '+e.reason+' (Source revision: '+e.source+')').join('\n')
  const lines=e=>e.changes.map(c=>'- **'+c.category+':** '+c.text).join('\n')
- return heading+'## '+version(config.current.versionCode)+' — Unpublished candidate\n\n'+config.current.title+'\n\n'+lines(config.current)+'\n\n'+config.history.map(e=>'## '+version(e.versionCode)+' — '+e.publishedAt.slice(0,10)+'\n\n'+e.title+'\n\n'+lines(e)+'\n\n[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v'+version(e.versionCode)+') · [Source](https://github.com/tbols2721/mappaverbi/commit/'+e.source+')\n').join('\n')
+ return heading+'## '+version(config.current.versionCode)+' — Unpublished candidate\n\n'+config.current.title+'\n\n'+lines(config.current)+'\n\n'+(skipped?'## Unpublished build versions\n\n'+skipped+'\n\n':'')+config.history.map(e=>'## '+version(e.versionCode)+' — '+e.publishedAt.slice(0,10)+'\n\n'+e.title+'\n\n'+lines(e)+'\n\n[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v'+version(e.versionCode)+') · [Source](https://github.com/tbols2721/mappaverbi/commit/'+e.source+')\n').join('\n')
 }
 export function changelogPlugin(){
  let payload

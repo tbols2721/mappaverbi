@@ -7,9 +7,9 @@ const env={MAPPAVERBI_BUILD_SOURCE:source,MAPPAVERBI_CHANGELOG_MODE:'release'}
 const git=()=>({versionCode:config.current.versionCode,sourceDate:'2027-01-01'})
 test('exact release, fixture and development semantics',()=>{
  const checked=buildChangelog(config,env,git)
- assert.equal(checked.mode,'release');assert.equal(checked.source,source);assert.deepEqual(checked.current,config.current);assert.equal(checked.preview,null)
+ assert.equal(checked.mode,'release');assert.equal(checked.source,source);assert.deepEqual(checked.current,config.current);assert.equal(checked.preview,null);assert.deepEqual(checked.skippedVersions,config.skippedVersions)
  const fixture=buildChangelog(config,{...env,MAPPAVERBI_CHANGELOG_MODE:'fixture',MAPPAVERBI_CHANGELOG_FIXTURE_CODE:'1046'})
- assert.equal(fixture.versionName,'1.0.1046');assert.equal(fixture.current,null);assert.deepEqual(fixture.preview,config.current)
+ assert.equal(fixture.versionName,'1.0.1046');assert.equal(fixture.current,null);assert.deepEqual(fixture.preview,config.current);assert.deepEqual(fixture.skippedVersions,config.skippedVersions)
  const dev=buildChangelog(config,{})
  assert.equal(dev.versionCode,null);assert.equal(dev.current,null);assert.deepEqual(dev.preview,config.current)
 })
@@ -34,4 +34,28 @@ test('history is unique, dated, descending, exact repository notes',()=>{
  assert.throws(()=>buildChangelog(config,{...env,MAPPAVERBI_CHANGELOG_MODE:'fixture',MAPPAVERBI_CHANGELOG_FIXTURE_CODE:1046}))
  const duplicate=structuredClone(config);duplicate.history[1].source=duplicate.history[0].source;assert.throws(()=>validateChangelog(duplicate))
  assert.equal(renderRepository(config),readFileSync(new URL('../CHANGELOG.md',import.meta.url),'utf8'))
+})
+
+test('every unpublished version is unique, explained, and never represented as a release',()=>{
+ const entry=config.skippedVersions[0]
+ assert.equal(entry.versionCode,1049);assert.equal(entry.source,'55325e1702dd60885a141d5d0579195ce794bd72')
+ assert.ok(config.history.every(e=>e.versionCode!==1049))
+ const badCases=[
+  d=>delete d.skippedVersions,d=>d.skippedVersions=[],d=>d.skippedVersions.push({...entry}),
+  d=>d.skippedVersions[0].versionCode=1048,d=>d.skippedVersions[0].versionCode=1050,
+  d=>d.skippedVersions[0].versionCode=1049.5,d=>d.skippedVersions[0].versionCode='1049',
+  d=>d.skippedVersions[0].source=[entry.source],d=>d.skippedVersions[0].source=d.history[0].source,
+  d=>d.skippedVersions[0].source='not-a-commit',d=>d.skippedVersions[0].reason='https://example.test',
+  d=>d.skippedVersions[0].publishedAt='2027-01-01T00:00:00Z',d=>d.skippedVersions[0].release='fake',
+  d=>d.history.splice(3,1),d=>{d.schema=1;delete d.skippedVersions}
+ ]
+ for(const change of badCases){const d=structuredClone(config);change(d);assert.throws(()=>validateChangelog(d))}
+ const prior=structuredClone(config)
+ prior.schema=1;delete prior.skippedVersions
+ prior.current={...prior.current,versionCode:1048};prior.history.shift()
+ assert.doesNotThrow(()=>validateChangelog(prior))
+ assert.throws(()=>buildChangelog(config,{...env,MAPPAVERBI_BUILD_SOURCE:entry.source},git),/skipped source/)
+ const markdown=renderRepository(config)
+ assert.ok(markdown.includes('1.0.1049 — Not published.'))
+ assert.ok(!markdown.includes('/releases/tag/android-v1.0.1049'))
 })
