@@ -431,7 +431,7 @@ try{
   await click(/^Genesis 5:32/,sheet)
   await button('Genesis 5:32').waitFor()
   assert.ok((await heading.textContent()).trim().length > 0)
-  const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+  const touch=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844},hasTouch:true,isMobile:true})
   const phone=await touch.newPage()
   phone.setDefaultTimeout(20000)
   phone.on('pageerror',e=>errors.push(e.message))
@@ -511,7 +511,7 @@ try{
   assert.ok(await mobile.locator('.scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
   await phone.screenshot({path:'test-results/'+(published?'published-':'')+'rosary-phone.png'})
   await touch.close()
-  const plain=await browser.newPage()
+  const plain=await browser.newPage({serviceWorkers:'block'})
   await plain.addInitScript(()=>{
     const get=HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl2'?null:get.call(this,type,...args)}

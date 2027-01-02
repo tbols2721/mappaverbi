@@ -46,7 +46,7 @@ async function drag(page,d,from,to,touch){
 }
 export async function checkCompareOrder(browser,url){
  for(const [width,height,touch] of [[393,852,true],[1440,920,false]]){
-  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),page=await ctx.newPage(),foreign=[],errors=[]
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),page=await ctx.newPage(),foreign=[],errors=[]
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(url).origin)foreign.push(r.url())})
   const d=page.getByRole('dialog',{name:'Compare editions'}),open=async()=>{await b(page,'Compare').click();await d.waitFor()}
   try{
@@ -91,7 +91,7 @@ export async function checkCompareOrder(browser,url){
  }
  // 320px and actual 200%: both independent selectors visible, no horizontal
  // overflow, 48px grip and non-drag controls, edge-scroll/lift/drop at zoom.
- const ctx=await browser.newContext({viewport:{width:320,height:740},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),p=await ctx.newPage()
+ const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:740},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),p=await ctx.newPage()
  try{
   await p.goto(url+'#John.3.16/drc');await b(p,'Compare').tap();const d=p.getByRole('dialog',{name:'Compare editions'});await select(d,1).selectOption('kjv');await select(d,2).selectOption('web');await p.evaluate(()=>document.documentElement.style.fontSize='200%')
   for(const x of [select(d,1),select(d,2)]){const r=await x.boundingBox();assert.ok(r&&r.height>=48&&r.y>=0&&r.y+r.height<=740)}

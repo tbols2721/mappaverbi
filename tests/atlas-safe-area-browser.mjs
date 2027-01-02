@@ -6,7 +6,7 @@ export async function checkAtlasSafeArea(browser,url,{screenshots=false}={}){
   [320,640,[35,0,26,0],true],
   [844,390,[0,42,21,42],false]
  ]){
-  const c=await browser.newContext({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,reducedMotion:'reduce'}),p=await c.newPage()
+  const c=await browser.newContext({serviceWorkers:'block',viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,reducedMotion:'reduce'}),p=await c.newPage()
   try{
    await p.goto(url+'#Exod.19.1/drc')
    // Actual native code injects these CSS properties with pixel values.

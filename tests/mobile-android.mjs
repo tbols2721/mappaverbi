@@ -7,6 +7,7 @@ import {readFileSync} from 'node:fs'
 import {webcrypto} from 'node:crypto'
 import {archiveById,verifyArchiveBytes} from '../src/historicalArchiveData.js'
 import {dispatchWebViewTouch} from './webview-touch.mjs'
+import {captureNativeStartup,packageWebViewPids} from './android-startup-diagnostics.mjs'
 const id='io.github.tbols2721.mappaverbi'
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
 
@@ -53,16 +54,30 @@ async function run(){
   async function open(label,reference,expectedMode='read'){
     const launch=await shell('am start -W -n '+id+'/.MainActivity')
     assert.doesNotMatch(launch,/Error:|Exception:/i)
-    const webview=await stage(label+' WebView discovery',65000,()=>device.webView({pkg:id},{timeout:60000}))
-    const page=await stage(label+' connect CDP page',30000,()=>webview.page())
-    page.setDefaultTimeout(30000)
+
     const startupErrors=[]
     const captureStartupError=error=>{
       // This listener is active only before the synthetic reader is ready.
       if(startupErrors.length<4)startupErrors.push({name:String(error.name||'Error').slice(0,60),message:String(error.message||'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').slice(0,180)})
     }
-    page.on('pageerror',captureStartupError)
+    let webview,page,browser
+    const events={webviewClosed:false,pageClosed:false,pageCrashed:false,browserDisconnected:false}
+    const webviewClosed=()=>{events.webviewClosed=true}
+    const pageClosed=()=>{events.pageClosed=true}
+    const pageCrashed=()=>{events.pageCrashed=true}
+    const browserDisconnected=()=>{events.browserDisconnected=true}
+    let selectedPid=null
     try{
+      webview=await stage(label+' WebView discovery',65000,()=>device.webView({pkg:id},{timeout:60000}))
+      selectedPid=webview.pid()
+      webview.on('close',webviewClosed)
+      page=await stage(label+' connect CDP page',30000,()=>webview.page())
+      page.setDefaultTimeout(30000)
+      page.on('close',pageClosed)
+      page.on('crash',pageCrashed)
+      browser=page.context().browser()
+      browser?.on('disconnected',browserDisconnected)
+      page.on('pageerror',captureStartupError)
       await stage(label+' reader ready and native boundary',35000,async()=>{
         if(['study','deep'].includes(expectedMode)){await page.getByRole('dialog',{name:'Bible study'}).locator('.choose-reference').filter({hasText:reference}).waitFor()}else await page.getByRole('button',{name:reference,exact:true}).waitFor()
         assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
@@ -72,12 +87,24 @@ async function run(){
         assert.equal(new URL(page.url()).origin,'https://localhost')
       })
     }catch(error){
+      // Independent ADB observations remain available if the Playwright
+      // transport has already disappeared. Diagnostic failures never pass acceptance.
+      try{
+        const native=await captureNativeStartup(device.serial())
+        console.error('[android] bounded startup transport diagnostic '+label+': '+JSON.stringify({selectedPid,webViewPids:packageWebViewPids(device),pageWasConnected:!!page,events,native}))
+      }catch{console.error('[android] bounded native startup diagnostic unavailable '+label)}
       try{
         const observed=await Promise.race([page.evaluate(()=>({ready:document.readyState,hasApp:!!document.querySelector('.app'),rootChildren:document.getElementById('root')?.childElementCount??0,buttons:document.querySelectorAll('button').length,native:window.Capacitor?.isNativePlatform?.()===true})),new Promise((_,reject)=>{const t=setTimeout(()=>reject(new Error('diagnostic timeout')),2000);t.unref()})])
         console.error('[android] synthetic startup diagnostic '+label+': '+JSON.stringify({observed,startupErrors}))
       }catch{console.error('[android] synthetic startup diagnostic unavailable '+label+': '+JSON.stringify(startupErrors))}
       throw error
-    }finally{page.off('pageerror',captureStartupError)}
+    }finally{
+      webview?.off('close',webviewClosed)
+      page?.off('close',pageClosed)
+      page?.off('crash',pageCrashed)
+      page?.off('pageerror',captureStartupError)
+      browser?.off('disconnected',browserDisconnected)
+    }
     return page
   }
 

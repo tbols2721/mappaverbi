@@ -10,7 +10,7 @@ export async function checkDictionaryInline(browser,url){
     ['classic',false,{width:1280,height:900}],
     ['crimson',true,{width:393,height:852}]
   ]){
-    const context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch})
+    const context=await browser.newContext({serviceWorkers:'block',viewport,hasTouch:touch,isMobile:touch})
     try{
       await context.addInitScript(({key,theme})=>localStorage.setItem(key,theme),{key:interfaceKey,theme})
       const page=await context.newPage(),errors=[],external=[]
@@ -92,7 +92,7 @@ export async function checkMaccabeanDiplomacy(browser,url){
   const verseId='1Macc.8.17',jason='person-dc-jason-eleazar-envoy',origin=new URL(url).origin
   const themes=[['classic','vul',{width:1440,height:960},false],['crimson','cpdv',{width:393,height:852},true]]
   for(const [theme,edition,viewport,touch] of themes){
-    const context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch})
+    const context=await browser.newContext({serviceWorkers:touch?'allow':'block',viewport,hasTouch:touch,isMobile:touch})
     try{
       await context.addInitScript(({key,theme})=>{if(!localStorage.getItem(key))localStorage.setItem(key,theme)},{key:interfaceKey,theme})
       const page=await context.newPage(),foreign=[],errors=[]

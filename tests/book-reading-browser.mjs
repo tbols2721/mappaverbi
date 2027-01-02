@@ -3,7 +3,7 @@ import {loadCorpus} from '../cli/reader.mjs'
 const db=loadCorpus()
 export async function checkBookReading(browser,url,{screenshots=false}={}){
   for(const [width,height,touch] of [[1440,920,false],[393,852,true],[320,640,true],[768,1024,true]]){
-    const c=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),p=await c.newPage()
+    const c=await browser.newContext({serviceWorkers:'block',viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),p=await c.newPage()
     const errors=[],foreign=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(url).origin)foreign.push(r.url())})
     const b=(name,scope=p)=>scope.getByRole('button',{name,exact:true})
     const book=p.getByRole('dialog',{name:'Book reading',exact:true}),picker=p.getByRole('dialog',{name:'Choose a passage',exact:true})
@@ -61,7 +61,7 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
   }finally{await c.close()}
   console.log('Book unavailable edition, final single-chapter page, offline exact deep-link passed')
   // Long CPDV text and the previously reported Gen34:7 art overlap case.
-  const contrast=await browser.newContext({viewport:{width:320,height:640},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),v=await contrast.newPage()
+  const contrast=await browser.newContext({serviceWorkers:'block',viewport:{width:320,height:640},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),v=await contrast.newPage()
   try{
     await v.goto(url+'#book/Gen/cpdv/Gen.34.7')
     const d=v.getByRole('dialog',{name:'Book reading'}),verse=d.locator('[data-verse="Gen.34.7"] span')
@@ -96,7 +96,7 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
 
 export async function checkDirectBookReading(browser,url,{screenshots=false}={}){
  for(const [width,height] of [[393,852],[320,640],[844,390]]){
-  const c=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),p=await c.newPage()
+  const c=await browser.newContext({serviceWorkers:'block',viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),p=await c.newPage()
   try{
    await p.goto(url+'#Gen.34.7/cpdv')
    const reader=p.getByRole('group',{name:'Reading view',exact:true}),d=p.getByRole('dialog',{name:'Book reading',exact:true})
@@ -181,7 +181,7 @@ export async function checkDirectBookReading(browser,url,{screenshots=false}={})
 
 export async function checkBookModeReturn(browser,url){
  for(const mode of ['study','deep','research']){
-  const c=await browser.newContext({viewport:{width:1440,height:920},reducedMotion:'reduce'}),p=await c.newPage()
+  const c=await browser.newContext({serviceWorkers:'block',viewport:{width:1440,height:920},reducedMotion:'reduce'}),p=await c.newPage()
   try{
    await p.goto(url+'#John.3.16/drc')
    const modeLabel={study:'Study',deep:'Deep study',research:'Research'}[mode]
@@ -246,7 +246,7 @@ export async function checkBookModeReturn(browser,url){
 }
 
 export async function checkBookMotion(browser,url,{screenshots=false}={}){
- const c=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,reducedMotion:'no-preference'})
+ const c=await browser.newContext({serviceWorkers:'block',viewport:{width:393,height:852},hasTouch:true,isMobile:true,reducedMotion:'no-preference'})
  const p=await c.newPage(), d=p.getByRole('dialog',{name:'Book reading',exact:true})
  const foreign=[],errors=[]
  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(url).origin)foreign.push(r.url())})
