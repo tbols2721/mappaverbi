@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1057,
-    "title": "Study every verse of Exodus",
+    "versionCode": 1058,
+    "title": "Study every verse of Deuteronomy",
     "changes": [
       {
         "category": "Study",
-        "text": "Explore 1,213 original source-reviewed guides across all 40 chapters of Exodus, with historical context, named interpretations where available and clear interpretive limits."
+        "text": "Explore 959 original source-reviewed guides across all 34 chapters of Deuteronomy, with historical context, named interpretations where available and clear interpretive limits."
       },
       {
         "category": "Sources",
-        "text": "Preserve 6,059 exact selectable native edition references. Six unavailable guide-edition combinations for the separate KJV and WEB Exodus 40:14–15 clauses remain unmapped; the Latin-family editions combine them in 40:13."
+        "text": "Preserve 4,795 exact selectable native edition references across the five bundled editions. External Hebrew and NABRE source numbering stays distinct from local references."
       },
       {
         "category": "Reading",
-        "text": "Open Exodus guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
+        "text": "Open Deuteronomy guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1057,
+      "source": "d942595a1b512dc8d46f96f90f4b5ba7637a73ae",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T07:57:21Z",
+      "title": "Study every verse of Exodus",
+      "changes": [
+        {
+          "category": "Study",
+          "text": "Explore 1,213 original source-reviewed guides across all 40 chapters of Exodus, with historical context, named interpretations where available and clear interpretive limits."
+        },
+        {
+          "category": "Sources",
+          "text": "Preserve 6,059 exact selectable native edition references. Six unavailable guide-edition combinations for the separate KJV and WEB Exodus 40:14–15 clauses remain unmapped; the Latin-family editions combine them in 40:13."
+        },
+        {
+          "category": "Reading",
+          "text": "Open Exodus guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
+        }
+      ]
+    },
     {
       "versionCode": 1056,
       "source": "bb1a8caafaed4e13bc89acde192d37a96695d9bd",

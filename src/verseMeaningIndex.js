@@ -189,6 +189,17 @@ const exodusChapter=(chapter,length)=>Array.from({length},(_,i)=>{
   return [e,'Exod.'+chapter+'.'+(chapter===40&&latin&&n>=16?n-2:n)]
  })),status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed:exodusReview,publication:null}
 })
+// Deuteronomy's five bundled editions have identical native-number slots,
+// verified against the independent native inventory. External Hebrew/NABRE
+// citations have separate numbering; never use them as app-native mappings.
+const deuteronomyLengths=[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12]
+const deuteronomyReview={date:'2027-01-02',artifact:'412f52c69d8ca0dbcbea082e644280f3fbcdee6e',scope:'Final consolidated independent agent source review, exact native witness inventory and corrected source postimages; not human scholarly or owner review.'}
+const deuteronomyChapter=(chapter,length)=>Array.from({length},(_,i)=>{
+ const n=i+1
+ return {id:'deuteronomy'+chapter+'-'+n,book:'Deut',shard:'deuteronomy'+chapter,
+ refs:Object.fromEntries(meaningEditions.map(e=>[e,'Deut.'+chapter+'.'+n])),
+ status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed:deuteronomyReview,publication:null}
+})
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -208,7 +219,8 @@ export const verseMeaningManifest=frozen([
  ...actsLengths.flatMap((length,i)=>actsChapter(i+1,length)),
  ...leviticusLengths.flatMap((length,i)=>leviticusChapter(i+1,length)),
  ...numbersLengths.flatMap((length,i)=>numbersChapter(i+1,length)),
- ...exodusLengths.flatMap((length,i)=>exodusChapter(i+1,length))
+ ...exodusLengths.flatMap((length,i)=>exodusChapter(i+1,length)),
+ ...deuteronomyLengths.flatMap((length,i)=>deuteronomyChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -297,7 +309,16 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  exodus25:()=>import('./verseMeaning/exodus25.js'),exodus26:()=>import('./verseMeaning/exodus26.js'),exodus27:()=>import('./verseMeaning/exodus27.js'),exodus28:()=>import('./verseMeaning/exodus28.js'),
  exodus29:()=>import('./verseMeaning/exodus29.js'),exodus30:()=>import('./verseMeaning/exodus30.js'),exodus31:()=>import('./verseMeaning/exodus31.js'),exodus32:()=>import('./verseMeaning/exodus32.js'),
  exodus33:()=>import('./verseMeaning/exodus33.js'),exodus34:()=>import('./verseMeaning/exodus34.js'),exodus35:()=>import('./verseMeaning/exodus35.js'),exodus36:()=>import('./verseMeaning/exodus36.js'),
- exodus37:()=>import('./verseMeaning/exodus37.js'),exodus38:()=>import('./verseMeaning/exodus38.js'),exodus39:()=>import('./verseMeaning/exodus39.js'),exodus40:()=>import('./verseMeaning/exodus40.js')}
+ exodus37:()=>import('./verseMeaning/exodus37.js'),exodus38:()=>import('./verseMeaning/exodus38.js'),exodus39:()=>import('./verseMeaning/exodus39.js'),exodus40:()=>import('./verseMeaning/exodus40.js'),
+ deuteronomy1:()=>import('./verseMeaning/deuteronomy1.js'),deuteronomy2:()=>import('./verseMeaning/deuteronomy2.js'),deuteronomy3:()=>import('./verseMeaning/deuteronomy3.js'),deuteronomy4:()=>import('./verseMeaning/deuteronomy4.js'),
+ deuteronomy5:()=>import('./verseMeaning/deuteronomy5.js'),deuteronomy6:()=>import('./verseMeaning/deuteronomy6.js'),deuteronomy7:()=>import('./verseMeaning/deuteronomy7.js'),deuteronomy8:()=>import('./verseMeaning/deuteronomy8.js'),
+ deuteronomy9:()=>import('./verseMeaning/deuteronomy9.js'),deuteronomy10:()=>import('./verseMeaning/deuteronomy10.js'),deuteronomy11:()=>import('./verseMeaning/deuteronomy11.js'),deuteronomy12:()=>import('./verseMeaning/deuteronomy12.js'),
+ deuteronomy13:()=>import('./verseMeaning/deuteronomy13.js'),deuteronomy14:()=>import('./verseMeaning/deuteronomy14.js'),deuteronomy15:()=>import('./verseMeaning/deuteronomy15.js'),deuteronomy16:()=>import('./verseMeaning/deuteronomy16.js'),
+ deuteronomy17:()=>import('./verseMeaning/deuteronomy17.js'),deuteronomy18:()=>import('./verseMeaning/deuteronomy18.js'),deuteronomy19:()=>import('./verseMeaning/deuteronomy19.js'),deuteronomy20:()=>import('./verseMeaning/deuteronomy20.js'),
+ deuteronomy21:()=>import('./verseMeaning/deuteronomy21.js'),deuteronomy22:()=>import('./verseMeaning/deuteronomy22.js'),deuteronomy23:()=>import('./verseMeaning/deuteronomy23.js'),deuteronomy24:()=>import('./verseMeaning/deuteronomy24.js'),
+ deuteronomy25:()=>import('./verseMeaning/deuteronomy25.js'),deuteronomy26:()=>import('./verseMeaning/deuteronomy26.js'),deuteronomy27:()=>import('./verseMeaning/deuteronomy27.js'),deuteronomy28:()=>import('./verseMeaning/deuteronomy28.js'),
+ deuteronomy29:()=>import('./verseMeaning/deuteronomy29.js'),deuteronomy30:()=>import('./verseMeaning/deuteronomy30.js'),deuteronomy31:()=>import('./verseMeaning/deuteronomy31.js'),deuteronomy32:()=>import('./verseMeaning/deuteronomy32.js'),
+ deuteronomy33:()=>import('./verseMeaning/deuteronomy33.js'),deuteronomy34:()=>import('./verseMeaning/deuteronomy34.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

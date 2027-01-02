@@ -44,5 +44,5 @@ test('Exodus chapter40 joined Latin clauses and 2-verse offset remain exact; no 
  const record=(await loadVerseMeaning(verseMeaningAt(db,'Exod.20.15','drc'))).record
  assert.match(record.readings[0].locator,/Hebrew 20:13/)
  assert.match(record.readings[0].body,/kidnapping/)
- assert.equal(verseMeaningAt(db,'Deut.1.1','drc'),null)
+ assert.equal(verseMeaningAt(db,'Deut.1.1','drc')?.id,'deuteronomy1-1');assert.equal(verseMeaningAt(db,'Josh.1.1','drc'),null)
 })

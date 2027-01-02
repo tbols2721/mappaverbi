@@ -4,7 +4,20 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1057 — Unpublished candidate
+## 1.0.1058 — Unpublished candidate
+
+Study every verse of Deuteronomy
+
+- **Study:** Explore 959 original source-reviewed guides across all 34 chapters of Deuteronomy, with historical context, named interpretations where available and clear interpretive limits.
+- **Sources:** Preserve 4,795 exact selectable native edition references across the five bundled editions. External Hebrew and NABRE source numbering stays distinct from local references.
+- **Reading:** Open Deuteronomy guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate.
+
+## Unpublished build versions
+
+- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
+- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+
+## 1.0.1057 — 2027-01-02
 
 Study every verse of Exodus
 
@@ -12,10 +25,7 @@ Study every verse of Exodus
 - **Sources:** Preserve 6,059 exact selectable native edition references. Six unavailable guide-edition combinations for the separate KJV and WEB Exodus 40:14–15 clauses remain unmapped; the Latin-family editions combine them in 40:13.
 - **Reading:** Open Exodus guides offline in the existing Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate.
 
-## Unpublished build versions
-
-- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
-- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1057) · [Source](https://github.com/tbols2721/mappaverbi/commit/d942595a1b512dc8d46f96f90f4b5ba7637a73ae)
 
 ## 1.0.1056 — 2027-01-02
 
