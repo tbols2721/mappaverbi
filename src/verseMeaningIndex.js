@@ -200,6 +200,19 @@ const deuteronomyChapter=(chapter,length)=>Array.from({length},(_,i)=>{
  refs:Object.fromEntries(meaningEditions.map(e=>[e,'Deut.'+chapter+'.'+n])),
  status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed:deuteronomyReview,publication:null}
 })
+// Genesis compact native crosswalk checked against the exact source anchors.
+// KJV/WEB retain three distinct clauses absent separately in the Latin family.
+const genesisLengths=[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]
+const genesisReview={date:'2027-01-02',artifact:'6bb19885f91ff5923be5f6a65c7d5bbc1bbd169f',scope:'Final consolidated independent agent review of original Genesis explanations, source metadata, exact edition-native witnesses and corrected source postimages; not human scholarly or owner review.'}
+const genesisChapter=(chapter,length)=>Array.from({length},(_,i)=>{
+ const n=i+1
+ return {id:'genesis'+chapter+'-'+n,book:'Gen',shard:'genesis'+chapter,
+ refs:Object.fromEntries(meaningEditions.map(e=>{
+  const latin=latinEditions.has(e)
+  if(latin&&(chapter===5&&n===32||chapter===49&&n===32||chapter===50&&n===23))return [e,null]
+  return [e,'Gen.'+chapter+'.'+(latin&&(chapter===49&&n===33||chapter===50&&n>=24)?n-1:n)]
+ })),status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed:genesisReview,publication:null}
+})
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -220,7 +233,8 @@ export const verseMeaningManifest=frozen([
  ...leviticusLengths.flatMap((length,i)=>leviticusChapter(i+1,length)),
  ...numbersLengths.flatMap((length,i)=>numbersChapter(i+1,length)),
  ...exodusLengths.flatMap((length,i)=>exodusChapter(i+1,length)),
- ...deuteronomyLengths.flatMap((length,i)=>deuteronomyChapter(i+1,length))
+ ...deuteronomyLengths.flatMap((length,i)=>deuteronomyChapter(i+1,length)),
+ ...genesisLengths.flatMap((length,i)=>genesisChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -251,6 +265,8 @@ export function verseMeaningAt(db,verse,edition){
  const entry=byRef.get(edition+':'+verse)
  return entry&&['source-checked','independently-reviewed','published'].includes(entry.status)?entry:null
 }
+// Explicit ordered lazy imports, with stable shard keys derived once.
+const chapterLoaders=(prefix,entries)=>Object.fromEntries(entries.map((load,index)=>[prefix+(index+1),load]))
 const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>import('./verseMeaning/matthew.js'),matthew1genealogy:()=>import('./verseMeaning/matthew1genealogy.js'),
  matthew2:()=>import('./verseMeaning/matthew2.js'),matthew3:()=>import('./verseMeaning/matthew3.js'),matthew4:()=>import('./verseMeaning/matthew4.js'),
  matthew5:()=>import('./verseMeaning/matthew5.js'),matthew6:()=>import('./verseMeaning/matthew6.js'),matthew7:()=>import('./verseMeaning/matthew7.js'),matthew8:()=>import('./verseMeaning/matthew8.js'),
@@ -277,48 +293,63 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  john13:()=>import('./verseMeaning/john13.js'),john14:()=>import('./verseMeaning/john14.js'),john15:()=>import('./verseMeaning/john15.js'),john16:()=>import('./verseMeaning/john16.js'),
  john17:()=>import('./verseMeaning/john17.js'),john18:()=>import('./verseMeaning/john18.js'),john19:()=>import('./verseMeaning/john19.js'),john20:()=>import('./verseMeaning/john20.js'),
  john21:()=>import('./verseMeaning/john21.js'),
- acts1:()=>import('./verseMeaning/acts1.js'),acts2:()=>import('./verseMeaning/acts2.js'),acts3:()=>import('./verseMeaning/acts3.js'),acts4:()=>import('./verseMeaning/acts4.js'),
- acts5:()=>import('./verseMeaning/acts5.js'),acts6:()=>import('./verseMeaning/acts6.js'),acts7:()=>import('./verseMeaning/acts7.js'),acts8:()=>import('./verseMeaning/acts8.js'),
- acts9:()=>import('./verseMeaning/acts9.js'),acts10:()=>import('./verseMeaning/acts10.js'),acts11:()=>import('./verseMeaning/acts11.js'),acts12:()=>import('./verseMeaning/acts12.js'),
- acts13:()=>import('./verseMeaning/acts13.js'),acts14:()=>import('./verseMeaning/acts14.js'),acts15:()=>import('./verseMeaning/acts15.js'),acts16:()=>import('./verseMeaning/acts16.js'),
- acts17:()=>import('./verseMeaning/acts17.js'),acts18:()=>import('./verseMeaning/acts18.js'),acts19:()=>import('./verseMeaning/acts19.js'),acts20:()=>import('./verseMeaning/acts20.js'),
- acts21:()=>import('./verseMeaning/acts21.js'),acts22:()=>import('./verseMeaning/acts22.js'),acts23:()=>import('./verseMeaning/acts23.js'),acts24:()=>import('./verseMeaning/acts24.js'),
- acts25:()=>import('./verseMeaning/acts25.js'),acts26:()=>import('./verseMeaning/acts26.js'),acts27:()=>import('./verseMeaning/acts27.js'),acts28:()=>import('./verseMeaning/acts28.js'),
- leviticus1:()=>import('./verseMeaning/leviticus1.js'),leviticus2:()=>import('./verseMeaning/leviticus2.js'),leviticus3:()=>import('./verseMeaning/leviticus3.js'),leviticus4:()=>import('./verseMeaning/leviticus4.js'),
- leviticus5:()=>import('./verseMeaning/leviticus5.js'),leviticus6:()=>import('./verseMeaning/leviticus6.js'),leviticus7:()=>import('./verseMeaning/leviticus7.js'),leviticus8:()=>import('./verseMeaning/leviticus8.js'),
- leviticus9:()=>import('./verseMeaning/leviticus9.js'),leviticus10:()=>import('./verseMeaning/leviticus10.js'),leviticus11:()=>import('./verseMeaning/leviticus11.js'),leviticus12:()=>import('./verseMeaning/leviticus12.js'),
- leviticus13:()=>import('./verseMeaning/leviticus13.js'),leviticus14:()=>import('./verseMeaning/leviticus14.js'),leviticus15:()=>import('./verseMeaning/leviticus15.js'),leviticus16:()=>import('./verseMeaning/leviticus16.js'),
- leviticus17:()=>import('./verseMeaning/leviticus17.js'),leviticus18:()=>import('./verseMeaning/leviticus18.js'),leviticus19:()=>import('./verseMeaning/leviticus19.js'),leviticus20:()=>import('./verseMeaning/leviticus20.js'),
- leviticus21:()=>import('./verseMeaning/leviticus21.js'),leviticus22:()=>import('./verseMeaning/leviticus22.js'),leviticus23:()=>import('./verseMeaning/leviticus23.js'),leviticus24:()=>import('./verseMeaning/leviticus24.js'),
- leviticus25:()=>import('./verseMeaning/leviticus25.js'),leviticus26:()=>import('./verseMeaning/leviticus26.js'),leviticus27:()=>import('./verseMeaning/leviticus27.js'),
- numbers1:()=>import('./verseMeaning/numbers1.js'),numbers2:()=>import('./verseMeaning/numbers2.js'),numbers3:()=>import('./verseMeaning/numbers3.js'),numbers4:()=>import('./verseMeaning/numbers4.js'),
- numbers5:()=>import('./verseMeaning/numbers5.js'),numbers6:()=>import('./verseMeaning/numbers6.js'),numbers7:()=>import('./verseMeaning/numbers7.js'),numbers8:()=>import('./verseMeaning/numbers8.js'),
- numbers9:()=>import('./verseMeaning/numbers9.js'),numbers10:()=>import('./verseMeaning/numbers10.js'),numbers11:()=>import('./verseMeaning/numbers11.js'),numbers12:()=>import('./verseMeaning/numbers12.js'),
- numbers13:()=>import('./verseMeaning/numbers13.js'),numbers14:()=>import('./verseMeaning/numbers14.js'),numbers15:()=>import('./verseMeaning/numbers15.js'),numbers16:()=>import('./verseMeaning/numbers16.js'),
- numbers17:()=>import('./verseMeaning/numbers17.js'),numbers18:()=>import('./verseMeaning/numbers18.js'),numbers19:()=>import('./verseMeaning/numbers19.js'),numbers20:()=>import('./verseMeaning/numbers20.js'),
- numbers21:()=>import('./verseMeaning/numbers21.js'),numbers22:()=>import('./verseMeaning/numbers22.js'),numbers23:()=>import('./verseMeaning/numbers23.js'),numbers24:()=>import('./verseMeaning/numbers24.js'),
- numbers25:()=>import('./verseMeaning/numbers25.js'),numbers26:()=>import('./verseMeaning/numbers26.js'),numbers27:()=>import('./verseMeaning/numbers27.js'),numbers28:()=>import('./verseMeaning/numbers28.js'),
- numbers29:()=>import('./verseMeaning/numbers29.js'),numbers30:()=>import('./verseMeaning/numbers30.js'),numbers31:()=>import('./verseMeaning/numbers31.js'),numbers32:()=>import('./verseMeaning/numbers32.js'),
- numbers33:()=>import('./verseMeaning/numbers33.js'),numbers34:()=>import('./verseMeaning/numbers34.js'),numbers35:()=>import('./verseMeaning/numbers35.js'),numbers36:()=>import('./verseMeaning/numbers36.js'),
- exodus1:()=>import('./verseMeaning/exodus1.js'),exodus2:()=>import('./verseMeaning/exodus2.js'),exodus3:()=>import('./verseMeaning/exodus3.js'),exodus4:()=>import('./verseMeaning/exodus4.js'),
- exodus5:()=>import('./verseMeaning/exodus5.js'),exodus6:()=>import('./verseMeaning/exodus6.js'),exodus7:()=>import('./verseMeaning/exodus7.js'),exodus8:()=>import('./verseMeaning/exodus8.js'),
- exodus9:()=>import('./verseMeaning/exodus9.js'),exodus10:()=>import('./verseMeaning/exodus10.js'),exodus11:()=>import('./verseMeaning/exodus11.js'),exodus12:()=>import('./verseMeaning/exodus12.js'),
- exodus13:()=>import('./verseMeaning/exodus13.js'),exodus14:()=>import('./verseMeaning/exodus14.js'),exodus15:()=>import('./verseMeaning/exodus15.js'),exodus16:()=>import('./verseMeaning/exodus16.js'),
- exodus17:()=>import('./verseMeaning/exodus17.js'),exodus18:()=>import('./verseMeaning/exodus18.js'),exodus19:()=>import('./verseMeaning/exodus19.js'),exodus20:()=>import('./verseMeaning/exodus20.js'),
- exodus21:()=>import('./verseMeaning/exodus21.js'),exodus22:()=>import('./verseMeaning/exodus22.js'),exodus23:()=>import('./verseMeaning/exodus23.js'),exodus24:()=>import('./verseMeaning/exodus24.js'),
- exodus25:()=>import('./verseMeaning/exodus25.js'),exodus26:()=>import('./verseMeaning/exodus26.js'),exodus27:()=>import('./verseMeaning/exodus27.js'),exodus28:()=>import('./verseMeaning/exodus28.js'),
- exodus29:()=>import('./verseMeaning/exodus29.js'),exodus30:()=>import('./verseMeaning/exodus30.js'),exodus31:()=>import('./verseMeaning/exodus31.js'),exodus32:()=>import('./verseMeaning/exodus32.js'),
- exodus33:()=>import('./verseMeaning/exodus33.js'),exodus34:()=>import('./verseMeaning/exodus34.js'),exodus35:()=>import('./verseMeaning/exodus35.js'),exodus36:()=>import('./verseMeaning/exodus36.js'),
- exodus37:()=>import('./verseMeaning/exodus37.js'),exodus38:()=>import('./verseMeaning/exodus38.js'),exodus39:()=>import('./verseMeaning/exodus39.js'),exodus40:()=>import('./verseMeaning/exodus40.js'),
- deuteronomy1:()=>import('./verseMeaning/deuteronomy1.js'),deuteronomy2:()=>import('./verseMeaning/deuteronomy2.js'),deuteronomy3:()=>import('./verseMeaning/deuteronomy3.js'),deuteronomy4:()=>import('./verseMeaning/deuteronomy4.js'),
- deuteronomy5:()=>import('./verseMeaning/deuteronomy5.js'),deuteronomy6:()=>import('./verseMeaning/deuteronomy6.js'),deuteronomy7:()=>import('./verseMeaning/deuteronomy7.js'),deuteronomy8:()=>import('./verseMeaning/deuteronomy8.js'),
- deuteronomy9:()=>import('./verseMeaning/deuteronomy9.js'),deuteronomy10:()=>import('./verseMeaning/deuteronomy10.js'),deuteronomy11:()=>import('./verseMeaning/deuteronomy11.js'),deuteronomy12:()=>import('./verseMeaning/deuteronomy12.js'),
- deuteronomy13:()=>import('./verseMeaning/deuteronomy13.js'),deuteronomy14:()=>import('./verseMeaning/deuteronomy14.js'),deuteronomy15:()=>import('./verseMeaning/deuteronomy15.js'),deuteronomy16:()=>import('./verseMeaning/deuteronomy16.js'),
- deuteronomy17:()=>import('./verseMeaning/deuteronomy17.js'),deuteronomy18:()=>import('./verseMeaning/deuteronomy18.js'),deuteronomy19:()=>import('./verseMeaning/deuteronomy19.js'),deuteronomy20:()=>import('./verseMeaning/deuteronomy20.js'),
- deuteronomy21:()=>import('./verseMeaning/deuteronomy21.js'),deuteronomy22:()=>import('./verseMeaning/deuteronomy22.js'),deuteronomy23:()=>import('./verseMeaning/deuteronomy23.js'),deuteronomy24:()=>import('./verseMeaning/deuteronomy24.js'),
- deuteronomy25:()=>import('./verseMeaning/deuteronomy25.js'),deuteronomy26:()=>import('./verseMeaning/deuteronomy26.js'),deuteronomy27:()=>import('./verseMeaning/deuteronomy27.js'),deuteronomy28:()=>import('./verseMeaning/deuteronomy28.js'),
- deuteronomy29:()=>import('./verseMeaning/deuteronomy29.js'),deuteronomy30:()=>import('./verseMeaning/deuteronomy30.js'),deuteronomy31:()=>import('./verseMeaning/deuteronomy31.js'),deuteronomy32:()=>import('./verseMeaning/deuteronomy32.js'),
- deuteronomy33:()=>import('./verseMeaning/deuteronomy33.js'),deuteronomy34:()=>import('./verseMeaning/deuteronomy34.js')}
+ ...chapterLoaders('acts',[
+  ()=>import('./verseMeaning/acts1.js'),()=>import('./verseMeaning/acts2.js'),()=>import('./verseMeaning/acts3.js'),()=>import('./verseMeaning/acts4.js'),()=>import('./verseMeaning/acts5.js'),
+  ()=>import('./verseMeaning/acts6.js'),()=>import('./verseMeaning/acts7.js'),()=>import('./verseMeaning/acts8.js'),()=>import('./verseMeaning/acts9.js'),()=>import('./verseMeaning/acts10.js'),
+  ()=>import('./verseMeaning/acts11.js'),()=>import('./verseMeaning/acts12.js'),()=>import('./verseMeaning/acts13.js'),()=>import('./verseMeaning/acts14.js'),()=>import('./verseMeaning/acts15.js'),
+  ()=>import('./verseMeaning/acts16.js'),()=>import('./verseMeaning/acts17.js'),()=>import('./verseMeaning/acts18.js'),()=>import('./verseMeaning/acts19.js'),()=>import('./verseMeaning/acts20.js'),
+  ()=>import('./verseMeaning/acts21.js'),()=>import('./verseMeaning/acts22.js'),()=>import('./verseMeaning/acts23.js'),()=>import('./verseMeaning/acts24.js'),()=>import('./verseMeaning/acts25.js'),
+  ()=>import('./verseMeaning/acts26.js'),()=>import('./verseMeaning/acts27.js'),()=>import('./verseMeaning/acts28.js')
+ ]),
+ ...chapterLoaders('leviticus',[
+  ()=>import('./verseMeaning/leviticus1.js'),()=>import('./verseMeaning/leviticus2.js'),()=>import('./verseMeaning/leviticus3.js'),()=>import('./verseMeaning/leviticus4.js'),()=>import('./verseMeaning/leviticus5.js'),
+  ()=>import('./verseMeaning/leviticus6.js'),()=>import('./verseMeaning/leviticus7.js'),()=>import('./verseMeaning/leviticus8.js'),()=>import('./verseMeaning/leviticus9.js'),()=>import('./verseMeaning/leviticus10.js'),
+  ()=>import('./verseMeaning/leviticus11.js'),()=>import('./verseMeaning/leviticus12.js'),()=>import('./verseMeaning/leviticus13.js'),()=>import('./verseMeaning/leviticus14.js'),()=>import('./verseMeaning/leviticus15.js'),
+  ()=>import('./verseMeaning/leviticus16.js'),()=>import('./verseMeaning/leviticus17.js'),()=>import('./verseMeaning/leviticus18.js'),()=>import('./verseMeaning/leviticus19.js'),()=>import('./verseMeaning/leviticus20.js'),
+  ()=>import('./verseMeaning/leviticus21.js'),()=>import('./verseMeaning/leviticus22.js'),()=>import('./verseMeaning/leviticus23.js'),()=>import('./verseMeaning/leviticus24.js'),()=>import('./verseMeaning/leviticus25.js'),
+  ()=>import('./verseMeaning/leviticus26.js'),()=>import('./verseMeaning/leviticus27.js')
+ ]),
+ ...chapterLoaders('numbers',[
+  ()=>import('./verseMeaning/numbers1.js'),()=>import('./verseMeaning/numbers2.js'),()=>import('./verseMeaning/numbers3.js'),()=>import('./verseMeaning/numbers4.js'),()=>import('./verseMeaning/numbers5.js'),
+  ()=>import('./verseMeaning/numbers6.js'),()=>import('./verseMeaning/numbers7.js'),()=>import('./verseMeaning/numbers8.js'),()=>import('./verseMeaning/numbers9.js'),()=>import('./verseMeaning/numbers10.js'),
+  ()=>import('./verseMeaning/numbers11.js'),()=>import('./verseMeaning/numbers12.js'),()=>import('./verseMeaning/numbers13.js'),()=>import('./verseMeaning/numbers14.js'),()=>import('./verseMeaning/numbers15.js'),
+  ()=>import('./verseMeaning/numbers16.js'),()=>import('./verseMeaning/numbers17.js'),()=>import('./verseMeaning/numbers18.js'),()=>import('./verseMeaning/numbers19.js'),()=>import('./verseMeaning/numbers20.js'),
+  ()=>import('./verseMeaning/numbers21.js'),()=>import('./verseMeaning/numbers22.js'),()=>import('./verseMeaning/numbers23.js'),()=>import('./verseMeaning/numbers24.js'),()=>import('./verseMeaning/numbers25.js'),
+  ()=>import('./verseMeaning/numbers26.js'),()=>import('./verseMeaning/numbers27.js'),()=>import('./verseMeaning/numbers28.js'),()=>import('./verseMeaning/numbers29.js'),()=>import('./verseMeaning/numbers30.js'),
+  ()=>import('./verseMeaning/numbers31.js'),()=>import('./verseMeaning/numbers32.js'),()=>import('./verseMeaning/numbers33.js'),()=>import('./verseMeaning/numbers34.js'),()=>import('./verseMeaning/numbers35.js'),
+  ()=>import('./verseMeaning/numbers36.js')
+ ]),
+ ...chapterLoaders('exodus',[
+  ()=>import('./verseMeaning/exodus1.js'),()=>import('./verseMeaning/exodus2.js'),()=>import('./verseMeaning/exodus3.js'),()=>import('./verseMeaning/exodus4.js'),()=>import('./verseMeaning/exodus5.js'),
+  ()=>import('./verseMeaning/exodus6.js'),()=>import('./verseMeaning/exodus7.js'),()=>import('./verseMeaning/exodus8.js'),()=>import('./verseMeaning/exodus9.js'),()=>import('./verseMeaning/exodus10.js'),
+  ()=>import('./verseMeaning/exodus11.js'),()=>import('./verseMeaning/exodus12.js'),()=>import('./verseMeaning/exodus13.js'),()=>import('./verseMeaning/exodus14.js'),()=>import('./verseMeaning/exodus15.js'),
+  ()=>import('./verseMeaning/exodus16.js'),()=>import('./verseMeaning/exodus17.js'),()=>import('./verseMeaning/exodus18.js'),()=>import('./verseMeaning/exodus19.js'),()=>import('./verseMeaning/exodus20.js'),
+  ()=>import('./verseMeaning/exodus21.js'),()=>import('./verseMeaning/exodus22.js'),()=>import('./verseMeaning/exodus23.js'),()=>import('./verseMeaning/exodus24.js'),()=>import('./verseMeaning/exodus25.js'),
+  ()=>import('./verseMeaning/exodus26.js'),()=>import('./verseMeaning/exodus27.js'),()=>import('./verseMeaning/exodus28.js'),()=>import('./verseMeaning/exodus29.js'),()=>import('./verseMeaning/exodus30.js'),
+  ()=>import('./verseMeaning/exodus31.js'),()=>import('./verseMeaning/exodus32.js'),()=>import('./verseMeaning/exodus33.js'),()=>import('./verseMeaning/exodus34.js'),()=>import('./verseMeaning/exodus35.js'),
+  ()=>import('./verseMeaning/exodus36.js'),()=>import('./verseMeaning/exodus37.js'),()=>import('./verseMeaning/exodus38.js'),()=>import('./verseMeaning/exodus39.js'),()=>import('./verseMeaning/exodus40.js')
+ ]),
+ ...chapterLoaders('deuteronomy',[
+  ()=>import('./verseMeaning/deuteronomy1.js'),()=>import('./verseMeaning/deuteronomy2.js'),()=>import('./verseMeaning/deuteronomy3.js'),()=>import('./verseMeaning/deuteronomy4.js'),()=>import('./verseMeaning/deuteronomy5.js'),
+  ()=>import('./verseMeaning/deuteronomy6.js'),()=>import('./verseMeaning/deuteronomy7.js'),()=>import('./verseMeaning/deuteronomy8.js'),()=>import('./verseMeaning/deuteronomy9.js'),()=>import('./verseMeaning/deuteronomy10.js'),
+  ()=>import('./verseMeaning/deuteronomy11.js'),()=>import('./verseMeaning/deuteronomy12.js'),()=>import('./verseMeaning/deuteronomy13.js'),()=>import('./verseMeaning/deuteronomy14.js'),()=>import('./verseMeaning/deuteronomy15.js'),
+  ()=>import('./verseMeaning/deuteronomy16.js'),()=>import('./verseMeaning/deuteronomy17.js'),()=>import('./verseMeaning/deuteronomy18.js'),()=>import('./verseMeaning/deuteronomy19.js'),()=>import('./verseMeaning/deuteronomy20.js'),
+  ()=>import('./verseMeaning/deuteronomy21.js'),()=>import('./verseMeaning/deuteronomy22.js'),()=>import('./verseMeaning/deuteronomy23.js'),()=>import('./verseMeaning/deuteronomy24.js'),()=>import('./verseMeaning/deuteronomy25.js'),
+  ()=>import('./verseMeaning/deuteronomy26.js'),()=>import('./verseMeaning/deuteronomy27.js'),()=>import('./verseMeaning/deuteronomy28.js'),()=>import('./verseMeaning/deuteronomy29.js'),()=>import('./verseMeaning/deuteronomy30.js'),
+  ()=>import('./verseMeaning/deuteronomy31.js'),()=>import('./verseMeaning/deuteronomy32.js'),()=>import('./verseMeaning/deuteronomy33.js'),()=>import('./verseMeaning/deuteronomy34.js')
+ ]),
+ ...chapterLoaders('genesis',[
+  ()=>import('./verseMeaning/genesis1.js'),()=>import('./verseMeaning/genesis2.js'),()=>import('./verseMeaning/genesis3.js'),()=>import('./verseMeaning/genesis4.js'),()=>import('./verseMeaning/genesis5.js'),
+  ()=>import('./verseMeaning/genesis6.js'),()=>import('./verseMeaning/genesis7.js'),()=>import('./verseMeaning/genesis8.js'),()=>import('./verseMeaning/genesis9.js'),()=>import('./verseMeaning/genesis10.js'),
+  ()=>import('./verseMeaning/genesis11.js'),()=>import('./verseMeaning/genesis12.js'),()=>import('./verseMeaning/genesis13.js'),()=>import('./verseMeaning/genesis14.js'),()=>import('./verseMeaning/genesis15.js'),
+  ()=>import('./verseMeaning/genesis16.js'),()=>import('./verseMeaning/genesis17.js'),()=>import('./verseMeaning/genesis18.js'),()=>import('./verseMeaning/genesis19.js'),()=>import('./verseMeaning/genesis20.js'),
+  ()=>import('./verseMeaning/genesis21.js'),()=>import('./verseMeaning/genesis22.js'),()=>import('./verseMeaning/genesis23.js'),()=>import('./verseMeaning/genesis24.js'),()=>import('./verseMeaning/genesis25.js'),
+  ()=>import('./verseMeaning/genesis26.js'),()=>import('./verseMeaning/genesis27.js'),()=>import('./verseMeaning/genesis28.js'),()=>import('./verseMeaning/genesis29.js'),()=>import('./verseMeaning/genesis30.js'),
+  ()=>import('./verseMeaning/genesis31.js'),()=>import('./verseMeaning/genesis32.js'),()=>import('./verseMeaning/genesis33.js'),()=>import('./verseMeaning/genesis34.js'),()=>import('./verseMeaning/genesis35.js'),
+  ()=>import('./verseMeaning/genesis36.js'),()=>import('./verseMeaning/genesis37.js'),()=>import('./verseMeaning/genesis38.js'),()=>import('./verseMeaning/genesis39.js'),()=>import('./verseMeaning/genesis40.js'),
+  ()=>import('./verseMeaning/genesis41.js'),()=>import('./verseMeaning/genesis42.js'),()=>import('./verseMeaning/genesis43.js'),()=>import('./verseMeaning/genesis44.js'),()=>import('./verseMeaning/genesis45.js'),
+  ()=>import('./verseMeaning/genesis46.js'),()=>import('./verseMeaning/genesis47.js'),()=>import('./verseMeaning/genesis48.js'),()=>import('./verseMeaning/genesis49.js'),()=>import('./verseMeaning/genesis50.js')
+ ])}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

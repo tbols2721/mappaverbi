@@ -1,0 +1,365 @@
+{
+  "sourceState": "source-checked; independent editorial approval tracked outside this machine-readable ledger; not runtime published",
+  "chapterCount": 50,
+  "semanticGuides": 1533,
+  "distinctCorpusRows": 1533,
+  "populated": 7656,
+  "unavailable": 9,
+  "sourceRecordIds": 188,
+  "namedReadings": 468,
+  "editionCounts": {
+    "drc": 1530,
+    "vul": 1530,
+    "cpdv": 1530,
+    "kjv": 1533,
+    "web": 1533
+  },
+  "editionTextSha256": {
+    "drc": "6bbfd184f5e8f49c70bdd189010274bf69e60aac6854d8edb318f4ec6ed5aa80",
+    "vul": "9b26122d248fa819742cde47d70ae463851aaf40f2dd523b6fa0257a5db97699",
+    "cpdv": "55d5eded58a2fa3280fedc9bbdcc1ed06010ae36b01d6a1d3349dfe8d91dc478",
+    "kjv": "ae8793beb5a9660623f56bf7cc3f05f4013eb26cc28095fed3652058187d3ddf",
+    "web": "14772b5d2c7179ffc2c90d02cb3f36e44aeedc066ddad64e6c67a2d353528db3"
+  },
+  "hashInput": "UTF-8 JSON.stringify ordered [nativeId, exact edition text] pairs in corpus order (populated only)",
+  "nullSlots": [
+    {
+      "id": "genesis5-32",
+      "edition": "drc"
+    },
+    {
+      "id": "genesis5-32",
+      "edition": "vul"
+    },
+    {
+      "id": "genesis5-32",
+      "edition": "cpdv"
+    },
+    {
+      "id": "genesis49-32",
+      "edition": "drc"
+    },
+    {
+      "id": "genesis49-32",
+      "edition": "vul"
+    },
+    {
+      "id": "genesis49-32",
+      "edition": "cpdv"
+    },
+    {
+      "id": "genesis50-23",
+      "edition": "drc"
+    },
+    {
+      "id": "genesis50-23",
+      "edition": "vul"
+    },
+    {
+      "id": "genesis50-23",
+      "edition": "cpdv"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "guides": 31,
+      "populated": 155,
+      "unavailable": 0
+    },
+    {
+      "chapter": 2,
+      "guides": 25,
+      "populated": 125,
+      "unavailable": 0
+    },
+    {
+      "chapter": 3,
+      "guides": 24,
+      "populated": 120,
+      "unavailable": 0
+    },
+    {
+      "chapter": 4,
+      "guides": 26,
+      "populated": 130,
+      "unavailable": 0
+    },
+    {
+      "chapter": 5,
+      "guides": 32,
+      "populated": 157,
+      "unavailable": 3
+    },
+    {
+      "chapter": 6,
+      "guides": 22,
+      "populated": 110,
+      "unavailable": 0
+    },
+    {
+      "chapter": 7,
+      "guides": 24,
+      "populated": 120,
+      "unavailable": 0
+    },
+    {
+      "chapter": 8,
+      "guides": 22,
+      "populated": 110,
+      "unavailable": 0
+    },
+    {
+      "chapter": 9,
+      "guides": 29,
+      "populated": 145,
+      "unavailable": 0
+    },
+    {
+      "chapter": 10,
+      "guides": 32,
+      "populated": 160,
+      "unavailable": 0
+    },
+    {
+      "chapter": 11,
+      "guides": 32,
+      "populated": 160,
+      "unavailable": 0
+    },
+    {
+      "chapter": 12,
+      "guides": 20,
+      "populated": 100,
+      "unavailable": 0
+    },
+    {
+      "chapter": 13,
+      "guides": 18,
+      "populated": 90,
+      "unavailable": 0
+    },
+    {
+      "chapter": 14,
+      "guides": 24,
+      "populated": 120,
+      "unavailable": 0
+    },
+    {
+      "chapter": 15,
+      "guides": 21,
+      "populated": 105,
+      "unavailable": 0
+    },
+    {
+      "chapter": 16,
+      "guides": 16,
+      "populated": 80,
+      "unavailable": 0
+    },
+    {
+      "chapter": 17,
+      "guides": 27,
+      "populated": 135,
+      "unavailable": 0
+    },
+    {
+      "chapter": 18,
+      "guides": 33,
+      "populated": 165,
+      "unavailable": 0
+    },
+    {
+      "chapter": 19,
+      "guides": 38,
+      "populated": 190,
+      "unavailable": 0
+    },
+    {
+      "chapter": 20,
+      "guides": 18,
+      "populated": 90,
+      "unavailable": 0
+    },
+    {
+      "chapter": 21,
+      "guides": 34,
+      "populated": 170,
+      "unavailable": 0
+    },
+    {
+      "chapter": 22,
+      "guides": 24,
+      "populated": 120,
+      "unavailable": 0
+    },
+    {
+      "chapter": 23,
+      "guides": 20,
+      "populated": 100,
+      "unavailable": 0
+    },
+    {
+      "chapter": 24,
+      "guides": 67,
+      "populated": 335,
+      "unavailable": 0
+    },
+    {
+      "chapter": 25,
+      "guides": 34,
+      "populated": 170,
+      "unavailable": 0
+    },
+    {
+      "chapter": 26,
+      "guides": 35,
+      "populated": 175,
+      "unavailable": 0
+    },
+    {
+      "chapter": 27,
+      "guides": 46,
+      "populated": 230,
+      "unavailable": 0
+    },
+    {
+      "chapter": 28,
+      "guides": 22,
+      "populated": 110,
+      "unavailable": 0
+    },
+    {
+      "chapter": 29,
+      "guides": 35,
+      "populated": 175,
+      "unavailable": 0
+    },
+    {
+      "chapter": 30,
+      "guides": 43,
+      "populated": 215,
+      "unavailable": 0
+    },
+    {
+      "chapter": 31,
+      "guides": 55,
+      "populated": 275,
+      "unavailable": 0
+    },
+    {
+      "chapter": 32,
+      "guides": 32,
+      "populated": 160,
+      "unavailable": 0
+    },
+    {
+      "chapter": 33,
+      "guides": 20,
+      "populated": 100,
+      "unavailable": 0
+    },
+    {
+      "chapter": 34,
+      "guides": 31,
+      "populated": 155,
+      "unavailable": 0
+    },
+    {
+      "chapter": 35,
+      "guides": 29,
+      "populated": 145,
+      "unavailable": 0
+    },
+    {
+      "chapter": 36,
+      "guides": 43,
+      "populated": 215,
+      "unavailable": 0
+    },
+    {
+      "chapter": 37,
+      "guides": 36,
+      "populated": 180,
+      "unavailable": 0
+    },
+    {
+      "chapter": 38,
+      "guides": 30,
+      "populated": 150,
+      "unavailable": 0
+    },
+    {
+      "chapter": 39,
+      "guides": 23,
+      "populated": 115,
+      "unavailable": 0
+    },
+    {
+      "chapter": 40,
+      "guides": 23,
+      "populated": 115,
+      "unavailable": 0
+    },
+    {
+      "chapter": 41,
+      "guides": 57,
+      "populated": 285,
+      "unavailable": 0
+    },
+    {
+      "chapter": 42,
+      "guides": 38,
+      "populated": 190,
+      "unavailable": 0
+    },
+    {
+      "chapter": 43,
+      "guides": 34,
+      "populated": 170,
+      "unavailable": 0
+    },
+    {
+      "chapter": 44,
+      "guides": 34,
+      "populated": 170,
+      "unavailable": 0
+    },
+    {
+      "chapter": 45,
+      "guides": 28,
+      "populated": 140,
+      "unavailable": 0
+    },
+    {
+      "chapter": 46,
+      "guides": 34,
+      "populated": 170,
+      "unavailable": 0
+    },
+    {
+      "chapter": 47,
+      "guides": 31,
+      "populated": 155,
+      "unavailable": 0
+    },
+    {
+      "chapter": 48,
+      "guides": 22,
+      "populated": 110,
+      "unavailable": 0
+    },
+    {
+      "chapter": 49,
+      "guides": 33,
+      "populated": 162,
+      "unavailable": 3
+    },
+    {
+      "chapter": 50,
+      "guides": 26,
+      "populated": 127,
+      "unavailable": 3
+    }
+  ]
+}
