@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1049,
+    "versionCode": 1050,
     "title": "Read the Jewish Bible",
     "changes": [
       {
@@ -16,6 +16,10 @@
       {
         "category": "Reliability",
         "text": "Keep Tanakh notes, bookmarks, reading position and backups separate from the existing five-edition journal. Failed saves retain unsaved text for export or explicit discard."
+      },
+      {
+        "category": "Reliability",
+        "text": "The release acceptance test now verifies that the Tanakh note save control is reachable on the native reader."
       }
     ]
   },
@@ -130,6 +134,13 @@
           "text": "Added researched contextual person profiles and exact identity markers instead of relying only on dictionary index entries."
         }
       ]
+    }
+  ],
+  "skippedVersions": [
+    {
+      "versionCode": 1049,
+      "source": "55325e1702dd60885a141d5d0579195ce794bd72",
+      "reason": "The native Android acceptance check did not complete the note save verification. No matching app release or website update was published."
     }
   ]
 }

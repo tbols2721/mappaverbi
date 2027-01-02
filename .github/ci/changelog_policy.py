@@ -74,13 +74,32 @@ def history(entries, ceiling):
         ceiling=e["versionCode"];seen.add(e["source"])
     return entries
 
+def validate_coverage(data):
+    latest=data["current"]["versionCode"]
+    earliest=data["history"][-1]["versionCode"]
+    require(earliest<=data["introducedVersionCode"],"history does not cover changelog introduction")
+    covered={e["versionCode"] for e in data["history"]}
+    sources={e["source"] for e in data["history"]}
+    skips=data.get("skippedVersions",[])
+    require(type(skips) is list and len(skips)<=60,"invalid skipped version count")
+    previous=latest
+    for e in skips:
+        require(keys(e,"versionCode","source","reason") and valid_code(e["versionCode"])
+                and earliest<e["versionCode"]<previous and type(e["source"]) is str and SHA.fullmatch(e["source"])
+                and plain(e["reason"],360),"invalid skipped version")
+        require(e["versionCode"] not in covered and e["source"] not in sources,"duplicate or overlapping skipped version")
+        covered.add(e["versionCode"]);sources.add(e["source"]);previous=e["versionCode"]
+    require(len(covered)==latest-earliest,"unexplained version gap")
+
 def validate_config(data):
-    require(keys(data,"schema","introducedVersionCode","current","history") and type(data["schema"]) is int and data["schema"]==1
-            and valid_code(data["introducedVersionCode"]), "invalid canonical schema")
+    basic=("schema","introducedVersionCode","current","history")
+    require((keys(data,*basic) and type(data["schema"]) is int and data["schema"]==1
+             or keys(data,*basic,"skippedVersions") and type(data["schema"]) is int and data["schema"]==2)
+            and valid_code(data["introducedVersionCode"]),"invalid canonical schema")
     cur=validate_entry(data["current"])
     require(cur["versionCode"]>=data["introducedVersionCode"],"invalid current version")
-    hist=history(data["history"],cur["versionCode"])
-    require(hist[0]["versionCode"]==cur["versionCode"]-1,"missing latest verified history")
+    history(data["history"],cur["versionCode"])
+    validate_coverage(data)
     return data
 
 def config():
@@ -95,7 +114,13 @@ def checked_history_config(meta, current=None, read_git=git_text):
     source=meta["source"]
     require(type(source) is str and SHA.fullmatch(source),"invalid selected source")
     require(read_git("rev-parse",source+"^{commit}")==source,"selected commit mismatch")
-    require(source in read_git("rev-list","--first-parent","origin/main").splitlines(),"selected source is not on checked main")
+    main=set(read_git("rev-list","--first-parent","origin/main").splitlines())
+    require(source in main,"selected source is not on checked main")
+    require(not any(e["source"]==source or e["versionCode"]==meta["versionCode"] for e in current.get("skippedVersions",[])),
+            "selected source was skipped and must not be released")
+    for e in current.get("skippedVersions",[]):
+        require(e["source"] in main and read_git("rev-list","--first-parent","--count",e["source"])==str(e["versionCode"]-1000),
+                "skipped source/version is not exact checked first-parent")
     count=read_git("rev-list","--first-parent","--count",source)
     require(count.isdigit() and 1000+int(count)==meta["versionCode"],"selected historical version mismatch")
     if meta["versionCode"]<current["introducedVersionCode"]:
@@ -103,6 +128,9 @@ def checked_history_config(meta, current=None, read_git=git_text):
     historical=validate_config(parse_json(read_git("show",source+":release/changelog.json")))
     require(historical["introducedVersionCode"]==current["introducedVersionCode"]
             and historical["current"]["versionCode"]==meta["versionCode"],"selected historical canonical entry mismatch")
+    # Earlier source snapshots legitimately precede later skipped builds.
+    require(historical.get("skippedVersions",[])==[e for e in current.get("skippedVersions",[]) if e["versionCode"]<meta["versionCode"]],
+            "selected historical skipped versions conflict with recorded policy")
     # If the retry's checkout already knows this release, its record must agree.
     known=[e for e in current["history"] if e["versionCode"]==meta["versionCode"]]
     if known:
@@ -121,10 +149,12 @@ def expected_source_date(source):
     return datetime.fromtimestamp(int(timestamp_value),timezone.utc).date().isoformat()
 
 def verify_member(archive, meta, mode="release", *, source_date=expected_source_date, data=None):
-    data=config() if data is None else data
+    data=config() if data is None else validate_config(data)
     require(mode in ("release","fixture"),"invalid APK mode")
     version=meta["versionCode"]
     require(valid_code(version) and meta["versionName"]==f"1.0.{version}", "invalid version")
+    require(mode=="fixture" or not any(e["source"]==meta["source"] or e["versionCode"]==version for e in data.get("skippedVersions",[])),
+            "skipped source must not be released")
     # Older actual published APKs predate this feature. Never waive it for a fixture
     # or for a current release at/after the fixed introduction version.
     if mode=="release" and version < data["introducedVersionCode"]:
@@ -135,22 +165,32 @@ def verify_member(archive, meta, mode="release", *, source_date=expected_source_
     require(info.file_size<=128*1024,"oversized payload")
     require(info.orig_filename==MEMBER and "\0" not in info.orig_filename,"invalid exact member filename")
     payload=parse_json(archive.read(info))
-    require(keys(payload,"schema","mode","source","sourceDate","versionCode","versionName","current","history","preview")
-            and type(payload["schema"]) is int and payload["schema"]==1 and payload["mode"]==mode and payload["source"]==meta["source"]
+    basic=("schema","mode","source","sourceDate","versionCode","versionName","current","history","preview")
+    require((keys(payload,*basic) and type(payload["schema"]) is int and payload["schema"]==1
+             or keys(payload,*basic,"skippedVersions") and type(payload["schema"]) is int and payload["schema"]==2)
+            and payload["mode"]==mode and payload["source"]==meta["source"]
             and valid_code(payload["versionCode"]) and payload["versionCode"]==version and payload["versionName"]==meta["versionName"],"APK changelog mode/version/source mismatch")
     if mode=="fixture":
         validate_entry(payload["preview"])
         history(payload["history"],data["current"]["versionCode"])
+        fixture_config=dict(schema=payload["schema"],introducedVersionCode=data["introducedVersionCode"],current=payload["preview"],history=payload["history"])
+        if payload["schema"]==2: fixture_config["skippedVersions"]=payload["skippedVersions"]
+        validate_config(fixture_config)
         require(payload["current"] is None and payload["sourceDate"] is None and payload["preview"]==data["current"]
-                and payload["history"]==data["history"],"fixture falsely claims release or notes mismatch")
+                and payload["history"]==data["history"] and payload["schema"]==data["schema"] and payload.get("skippedVersions",[])==data.get("skippedVersions",[]),"fixture falsely claims release or notes mismatch")
         return payload
     require(payload["preview"] is None and day(payload["sourceDate"]), "invalid release date or preview")
     cur=validate_entry(payload["current"])
     require(cur["versionCode"]==version,"current notes version mismatch")
     hist=history(payload["history"],version)
-    require(hist[0]["versionCode"]==version-1,"missing previous release")
+    artifact_config=dict(schema=payload["schema"],introducedVersionCode=data["introducedVersionCode"],current=cur,history=hist)
+    if payload["schema"]==2: artifact_config["skippedVersions"]=payload["skippedVersions"]
+    validate_config(artifact_config)
+    expected_skips=[e for e in data.get("skippedVersions",[]) if e["versionCode"]<version]
+    require(payload.get("skippedVersions",[])==expected_skips,"APK skipped versions differ from canonical")
+
     if version==data["current"]["versionCode"]:
-        require(cur==data["current"] and hist==data["history"] and payload["sourceDate"]==source_date(meta["source"]),
+        require(cur==data["current"] and hist==data["history"] and payload["schema"]==data["schema"] and payload["sourceDate"]==source_date(meta["source"]),
                 "current APK notes/date differ from canonical")
     else:
         # On verification of a prior post-introduction signed APK, canonical

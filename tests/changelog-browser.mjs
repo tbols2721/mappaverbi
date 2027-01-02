@@ -17,6 +17,11 @@ export async function checkChangelog(browser,url){
    const current=notes.current||notes.preview
    await dialog.getByRole('heading',{name:current.title,exact:true}).waitFor()
    for(const c of current.changes)await dialog.getByText(c.text,{exact:true}).waitFor()
+   for(const skip of notes.skippedVersions||[]){
+    await dialog.getByText('1.0.'+skip.versionCode+' — Not published',{exact:true}).waitFor()
+    await dialog.getByText(skip.reason,{exact:true}).waitFor()
+    assert.equal(await dialog.getByRole('link',{name:new RegExp('1\\.0\\.'+skip.versionCode)}).count(),0)
+   }
    const entries=dialog.locator('details.change-entry')
    assert.equal(await entries.count(),notes.history.length)
    await entries.first().locator('summary').focus()

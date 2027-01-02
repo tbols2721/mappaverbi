@@ -16,6 +16,10 @@ export function WhatsNew(){
     {notes.source&&<p className="change-revision">Source revision: <code>{notes.source.slice(0,12)}</code></p>}
     {notes.current?<Changes entry={notes.current}/>:<><p className="change-label">Unpublished changes</p><Changes entry={notes.preview}/></>}
    </section>
+   {!!notes.skippedVersions?.length&&<section aria-labelledby="change-skipped-label">
+    <h3 id="change-skipped-label">Unpublished build versions</h3>
+    {notes.skippedVersions.map(e=><div key={e.versionCode}><p><strong>{version(e)} — Not published</strong></p><p>{e.reason}</p><p className="change-revision">Source revision: <code>{e.source.slice(0,12)}</code></p></div>)}
+   </section>}
    <section className="change-history" aria-labelledby="change-history-label">
     <h3 id="change-history-label">Recent Android releases</h3>
     <p className="small">Confirmed Android releases. These dates do not indicate iPhone or website publication. Notes are included with this build and work offline.</p>

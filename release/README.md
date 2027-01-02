@@ -106,3 +106,16 @@ without claiming publication. Production checks reject an incorrect or missing
 version, date, source, news payload or changed existing release body before
 signing/publication. Old genuine pre-introduction APKs remain valid without
 the new member. Delayed publication retries validate the exact selected main commit’s canonical notes and first-parent version rather than the retry checkout’s notes. Never rewrite a published release to conceal a mismatch.
+
+A protected-main version that fails its release gate is not a release. Schema 2
+accounts for every retained integer version from the oldest verified history entry
+through the next candidate. Add a skipped record only after confirming its exact
+first-parent source and numeric version, the relevant failed gate, and that no
+matching release was published. Its only fields are versionCode, source and a plain
+reason. Never assign it a publication date, promote it to released history, link to
+a nonexistent release, reuse its number or retry publishing that skipped source.
+Skipped records are distinct from actual released entries in the app and repository.
+Older schema 1 artifacts remain valid only with their original contiguous history.
+The validators check a unique, disjoint, fully accounted sequence and compare the
+skipped source against checked first-parent history. The release declares the newly
+available features only once, on the version that actually passes all gates.
