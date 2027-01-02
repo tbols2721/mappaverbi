@@ -55,14 +55,28 @@ async function run(){
     const webview=await stage(label+' WebView discovery',65000,()=>device.webView({pkg:id},{timeout:60000}))
     const page=await stage(label+' connect CDP page',30000,()=>webview.page())
     page.setDefaultTimeout(30000)
-    await stage(label+' reader ready and native boundary',35000,async()=>{
-      if(['study','deep'].includes(expectedMode)){await page.getByRole('dialog',{name:'Bible study'}).locator('.choose-reference').filter({hasText:reference}).waitFor()}else await page.getByRole('button',{name:reference,exact:true}).waitFor()
-      assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
-      // Inspect plugin registration only. Do not attempt a live HTTP request.
-      assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
-      assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorCookies')),false)
-      assert.equal(new URL(page.url()).origin,'https://localhost')
-    })
+    const startupErrors=[]
+    const captureStartupError=error=>{
+      // This listener is active only before the synthetic reader is ready.
+      if(startupErrors.length<4)startupErrors.push({name:String(error.name||'Error').slice(0,60),message:String(error.message||'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').slice(0,180)})
+    }
+    page.on('pageerror',captureStartupError)
+    try{
+      await stage(label+' reader ready and native boundary',35000,async()=>{
+        if(['study','deep'].includes(expectedMode)){await page.getByRole('dialog',{name:'Bible study'}).locator('.choose-reference').filter({hasText:reference}).waitFor()}else await page.getByRole('button',{name:reference,exact:true}).waitFor()
+        assert.equal(await page.evaluate(()=>window.Capacitor.isNativePlatform()),true)
+        // Inspect plugin registration only. Do not attempt a live HTTP request.
+        assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorHttp')),false)
+        assert.equal(await page.evaluate(()=>window.Capacitor.isPluginAvailable('CapacitorCookies')),false)
+        assert.equal(new URL(page.url()).origin,'https://localhost')
+      })
+    }catch(error){
+      try{
+        const observed=await Promise.race([page.evaluate(()=>({ready:document.readyState,hasApp:!!document.querySelector('.app'),rootChildren:document.getElementById('root')?.childElementCount??0,buttons:document.querySelectorAll('button').length,native:window.Capacitor?.isNativePlatform?.()===true})),new Promise((_,reject)=>{const t=setTimeout(()=>reject(new Error('diagnostic timeout')),2000);t.unref()})])
+        console.error('[android] synthetic startup diagnostic '+label+': '+JSON.stringify({observed,startupErrors}))
+      }catch{console.error('[android] synthetic startup diagnostic unavailable '+label+': '+JSON.stringify(startupErrors))}
+      throw error
+    }finally{page.off('pageerror',captureStartupError)}
     return page
   }
 
@@ -916,18 +930,105 @@ async function run(){
     assert.equal(new URL(page.url()).hash,'#John.12.1/cpdv')
     assert.deepEqual(externalRequests,[],'Book reading remains offline')
   })
+  // Read only the two fixed synthetic emulator slots; never log note text,
+  // file URIs, journal bytes or arbitrary native storage. This distinguishes
+  // an undelivered tap from a rejected bridge/readback or a missing UI receipt.
+  async function tanakhSlotWitness(){
+    return Promise.race([page.evaluate(async()=>{
+      const fs=window.Capacitor?.Plugins?.Filesystem
+      if(!fs)return {available:false,slots:[]}
+      const read=async(path)=>{
+        const target={path,directory:'LIBRARY_NO_CLOUD'}
+        let info
+        try{info=await fs.stat(target)}catch(error){return {kind:'stat-error',code:/^OS-PLUG-FILE-\d{4}$/.test(error?.code||'')?error.code:'other'}}
+        if(info.type!=='file'||!Number.isSafeInteger(info.size)||info.size<1||info.size>1024*1024)return {kind:'invalid-stat'}
+        try{
+          const {data}=await fs.readFile({...target,encoding:'utf8'})
+          if(typeof data!=='string'||new TextEncoder().encode(data).byteLength!==info.size)return {kind:'read-size-mismatch',size:info.size}
+          const state=JSON.parse(data)
+          return {kind:'valid-json',size:info.size,revision:Number.isSafeInteger(state.revision)?state.revision:null,
+            nativePosition:state.position==='Mal.3.19',noteMatches:state.notes?.['Mal.3.19']==='Native synthetic JPS note',
+            bookmarkMatches:Array.isArray(state.saved)&&state.saved.includes('Mal.3.19')}
+        }catch(error){return {kind:'read-or-json-error',code:/^OS-PLUG-FILE-\d{4}$/.test(error?.code||'')?error.code:'other'}}
+      }
+      return {available:true,slots:await Promise.all(['mappaverbi-tanakh-v1-a.json','mappaverbi-tanakh-v1-b.json'].map(read))}
+    }),new Promise((_,reject)=>{const t=setTimeout(()=>reject(new Error('synthetic Tanakh readback timeout')),3000);t.unref()})])
+  }
+  const latestTanakhSlot=witness=>witness.available?witness.slots.filter(slot=>slot.kind==='valid-json'&&slot.revision!==null).sort((a,b)=>b.revision-a.revision)[0]:null
+  async function tanakhDiagnostic(label){
+    try{
+      const diagnostic=await Promise.race([
+        Promise.all([tanakhSlotWitness(),page.evaluate(()=>{
+          const r=document.querySelector('.tanakh-reader'),field=r?.querySelector('textarea'),save=[...(r?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()==='Save note')
+          const message=r?.querySelector('.tanakh-message')?.textContent||''
+          return {exists:!!r,activeTag:document.activeElement?.tagName,selected:r?.querySelector('[data-native-id].selected')?.dataset.nativeId==='Mal.3.19',
+            draftMatches:field?.value==='Native synthetic JPS note',readOnly:field?.readOnly,saveDisabled:save?.disabled,
+            status:message.startsWith('The journal could not be saved')?'save-blocked':message==='Tanakh note saved on this device.'?'saved':message.startsWith('Unsaved Tanakh note retained')?'unsaved-guard':'other',
+            events:window.__syntheticTanakhSaveEvents||null,geometry:window.__syntheticTanakhSaveGeometry||null}
+        })]),
+        new Promise((_,reject)=>{const t=setTimeout(()=>reject(new Error('diagnostic timeout')),2500);t.unref()})
+      ])
+      console.error('[android] synthetic Tanakh diagnostic '+label+': '+JSON.stringify(diagnostic))
+    }catch{console.error('[android] synthetic Tanakh diagnostic unavailable '+label)}
+  }
+  async function finishTanakhKeyboard(tanakh,note,expected){
+    const keyboard=await imeShown()
+    console.log('[android] synthetic Tanakh IME shown: '+String(keyboard))
+    if(keyboard===true){
+      await shell('input keyevent 4')
+      const deadline=Date.now()+5000
+      let hidden=false
+      do{hidden=(await imeShown())===false;if(hidden)break;await new Promise(resolve=>setTimeout(resolve,150))}while(Date.now()<deadline)
+      assert.ok(hidden,'Native IME must be dismissed before Tanakh action')
+    }
+    await tanakh.waitFor({state:'visible',timeout:2000})
+    assert.equal(await note.inputValue(),expected)
+  }
   let tanakhLegacy
-  await stage('JPS native reference, exact source and separate journal receipt',35000,async()=>{
+  await stage('JPS native reference, exact source and separate journal receipt',45000,async()=>{
     await page.waitForFunction(()=>JSON.parse(localStorage.getItem('versevale:1')||'{}').history?.[0]?.id==='John.12.1')
     tanakhLegacy=await page.evaluate(()=>localStorage.getItem('versevale:1'))
     await page.evaluate(()=>location.hash='#tanakh/jps1917/Mal.3.19')
     const tanakh=page.getByRole('dialog',{name:'Jewish Bible · JPS 1917',exact:true})
     await tanakh.locator('[data-native-id="Mal.3.19"].selected').waitFor()
     await btn('My notes',tanakh).click()
-    await tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917').fill('Native synthetic JPS note')
-    await btn('Save note',tanakh).click();await tanakh.getByText('Tanakh note saved on this device.').waitFor()
-    await btn('Bookmark Malachi 3:19',tanakh).click();await btn('Remove bookmark',tanakh).waitFor()
-    assert.equal(await page.evaluate(()=>localStorage.getItem('versevale:1')),tanakhLegacy)
+    const note=tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917'),save=btn('Save note',tanakh)
+    try{
+      await note.fill('Native synthetic JPS note')
+      assert.equal(await note.inputValue(),'Native synthetic JPS note')
+      await page.evaluate(()=>{
+        const events={pointerdown:0,pointerup:0,click:0}
+        window.__syntheticTanakhSaveEvents=events
+        for(const type of Object.keys(events))document.addEventListener(type,e=>{
+          if(e.target instanceof Element&&e.target.closest('.tanakh-reader')&&e.target.closest('button')?.textContent?.trim()==='Save note')events[type]=Math.min(9,events[type]+1)
+        },true)
+      })
+      // Reuse the existing proven native Note precondition: an observed IME
+      // can consume a tap instead of dispatching Save. Never guess, double tap,
+      // force a click, relax receipt checks, or use programmatic submission.
+      await finishTanakhKeyboard(tanakh,note,'Native synthetic JPS note')
+      await save.scrollIntoViewIfNeeded()
+      const geometry=await page.waitForFunction(()=>{
+        const r=document.querySelector('.tanakh-reader'),el=[...(r?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()==='Save note')
+        if(!el||el.disabled)return false
+        const box=el.getBoundingClientRect(),v=window.visualViewport,top=v?.offsetTop||0,left=v?.offsetLeft||0,h=v?.height||innerHeight,w=v?.width||innerWidth
+        const hit=el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))
+        const value={x:box.x,y:box.y,width:box.width,height:box.height,visualTop:top,visualHeight:h,hit}
+        const prior=window.__syntheticTanakhSaveGeometry;window.__syntheticTanakhSaveGeometry=value
+        return box.width>0&&box.height>0&&box.top>=top-1&&box.bottom<=top+h+1&&box.left>=left-1&&box.right<=left+w+1&&hit&&prior&&Object.keys(value).every(k=>value[k]===prior[k])?value:false
+      },null,{timeout:5000})
+      console.log('[android] synthetic Tanakh stable Save geometry: '+JSON.stringify(await geometry.jsonValue()))
+      await save.click()
+      await page.waitForFunction(()=>window.__syntheticTanakhSaveEvents?.click===1,null,{timeout:3000})
+      await tanakh.getByText('Tanakh note saved on this device.').waitFor()
+      const saved=latestTanakhSlot(await tanakhSlotWitness())
+      assert.ok(saved?.nativePosition&&saved.noteMatches,'Latest native slot must contain actual acknowledged synthetic note')
+      assert.equal(await page.evaluate(()=>window.__syntheticTanakhSaveEvents?.click),1)
+      await btn('Bookmark Malachi 3:19',tanakh).click();await btn('Remove bookmark',tanakh).waitFor()
+      const bookmarked=latestTanakhSlot(await tanakhSlotWitness())
+      assert.ok(bookmarked?.noteMatches&&bookmarked.bookmarkMatches&&bookmarked.revision>saved.revision,'Latest native slot must contain acknowledged synthetic bookmark and note')
+      assert.equal(await page.evaluate(()=>localStorage.getItem('versevale:1')),tanakhLegacy)
+    }catch(error){await tanakhDiagnostic('save receipt');throw error}
   })
   const tanakhPid=(await shell('pidof '+id)).trim()
   await shell('am force-stop '+id);assert.equal((await shell('pidof '+id)).trim(),'')
@@ -938,8 +1039,9 @@ async function run(){
     assert.equal(await tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917').inputValue(),'Native synthetic JPS note');await btn('Remove bookmark',tanakh).waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('versevale:1')),tanakhLegacy)
     const draft=tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917')
     await draft.fill('Native unsaved synthetic draft')
-    // Close any text input focus so the hardware Back targets the reader, not the IME.
-    await draft.blur();
+    // Separate an observed keyboard dismissal from the actual protected Back.
+    await finishTanakhKeyboard(tanakh,draft,'Native unsaved synthetic draft')
+    await draft.blur()
     await shell('input keyevent 4');await tanakh.getByText(/Unsaved Tanakh note retained/).waitFor()
     assert.equal(await draft.inputValue(),'Native unsaved synthetic draft')
     await btn('Discard draft',tanakh).click();assert.equal(await draft.inputValue(),'Native synthetic JPS note')
