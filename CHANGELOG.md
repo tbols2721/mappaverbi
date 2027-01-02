@@ -4,7 +4,20 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1051 — Unpublished candidate
+## 1.0.1052 — Unpublished candidate
+
+More comfortable Book reading
+
+- **Reading:** Book pages now use larger text, quieter verse numbers and a simpler chapter heading, with complete verses and a visible page counter.
+- **Accessibility:** Choose Off, Slide / fade or Page turn in Appearance. Reduced motion always overrides animation, and font or screen changes keep the selected verse in view.
+- **Reliability:** Book animation preferences stay in the existing local backup. Older backups still restore without changing saved reading data.
+
+## Unpublished build versions
+
+- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
+- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+
+## 1.0.1051 — 2027-01-02
 
 Read the Jewish Bible
 
@@ -13,10 +26,7 @@ Read the Jewish Bible
 - **Reliability:** Keep Tanakh notes, bookmarks, reading position and backups separate from the existing five-edition journal. Failed saves retain unsaved text for export or explicit discard.
 - **Reliability:** The native Android acceptance test now handles fractional WebView layout rounding while requiring the same visible save action, trusted touch and persisted note verification.
 
-## Unpublished build versions
-
-- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
-- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1051) · [Source](https://github.com/tbols2721/mappaverbi/commit/3b9c19e1fe7f0b233df8a028a7049f28d0040219)
 
 ## 1.0.1048 — 2027-01-02
 

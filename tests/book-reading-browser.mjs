@@ -244,3 +244,81 @@ export async function checkBookModeReturn(browser,url){
   console.log('Explicit Book return from '+mode+' enters exact Read Chapter/Verse, ordinary Close preserves position')
  }
 }
+
+export async function checkBookMotion(browser,url,{screenshots=false}={}){
+ const c=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,reducedMotion:'no-preference'})
+ const p=await c.newPage(), d=p.getByRole('dialog',{name:'Book reading',exact:true})
+ const foreign=[],errors=[]
+ p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(url).origin)foreign.push(r.url())})
+ // Observe actual Web Animations without replacing animation behavior.
+ await p.addInitScript(()=>{
+   const animate=Element.prototype.animate
+   window.bookMotion=[]
+   Element.prototype.animate=function(frames,options){if(this.classList.contains('book-leaf'))window.bookMotion.push({frames,options});return animate.call(this,frames,options)}
+ })
+ const b=(name,scope=d)=>scope.getByRole('button',{name,exact:true})
+ async function choose(name){
+   await b('Reading controls').click();await b('Reading appearance').click()
+   const a=p.getByRole('dialog',{name:'Reading appearance',exact:true})
+   const choice=a.getByRole('group',{name:'Book page animation',exact:true}).getByRole('button',{name,exact:true})
+   await choice.click();assert.equal(await choice.getAttribute('aria-pressed'),'true')
+   await b('Back',a).click();await d.locator('[aria-current=true]').waitFor()
+ }
+ try{
+   await p.goto(url+'#John.1.1/drc')
+   await p.getByRole('group',{name:'Reading view',exact:true}).getByRole('button',{name:'Book',exact:true}).click()
+   await d.locator('[data-verse="John.1.1"]').waitFor()
+   const count=()=>p.evaluate(()=>window.bookMotion.length)
+   await b('Next page').click()
+   assert.equal(await count(),0)
+   await b('Previous page').click()
+   assert.equal(await count(),0)
+   await choose('Slide / fade')
+   const initial=p.url();await b('Next page').click();assert.notEqual(p.url(),initial)
+   assert.equal(await count(),1)
+   assert.match((await p.evaluate(()=>window.bookMotion.at(-1))).frames[0].transform,/translateX/)
+   await b('Previous page').click();assert.equal(p.url(),initial);assert.equal(await count(),2)
+   await choose('Page turn')
+   await d.locator('.book-leaf').focus();await p.keyboard.press('ArrowRight');assert.equal(await count(),3)
+   const turn=await p.evaluate(()=>window.bookMotion.at(-1))
+   assert.match(turn.frames[0].transform,/rotateY/);assert.ok(turn.options.duration<=300)
+   const turnHash=p.url()
+   const leaf=d.locator('.book-leaf'),box=await leaf.boundingBox(),view=await d.locator('.scroll').boundingBox()
+   const x=box.x+box.width*.8,y=Math.max(view.y+35,Math.min(view.y+view.height-35,box.y+100))
+   const session=await c.newCDPSession(p)
+   try{
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]})
+      await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-box.width*.6,y,id:1}]})
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+   }finally{await session.detach()}
+   await p.waitForFunction(old=>location.href!==old,turnHash)
+   assert.equal(await count(),4)
+   await b('Previous page').click();assert.equal(p.url(),turnHash);assert.equal(await count(),5)
+   const current=await d.locator('[aria-current=true]').getAttribute('aria-label')
+   // Resize/rotation must conserve selected native position and never trigger a turn.
+   const hash=p.url();await p.setViewportSize({width:844,height:390});await d.locator('[aria-current=true]').waitFor()
+   assert.equal(p.url(),hash);assert.equal(await d.locator('[aria-current=true]').getAttribute('aria-label'),current);assert.equal(await count(),5)
+   await p.setViewportSize({width:320,height:640});await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+   await d.locator('[aria-current=true]').waitFor();assert.equal(p.url(),hash);assert.equal(await count(),5)
+   assert.ok(await d.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
+   for(const label of ['Close','Reading controls','Previous page','Next page']){
+     const box=await b(label).boundingBox()
+     assert.ok(box.width>=44&&box.height>=44&&box.x>=0&&box.y>=0&&box.x+box.width<=321&&box.y+box.height<=641,JSON.stringify({label,box}))
+   }
+   await d.locator('[aria-current=true]').scrollIntoViewIfNeeded()
+   if(screenshots)await p.screenshot({path:'test-results/book-polish-motion-200.png'})
+   // OS preference always overrides the persisted opt-in, even after change.
+   await p.emulateMedia({reducedMotion:'reduce'})
+   await b('Next page').click();assert.equal(await count(),5)
+   await p.reload();await d.locator('[aria-current=true]').waitFor()
+   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('versevale:1')).bookAnimation),'turn')
+   assert.equal(await count(),0)
+   await b('Previous page').click();assert.equal(await count(),0)
+   await choose('Off')
+   await p.emulateMedia({reducedMotion:'no-preference'})
+   await b('Next page').click();assert.equal(await count(),0)
+   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('versevale:1')).bookAnimation),'off')
+   assert.deepEqual(foreign,[]);assert.deepEqual(errors,[])
+   console.log('Book optional motion: off, slide, turn; exact anchor/rotation/200%, persisted choice and OS override')
+ }finally{await c.close()}
+}

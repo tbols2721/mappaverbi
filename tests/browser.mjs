@@ -28,7 +28,7 @@ import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
 import {checkPlaceReferences} from './place-references-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
 import {checkCompareOrder} from './compare-order-browser.mjs'
-import {checkBookReading,checkDirectBookReading,checkBookModeReturn} from './book-reading-browser.mjs'
+import {checkBookReading,checkDirectBookReading,checkBookModeReturn,checkBookMotion} from './book-reading-browser.mjs'
 import {checkAtlasSafeArea} from './atlas-safe-area-browser.mjs'
 import {checkRoadAtlas} from './road-atlas-browser.mjs'
 import { checkDictionaryInline,checkMaccabeanDiplomacy } from './dictionary-inline-browser.mjs'
@@ -541,6 +541,7 @@ try{
   await checkBookReading(browser,url)
   await checkDirectBookReading(browser,url)
   await checkBookModeReturn(browser,url)
+  await checkBookMotion(browser,url,{screenshots:true})
   await checkAtlasSafeArea(browser,url)
   await checkRoadAtlas(browser,url)
   await checkParchment(browser,url)
