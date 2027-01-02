@@ -6,6 +6,7 @@ import {studyAlongProgressKey} from '../src/studyAlongProgress.js'
 import {readFileSync} from 'node:fs'
 import {webcrypto} from 'node:crypto'
 import {archiveById,verifyArchiveBytes} from '../src/historicalArchiveData.js'
+import {nativeButtonBounds,maxHierarchyBytes} from './native-ui-bounds.mjs'
 const id='io.github.tbols2721.mappaverbi'
 const apk='android/app/build/outputs/apk/debug/app-debug.apk'
 
@@ -1040,24 +1041,35 @@ async function run(){
       },null,{timeout:5000})
       const dom=await geometry.jsonValue()
       console.log('[android] synthetic Tanakh stable Save geometry: '+JSON.stringify(dom))
-      // Playwright 1.58.2 AndroidDevice.info exposes the accessibility widget's
-      // real display bounds, and AndroidInput.tap dispatches a native tap.
-      const nativeSelector={pkg:id,text:/^Save note$/,enabled:true,clickable:true}
-      const native=await device.info(nativeSelector)
-      assert.equal(native.pkg,id);assert.equal(native.text,'Save note')
-      assert.equal(native.enabled,true);assert.equal(native.clickable,true)
-      const bounds=native.bounds
-      assert.ok(bounds&&Object.values(bounds).length===4&&Object.values(bounds).every(Number.isSafeInteger)&&bounds.x>=0&&bounds.y>=0&&bounds.width>0&&bounds.height>0,'Native Save bounds unavailable')
+      // Use the existing Android platform's UI hierarchy and ADB native touch.
+      // The Playwright Android driver APK is not installed on hosted runners.
+      // AOSP emits a success line only after a fresh dump; never consume stale
+      // output, dump any real device, log the hierarchy, or accept a guessed tap.
+      const hierarchyPath='/data/local/tmp/mappa-synthetic-tanakh-save.xml'
+      async function measuredBounds(){
+        await shell('rm -f '+hierarchyPath)
+        try{
+          const result=await shell('uiautomator dump '+hierarchyPath)
+          assert.ok(result.trim()==='UI hierchary dumped to: '+hierarchyPath||result.trim()==='UI hierarchy dumped to: '+hierarchyPath,'Native hierarchy dump did not succeed')
+          const size=(await shell('wc -c < '+hierarchyPath)).trim()
+          assert.match(size,/^[1-9][0-9]{0,5}$/,'Invalid native hierarchy size')
+          assert.ok(Number(size)<=maxHierarchyBytes,'Oversized native hierarchy')
+          const xml=await shell('cat '+hierarchyPath)
+          assert.equal(Buffer.byteLength(xml,'utf8'),Number(size),'Native hierarchy changed or truncated')
+          return nativeButtonBounds(xml,id,'Save note')
+        }finally{await shell('rm -f '+hierarchyPath)}
+      }
+      const bounds=await measuredBounds()
       const factor=dom.dpr*dom.scale
       assert.ok(Number.isFinite(factor)&&factor>0&&Math.abs(bounds.width-dom.width*factor)<=4&&Math.abs(bounds.height-dom.height*factor)<=4,'Native Save bounds do not match fully visible WebView action')
-      assert.deepEqual((await device.info(nativeSelector)).bounds,bounds,'Native Save bounds moved before tap')
+      assert.deepEqual(await measuredBounds(),bounds,'Native Save bounds moved before tap')
       const finalGeometry=await save.evaluate(el=>{
         const b=el.getBoundingClientRect(),v=window.visualViewport
         return {x:b.x,y:b.y,width:b.width,height:b.height,visualTop:v?.offsetTop||0,visualLeft:v?.offsetLeft||0,visualHeight:v?.height||innerHeight,visualWidth:v?.width||innerWidth,scale:v?.scale||1,dpr:devicePixelRatio,hit:el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),resizes:window.__syntheticTanakhSaveEvents.resizes,scrolls:window.__syntheticTanakhSaveEvents.scrolls}
       })
       assert.deepEqual(finalGeometry,dom,'WebView Save bounds moved before native tap')
       console.log('[android] synthetic Tanakh measured native Save bounds: '+JSON.stringify(bounds))
-      await device.input.tap({x:Math.floor(bounds.x+bounds.width/2),y:Math.floor(bounds.y+bounds.height/2)})
+      await shell('input tap '+Math.floor(bounds.x+bounds.width/2)+' '+Math.floor(bounds.y+bounds.height/2))
       await page.waitForFunction(()=>window.__syntheticTanakhSaveEvents?.click===1,null,{timeout:3000})
       const delivered=await page.evaluate(()=>window.__syntheticTanakhSaveEvents)
       assert.equal(delivered.pointerdown,1);assert.equal(delivered.pointerup,1);assert.equal(delivered.pointercancel,0)
