@@ -2,28 +2,49 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1051,
-    "title": "Read the Jewish Bible",
+    "versionCode": 1052,
+    "title": "More comfortable Book reading",
     "changes": [
       {
         "category": "Reading",
-        "text": "Open the public-domain JPS 1917 Jewish Bible, with native verse numbers, 24 traditional books in 39 component sections, and offline search."
+        "text": "Book pages now use larger text, quieter verse numbers and a simpler chapter heading, with complete verses and a visible page counter."
       },
       {
-        "category": "Sources",
-        "text": "Explore six selected source-cited Tanakh notes and seven reviewed native-to-KJV reference links. Other alignments remain explicitly unavailable."
-      },
-      {
-        "category": "Reliability",
-        "text": "Keep Tanakh notes, bookmarks, reading position and backups separate from the existing five-edition journal. Failed saves retain unsaved text for export or explicit discard."
+        "category": "Accessibility",
+        "text": "Choose Off, Slide / fade or Page turn in Appearance. Reduced motion always overrides animation, and font or screen changes keep the selected verse in view."
       },
       {
         "category": "Reliability",
-        "text": "The native Android acceptance test now handles fractional WebView layout rounding while requiring the same visible save action, trusted touch and persisted note verification."
+        "text": "Book animation preferences stay in the existing local backup. Older backups still restore without changing saved reading data."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1051,
+      "source": "3b9c19e1fe7f0b233df8a028a7049f28d0040219",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T03:29:29Z",
+      "title": "Read the Jewish Bible",
+      "changes": [
+        {
+          "category": "Reading",
+          "text": "Open the public-domain JPS 1917 Jewish Bible, with native verse numbers, 24 traditional books in 39 component sections, and offline search."
+        },
+        {
+          "category": "Sources",
+          "text": "Explore six selected source-cited Tanakh notes and seven reviewed native-to-KJV reference links. Other alignments remain explicitly unavailable."
+        },
+        {
+          "category": "Reliability",
+          "text": "Keep Tanakh notes, bookmarks, reading position and backups separate from the existing five-edition journal. Failed saves retain unsaved text for export or explicit discard."
+        },
+        {
+          "category": "Reliability",
+          "text": "The native Android acceptance test now handles fractional WebView layout rounding while requiring the same visible save action, trusted touch and persisted note verification."
+        }
+      ]
+    },
     {
       "versionCode": 1048,
       "source": "a9ee2ab09a24ec02749726d663f9e5bd899341ae",

@@ -90,9 +90,11 @@ function Appearance() {
     <h3>Background</h3><Choice label="Background" value={s.theme} change={theme=>update({theme})} options={{valley:'Valley',paper:'Paper',night:'Night'}}/>
     <h3>Typeface</h3><Choice label="Typeface" value={s.face} change={face=>update({face})} options={{serif:'Garamond',sans:'Sans serif'}}/>
     <h3>Text size</h3><Choice label="Size" value={s.size} change={v=>update({size:+v})} options={{'0.85':'Small','1':'Regular','1.2':'Large','1.45':'Extra large'}}/>
+    <h3>Book page animation</h3><Choice label="Book page animation" value={s.bookAnimation} change={bookAnimation=>update({bookAnimation})} options={{off:'Off',slide:'Slide / fade',turn:'Page turn'}}/>
+    <p className="small">Applies only to Book page turns. Your device's reduced-motion preference always takes priority.</p>
     <p className="quote" style={{fontSize:26*s.size}}>{row[lang]}</p>
     <p className="small">Longer passages fit a smaller size or scroll within the reading area.</p>
-    <button className="pill" onClick={()=>update({size:1,face:'serif',theme:'valley'})}><RotateCcw/>Reset appearance</button>
+    <button className="pill" onClick={()=>update({size:1,face:'serif',theme:'valley',bookAnimation:'off'})}><RotateCcw/>Reset appearance</button>
   </Sheet>
 }
 function SettingsPanel(){

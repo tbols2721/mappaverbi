@@ -11,7 +11,7 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
   const {db,s,lang,open,amend,rememberBookVerse,returnFromBook}=useApp()
   const book=db.books.find(b=>b.code===bookCode)
   const edition=Object.hasOwn(versions,bookEdition)?bookEdition:lang
-  const measure=()=>bookLeafBudget(window.innerWidth,window.innerHeight,Number.parseFloat(getComputedStyle(document.documentElement).fontSize)*(window.innerWidth<=480?1.18:1.23)*s.size)
+  const measure=()=>bookLeafBudget(window.innerWidth,window.innerHeight,Number.parseFloat(getComputedStyle(document.documentElement).fontSize)*(window.innerWidth<=480?1.23:1.32)*s.size)
   const [budget,setBudget]=useState(measure)
   useLayoutEffect(()=>{
     const resize=()=>{const next=measure();setBudget(old=>old.maxWords===next.maxWords&&old.maxVerses===next.maxVerses?old:next)}
@@ -32,6 +32,17 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
   useLayoutEffect(()=>{if(current&&(s.id!==current.id||s.lang!==edition||s.bookPositions?.[bookPositionKey(bookCode,edition)]!==current.id))rememberBookVerse(current,edition)},[current,edition,bookCode,s.id,s.lang,s.bookPositions,rememberBookVerse])
   const pageRef=useRef(null),touch=useRef(null),lastSwipe=useRef(0),menuScroll=useRef(null)
   const [controls,setControls]=useState(false)
+  const pendingTurn=useRef(null),activeTurn=useRef(null)
+  useLayoutEffect(()=>{
+    const motion=matchMedia('(prefers-reduced-motion: reduce)')
+    const cancel=()=>{if(motion.matches){activeTurn.current?.cancel();activeTurn.current=null}}
+    motion.addEventListener('change',cancel)
+    return ()=>{motion.removeEventListener('change',cancel);activeTurn.current?.cancel()}
+  },[])
+  useLayoutEffect(()=>{
+    activeTurn.current?.cancel()
+    activeTurn.current=null
+  },[s.bookAnimation])
   const pageIdentity=edition+':'+(leaf?.anchor||(intro?'intro':'cover'))
   // Reset scroll only on an explicit new leaf, not when moving the verse
   // anchor within a leaf or returning from a nested Study panel.
@@ -52,7 +63,30 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
       if(selected)sc.scrollTop+=selected.getBoundingClientRect().top-sc.getBoundingClientRect().top-12
     }
     if(!initial)page.focus({preventScroll:true})
+    // Animate only an explicit adjacent turn. Resizing, changing edition,
+    // selecting an existing verse and opening/returning from a panel do not
+    // animate or create a second copy of the Scripture.
+    const turn=pendingTurn.current
+    pendingTurn.current=null
+    activeTurn.current?.cancel()
+    activeTurn.current=null
+    if(!initial&&turn&&turn.from!==pageIdentity&&turn.to===pageIdentity&&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches&&
+      (s.bookAnimation==='slide'||s.bookAnimation==='turn')&&typeof page.animate==='function'){
+      const sign=turn.direction
+      const flip=s.bookAnimation==='turn'&&matchMedia('(forced-colors: none)').matches
+      const start=flip?{transform:`perspective(1000px) rotateY(${sign*8}deg)`,opacity:.84,transformOrigin:sign===1?'left center':'right center'}:{transform:`translateX(${sign*13}px)`,opacity:.72}
+      activeTurn.current=page.animate([start,{transform:'none',opacity:1}],{duration:flip?240:170,easing:'cubic-bezier(.18,.65,.32,1)'})
+    }
   },[pageIdentity])
+  useLayoutEffect(()=>{
+    if(!current)return
+    const page=pageRef.current,sc=page?.closest('.scroll')
+    const selected=Array.from(page?.querySelectorAll('[data-verse]')||[]).find(el=>el.dataset.verse===current.id)
+    if(!sc||!selected)return
+    const viewport=sc.getBoundingClientRect(),rect=selected.getBoundingClientRect()
+    if(rect.top<viewport.top||rect.top>=viewport.bottom)sc.scrollTop+=rect.top-viewport.top-12
+  },[budget])
   useLayoutEffect(()=>{
     if(menuScroll.current===null)return
     const sc=pageRef.current?.closest('.scroll')
@@ -71,9 +105,12 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
     amend({bookAnchor:row.id})
   }
   function move(direction){
-    if(direction===1){if(!leaf){if(leaves[0])anchor(leaves[0].rows[0])}else if(leaves[index+1])anchor(leaves[index+1].rows[0])}
-    else if(index>0)anchor(leaves[index-1].rows[0])
-    else if(index===0||intro)amend({bookAnchor:'cover'})
+    const target=direction===1?leaves[leaf?index+1:0]:index>0?leaves[index-1]:null
+    const to=target?.anchor||(direction===-1&&(index===0||intro)?'cover':null)
+    if(!to)return
+    pendingTurn.current={from:pageIdentity,to:edition+':'+to,direction}
+    if(target)anchor(target.rows[0])
+    else amend({bookAnchor:'cover'})
   }
   function keydown(e){
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target!==pageRef.current)return
@@ -141,7 +178,7 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
               {note&&<button className="pill" onClick={()=>amend({bookAnchor:'intro'})}>Optional introduction</button>}
               {!note&&<p className="small">No sourced introduction is available for this book yet.</p>}
             </div></>:intro?<><span className="overline">Optional pre-reading</span><h3>Before reading {title}</h3>{note?<><h4>Setting and literary context</h4><p>{note[0]}</p><h4>Catholic reading · one tradition</h4><p>{note[1]}</p><p className="small">Original editorial summaries, not Scripture. The Catholic perspective is identified, not presented as the only interpretation.</p><Source href={note[2]}>USCCB · book context</Source></>:<p>No sourced introduction is available for this book yet.</p>}{leaves.length>0&&<div className="actions"><button className="primary" onClick={()=>anchor(leaves[0].rows[0])}>Begin reading</button>{resume&&<button className="pill" onClick={()=>anchor(resume)}>Resume at {resume.ref}</button>}</div>}</>:<>
-          <header className="book-chapter-title"><span className="overline">{edition.toUpperCase()} · {title}</span><h3>{leaf.label}</h3><p className="small">Page {index+1} of {leaves.length} · Verses {leaf.rows[0].n}–{leaf.rows.at(-1).n}</p></header>
+          <header className="book-chapter-title"><span className="overline">{edition.toUpperCase()} · Scripture</span><h3>{leaf.label}</h3></header>
           <div className="book-scripture" lang={edition==='vul'?'la':'en'}>
             {leaf.rows.map(r=><p className="book-verse" key={r.id} data-verse={r.id}><button className="book-verse-number" aria-label={'Select '+r.ref} aria-current={r.id===current?.id?'true':undefined} onClick={()=>anchor(r)}>{r.n}</button><span>{r[edition]}</span></p>)}
           </div>

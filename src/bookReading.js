@@ -14,9 +14,9 @@ export function bookAvailable(book,edition){
 // This is a reading-layout estimate, not exact typography measurement.
 export function bookLeafBudget(width,height,fontSize){
   if(![width,height,fontSize].every(v=>Number.isFinite(v)&&v>0))return {maxWords:210,maxVerses:10}
-  const measure=Math.max(80,Math.min(width,740)-100)
-  const lines=Math.max(1,Math.floor((height-210)/(fontSize*1.72)))
-  const words=Math.floor(lines*(measure/(fontSize*.47*6))*.78)
+  const measure=Math.max(80,Math.min(width,700)-100)
+  const lines=Math.max(1,Math.floor((height-210)/(fontSize*1.56)))
+  const words=Math.floor(lines*(measure/(fontSize*.47*6))*.9)
   return {maxWords:Math.max(20,Math.min(210,words)),maxVerses:Math.max(1,Math.min(10,Math.floor(lines/2)))}
 }
 // Logical leaves are edition-native; optional layout budgets do not split or

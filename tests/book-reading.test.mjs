@@ -71,3 +71,17 @@ test('Phone, landscape and large-font budgets conserve every exact edition row',
  }
  assert.ok(bookLeafBudget(320,640,38).maxWords<bookLeafBudget(393,852,18.88).maxWords)
 })
+
+test('Book motion is an optional validated appearance preference, independent of exact resume data',()=>{
+ const saved={'Gen/cpdv':'Gen.34.7'}
+ const legacy={...defaults,bookPositions:saved};delete legacy.bookAnimation
+ assert.equal(restore(JSON.stringify(legacy),db).bookAnimation,'off')
+ for(const bookAnimation of ['off','slide','turn']){
+   const state=restore(JSON.stringify({...legacy,bookAnimation}),db)
+   assert.equal(state.bookAnimation,bookAnimation);assert.deepEqual(state.bookPositions,saved)
+ }
+ for(const bookAnimation of ['auto','__proto__',{},null,1]){
+   const state=restore(JSON.stringify({...legacy,bookAnimation}),db)
+   assert.equal(state.bookAnimation,'off');assert.deepEqual(state.bookPositions,saved)
+ }
+})

@@ -102,3 +102,79 @@ dialog:has(.book-reader) .book-page-status{grid-row:auto;grid-column:auto;font:6
 .book-reader .book-controls-help{width:100%;margin:0}
 dialog:has(.book-reader) .book-page-status>span,dialog:has(.book-reader) .book-page-status>small{display:block;line-height:1.2;font-size:inherit}
 dialog:has(.book-reader) .book-page-status>small{font-weight:400;color:var(--muted);margin-top:3px}
+
+/* A quiet editorial folio: one reading surface, a single chapter heading,
+ * compact navigation and no duplicate page counter within the text. */
+dialog:has(.book-reader)>.sheet>.sheet-head{
+ border-bottom:0;min-height:calc(54px + var(--book-safe-top));
+ padding-inline:calc(14px + var(--book-safe-left)) calc(14px + var(--book-safe-right));
+}
+dialog:has(.book-reader)>.sheet>.sheet-head h2{
+ font:500 clamp(14px,.875rem,19px)/1.25 system-ui;color:var(--muted);
+}
+.book-reader{max-width:700px;align-content:start}
+.book-reader .book-reader-toolbar{
+ padding:10px clamp(18px,4vw,28px) 14px;align-items:center;
+ border-bottom:1px solid var(--line);
+}
+.book-reader .book-leaf{
+ padding:clamp(18px,4vw,34px) clamp(18px,5vw,42px);
+ min-height:min(48dvh,420px);
+}
+.book-reader .book-cover-border{
+ border:0;border-radius:0;min-height:clamp(210px,32dvh,400px);
+ gap:.9rem;padding:clamp(22px,6vw,48px) 12px;
+}
+.book-reader .book-cover-divider{width:44px;background:var(--line)}
+.book-reader .book-cover h3{font-size:clamp(2.65rem,6vw,4.5rem)}
+.book-reader .book-cover-actions{margin:0 auto;max-width:26rem}
+.book-reader .book-cover-emblem{width:1.75rem;height:1.75rem}
+.book-reader .book-chapter-title{text-align:left;margin-inline-start:44px;padding:0}
+.book-reader .book-chapter-title .overline{
+ font:550 .7rem/1.3 system-ui;letter-spacing:.13em;color:var(--muted);
+}
+.book-reader .book-chapter-title h3{
+ font:400 clamp(30px,2.05rem,44px)/1.12 var(--serif);
+ letter-spacing:-.035em;margin:.35rem 0 .6rem;
+}
+.book-reader .book-chapter-title::after{
+ content:'';display:block;width:40px;height:1px;background:var(--line);
+}
+.book-reader .book-scripture{
+ font-size:calc(1.32rem * var(--reading-size,1));line-height:1.56;
+ margin:1rem 0 1.8rem;
+}
+.book-reader .book-verse{
+ grid-template-columns:44px minmax(0,1fr);gap:.15rem;
+ line-height:1.56;margin:.2rem 0 .65rem;
+}
+.book-reader .book-verse-number{
+ width:44px;min-width:44px;min-height:44px;
+ font:500 .72rem/1 system-ui;align-self:start;justify-content:flex-start;
+}
+.book-reader .book-verse-number[aria-current=true]{
+ font-weight:650;text-decoration:underline;text-underline-offset:.24em;
+}
+dialog:has(.book-reader)>.sheet>.book-turns{
+ grid-template-columns:48px minmax(0,1fr) 48px;max-width:700px;margin:auto;
+ border-top:1px solid var(--line);padding:4px calc(18px + var(--book-safe-right)) 6px calc(18px + var(--book-safe-left));
+}
+dialog:has(.book-reader) .book-turns button{
+ border:0;background:none;box-shadow:none;padding:0;
+}
+dialog:has(.book-reader) .book-turns button span{display:none}
+dialog:has(.book-reader) .book-turns button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+dialog:has(.book-reader) .book-page-status{
+ font:500 clamp(12px,.8rem,18px)/1.25 system-ui;
+}
+dialog:has(.book-reader) .book-page-status>small{font-size:clamp(11px,.7rem,15px);letter-spacing:.025em}
+@media(max-width:480px){.book-reader .book-scripture{font-size:calc(1.23rem * var(--reading-size,1))}}
+@media(max-height:480px){.book-reader .book-leaf{padding-block:12px}.book-reader .book-chapter-title h3{font-size:1.75rem}}
+@container(max-width:13em){.book-reader .book-verse{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){dialog:has(.book-reader) .book-turns button{border:1px solid ButtonText}}
+
+@media(max-width:360px){
+ .book-reader .book-chapter-title{margin-inline-start:0}
+ .book-reader .book-chapter-title .overline{font-size:clamp(11px,.7rem,14px)}
+ .book-reader .book-chapter-title h3{margin:.25rem 0 .45rem}
+}
