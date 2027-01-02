@@ -126,6 +126,27 @@ const actsChapter=(chapter,length)=>{
   return [e,'Acts.'+chapter+'.'+v]
  })),status:'independently-reviewed',revision:'1',checked,reviewed,publication:null}))
 }
+// Leviticus describes each actual bundled native row, not an inferred
+// universal semantic equivalence. The reviewed raw inventory is the oracle.
+const leviticusLengths=[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]
+const leviticusReviewArtifacts=[
+ ...Array(10).fill('49047a1093cc8916315eed709a85641b0b852070'),
+ 'caa92f45c8a6ef7f00b798ccf18a44805b62adce',
+ ...Array(5).fill('94f4e769f207c8f7bf0d32829f0ff024ec3d0836'),
+ ...Array(3).fill('8e16c60f84b497711a75002bf7d569d6f6445ffc'),
+ ...Array(2).fill('590782eade3a4b1bb70cc829002d6fa9a1cc1105'),
+ '26f020f9d3aaaed7ab7f1ba2e3238256dc4cf863','1bb027c10e8656e924aa21673dbde770e544d82b',
+ ...Array(4).fill('8c0f56e73c29603ba3d83b2d51dd3e028f33a226')
+]
+const leviticusChapter=(chapter,length)=>{
+ const reviewed={date:'2027-01-02',artifact:leviticusReviewArtifacts[chapter-1],scope:'Leviticus '+chapter+' source and exact native row review, including independent corrective postimages. Independent agent review; not human scholarly or owner review.'}
+ return Array.from({length},(_,i)=>{
+  const n=i+1
+  return {id:'leviticus'+chapter+'-'+n,book:'Lev',shard:'leviticus'+chapter,
+   refs:Object.fromEntries(meaningEditions.map(e=>[e,chapter===26&&n===46&&latinEditions.has(e)?null:'Lev.'+chapter+'.'+n])),
+   status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed,publication:null}
+ })
+}
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -142,7 +163,8 @@ export const verseMeaningManifest=frozen([
  ...markLengths.flatMap((length,i)=>markChapter(i+1,length,markReviews[i])),
  ...lukeLengths.flatMap((length,i)=>lukeChapter(i+1,length)),
  ...johnLengths.flatMap((length,i)=>johnChapter(i+1,length)),
- ...actsLengths.flatMap((length,i)=>actsChapter(i+1,length))
+ ...actsLengths.flatMap((length,i)=>actsChapter(i+1,length)),
+ ...leviticusLengths.flatMap((length,i)=>leviticusChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -205,7 +227,14 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  acts13:()=>import('./verseMeaning/acts13.js'),acts14:()=>import('./verseMeaning/acts14.js'),acts15:()=>import('./verseMeaning/acts15.js'),acts16:()=>import('./verseMeaning/acts16.js'),
  acts17:()=>import('./verseMeaning/acts17.js'),acts18:()=>import('./verseMeaning/acts18.js'),acts19:()=>import('./verseMeaning/acts19.js'),acts20:()=>import('./verseMeaning/acts20.js'),
  acts21:()=>import('./verseMeaning/acts21.js'),acts22:()=>import('./verseMeaning/acts22.js'),acts23:()=>import('./verseMeaning/acts23.js'),acts24:()=>import('./verseMeaning/acts24.js'),
- acts25:()=>import('./verseMeaning/acts25.js'),acts26:()=>import('./verseMeaning/acts26.js'),acts27:()=>import('./verseMeaning/acts27.js'),acts28:()=>import('./verseMeaning/acts28.js')}
+ acts25:()=>import('./verseMeaning/acts25.js'),acts26:()=>import('./verseMeaning/acts26.js'),acts27:()=>import('./verseMeaning/acts27.js'),acts28:()=>import('./verseMeaning/acts28.js'),
+ leviticus1:()=>import('./verseMeaning/leviticus1.js'),leviticus2:()=>import('./verseMeaning/leviticus2.js'),leviticus3:()=>import('./verseMeaning/leviticus3.js'),leviticus4:()=>import('./verseMeaning/leviticus4.js'),
+ leviticus5:()=>import('./verseMeaning/leviticus5.js'),leviticus6:()=>import('./verseMeaning/leviticus6.js'),leviticus7:()=>import('./verseMeaning/leviticus7.js'),leviticus8:()=>import('./verseMeaning/leviticus8.js'),
+ leviticus9:()=>import('./verseMeaning/leviticus9.js'),leviticus10:()=>import('./verseMeaning/leviticus10.js'),leviticus11:()=>import('./verseMeaning/leviticus11.js'),leviticus12:()=>import('./verseMeaning/leviticus12.js'),
+ leviticus13:()=>import('./verseMeaning/leviticus13.js'),leviticus14:()=>import('./verseMeaning/leviticus14.js'),leviticus15:()=>import('./verseMeaning/leviticus15.js'),leviticus16:()=>import('./verseMeaning/leviticus16.js'),
+ leviticus17:()=>import('./verseMeaning/leviticus17.js'),leviticus18:()=>import('./verseMeaning/leviticus18.js'),leviticus19:()=>import('./verseMeaning/leviticus19.js'),leviticus20:()=>import('./verseMeaning/leviticus20.js'),
+ leviticus21:()=>import('./verseMeaning/leviticus21.js'),leviticus22:()=>import('./verseMeaning/leviticus22.js'),leviticus23:()=>import('./verseMeaning/leviticus23.js'),leviticus24:()=>import('./verseMeaning/leviticus24.js'),
+ leviticus25:()=>import('./verseMeaning/leviticus25.js'),leviticus26:()=>import('./verseMeaning/leviticus26.js'),leviticus27:()=>import('./verseMeaning/leviticus27.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

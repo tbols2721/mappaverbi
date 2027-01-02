@@ -12,6 +12,7 @@ import {checkEntityDossier} from './entity-dossier-browser.mjs'
 import {checkChapterReader,checkChapterSwipes} from './chapter-reader-browser.mjs'
 import {checkMeaningPilot} from './meaning-pilot-browser.mjs'
 import {checkVerseMeaning} from './verse-meaning-browser.mjs'
+import {checkLeviticusMeaning} from './leviticus-meaning-browser.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
 import {checkReadingSize} from './reading-size-browser.mjs'
 import { checkStudyAlong } from './study-along-browser.mjs'
@@ -527,6 +528,7 @@ try{
   if(!published)await checkReadingModes(browser,url)
   await checkMeaningPilot(url,browser)
   await checkVerseMeaning(url,browser)
+  await checkLeviticusMeaning(url,browser)
   if(!published)await checkReadingSize(browser,url)
   await checkStudyAlong(browser,url)
   if(!published)await checkCleanFlow(browser,url)

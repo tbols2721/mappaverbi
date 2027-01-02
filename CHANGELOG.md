@@ -4,7 +4,20 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1053 — Unpublished candidate
+## 1.0.1054 — Unpublished candidate
+
+Study every verse of Leviticus
+
+- **Study:** Explore 859 original source-reviewed guides across all 27 chapters of Leviticus, with historical context, named interpretations where available and clear interpretive limits.
+- **Sources:** Preserve 4,292 exact selectable native edition references and distinguish ancient ritual and legal categories from modern medical or legal claims.
+- **Reading:** Use the existing offline Study and Research views. The three unavailable separate Latin-family Leviticus 26:46 references remain unmapped; the closing text is already in 26:45.
+
+## Unpublished build versions
+
+- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
+- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+
+## 1.0.1053 — 2027-01-02
 
 Study every verse of Acts
 
@@ -12,10 +25,7 @@ Study every verse of Acts
 - **Sources:** Keep all 5,023 available native edition references exact, including split and merged verses, and leave unavailable guide-edition combinations unmapped.
 - **Reading:** Open the new explanations offline through the existing Study and Research views. Ordinary reading, the Jewish Bible and your saved journal stay separate.
 
-## Unpublished build versions
-
-- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
-- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1053) · [Source](https://github.com/tbols2721/mappaverbi/commit/f39871c78c58ef594e3688318e15789c3c4887e8)
 
 ## 1.0.1052 — 2027-01-02
 
