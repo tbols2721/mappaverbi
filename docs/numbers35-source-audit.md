@@ -1,0 +1,9 @@
+# Numbers 35 source intake (editorial draft)
+
+34 guides, 170 populated exact native verse anchors. Ancient Levitical city allocation, refuge, distinction between intended and unintended homicide, community adjudication and religious status. No modern legal advice, private retaliation, practical violence or punishment instruction; no verified city plans or contemporary land claims.
+
+- [Numbers 35 Hebrew and Rashi](https://www.chabad.org/library/bible_cdo/aid/9963/jewish/Chapter-35.htm), actual chapter text and Rashi 2 (open space), 3 (personal needs), 4 (inner/outer thousand interpretation), 11 (preparation), 12 (kin), 13 (designation vs operation), 16 (intention distinction), 25 (plain/rabbinic interpretation), 29 (courts), 30 (witnesses), 32 (payment/return). The cited later interpreters do not prove ancient implementation and are not presented as contemporary law.
+- [NABRE Numbers 35](https://bible.usccb.org/bible/numbers/35?20=), directly retrieved verified official indexed full chapter and notes (canonical /35 search result; alternate exact note excerpt URL), direct page open intermittently unavailable. Notes 8 (Joshua 21 comparison), 12 (kin/legal role), 16–25 (Exodus and Deuteronomy comparisons) used only as attributed editorial perspectives. Modern sources link only; all guide text original paraphrase.
+- Actual local differences: 2–3 clause grouping, 3 livestock/property/needs, 4 paces/steps/cubits, 13–14 clause grouping, 17–18 repeated legal category vs reference, 20–23 differing clause detail, 25 innocent/manslayer and 26 murderer/one who killed, 32 prohibition on financial substitution vs inability to return, 33 innocent blood, 34 outcome vs prohibition. Anchor indices unchanged. Specific historical violence methods are not elaborated.
+
+Run `node --test tests/numbers35-source-intake.test.mjs`. Source-only pending independent editorial review.

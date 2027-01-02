@@ -92,7 +92,32 @@ const assertState=async page=>{
  const s=await getState(page);assert.equal(s.id,'John.3.16');assert.equal(s.lang,'drc');assert.equal(s.notes['John.3.16'].text,note)
 }
 const loaded=page=>page.getByRole('button',{name:'John 3:16',exact:true}).waitFor({timeout:15000})
-const installed=async page=> page.waitForFunction(async ([base,rev])=>navigator.serviceWorker.controller&&await caches.has('mappaverbi:'+base+':v2:'+rev),[base,revA])
+// Playwright's waitForFunction checks the predicate's immediate truthiness.
+// An async function returns a truthy Promise even when it resolves false.
+// Require actual settled activation, and bound the transport as well as polling.
+const installed=async page=>{
+ const deadline=performance.now()+30000
+ let last=null
+ for(;;){
+  const remaining=deadline-performance.now()
+  if(remaining<=0)throw new Error('A activation deadline: '+JSON.stringify(last))
+  let timer
+  try{
+   last=await Promise.race([
+    page.evaluate(async ([base,rev])=>{
+     const name='mappaverbi:'+base+':v2:'+rev
+     const reg=await navigator.serviceWorker.getRegistration()
+     const marker=await caches.match(base+'.mappaverbi-activated-revision',{cacheName:name})
+     return {registration:reg?.scope||null,active:reg?.active?.state||null,controller:navigator.serviceWorker.controller?.state||null,installing:reg?.installing?.state||null,hasCache:await caches.has(name),marker:marker?await marker.text():null}
+    },[base,revA]),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('A activation evaluation deadline')),remaining)})
+   ])
+  }finally{clearTimeout(timer)}
+  if(performance.now()>=deadline)throw new Error('A activation deadline: '+JSON.stringify(last))
+  if(last.registration===base&&last.active==='activated'&&last.controller==='activated'&&last.hasCache&&last.marker===revA)return
+  await new Promise(resolve=>setTimeout(resolve,Math.min(50,Math.max(0,deadline-performance.now()))))
+ }
+}
 const installAttempt=page=>page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();let states=[];window.__workerStates=states;reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w){states.push(w.state);w.addEventListener('statechange',()=>states.push(w.state))}},{once:true}); await reg.update().catch(()=>{});return states})
 try{
  browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
@@ -266,6 +291,10 @@ try{
  // position. B remains cached but is later in creation order, and is
  // deliberately not eligible as a predecessor of A.
  await context.close()
+ // Use a separate browser process so the rollback test cannot inherit any
+ // storage/worker teardown from the independent multi-generation scenario.
+ await browser.close()
+ browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
  context=await browser.newContext({viewport:{width:1280,height:900}})
  await context.route('**/*',r=>new URL(r.request().url()).origin!==origin&&/^https?:/.test(r.request().url())?(external.push(r.request().url()),r.abort()):r.continue())
  stage='A'
