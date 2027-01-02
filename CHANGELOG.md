@@ -4,7 +4,15 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1048 — Unpublished candidate
+## 1.0.1049 — Unpublished candidate
+
+Read the Jewish Bible
+
+- **Reading:** Open the public-domain JPS 1917 Jewish Bible, with native verse numbers, 24 traditional books in 39 component sections, and offline search.
+- **Sources:** Explore six selected source-cited Tanakh notes and seven reviewed native-to-KJV reference links. Other alignments remain explicitly unavailable.
+- **Reliability:** Keep Tanakh notes, bookmarks, reading position and backups separate from the existing five-edition journal. Failed saves retain unsaved text for export or explicit discard.
+
+## 1.0.1048 — 2027-01-02
 
 Read like a book
 
@@ -12,6 +20,8 @@ Read like a book
 - **Reading:** Swipe horizontally in Chapter to move to the next or previous available chapter in the same edition. Vertical reading scroll, text selection and notes remain independent.
 - **Accessibility:** Book page lengths adapt to the screen and reading font size. Longer verses remain complete and scrollable, with the passage and edition visible in the footer.
 - **Reliability:** Return to the exact selected verse and edition from Book without changing saved notes or marking chapters read.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1048) · [Source](https://github.com/tbols2721/mappaverbi/commit/a9ee2ab09a24ec02749726d663f9e5bd899341ae)
 
 ## 1.0.1047 — 2027-01-02
 

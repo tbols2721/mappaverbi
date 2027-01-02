@@ -34,9 +34,10 @@ const MeaningPanel=lazy(()=>import('./MeaningPanel.jsx'))
 const ResearchDesk=lazy(()=>import('./ResearchDesk.jsx'))
 const HistoricalArchive=lazy(()=>import('./HistoricalArchive.jsx'))
 const BookReader=lazy(()=>import('./BookReader.jsx'))
+const TanakhReader=lazy(()=>import('./TanakhReader.jsx'))
 
 
-const panels={bookReader:BookReader,meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
+const panels={tanakhReader:TanakhReader,bookReader:BookReader,meaning:MeaningPanel,paths:Paths,studyAlong:StudyAlong,historicalEvidence:HistoricalEvidence,historicalArchive:HistoricalArchive,dictionary:Dictionary,...libraryPanels,...journalPanels,...studyPanels,rosary:Rosary,atlas:Atlas,apostles:Apostles,church:Church,study:BibleStudy}
 function fromHash(db) {
   const [id,lang] = location.hash.slice(1).split('/')
   return Object.hasOwn(versions,lang) && db.get(id)?.[lang] ? {id,lang} : null
@@ -83,15 +84,16 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const row=db.get(id)
 
   const panel=stack.at(-1)
+  const tanakhOpen=stack.some(item=>item.name==='tanakhReader')
   const researchRoot=stack.find(item=>item._researchRoot&&item.name==='study')
   const isResearch=mode==='research'
   const Panel=isResearch&&panel?._researchRoot?null:panels[panel?.name]
 
   const update=useCallback(patch=>set(prev=>({...prev,...(typeof patch==='function'?patch(prev):patch)})),[])
-  const readerDismiss=useRef(null)
+  const readerDismiss=useRef(null),tanakhLeaveGuard=useRef(null)
   const closeReaderPopover=()=>readerDismiss.current?.()===true
-  const back=()=>{if(closeReaderPopover())return;if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
-  const dismiss=()=>{if(panel?.name==='study'&&['study','deep'].includes(mode)&&mode===readingMode){setReadingMode('read');return}views.current.clear();if(isResearch&&researchRoot){setStack([researchRoot]);return}setStack([])}
+  const back=()=>{if(tanakhLeaveGuard.current?.()===true||closeReaderPopover())return;if(panel)views.current.delete(panel._viewId);setStack(old=>old.slice(0,-1))}
+  const dismiss=()=>{if(tanakhLeaveGuard.current?.()===true)return;if(panel?.name==='study'&&['study','deep'].includes(mode)&&mode===readingMode){setReadingMode('read');return}views.current.clear();if(isResearch&&researchRoot){setStack([researchRoot]);return}setStack([])}
   useLayoutEffect(()=>{
     if(!panel)return
     const saved=views.current.get(panel._viewId)
@@ -217,7 +219,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     document.title=(title||row.ref+' · '+lang.toUpperCase())+' | Mappa Verbi'
   },[address,row,lang])
   useEffect(()=>{
-    if(presentation)return
+    if(presentation||tanakhOpen)return
     const timer=setTimeout(()=>{
       const today=dateKey()
       update(prev=>({
@@ -226,9 +228,10 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
       }))
     },1600)
     return ()=>clearTimeout(timer)
-  },[id,lang,row,update,presentation])
+  },[id,lang,row,update,presentation,tanakhOpen])
   useEffect(()=>{
     const follow=()=>{
+      if(tanakhLeaveGuard.current?.()===true){history.replaceState(null,'',address);return}
       const person=inPage(db,location.hash)
       if(person){stop();views.current.clear();setStack([panelId(mode==='research'&&person.name==='study'?{...person,_researchRoot:true}:person)]);return}
       const link=fromHash(db)
@@ -238,7 +241,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     window.addEventListener('hashchange',follow)
     window.addEventListener('pagehide',stop)
     return ()=>{window.removeEventListener('hashchange',follow);window.removeEventListener('pagehide',stop)}
-  },[db,go,stop,panelId,mode])
+  },[db,go,stop,panelId,mode,address])
   useEffect(()=>{
     const inlineStudy=false
     if(mode==='research')return
@@ -313,7 +316,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     if(mode==='read'&&readingMode==='read'){setReaderView(view);go(target,edition);return}
     setReadingMode('read',{verse:target.id,edition,view})
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,rememberBookVerse,returnFromBook,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss,readerView,setReaderView}
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,rememberBookVerse,returnFromBook,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss,tanakhLeaveGuard,readerView,setReaderView}
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}

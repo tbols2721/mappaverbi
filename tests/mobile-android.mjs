@@ -916,6 +916,35 @@ async function run(){
     assert.equal(new URL(page.url()).hash,'#John.12.1/cpdv')
     assert.deepEqual(externalRequests,[],'Book reading remains offline')
   })
+  let tanakhLegacy
+  await stage('JPS native reference, exact source and separate journal receipt',35000,async()=>{
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('versevale:1')||'{}').history?.[0]?.id==='John.12.1')
+    tanakhLegacy=await page.evaluate(()=>localStorage.getItem('versevale:1'))
+    await page.evaluate(()=>location.hash='#tanakh/jps1917/Mal.3.19')
+    const tanakh=page.getByRole('dialog',{name:'Jewish Bible · JPS 1917',exact:true})
+    await tanakh.locator('[data-native-id="Mal.3.19"].selected').waitFor()
+    await btn('My notes',tanakh).click()
+    await tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917').fill('Native synthetic JPS note')
+    await btn('Save note',tanakh).click();await tanakh.getByText('Tanakh note saved on this device.').waitFor()
+    await btn('Bookmark Malachi 3:19',tanakh).click();await btn('Remove bookmark',tanakh).waitFor()
+    assert.equal(await page.evaluate(()=>localStorage.getItem('versevale:1')),tanakhLegacy)
+  })
+  const tanakhPid=(await shell('pidof '+id)).trim()
+  await shell('am force-stop '+id);assert.equal((await shell('pidof '+id)).trim(),'')
+  page=await open('Tanakh journal force-stop relaunch','John 12:1');assert.notEqual((await shell('pidof '+id)).trim(),tanakhPid);observeOffline(page)
+  await stage('JPS journal acknowledged save survives native force-stop without legacy identity change',35000,async()=>{
+    await btn('CPDV').click();const versions=page.getByRole('dialog',{name:'Bible editions',exact:true});await versions.getByRole('button',{name:/JPS 1917.*Jewish Bible/}).click()
+    const tanakh=page.getByRole('dialog',{name:'Jewish Bible · JPS 1917',exact:true});await tanakh.locator('[data-native-id="Mal.3.19"].selected').waitFor();await btn('My notes',tanakh).click()
+    assert.equal(await tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917').inputValue(),'Native synthetic JPS note');await btn('Remove bookmark',tanakh).waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('versevale:1')),tanakhLegacy)
+    const draft=tanakh.getByLabel('Note for Malachi 3:19 · JPS 1917')
+    await draft.fill('Native unsaved synthetic draft')
+    // Close any text input focus so the hardware Back targets the reader, not the IME.
+    await draft.blur();
+    await shell('input keyevent 4');await tanakh.getByText(/Unsaved Tanakh note retained/).waitFor()
+    assert.equal(await draft.inputValue(),'Native unsaved synthetic draft')
+    await btn('Discard draft',tanakh).click();assert.equal(await draft.inputValue(),'Native synthetic JPS note')
+    assert.deepEqual(externalRequests,[],'JPS Tanakh stays offline')
+  })
   console.log('Installed APK, cold-started offline, read/search, chapter, canvas atlas, all reader interfaces, nested native back, clipboard and synthetic journal retained after force-stop. Study Along seasons 1/2/6, specials, source-link attributes without external navigation, prayer glossary edition mappings, historical evidence, exact historical archive sections and native Back, settled multi-season progress after force-stop, offline dictionary person/place identity, John the Baptist Atlas exact edition, unlocated evidence, comparative Deep study source/Back, and Maccabean diplomacy dictionary/atlas and exact Mark, Luke and John offline native guides passed.')
 }
 

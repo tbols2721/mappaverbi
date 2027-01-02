@@ -25,6 +25,8 @@ jobs:
         run: python3 -B -m unittest discover -s .github/ci -p 'test_published_audit.py' -v
       - name: Validate original-language importer with offline synthetic fixtures
         run: python3 -B tests/original_language_import_test.py Synthetic -v
+      - name: Validate JPS 1917 Tanakh intake with offline synthetic fixtures
+        run: python3 -B tests/tanakh_import_test.py -v
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
