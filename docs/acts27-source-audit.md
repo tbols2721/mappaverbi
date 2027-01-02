@@ -1,0 +1,8 @@
+# Acts 27 source intake (source checked, independent review pending)
+
+44 guides, 220 exact populated native anchors. No manifest/runtime changes. Exact native geographic labels (2 DRC Adrumetum / VUL Adrumetinam / CPDV-KJV-WEB Adramyttium, 5 Lystra/Myra, 8 Thalassa/Lasea, 12 Phenice/Phoenix in Crete, 13 Asson/unnamed departure, 14 Euroaquilo/Euroclydon, 16 Cauda/Tail/Clauda), alternate unit/nautical terminology 17,19,28,40 and 23 CPDV angel referent. No same-name guesses or invented route.
+- [WEB Acts 27](https://ebible.org/engwebp/ACT27.htm) actual bundled five editions. [NABRE Acts 27](https://bible.usccb.org/bible/acts/27) full official notes accessible: 1 Cohort Augusta inscriptional context attributed only, 9 Fast, 35 Eucharistic language distinction. No modern prose redistributed.
+- [Leviticus 16:29–31](https://ebible.org/engwebp/LEV16.htm) earlier annual observance from native local corpus; no precise date of voyage or fasting prescription.
+- [Josephus Life 15](https://lexundria.com/j_vit/15/wst) actual indexed historical autobiography, separate voyage and Adriatic wording, not proof of the Acts itinerary.
+- [Acts 23:11](https://ebible.org/engwebp/ACT23.htm) reported assurance of witness at Rome, related internal narrative.
+- No technical sailing or rescue methods, coercion, harmful fasting, medical advice, geographical reconstructions, claim of precise shipwreck site or universal divine safety guarantee. Distinguish warning of possible loss, reported assurance and final reported survival. Eucharistic phrasing may be literary echo, not automatic identification of an occasion with Communion.

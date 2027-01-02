@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1052,
-    "title": "More comfortable Book reading",
+    "versionCode": 1053,
+    "title": "Study every verse of Acts",
     "changes": [
       {
+        "category": "Study",
+        "text": "Read 1,008 source-reviewed verse explanations for all 28 chapters of Acts, with context, named readings where available and limits on historical and theological claims."
+      },
+      {
+        "category": "Sources",
+        "text": "Keep all 5,023 available native edition references exact, including split and merged verses, and leave unavailable guide-edition combinations unmapped."
+      },
+      {
         "category": "Reading",
-        "text": "Book pages now use larger text, quieter verse numbers and a simpler chapter heading, with complete verses and a visible page counter."
-      },
-      {
-        "category": "Accessibility",
-        "text": "Choose Off, Slide / fade or Page turn in Appearance. Reduced motion always overrides animation, and font or screen changes keep the selected verse in view."
-      },
-      {
-        "category": "Reliability",
-        "text": "Book animation preferences stay in the existing local backup. Older backups still restore without changing saved reading data."
+        "text": "Open the new explanations offline through the existing Study and Research views. Ordinary reading, the Jewish Bible and your saved journal stay separate."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1052,
+      "source": "533298a2acf132dc10ec71fd1074322c1eb40db4",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T04:11:42Z",
+      "title": "More comfortable Book reading",
+      "changes": [
+        {
+          "category": "Reading",
+          "text": "Book pages now use larger text, quieter verse numbers and a simpler chapter heading, with complete verses and a visible page counter."
+        },
+        {
+          "category": "Accessibility",
+          "text": "Choose Off, Slide / fade or Page turn in Appearance. Reduced motion always overrides animation, and font or screen changes keep the selected verse in view."
+        },
+        {
+          "category": "Reliability",
+          "text": "Book animation preferences stay in the existing local backup. Older backups still restore without changing saved reading data."
+        }
+      ]
+    },
     {
       "versionCode": 1051,
       "source": "3b9c19e1fe7f0b233df8a028a7049f28d0040219",

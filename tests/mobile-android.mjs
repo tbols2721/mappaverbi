@@ -874,6 +874,32 @@ async function run(){
     assert.equal(new URL(page.url()).hash,'#John.11.57/cpdv')
     assert.deepEqual(externalRequests,[],'John expanded guides stay local')
   })
+  await stage('Acts exact native healing and joy, unavailable row, and Android Back offline',45000,async()=>{
+    async function pick(current,edition,chapter,ref,label){
+      await btn(current).click()
+      const picker=page.getByRole('dialog',{name:'Choose a passage',exact:true})
+      await picker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption(edition)
+      await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption(ref.startsWith('Acts.')?'Acts':'John')
+      await picker.getByRole('combobox',{name:'Chapter',exact:true}).selectOption(chapter)
+      const verse=picker.getByRole('combobox',{name:'Verse',exact:true})
+      if(edition==='web'&&chapter==='8')assert.ok(await verse.locator('option[value="Acts.8.37"]').evaluate(option=>option.disabled))
+      await verse.selectOption(ref);await btn('Read selected verse',picker).click()
+      await btn(label).waitFor();assert.equal(new URL(page.url()).hash,'#'+ref+'/'+edition)
+    }
+    await pick('John 11:57','drc','8','Acts.8.8','Acts 8:8')
+    for(const [edition,id,claim] of [['drc','acts8-7-heal',/not clinical evidence/],['web','acts8-8',/great joy/]]){
+      if(edition==='web')await pick('Acts 8:8','web','8','Acts.8.8','Acts 8:8')
+      await btn('Study').click();const study=page.getByRole('dialog',{name:'Bible study',exact:true})
+      const guide=study.getByRole('region',{name:'What this verse means'})
+      await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),id)
+      assert.match(await guide.textContent(),claim)
+      await shell('input keyevent 4');await study.waitFor({state:'hidden'})
+      assert.equal(new URL(page.url()).hash,'#Acts.8.8/'+edition)
+    }
+    // Return to the exact anchor expected by existing Book and Tanakh stages.
+    await pick('Acts 8:8','cpdv','11','John.11.57','John 11:57')
+    assert.deepEqual(externalRequests,[],'Acts expanded guides stay local')
+  })
   await stage('Direct distraction-free Book reading, edition anchor and Android Back offline',45000,async()=>{
     if(await page.locator('.app').getAttribute('data-mode')!=='read'){
       await btn('Read',page.getByRole('group',{name:'Reading mode',exact:true})).click()

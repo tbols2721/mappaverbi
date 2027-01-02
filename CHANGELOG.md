@@ -4,7 +4,20 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1052 — Unpublished candidate
+## 1.0.1053 — Unpublished candidate
+
+Study every verse of Acts
+
+- **Study:** Read 1,008 source-reviewed verse explanations for all 28 chapters of Acts, with context, named readings where available and limits on historical and theological claims.
+- **Sources:** Keep all 5,023 available native edition references exact, including split and merged verses, and leave unavailable guide-edition combinations unmapped.
+- **Reading:** Open the new explanations offline through the existing Study and Research views. Ordinary reading, the Jewish Bible and your saved journal stay separate.
+
+## Unpublished build versions
+
+- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
+- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+
+## 1.0.1052 — 2027-01-02
 
 More comfortable Book reading
 
@@ -12,10 +25,7 @@ More comfortable Book reading
 - **Accessibility:** Choose Off, Slide / fade or Page turn in Appearance. Reduced motion always overrides animation, and font or screen changes keep the selected verse in view.
 - **Reliability:** Book animation preferences stay in the existing local backup. Older backups still restore without changing saved reading data.
 
-## Unpublished build versions
-
-- 1.0.1050 — Not published. The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published. (Source revision: ad44b45e5cc01c59a49373d0da1477c064233d1f)
-- 1.0.1049 — Not published. The native Android acceptance check did not complete the note save verification. No matching app release or website update was published. (Source revision: 55325e1702dd60885a141d5d0579195ce794bd72)
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1052) · [Source](https://github.com/tbols2721/mappaverbi/commit/533298a2acf132dc10ec71fd1074322c1eb40db4)
 
 ## 1.0.1051 — 2027-01-02
 

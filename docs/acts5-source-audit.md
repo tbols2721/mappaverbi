@@ -1,0 +1,13 @@
+# Acts 5 — reconstructed source-only candidate
+
+Newly authored after loss of initial scratch; 42 original guides, 210 exact actual native edition anchors, 10 linked source IDs. Source check completed 2027-01-02 UTC; no independent or publication claim.
+
+- [WEB Acts 5](https://ebible.org/engwebp/ACT05.htm) and [NABRE Acts 5](https://bible.usccb.org/bible/acts/5), notes 5:1–11 deception not amount withheld, 5:12–16 summary, 5:17–42 suggested legal context, 5:30 cross, 5:34 Gamaliel, 5:36–37 chronological difficulty. No coerced donation or punitive violence.
+- [Chrysostom Homily 12](https://www.newadvent.org/fathers/210112.htm) on voluntariness in 5:4, adjacent praise of death explicitly not adopted; [Homily 13](https://www.newadvent.org/fathers/210113.htm) and [Homily 14](https://www.newadvent.org/fathers/210114.htm) narrative reception, Gamaliel's prudence, speculative eventual belief not established.
+- [Mishnah Sotah 9:15](https://www.sefaria.org/Mishnah_Sotah.9.15?lang=bi) honours memory of Rabban Gamliel the Elder, compiled about 200 CE. Later Jewish context distinct from Acts' speech; no conversion claim.
+- [Josephus Antiquities 20.97–99,102](https://lexundria.com/j_aj/20/wst) identifies Theudas under Fadus (NABRE dating 44–46 CE), refers to Judas of Galilee at Quirinius's assessment in 20.102; [Antiquities 18.1–10](https://lexundria.com/j_aj/18.1-18.10/wst) links Judas and Sadduc to resistance at the census. Acts 5:36–37 places Theudas before Judas; chronology tension left explicit, no invented second Theudas.
+- [Deuteronomy 13:1–5,6–10 WEB](https://ebible.org/engwebp/DEU13.htm) legal framework for false prophecy/enticement, contextual comparison based on NABRE note rather than explicit Acts charge; [Deuteronomy 21:22–23](https://ebible.org/engwebp/DEU21.htm) earlier tree-hanging and burial text, not a modern punitive instruction nor independently established procedure.
+- Native variants: 5:2 fraud/deceit first three, keep back KJV/WEB; 5:3 tempted vs filled; 5:11 church/assembly; 5:15 explicit hope for freeing from infirmity first three, not English; 5:17 heresy/sect; 5:24 high priest explicitly KJV/WEB only; 5:28 statement vs question; 5:31 with/at right hand; 5:36 Theodas/Theudas; 5:39–40 assent clause first three at 39, English at 40; 5:41 Jesus's name explicit first three and WEB, KJV his name.
+- Every guide retains native same-number anchors and explains semantic differences within the surrounding context. No medical or criminal advice, no endorsement of punitive violence, no techniques to bypass custody, no forced historical identification, no collective blame. Original editable prose and source links only.
+
+Run `node --test tests/acts5-source-intake.test.mjs`.

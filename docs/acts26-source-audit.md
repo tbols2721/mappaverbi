@@ -1,0 +1,7 @@
+# Acts 26 source intake (source checked, independent review pending)
+
+32 guides and 160 populated native exact anchors. No runtime/registry changes. Native differences explicitly preserved, especially anomalous DRC 26:14 good vs VUL stimulum and goad/pricks, companion posture variation from Acts9, 26:19 unbelief/disobedience, 26:23 first rising vs first proclaiming, 26:28 varied response wording with no actual conversion claim.
+- [WEB Acts 26](https://ebible.org/engwebp/ACT26.htm), actual local native rows. [NABRE Acts 26](https://bible.usccb.org/bible/acts/26), indexed official notes 2–23,14,16,26,31–32 verified, direct full open intermittent. Original paraphrase only.
+- [Acts 9:7,15–16](https://ebible.org/engwebp/ACT09.htm), [Acts 22:14–15](https://ebible.org/engwebp/ACT22.htm), [Acts 23:6–8](https://ebible.org/engwebp/ACT23.htm) exact earlier local corpus: differentiated posture, commissioning speakers, resurrection debate (not merged testimony).
+- [Daniel 12:2](https://ebible.org/engwebp/DAN12.htm), [Isaiah 42:6–7](https://ebible.org/engwebp/ISA42.htm), [Isaiah 49:6](https://ebible.org/engwebp/ISA49.htm) earlier Hebrew Bible texts, exact native local checks; thematic context not direct quotation or universal Jewish agreement. Israel’s restoration retained, no supersessionary claim.
+- Distinguish Paul’s confession of former harm and statements at hearing; no collective blame, invented voting procedure, psychiatric diagnosis from insulting reported speech, unsafe claim about visions, or adjudication of imperial appeal.
