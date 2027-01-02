@@ -47,5 +47,5 @@ test('Numbers merged verses, cross-chapter offsets and distinct guide IDs are na
  assert.equal(id('Num.27.8a','drc'),null)
  assert.match((await loadVerseMeaning(verseMeaningAt(db,'Num.27.7','drc'))).record.summary,/following instruction/)
  assert.match((await loadVerseMeaning(verseMeaningAt(db,'Num.10.29','kjv'))).record.readings[1].body,/cannot be resolved with certainty/)
- assert.equal(id('Deut.1.1','drc'),null)
+ assert.equal(id('Deut.1.1','drc'),'deuteronomy1-1');assert.equal(id('Josh.1.1','drc'),null)
 })

@@ -998,6 +998,26 @@ async function run(){
     await pick('Exodus 40:14','cpdv','John','11','John.11.57','John 11:57')
     assert.deepEqual(externalRequests,[],'Exodus expanded guides stay local')
   })
+  await stage('Deuteronomy external source numbering and exact Android Back offline',45000,async()=>{
+    async function pick(current,edition,book,chapter,ref,label){
+      await btn(current).click();const picker=page.getByRole('dialog',{name:'Choose a passage',exact:true})
+      await picker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption(edition)
+      await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption(book)
+      await picker.getByRole('combobox',{name:'Chapter',exact:true}).selectOption(chapter)
+      await picker.getByRole('combobox',{name:'Verse',exact:true}).selectOption(ref);await btn('Read selected verse',picker).click()
+      await btn(label).waitFor();assert.equal(new URL(page.url()).hash,'#'+ref+'/'+edition)
+    }
+    await pick('John 11:57','drc','Deut','12','Deut.12.32','Deuteronomy 12:32')
+    for(const [edition,ref,label,id,source] of [['drc','Deut.12.32','Deuteronomy 12:32','deuteronomy12-32',/13:1 in the Hebrew numbering/],['kjv','Deut.29.1','Deuteronomy 29:1','deuteronomy29-1',/28:69/]]){
+      if(edition==='kjv')await pick('Deuteronomy 12:32','kjv','Deut','29',ref,label)
+      await btn('Study').click();const study=page.getByRole('dialog',{name:'Bible study',exact:true}),guide=study.getByRole('region',{name:'What this verse means'})
+      await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),id)
+      assert.match(await guide.textContent(),source);assert.match(await guide.textContent(),new RegExp(label+' · '+edition.toUpperCase()))
+      await shell('input keyevent 4');await study.waitFor({state:'hidden'});assert.equal(new URL(page.url()).hash,'#'+ref+'/'+edition)
+    }
+    await pick('Deuteronomy 29:1','cpdv','John','11','John.11.57','John 11:57')
+    assert.deepEqual(externalRequests,[],'Deuteronomy expanded guides stay local')
+  })
   await stage('Direct distraction-free Book reading, edition anchor and Android Back offline',45000,async()=>{
     if(await page.locator('.app').getAttribute('data-mode')!=='read'){
       await btn('Read',page.getByRole('group',{name:'Reading mode',exact:true})).click()

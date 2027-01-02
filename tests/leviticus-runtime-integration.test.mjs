@@ -39,5 +39,5 @@ test('Leviticus external chapter locator offsets, raw native colophon and differ
  const {record}=await loadVerseMeaning(verseMeaningAt(db,'Lev.24.20','drc'))
  assert.match(record.readings[0].body,/payment rather than actual bodily injury/)
  assert.match(record.limits,/No permission for personal retaliation/)
- assert.equal(verseMeaningAt(db,'Num.1.1','drc')?.id,'numbers1-1');assert.equal(verseMeaningAt(db,'Deut.1.1','drc'),null)
+ assert.equal(verseMeaningAt(db,'Num.1.1','drc')?.id,'numbers1-1');assert.equal(verseMeaningAt(db,'Deut.1.1','drc')?.id,'deuteronomy1-1');assert.equal(verseMeaningAt(db,'Josh.1.1','drc'),null)
 })
