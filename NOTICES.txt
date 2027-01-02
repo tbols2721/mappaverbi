@@ -454,3 +454,25 @@ cefaaacc0022ff1ad9ee10a810f42ff16ac6e6e8217ecb92d69b2fdd65f3e85c.
 Complete input hashes, transformations and coverage limits are in
 docs/road-atlas-pilot.md and scripts/extract-road-atlas.py in the source
 repository: https://github.com/tbols2721/mappaverbi
+
+JEWISH BIBLE — JPS 1917 (native edition reader)
+The Holy Scriptures According to the Masoretic Text: A New Translation,
+Jewish Publication Society of America, Philadelphia, 1917 (5677), public domain.
+Original edition and preface: https://jps.org/wp-content/uploads/2015/10/Tanakh1917.pdf
+Rights holder's edition guide, p. 12: https://jps.org/wp-content/uploads/2015/04/JPSTanakh_CustomerGuide.pdf#page=12
+Digitized by Open Siddur Project using scans provided by JPS, exported by
+Sefaria as The Holy Scriptures: A New Translation (JPS 1917), exact English
+version (each of 39 snapshots explicitly marked Public Domain).
+Sefaria export: https://github.com/Sefaria/Sefaria-Export
+Exact source URLs, hashes, sizes, chapter counts, edition constraints and
+reproduction instructions: https://github.com/tbols2721/mappaverbi/tree/main/docs/tanakh-import
+Imported 39 component books (24 traditional groups), 929 chapters, 23,206
+source-native verses. Three bracketed reading repetitions in this source
+snapshot retained separately, not extra verses. Plain text only; no modern
+JPS translation, commentary or print apparatus is implied. Source-native
+snapshot is distinct from other Masoretic editions and from the eBible.org
+JPS 1917 alternate coordinate convention. Reviewed reference links are
+explicit, partial in coverage and never inferred from equal-looking numbers.
+Original selected context notes cite the named sources and do not represent
+complete or uniform Jewish commentary. Original JPS source attribution is
+retained; modern translation rights are not granted by this notice.
