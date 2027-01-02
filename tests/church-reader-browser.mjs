@@ -73,7 +73,7 @@ export async function checkChurchReader(browser,url){
     assert.deepEqual(errors,[])
     assert.deepEqual(external,[])
   }finally{await context.close()}
-  const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+  const mobile=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844},hasTouch:true,isMobile:true})
   try{
     const p=await mobile.newPage(),dialog=p.getByRole('dialog')
     await p.goto(url+'#church/councils/chalcedon/writings/council-chalcedon-definition/paragraph-06')

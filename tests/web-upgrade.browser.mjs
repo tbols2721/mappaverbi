@@ -41,7 +41,7 @@ const faulty={
  'manifest-failure':{needle:'await cache.put(manifest,',replacement:'throw new Error("synthetic manifest write failure"); await cache.put(manifest,'},
  'skip-failure':{needle:'await self.skipWaiting()',replacement:'throw new Error("synthetic skipWaiting failure")'},
  'orphan-failure':{needle:'await self.skipWaiting()',replacement:'throw new Error("synthetic skipWaiting failure with cleanup failure")'},
- 'stale-index':{},'stale-release':{},'wrong-hashed':{},'wrong-size':{},'wrong-decoded':{},'redirected-hashed':{}
+ 'stale-index':{},'stale-release':{},'wrong-hashed':{},'wrong-size':{},'wrong-decoded':{},'redirected-hashed':{},'persistent-429':{}
 }
 for(const [stage,fault] of Object.entries(faulty)){
  fault.rev=createHash('sha256').update(revB+stage).digest('hex').slice(0,16)
@@ -52,14 +52,16 @@ for(const [stage,fault] of Object.entries(faulty)){
    assert.ok(fault.worker.includes(cleanup));fault.worker=fault.worker.replace(cleanup,'await Promise.reject(new Error("synthetic cache delete failure")).catch(()=>{})')
  }
 }
-let stage='A', events=[],releaseHeld,holdComplete,notifyHeld
+let stage='A', events=[],releaseHeld,holdComplete,notifyHeld,recover429=0
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.gz':'application/gzip','.bin':'application/octet-stream','.png':'image/png','.webp':'image/webp','.woff':'font/woff','.txt':'text/plain; charset=utf-8'}
 const server=createServer(async(req,res)=>{
  const match=/^\/mappaverbi\/(.*)$/.exec(new URL(req.url,'http://127.0.0.1').pathname)
  const key=match?.[1]||'index.html'
  const file=match&&((stage==='A'||stage==='activation-marker')||(stage==='stale-index'&&key==='index.html')||(stage==='stale-release'&&key==='release.json')?a:b).get(key)
  const ok=file&&!(stage==='partial-B'&&key===scriptB)
- if(['index.html','release.json','sw.js','text/0.gz',scriptB,archiveA,archiveB].includes(key))events.push({stage,key,status:ok?(stage==='redirected-hashed'&&key===scriptB?302:200):404})
+ const limited=key===scriptB&&(stage==='persistent-429'||stage==='complete-B'&&++recover429===1)
+ if(['index.html','release.json','sw.js','text/0.gz',scriptB,archiveA,archiveB].includes(key))events.push({stage,key,status:ok?(limited?429:stage==='redirected-hashed'&&key===scriptB?302:200):404})
+ if(limited){res.writeHead(429,{'Retry-After':'0','Cache-Control':'no-store'}).end();return}
  if(!ok){res.writeHead(404,{'Cache-Control':'no-store'}).end();return}
  try {
    if(stage==='redirected-hashed'&&key===scriptB){res.writeHead(302,{Location:base+'release.json','Cache-Control':'no-store'}).end();return}
@@ -115,7 +117,7 @@ try{
  await installAttempt(p)
  await p.waitForFunction(()=>window.__workerStates?.includes('redundant'),undefined,{timeout:30000})
  console.log('partial worker states',await p.evaluate(()=>window.__workerStates))
- assert.ok(events.some(e=>e.stage==='partial-B'&&e.key===scriptB&&e.status===404))
+ assert.equal(events.filter(e=>e.stage==='partial-B'&&e.key===scriptB&&e.status===404).length,1)
  assert.ok(await p.evaluate(([base,rev])=>caches.has('mappaverbi:'+base+':v2:'+rev),[base,revA]))
  await q.reload({waitUntil:'load'})
  const partialReader=await loaded(q).then(()=>true,()=>false)
@@ -133,6 +135,12 @@ try{
    assert.equal(own,name==='orphan-failure','candidate cleanup '+name)
    assert.ok(await p.evaluate(([base,rev])=>caches.has('mappaverbi:'+base+':v2:'+rev),[base,revA]))
    await assertState(p);assert.equal(await p.locator('.release-banner').count(),0,'failed install does not claim')
+   if(name==='persistent-429'){
+     assert.equal(events.filter(e=>e.stage===name&&e.key===scriptB&&e.status===429).length,2,'bounded persistent retry')
+     await context.setOffline(true);await q.reload();await loaded(q);await assertState(q)
+     await context.setOffline(false)
+     console.log('Persistent 429: exactly one retry, candidate rejected, prior verified A still works offline')
+   }
    console.log('Rejected candidate',name,'orphan',own)
  }
  // Existing A tab stays open; B becomes complete, then its update claims A.
@@ -150,6 +158,9 @@ try{
  releaseHeld();holdComplete=null
  await installing
  await p.waitForFunction(()=>window.__workerStates?.includes('activated'),undefined,{timeout:30000})
+ assert.equal(events.filter(e=>e.stage==='complete-B'&&e.key===scriptB&&e.status===429).length,1)
+ assert.equal(recover429>=2,true)
+ console.log('Transient 429 recovered with a bounded retry and verified complete activation')
  console.log('complete worker states',await p.evaluate(()=>window.__workerStates))
  await p.waitForFunction(()=>window.__controlEvents.length>0,undefined,{timeout:15000})
  await p.getByRole('button',{name:'New edition ready · Reload',exact:true}).waitFor()

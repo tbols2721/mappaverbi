@@ -299,7 +299,7 @@ export async function checkVerseMeaning(url,browser){
   await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'))
   assert.equal(external.length,0);assert.deepEqual(errors,[])
  }finally{await fresh.close()}
- const crimson=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
+ const crimson=await browser.newContext({serviceWorkers:'block',viewport:{width:393,height:852},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
  try{
   const p=await crimson.newPage()
   await p.addInitScript(()=>localStorage.setItem('mappaverbi:interface:1','crimson'))

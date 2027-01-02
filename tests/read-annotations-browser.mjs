@@ -5,7 +5,7 @@ export async function checkReadAnnotations(browser,url){
  // A short viewport exposed overlapping related paths and the real pager.
  // Preserve the contextual link and the actual chapter action; do not force click.
  for(const [width,height] of [[320,568],[393,640],[844,390]]){
-  const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage()
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage()
   try{
    await page.goto(url+'#2Macc.12.46/drc')
    await page.getByRole('button',{name:'2 Maccabees 12:46',exact:true}).waitFor()
@@ -23,7 +23,7 @@ export async function checkReadAnnotations(browser,url){
  // short WebView. Verify the whole navigation target stays on screen, not
  // merely that a partially clipped button is present in the DOM.
  for(const [width,height] of [[320,640],[320,568],[393,852],[844,390]]){
-  const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage()
+  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage()
   try{
    await page.goto(url+'#Ps.22.2/drc')
    await page.getByRole('button',{name:'Psalm 22:2',exact:true}).waitFor()

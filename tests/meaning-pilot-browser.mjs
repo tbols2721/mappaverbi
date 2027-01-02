@@ -66,7 +66,7 @@ export async function checkMeaningPilot(url,browser){
   await page.reload()
   await card(page.getByRole('dialog')).getByText('AI-assisted TL;DR',{exact:true}).waitFor()
  }finally{await context.close()}
- const desktop=await browser.newContext({viewport:{width:1440,height:920},reducedMotion:'reduce',acceptDownloads:true})
+ const desktop=await browser.newContext({serviceWorkers:'block',viewport:{width:1440,height:920},reducedMotion:'reduce',acceptDownloads:true})
  await desktop.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort())
  const p=await desktop.newPage(),desktopErrors=[]
  p.on('pageerror',e=>desktopErrors.push(e.message))

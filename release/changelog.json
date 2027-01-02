@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1054,
-    "title": "Study every verse of Leviticus",
+    "versionCode": 1055,
+    "title": "More reliable offline preparation",
     "changes": [
       {
-        "category": "Study",
-        "text": "Explore 859 original source-reviewed guides across all 27 chapters of Leviticus, with historical context, named interpretations where available and clear interpretive limits."
+        "category": "Reliability",
+        "text": "Prepare offline files in bounded groups and retry temporary server limits within a finite budget."
       },
       {
-        "category": "Sources",
-        "text": "Preserve 4,292 exact selectable native edition references and distinguish ancient ritual and legal categories from modern medical or legal claims."
+        "category": "Reliability",
+        "text": "Keep the prior offline edition if the new edition cannot be completely verified. No partial update is marked ready."
       },
       {
-        "category": "Reading",
-        "text": "Use the existing offline Study and Research views. The three unavailable separate Latin-family Leviticus 26:46 references remain unmapped; the closing text is already in 26:45."
+        "category": "Distribution",
+        "text": "Separate online-only browser checks from offline preparation checks. The previous Android 1054 release was signed and its published web files matched, but its full published browser audit did not complete."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1054,
+      "source": "df89b646b0efe8411e84438eddcfddfddac5cde1",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T05:29:46Z",
+      "title": "Study every verse of Leviticus",
+      "changes": [
+        {
+          "category": "Study",
+          "text": "Explore 859 original source-reviewed guides across all 27 chapters of Leviticus, with historical context, named interpretations where available and clear interpretive limits."
+        },
+        {
+          "category": "Sources",
+          "text": "Preserve 4,292 exact selectable native edition references and distinguish ancient ritual and legal categories from modern medical or legal claims."
+        },
+        {
+          "category": "Reading",
+          "text": "Use the existing offline Study and Research views. The three unavailable separate Latin-family Leviticus 26:46 references remain unmapped; the closing text is already in 26:45."
+        }
+      ]
+    },
     {
       "versionCode": 1053,
       "source": "f39871c78c58ef594e3688318e15789c3c4887e8",

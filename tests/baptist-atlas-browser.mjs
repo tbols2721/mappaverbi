@@ -45,7 +45,7 @@ export async function checkBaptistAtlas(browser,url){
       console.log(label+' John atlas source filters, exact native verse, map, nested Back and unlocated evidence passed')
     }finally{await c.close()}
   }
-  const roman=await browser.newContext({viewport:{width:393,height:852},hasTouch:true})
+  const roman=await browser.newContext({serviceWorkers:'block',viewport:{width:393,height:852},hasTouch:true})
   try{const p=await roman.newPage();await p.addInitScript(key=>localStorage.setItem(key,'deep'),readingModeKey);await p.goto(url+'#study/Acts.18.12/kjv/setting');const study=p.getByRole('dialog',{name:'Bible study'}),gallio=study.locator('[data-roman-card="roman-context-gallio"]'),group=gallio.locator('xpath=ancestor::details[contains(@class,"roman-context-group")][1]');await group.waitFor();if(!await group.evaluate(el=>el.open))await group.locator(':scope>summary').click();if(!await gallio.locator('.roman-context-card-detail').evaluate(el=>el.open))await gallio.locator('.roman-context-card-detail>summary').click();await btn(gallio,'Open place in atlas').click();const atlas=p.getByRole('dialog',{name:'Historical atlas'});await btn(atlas,'Read in context').click();await p.getByRole('heading',{name:'Acts 18 · KJV',exact:true}).waitFor();console.log('Roman context explicit selected edition survives Atlas handoff')}
   finally{await roman.close()}
   const c=await browser.newContext({viewport:{width:393,height:852},hasTouch:true})

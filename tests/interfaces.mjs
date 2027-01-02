@@ -4,7 +4,7 @@ import { interfaceKey } from '../src/interface.js'
 import {readingModeKey} from '../src/readingMode.js'
 export async function checkInterfaces(browser,url){
  const legacy={...defaults,id:'John.3.16',lang:'drc',saved:[{id:'Num.21.9',lang:'drc'}],notes:{'John.3.16':{lang:'drc',text:'Synthetic annotation.',at:123}},completed:[1144],paths:{food:{step:2,done:false}}}
- const context=await browser.newContext({viewport:{width:1487,height:1058},hasTouch:true})
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1487,height:1058},hasTouch:true})
  const page=await context.newPage(),errors=[]
  page.on('pageerror',error=>errors.push(error.message))
  const b=(name,scope=page)=>scope.getByRole('button',{name,exact:true})

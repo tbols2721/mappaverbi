@@ -6,7 +6,7 @@ export async function checkBrandCompatibility(browser,url){
   assert.equal(new URL(url).pathname,'/mappaverbi/')
   const raw=await readFile('tests/fixtures/versevale-schema1.json','utf8')
   const legacy=JSON.parse(raw)
-  const stored=await browser.newContext({viewport:{width:1280,height:900}})
+  const stored=await browser.newContext({serviceWorkers:'block',viewport:{width:1280,height:900}})
   try{
     const page=await stored.newPage()
     // Set only the legacy storage key, on this isolated test origin, once.
@@ -32,7 +32,7 @@ export async function checkBrandCompatibility(browser,url){
     await page.getByRole('region',{name:'Source-choice study',exact:true}).getByRole('heading',{name:'What this verse means',exact:true}).waitFor()
     assert.deepEqual((await state()).notes,legacy.notes)
   }finally{await stored.close()}
-  const importer=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true})
+  const importer=await browser.newContext({serviceWorkers:'block',viewport:{width:1280,height:900},acceptDownloads:true})
   try{
     const page=await importer.newPage()
     await page.goto(url)

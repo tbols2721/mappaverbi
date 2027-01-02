@@ -4,7 +4,7 @@ import {loadCorpus} from '../cli/reader.mjs'
 const db=loadCorpus()
 export async function checkRoadAtlas(browser,url,{screenshots=false}={}){
  for(const [width,height,touch] of [[1440,960,false],[393,852,true],[320,640,true],[844,390,true]]){
-  const c=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'}),p=await c.newPage(),foreign=[],errors=[]
+  const c=await browser.newContext({serviceWorkers:'block',viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'}),p=await c.newPage(),foreign=[],errors=[]
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(url).origin)foreign.push(r.url())})
   const d=p.getByRole('dialog',{name:'Historical atlas',exact:true}),b=(name,scope=d)=>scope.getByRole('button',{name,exact:true})
   try{
