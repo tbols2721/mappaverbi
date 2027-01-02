@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "candidateVersionCode": 1059,
+  "maximumIncreaseBytes": 1048576,
+  "baseline": {
+    "versionCode": 1058,
+    "source": "ff997e91289a610ffe84e34f0b664e6828b2d92b",
+    "checkedRunId": 53271217354,
+    "artifactId": 18454358986,
+    "artifactSha256": "f1939db0f567096278bed1450940679bc7bd5e6a9aecfac09054eb0c03d60736",
+    "workerRevision": "411acad62b938018",
+    "precacheFiles": 411,
+    "precacheBytes": 29996528
+  }
+}
