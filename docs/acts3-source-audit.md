@@ -1,0 +1,13 @@
+# Acts 3 — reconstructed source-only candidate
+
+Newly authored, not a recovery of old bytes. Twenty-six original guides and 130 exact nonempty native slots, 12 linked source IDs. No production registry, publication or independent-review claim.
+
+- [WEB Acts 3](https://ebible.org/engwebp/ACT03.htm); [NABRE Acts 3](https://bible.usccb.org/bible/acts/3?10=), notes 3:13 title, 3:14 title, 3:18 unnamed prophecies, cross-reference 3:25. [Chrysostom Homily 8](https://www.newadvent.org/fathers/210108.htm) and [Homily 9](https://www.newadvent.org/fathers/210109.htm) are later theological reception, not evidence of clinical outcomes. Historical anti-Jewish interpretation and faith-based speculation about health are not adopted.
+- [Josephus, Jewish War 5.201](https://lexundria.com/j_bj/5.201/wst) reports ornate gates including Corinthian metal; does not identify Acts' Beautiful Gate. [Antiquities 20.221](https://lexundria.com/j_aj/20.221/wst) attributes a colonnade to Solomon, not archaeological proof of construction date or scene location.
+- [Tacitus Annals 15.44, Perseus Church/Brodribb translation](https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi1351.phi005.perseus-eng2%3A15.44/) reports execution during Tiberius under Pilate; independent Roman historical context, not confirmation of Pilate's proposed release, Acts speech or healing.
+- [Isaiah 53 WEB](https://ebible.org/engwebp/ISA53.htm) and [Rashi on Isaiah 53:1–2](https://www.sefaria.org/Rashi_on_Isaiah.53.1.2) distinct contextual readings; Rashi treats the speaking nations and formerly lowly people collectively. Acts 3:18 names no specific prophet. No collective accusations or claim of consensus.
+- [Deuteronomy 18:15–19 WEB](https://ebible.org/engwebp/DEU18.htm): Moses-like prophet and accountability; 3:23 wording of removal differs, not coerced punishment. [Genesis 12:3 WEB](https://ebible.org/engwebp/GEN12.htm) families; [Genesis 22:18 WEB](https://ebible.org/engwebp/GEN22.htm) nations through offspring; NABRE cross-ref includes 18:18.
+- Native variants: 3:6 Nazarene vs of Nazareth, 3:11 pronoun vs explicitly healed man, 3:13/26 Son vs WEB Servant, 3:15 author/prince; 3:16 DRC inversion is ambiguous to modern readers, CPDV explicitly man as subject, VUL/KJV/WEB name agent. 3:19–20 refreshment occurs in first three at 20, KJV/WEB at 19, preserved exact row anchors and explanation in both. 3:26 raising before sending in all five; no forced commissioning/resurrection distinction.
+- No inferred route, precise site, diagnosis, guaranteed healing, instructions to harm anyone or collective blame. Original source-linked editorial content.
+
+Run `node --test tests/acts3-source-intake.test.mjs`; later runtime integration is separately scoped and reviewed.

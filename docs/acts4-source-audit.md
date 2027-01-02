@@ -1,0 +1,14 @@
+# Acts 4 — reconstructed source-only candidate
+
+Newly authored after scratch loss. 37 original records and 185 actual local native anchors, 12 linked source IDs. No runtime registration, independent review or publication claim.
+
+- [WEB Acts 4](https://ebible.org/engwebp/ACT04.htm), [NABRE Acts 4](https://bible.usccb.org/bible/acts/4), notes 4:1, 4:11, 4:12, 4:27, 4:31, 4:32–37. Literary and historical interpretations distinguished from the narrative.
+- [Josephus Antiquities 18.16–17, 33–35](https://lexundria.com/j_aj/18/wst) describes Sadducean beliefs and status, Gratus's high-priestly appointments and succession by Pilate. Acts names Annas by the high-priest title; Josephus's appointment sequence is not confirmation of the exact hearing or every member's beliefs.
+- [Chrysostom Homily 10](https://www.newadvent.org/fathers/210110.htm) and [Homily 11](https://www.newadvent.org/fathers/210111.htm) are theological reception. No endorsement of polemics or medical assertions.
+- [WEB Psalm 118:22](https://ebible.org/engwebp/PSA118.htm), local DRC/VUL/CPDV 117:22 vs KJV/WEB 118:22. [Rashi 118:22](https://www.sefaria.org/Rashi_on_Psalms.118.22) reads the stone as formerly lowly people, distinct from Acts' explicit application to Jesus. [WEB Psalm 2:1–2](https://ebible.org/engwebp/PSA002.htm); all local 2:1–2, Latin family Christ vs English Anointed in psalm but all Acts Christ; first three Acts 4:25 explicitly include Spirit and our father David, English omit that wording.
+- [Lumen gentium §§14–16](https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html) contextual later Catholic formulation about salvation, grace and differing relation to Church. [Nostra aetate §4](https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html) rejects collective blame of Jews and antisemitism. Distinct from first-century event testimony.
+- [Deuteronomy 15:4,7–11](https://ebible.org/engwebp/DEU15.htm) aspiration and command of generosity, relevant context, not direct quotation or mandatory modern property policy. [Calvin Acts 4:32–37](https://ccel.org/ccel/calvin/calcom36.xi.vi.html) emphasizes inward unity and need-based giving rather than mandatory sale of all property. Adjacent polemic against Anabaptists and blame toward poor people not adopted.
+- Native variants: 4:4 about only KJV/WEB; 4:10 our Lord first three; 4:13 constancy vs boldness; 4:25 wording noted above; 4:27 in this city first three only, child/servant distinction; 4:30 Son/child/Servant; 4:36 Joseph vs Joses, consolation vs WEB encouragement.
+- No exact location, modern penal/financial prescription, coercion, medical efficacy assertion, collective blame or inferred personal identification from common names. All editorial prose original, links only.
+
+Run `node --test tests/acts4-source-intake.test.mjs`.

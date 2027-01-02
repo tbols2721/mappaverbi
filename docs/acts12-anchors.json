@@ -1,0 +1,427 @@
+[
+  {
+    "id": "acts12-1",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.1",
+      "vul": "Acts.12.1",
+      "cpdv": "Acts.12.1",
+      "kjv": "Acts.12.1",
+      "web": "Acts.12.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-2",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.2",
+      "vul": "Acts.12.2",
+      "cpdv": "Acts.12.2",
+      "kjv": "Acts.12.2",
+      "web": "Acts.12.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-3",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.3",
+      "vul": "Acts.12.3",
+      "cpdv": "Acts.12.3",
+      "kjv": "Acts.12.3",
+      "web": "Acts.12.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-4",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.4",
+      "vul": "Acts.12.4",
+      "cpdv": "Acts.12.4",
+      "kjv": "Acts.12.4",
+      "web": "Acts.12.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-5",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.5",
+      "vul": "Acts.12.5",
+      "cpdv": "Acts.12.5",
+      "kjv": "Acts.12.5",
+      "web": "Acts.12.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-6",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.6",
+      "vul": "Acts.12.6",
+      "cpdv": "Acts.12.6",
+      "kjv": "Acts.12.6",
+      "web": "Acts.12.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-7",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.7",
+      "vul": "Acts.12.7",
+      "cpdv": "Acts.12.7",
+      "kjv": "Acts.12.7",
+      "web": "Acts.12.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-8",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.8",
+      "vul": "Acts.12.8",
+      "cpdv": "Acts.12.8",
+      "kjv": "Acts.12.8",
+      "web": "Acts.12.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-9",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.9",
+      "vul": "Acts.12.9",
+      "cpdv": "Acts.12.9",
+      "kjv": "Acts.12.9",
+      "web": "Acts.12.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-10",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.10",
+      "vul": "Acts.12.10",
+      "cpdv": "Acts.12.10",
+      "kjv": "Acts.12.10",
+      "web": "Acts.12.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-11",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.11",
+      "vul": "Acts.12.11",
+      "cpdv": "Acts.12.11",
+      "kjv": "Acts.12.11",
+      "web": "Acts.12.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-12",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.12",
+      "vul": "Acts.12.12",
+      "cpdv": "Acts.12.12",
+      "kjv": "Acts.12.12",
+      "web": "Acts.12.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-13",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.13",
+      "vul": "Acts.12.13",
+      "cpdv": "Acts.12.13",
+      "kjv": "Acts.12.13",
+      "web": "Acts.12.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-14",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.14",
+      "vul": "Acts.12.14",
+      "cpdv": "Acts.12.14",
+      "kjv": "Acts.12.14",
+      "web": "Acts.12.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-15",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.15",
+      "vul": "Acts.12.15",
+      "cpdv": "Acts.12.15",
+      "kjv": "Acts.12.15",
+      "web": "Acts.12.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-16",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.16",
+      "vul": "Acts.12.16",
+      "cpdv": "Acts.12.16",
+      "kjv": "Acts.12.16",
+      "web": "Acts.12.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-17",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.17",
+      "vul": "Acts.12.17",
+      "cpdv": "Acts.12.17",
+      "kjv": "Acts.12.17",
+      "web": "Acts.12.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-18",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.18",
+      "vul": "Acts.12.18",
+      "cpdv": "Acts.12.18",
+      "kjv": "Acts.12.18",
+      "web": "Acts.12.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-19",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.19",
+      "vul": "Acts.12.19",
+      "cpdv": "Acts.12.19",
+      "kjv": "Acts.12.19",
+      "web": "Acts.12.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-20",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.20",
+      "vul": "Acts.12.20",
+      "cpdv": "Acts.12.20",
+      "kjv": "Acts.12.20",
+      "web": "Acts.12.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-21",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.21",
+      "vul": "Acts.12.21",
+      "cpdv": "Acts.12.21",
+      "kjv": "Acts.12.21",
+      "web": "Acts.12.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-22",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.22",
+      "vul": "Acts.12.22",
+      "cpdv": "Acts.12.22",
+      "kjv": "Acts.12.22",
+      "web": "Acts.12.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-23",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.23",
+      "vul": "Acts.12.23",
+      "cpdv": "Acts.12.23",
+      "kjv": "Acts.12.23",
+      "web": "Acts.12.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-24",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.24",
+      "vul": "Acts.12.24",
+      "cpdv": "Acts.12.24",
+      "kjv": "Acts.12.24",
+      "web": "Acts.12.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts12-25",
+    "book": "Acts",
+    "shard": "acts12",
+    "refs": {
+      "drc": "Acts.12.25",
+      "vul": "Acts.12.25",
+      "cpdv": "Acts.12.25",
+      "kjv": "Acts.12.25",
+      "web": "Acts.12.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  }
+]

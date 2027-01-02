@@ -1,0 +1,9 @@
+# Acts 20 source intake (source checked, independent review pending)
+
+38 guides and 190 exact populated native anchors; no runtime/registry change. Exact native variation in 20:1,4,7,10,15,17,21–24,28,32–34. The CPDV 20:7 bundled row contains a long appended editorial note about Easter Sunday: explicitly not identified as original verse or proof of a particular historical calendar. No assertion of exact date or invented regional road.
+- [WEB Acts 20](https://ebible.org/engwebp/ACT20.htm), actual bundled text compared.
+- [NABRE Acts 20](https://bible.usccb.org/bible/acts/20?28=), directly accessible official full page; notes 5 (first-person section), 7 (Eucharist/resurrection interpretation), 10 (Elijah/Elisha links), 16–35 (farewell speech and unrecorded-in-Gospels saying), 28 (God/Lord and blood variants). Link only, original paraphrase, no modern prose reuse.
+- [Leviticus 23:4–8,15–21](https://ebible.org/engwebp/LEV23.htm) calendar references earlier Hebrew Bible; no backward computation of exact Pauline Easter or Pentecost.
+- [1 Kings 17:17–24](https://ebible.org/engwebp/1KI17.htm), [2 Kings 4:30–37](https://ebible.org/engwebp/2KI04.htm): earlier biblical narrative parallels cited in NABRE note 20:10 and verified against local bundled WEB rows (external eBible lookup intermittent); Latin nomenclature 3/4 Kings. Preserve reported death and subsequent restored life, no medical diagnosis or instruction.
+- [Ezekiel 34:1–10](https://ebible.org/engwebp/EZK34.htm): Hebrew Bible critique of self-serving shepherds, theme not direct quotation or church replacing Israel.
+- Native 20:28 WEB Lord and God versus four others God; bishops/overseers distinct translation, no purported definitive institutional resolution. Grace, counsel, race, flock and blood responsibility explained as contextual metaphors. Explicit scope to named opponents, no collective guilt or self-harm endorsement.

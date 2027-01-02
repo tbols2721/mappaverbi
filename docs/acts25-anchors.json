@@ -1,0 +1,461 @@
+[
+  {
+    "id": "acts25-1",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.1",
+      "vul": "Acts.25.1",
+      "cpdv": "Acts.25.1",
+      "kjv": "Acts.25.1",
+      "web": "Acts.25.1"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-2",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.2",
+      "vul": "Acts.25.2",
+      "cpdv": "Acts.25.2",
+      "kjv": "Acts.25.2",
+      "web": "Acts.25.2"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-3",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.3",
+      "vul": "Acts.25.3",
+      "cpdv": "Acts.25.3",
+      "kjv": "Acts.25.3",
+      "web": "Acts.25.3"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-4",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.4",
+      "vul": "Acts.25.4",
+      "cpdv": "Acts.25.4",
+      "kjv": "Acts.25.4",
+      "web": "Acts.25.4"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-5",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.5",
+      "vul": "Acts.25.5",
+      "cpdv": "Acts.25.5",
+      "kjv": "Acts.25.5",
+      "web": "Acts.25.5"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-6",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.6",
+      "vul": "Acts.25.6",
+      "cpdv": "Acts.25.6",
+      "kjv": "Acts.25.6",
+      "web": "Acts.25.6"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-7",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.7",
+      "vul": "Acts.25.7",
+      "cpdv": "Acts.25.7",
+      "kjv": "Acts.25.7",
+      "web": "Acts.25.7"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-8",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.8",
+      "vul": "Acts.25.8",
+      "cpdv": "Acts.25.8",
+      "kjv": "Acts.25.8",
+      "web": "Acts.25.8"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-9",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.9",
+      "vul": "Acts.25.9",
+      "cpdv": "Acts.25.9",
+      "kjv": "Acts.25.9",
+      "web": "Acts.25.9"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-10",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.10",
+      "vul": "Acts.25.10",
+      "cpdv": "Acts.25.10",
+      "kjv": "Acts.25.10",
+      "web": "Acts.25.10"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-11",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.11",
+      "vul": "Acts.25.11",
+      "cpdv": "Acts.25.11",
+      "kjv": "Acts.25.11",
+      "web": "Acts.25.11"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-12",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.12",
+      "vul": "Acts.25.12",
+      "cpdv": "Acts.25.12",
+      "kjv": "Acts.25.12",
+      "web": "Acts.25.12"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-13",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.13",
+      "vul": "Acts.25.13",
+      "cpdv": "Acts.25.13",
+      "kjv": "Acts.25.13",
+      "web": "Acts.25.13"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-14",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.14",
+      "vul": "Acts.25.14",
+      "cpdv": "Acts.25.14",
+      "kjv": "Acts.25.14",
+      "web": "Acts.25.14"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-15",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.15",
+      "vul": "Acts.25.15",
+      "cpdv": "Acts.25.15",
+      "kjv": "Acts.25.15",
+      "web": "Acts.25.15"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-16",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.16",
+      "vul": "Acts.25.16",
+      "cpdv": "Acts.25.16",
+      "kjv": "Acts.25.16",
+      "web": "Acts.25.16"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-17",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.17",
+      "vul": "Acts.25.17",
+      "cpdv": "Acts.25.17",
+      "kjv": "Acts.25.17",
+      "web": "Acts.25.17"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-18",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.18",
+      "vul": "Acts.25.18",
+      "cpdv": "Acts.25.18",
+      "kjv": "Acts.25.18",
+      "web": "Acts.25.18"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-19",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.19",
+      "vul": "Acts.25.19",
+      "cpdv": "Acts.25.19",
+      "kjv": "Acts.25.19",
+      "web": "Acts.25.19"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-20",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.20",
+      "vul": "Acts.25.20",
+      "cpdv": "Acts.25.20",
+      "kjv": "Acts.25.20",
+      "web": "Acts.25.20"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-21",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.21",
+      "vul": "Acts.25.21",
+      "cpdv": "Acts.25.21",
+      "kjv": "Acts.25.21",
+      "web": "Acts.25.21"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-22",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.22",
+      "vul": "Acts.25.22",
+      "cpdv": "Acts.25.22",
+      "kjv": "Acts.25.22",
+      "web": "Acts.25.22"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-23",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.23",
+      "vul": "Acts.25.23",
+      "cpdv": "Acts.25.23",
+      "kjv": "Acts.25.23",
+      "web": "Acts.25.23"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-24",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.24",
+      "vul": "Acts.25.24",
+      "cpdv": "Acts.25.24",
+      "kjv": "Acts.25.24",
+      "web": "Acts.25.24"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-25",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.25",
+      "vul": "Acts.25.25",
+      "cpdv": "Acts.25.25",
+      "kjv": "Acts.25.25",
+      "web": "Acts.25.25"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-26",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.26",
+      "vul": "Acts.25.26",
+      "cpdv": "Acts.25.26",
+      "kjv": "Acts.25.26",
+      "web": "Acts.25.26"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  },
+  {
+    "id": "acts25-27",
+    "book": "Acts",
+    "shard": "acts25",
+    "refs": {
+      "drc": "Acts.25.27",
+      "vul": "Acts.25.27",
+      "cpdv": "Acts.25.27",
+      "kjv": "Acts.25.27",
+      "web": "Acts.25.27"
+    },
+    "status": "source-checked",
+    "revision": "1",
+    "checked": "2027-01-02",
+    "reviewed": null,
+    "publication": null
+  }
+]

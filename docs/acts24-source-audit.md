@@ -1,0 +1,8 @@
+# Acts 24 source intake (source checked, independent review pending)
+
+27 guides, 134 native populated edition-specific anchors and explicit WEB null 24:7. DRC 1899 linked as actual basis of the otherwise absent WEB record. Longer 6–8 clauses distinguished rather than transferred into WEB. No registry/runtime change.
+- [WEB Acts 24](https://ebible.org/engwebp/ACT24.htm), actual bundled native rows. [DRC 1899 Acts 24](https://ebible.org/engDRA/ACT24.htm) direct accessible historical edition.
+- [NABRE Acts 24](https://bible.usccb.org/bible/acts/24?24=) indexed official note 24:10–21 verified, full open intermittent; original paraphrase and link-only.
+- [Acts 21:27–30](https://ebible.org/engwebp/ACT21.htm) earlier distinction between actual observation and inference; [Acts 23:6–10](https://ebible.org/engwebp/ACT23.htm) earlier resurrection statement, checked against bundled source.
+- [Josephus Antiquities 20.137–144](https://lexundria.com/j_aj/20.137-144/wst), directly verified historical translation: Felix appointment, Drusilla relation to Agrippa and marriage. Author's judgments of Drusilla's appearance and conduct not adopted. [Antiquities 20.182](https://lexundria.com/j_aj/20.182/wst) directly confirms Felix/Festus succession, distinct complaints by some Caesarean residents; no corroboration of Paul's hearing or reason for detention.
+- Exact 24:6–8,14,17–19,25–26 native wording, reported allegations vs evidence, custody vs liberty, postponed hearing, accusation not collective blame. No inferred bribe payment, precise legal statute, exact calendar chronology or sexual conduct judgment.

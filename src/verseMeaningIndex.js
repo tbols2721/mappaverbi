@@ -96,6 +96,36 @@ const johnChapter=(chapter,length)=>Array.from({length},(_,i)=>{
   return [e,'John.'+chapter+'.'+n]
  })),status:'independently-reviewed',revision:'1',checked:'2027-01-01',reviewed:johnReview,publication:null}
 })
+// Acts intake maps each selectable native row to its exact semantic guide.
+// docs/actsN-anchors.json are independent explicit crosswalk oracles;
+// the compact rules below are tested against every anchor and source witness.
+const actsLengths=[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31]
+const actsReviewArtifacts=[
+ '307ae6bec0506a8b2e1bb355391a9f59e6231966','8e28e42686531ad242e71db5cc2d7e3f7014e890','8e28e42686531ad242e71db5cc2d7e3f7014e890',
+ ...Array(9).fill('1ba18456b4904c7956ba2d00cdc51c771368acb4'),
+ 'a974bcbf0a87526cad5dc90769e06b615199ad4d','b7082cec8b4a5a324cbedf0e151e34d8687cfc47',
+ '0c8979daa50cdc2066d2fc57feac2dcc5b588d62','0c8979daa50cdc2066d2fc57feac2dcc5b588d62',
+ 'b7082cec8b4a5a324cbedf0e151e34d8687cfc47','b7082cec8b4a5a324cbedf0e151e34d8687cfc47','b7082cec8b4a5a324cbedf0e151e34d8687cfc47',
+ '293ae8109e0f6316c839fa7ac4f7cae813dd3ca4','293ae8109e0f6316c839fa7ac4f7cae813dd3ca4',
+ ...Array(7).fill('c7da8bfd8cbe8ba4c3784b53feae306eaee21fed')
+]
+const actsChapter=(chapter,length)=>{
+ const checked=chapter<=4?'2027-01-01':'2027-01-02'
+ // This date is the consolidated independent receipt readback, not a
+ // claimed earlier human review or publication date.
+ const reviewed={date:'2027-01-02',artifact:actsReviewArtifacts[chapter-1],scope:'Acts '+chapter+' source and exact native-edition review receipt, including reviewed corrective postimages. Independent agent review; not human scholarly or owner review.'}
+ const suffixes=Array.from({length},(_,i)=>i+1)
+ if(chapter===8)suffixes.splice(7,0,'7-heal')
+ return suffixes.map(n=>({id:'acts'+chapter+'-'+n,book:'Acts',shard:'acts'+chapter,refs:Object.fromEntries(meaningEditions.map(e=>{
+  const latin=latinEditions.has(e)
+  if(chapter===8&&n==='7-heal')return [e,e==='drc'||e==='cpdv'?'Acts.8.8':null]
+  if(chapter===8&&n===8&&(e==='drc'||e==='cpdv'))return [e,null]
+  if((chapter===8&&n===37||chapter===15&&n===34||chapter===24&&n===7)&&e==='web')return [e,null]
+  if(latin&&(chapter===7&&n===56||chapter===14&&n===7||chapter===19&&n===41))return [e,null]
+  const v=latin&&(chapter===7&&n>56||chapter===14&&n>7)?n-1:n
+  return [e,'Acts.'+chapter+'.'+v]
+ })),status:'independently-reviewed',revision:'1',checked,reviewed,publication:null}))
+}
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -111,7 +141,8 @@ export const verseMeaningManifest=frozen([
  ...laterChapter(26,75,passionReview),...laterChapter(27,66,passionReview),...laterChapter(28,20,passionReview),
  ...markLengths.flatMap((length,i)=>markChapter(i+1,length,markReviews[i])),
  ...lukeLengths.flatMap((length,i)=>lukeChapter(i+1,length)),
- ...johnLengths.flatMap((length,i)=>johnChapter(i+1,length))
+ ...johnLengths.flatMap((length,i)=>johnChapter(i+1,length)),
+ ...actsLengths.flatMap((length,i)=>actsChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -167,7 +198,14 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  john9:()=>import('./verseMeaning/john9.js'),john10:()=>import('./verseMeaning/john10.js'),john11:()=>import('./verseMeaning/john11.js'),john12:()=>import('./verseMeaning/john12.js'),
  john13:()=>import('./verseMeaning/john13.js'),john14:()=>import('./verseMeaning/john14.js'),john15:()=>import('./verseMeaning/john15.js'),john16:()=>import('./verseMeaning/john16.js'),
  john17:()=>import('./verseMeaning/john17.js'),john18:()=>import('./verseMeaning/john18.js'),john19:()=>import('./verseMeaning/john19.js'),john20:()=>import('./verseMeaning/john20.js'),
- john21:()=>import('./verseMeaning/john21.js')}
+ john21:()=>import('./verseMeaning/john21.js'),
+ acts1:()=>import('./verseMeaning/acts1.js'),acts2:()=>import('./verseMeaning/acts2.js'),acts3:()=>import('./verseMeaning/acts3.js'),acts4:()=>import('./verseMeaning/acts4.js'),
+ acts5:()=>import('./verseMeaning/acts5.js'),acts6:()=>import('./verseMeaning/acts6.js'),acts7:()=>import('./verseMeaning/acts7.js'),acts8:()=>import('./verseMeaning/acts8.js'),
+ acts9:()=>import('./verseMeaning/acts9.js'),acts10:()=>import('./verseMeaning/acts10.js'),acts11:()=>import('./verseMeaning/acts11.js'),acts12:()=>import('./verseMeaning/acts12.js'),
+ acts13:()=>import('./verseMeaning/acts13.js'),acts14:()=>import('./verseMeaning/acts14.js'),acts15:()=>import('./verseMeaning/acts15.js'),acts16:()=>import('./verseMeaning/acts16.js'),
+ acts17:()=>import('./verseMeaning/acts17.js'),acts18:()=>import('./verseMeaning/acts18.js'),acts19:()=>import('./verseMeaning/acts19.js'),acts20:()=>import('./verseMeaning/acts20.js'),
+ acts21:()=>import('./verseMeaning/acts21.js'),acts22:()=>import('./verseMeaning/acts22.js'),acts23:()=>import('./verseMeaning/acts23.js'),acts24:()=>import('./verseMeaning/acts24.js'),
+ acts25:()=>import('./verseMeaning/acts25.js'),acts26:()=>import('./verseMeaning/acts26.js'),acts27:()=>import('./verseMeaning/acts27.js'),acts28:()=>import('./verseMeaning/acts28.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

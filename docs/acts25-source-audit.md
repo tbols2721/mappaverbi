@@ -1,0 +1,7 @@
+# Acts 25 source intake (source checked, independent review pending)
+
+27 guides and 135 exact native populated anchors. No runtime/registry edits. Exact native 25:2,5–6,16,19,21,24–26, divergent eight or ten / more than ten duration not harmonized.
+- [WEB Acts 25](https://ebible.org/engwebp/ACT25.htm) actual bundled five native editions.
+- [NABRE Acts 25](https://bible.usccb.org/bible/acts/25) indexed official notes 25:9–12 (on 25:11, appeal to imperial jurisdiction) and 25:13 (Agrippa and Bernice siblings) checked; direct full open intermittent. No modern prose redistributed.
+- [Josephus Antiquities 20.182](https://lexundria.com/j_aj/20.182/wst) actual historical translation verified earlier, names Festus's succession under Nero but not Paul's case. [Pliny Letters 10.96](https://faculty.georgetown.edu/jod/texts/pliny.html) indexed actual correspondence about some Roman citizens sent to Rome, early second century and different context. Not identical appellate process or precise statute; link-only original paraphrase.
+- [Acts 24:27](https://ebible.org/engwebp/ACT24.htm) and [Acts 23](https://ebible.org/engwebp/ACT23.htm) actual earlier native narrative, distinct accounts and unresolved custody. No reconstructed attack pattern, collective blame, precise dates, unsupported criminal statutes or modern legal advice. Conditional judicial death language is not an encouragement of harm.

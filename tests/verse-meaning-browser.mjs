@@ -221,6 +221,55 @@ export async function checkVerseMeaning(url,browser){
   await p.setViewportSize({width:393,height:852})
   await guide.getByRole('heading').scrollIntoViewIfNeeded()
   await p.screenshot({path:'test-results/john-verse-meaning-mobile.png',animations:'disabled'})
+  // Acts uses separately audited semantic guide IDs for merged native rows.
+  await p.goto(url+'#Acts.8.8/drc')
+  await p.getByRole('button',{name:'Acts 8:8',exact:true}).waitFor()
+  assert.ok(!requests.some(x=>/\/acts[0-9]+-/.test(x)),'Read must not request Acts guide shards')
+  await p.getByRole('button',{name:'Study',exact:true}).tap()
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'acts8-7-heal')
+  const actsCases=[
+   ['Acts.7.56','drc','acts7-57'],['Acts.7.56','kjv','acts7-56'],
+   ['Acts.8.8','drc','acts8-7-heal'],['Acts.8.8','vul','acts8-8'],
+   ['Acts.8.8','cpdv','acts8-7-heal'],['Acts.8.8','web','acts8-8'],
+   ['Acts.14.7','drc','acts14-8'],['Acts.14.7','kjv','acts14-7'],
+   ['Acts.24.7','kjv','acts24-7'],['Acts.27.2','cpdv','acts27-2'],
+   ['Acts.28.2','vul','acts28-2']
+  ]
+  for(const [ref,edition,id] of actsCases){
+   await p.goto(url+'#study/'+ref+'/'+edition+'/guide')
+   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),id)
+   assert.match(await guide.textContent(),new RegExp(ref.replace(/\./g,'[ .:]')+' · '+edition.toUpperCase()))
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
+  }
+  await p.goto(url+'#study/Acts.1.12/drc/guide')
+  await guide.waitFor();await guide.getByText('Compare named readings (2)',{exact:true}).tap()
+  await guide.getByLabel('Choose a source').selectOption('0')
+  await guide.getByText(/compiled around 200 CE/).waitFor()
+  const mishnah=guide.getByRole('link',{name:/Mishnah/})
+  assert.equal(await mishnah.getAttribute('href'),'https://www.sefaria.org/Mishnah_Eruvin.5.4')
+  assert.equal(await mishnah.getAttribute('rel'),'noopener noreferrer')
+  for(const view of [{width:320,height:640},{width:393,height:852},{width:852,height:393}]){
+   await p.setViewportSize(view)
+   const para=guide.locator(':scope > p').first(),regular=await para.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+   assert.ok(Math.abs(await para.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))-regular*2)<.3)
+   assert.ok(await dialog.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Acts guide overflow at 200%')
+   await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'))
+  }
+  await p.setViewportSize({width:393,height:852})
+  await guide.getByRole('heading').scrollIntoViewIfNeeded()
+  await p.screenshot({path:'test-results/acts-verse-meaning-mobile.png',animations:'disabled'})
+  await p.goto(url+'#Acts.8.36/web')
+  await p.getByRole('button',{name:'Acts 8:36',exact:true}).tap()
+  const actsPicker=p.getByRole('dialog',{name:'Choose a passage',exact:true}),actsVerse=actsPicker.getByRole('combobox',{name:'Verse',exact:true})
+  assert.ok(await actsVerse.locator('option[value="Acts.8.37"]').evaluate(option=>option.disabled))
+  await actsPicker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption('kjv')
+  assert.equal(await actsVerse.locator('option[value="Acts.8.37"]').evaluate(option=>option.disabled),false)
+  await actsVerse.selectOption('Acts.8.37')
+  await actsPicker.getByRole('button',{name:'Read selected verse',exact:true}).tap()
+  await p.getByRole('button',{name:'Acts 8:37',exact:true}).waitFor()
+  await p.getByRole('button',{name:'Study',exact:true}).tap()
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'acts8-37')
   // Absent native rows are disabled instead of being synthesized by the guide.
   await p.goto(url+'#John.11.56/drc')
   await p.getByRole('button',{name:'John 11:56',exact:true}).tap()
@@ -298,6 +347,8 @@ export async function checkVerseMeaning(url,browser){
   await p.goto(url+'#study/John.21.25/kjv/guide')
   await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'john21-25')
   assert.match(await guide.textContent(),/KJV ends with Amen/)
+  await p.goto(url+'#study/Acts.8.8/drc/guide')
+  await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'acts8-7-heal')
  }finally{await cached.close()}
  const research=await browser.newContext({viewport:{width:1440,height:920},serviceWorkers:'block',reducedMotion:'reduce'})
  const researchErrors=[],researchExternal=[]
@@ -372,7 +423,19 @@ export async function checkVerseMeaning(url,browser){
   await evidence.getByRole('button',{name:'Go',exact:true}).click()
   await guide(evidence).waitFor();assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'john6-53')
   assert.match(await guide(evidence).textContent(),/John 6:52 · KJV/)
-  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Acts 1:1')
+  await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('drc')
+  await evidence.getByText(/Suggested parallels are not evidence mappings/).waitFor()
+  assert.equal(await guide(evidence).count(),0)
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Acts 8:8')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor();assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'acts8-7-heal')
+  await evidence.getByRole('combobox',{name:'Edition',exact:true}).selectOption('kjv')
+  await evidence.getByText(/Suggested parallels are not evidence mappings/).waitFor()
+  assert.equal(await guide(evidence).count(),0)
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Acts 8:8')
+  await evidence.getByRole('button',{name:'Go',exact:true}).click()
+  await guide(evidence).waitFor();assert.equal(await guide(evidence).getAttribute('data-verse-guide'),'acts8-8')
+  await evidence.getByRole('textbox',{name:'Reference for pane 3',exact:true}).fill('Romans 1:1')
   await evidence.getByRole('button',{name:'Go',exact:true}).click()
   await evidence.getByText(/expanded phrase-by-phrase explanation has not yet/).waitFor()
   assert.equal(await guide(evidence).count(),0)

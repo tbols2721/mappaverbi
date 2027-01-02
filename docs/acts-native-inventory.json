@@ -1,0 +1,535 @@
+{
+  "book": "Acts",
+  "sourcePath": "public/text/12.gz",
+  "sourceSHA256": "68c87afd895cfd822ab67f0cb646e4ac751a609d30d840bb86e33b5edb0c7ad8",
+  "chapters": [
+    {
+      "chapter": 1,
+      "slots": 26,
+      "available": {
+        "drc": 26,
+        "vul": 26,
+        "cpdv": 26,
+        "kjv": 26,
+        "web": 26
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 2,
+      "slots": 47,
+      "available": {
+        "drc": 47,
+        "vul": 47,
+        "cpdv": 47,
+        "kjv": 47,
+        "web": 47
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 3,
+      "slots": 26,
+      "available": {
+        "drc": 26,
+        "vul": 26,
+        "cpdv": 26,
+        "kjv": 26,
+        "web": 26
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 4,
+      "slots": 37,
+      "available": {
+        "drc": 37,
+        "vul": 37,
+        "cpdv": 37,
+        "kjv": 37,
+        "web": 37
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 5,
+      "slots": 42,
+      "available": {
+        "drc": 42,
+        "vul": 42,
+        "cpdv": 42,
+        "kjv": 42,
+        "web": 42
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 6,
+      "slots": 15,
+      "available": {
+        "drc": 15,
+        "vul": 15,
+        "cpdv": 15,
+        "kjv": 15,
+        "web": 15
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 7,
+      "slots": 60,
+      "available": {
+        "drc": 59,
+        "vul": 59,
+        "cpdv": 59,
+        "kjv": 60,
+        "web": 60
+      },
+      "missing": {
+        "drc": [
+          60
+        ],
+        "vul": [
+          60
+        ],
+        "cpdv": [
+          60
+        ],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 8,
+      "slots": 40,
+      "available": {
+        "drc": 40,
+        "vul": 40,
+        "cpdv": 40,
+        "kjv": 40,
+        "web": 39
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": [
+          37
+        ]
+      }
+    },
+    {
+      "chapter": 9,
+      "slots": 43,
+      "available": {
+        "drc": 43,
+        "vul": 43,
+        "cpdv": 43,
+        "kjv": 43,
+        "web": 43
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 10,
+      "slots": 48,
+      "available": {
+        "drc": 48,
+        "vul": 48,
+        "cpdv": 48,
+        "kjv": 48,
+        "web": 48
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 11,
+      "slots": 30,
+      "available": {
+        "drc": 30,
+        "vul": 30,
+        "cpdv": 30,
+        "kjv": 30,
+        "web": 30
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 12,
+      "slots": 25,
+      "available": {
+        "drc": 25,
+        "vul": 25,
+        "cpdv": 25,
+        "kjv": 25,
+        "web": 25
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 13,
+      "slots": 52,
+      "available": {
+        "drc": 52,
+        "vul": 52,
+        "cpdv": 52,
+        "kjv": 52,
+        "web": 52
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 14,
+      "slots": 28,
+      "available": {
+        "drc": 27,
+        "vul": 27,
+        "cpdv": 27,
+        "kjv": 28,
+        "web": 28
+      },
+      "missing": {
+        "drc": [
+          28
+        ],
+        "vul": [
+          28
+        ],
+        "cpdv": [
+          28
+        ],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 15,
+      "slots": 41,
+      "available": {
+        "drc": 41,
+        "vul": 41,
+        "cpdv": 41,
+        "kjv": 41,
+        "web": 40
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": [
+          34
+        ]
+      }
+    },
+    {
+      "chapter": 16,
+      "slots": 40,
+      "available": {
+        "drc": 40,
+        "vul": 40,
+        "cpdv": 40,
+        "kjv": 40,
+        "web": 40
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 17,
+      "slots": 34,
+      "available": {
+        "drc": 34,
+        "vul": 34,
+        "cpdv": 34,
+        "kjv": 34,
+        "web": 34
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 18,
+      "slots": 28,
+      "available": {
+        "drc": 28,
+        "vul": 28,
+        "cpdv": 28,
+        "kjv": 28,
+        "web": 28
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 19,
+      "slots": 41,
+      "available": {
+        "drc": 40,
+        "vul": 40,
+        "cpdv": 40,
+        "kjv": 41,
+        "web": 41
+      },
+      "missing": {
+        "drc": [
+          41
+        ],
+        "vul": [
+          41
+        ],
+        "cpdv": [
+          41
+        ],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 20,
+      "slots": 38,
+      "available": {
+        "drc": 38,
+        "vul": 38,
+        "cpdv": 38,
+        "kjv": 38,
+        "web": 38
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 21,
+      "slots": 40,
+      "available": {
+        "drc": 40,
+        "vul": 40,
+        "cpdv": 40,
+        "kjv": 40,
+        "web": 40
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 22,
+      "slots": 30,
+      "available": {
+        "drc": 30,
+        "vul": 30,
+        "cpdv": 30,
+        "kjv": 30,
+        "web": 30
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 23,
+      "slots": 35,
+      "available": {
+        "drc": 35,
+        "vul": 35,
+        "cpdv": 35,
+        "kjv": 35,
+        "web": 35
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 24,
+      "slots": 27,
+      "available": {
+        "drc": 27,
+        "vul": 27,
+        "cpdv": 27,
+        "kjv": 27,
+        "web": 26
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": [
+          7
+        ]
+      }
+    },
+    {
+      "chapter": 25,
+      "slots": 27,
+      "available": {
+        "drc": 27,
+        "vul": 27,
+        "cpdv": 27,
+        "kjv": 27,
+        "web": 27
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 26,
+      "slots": 32,
+      "available": {
+        "drc": 32,
+        "vul": 32,
+        "cpdv": 32,
+        "kjv": 32,
+        "web": 32
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 27,
+      "slots": 44,
+      "available": {
+        "drc": 44,
+        "vul": 44,
+        "cpdv": 44,
+        "kjv": 44,
+        "web": 44
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    },
+    {
+      "chapter": 28,
+      "slots": 31,
+      "available": {
+        "drc": 31,
+        "vul": 31,
+        "cpdv": 31,
+        "kjv": 31,
+        "web": 31
+      },
+      "missing": {
+        "drc": [],
+        "vul": [],
+        "cpdv": [],
+        "kjv": [],
+        "web": []
+      }
+    }
+  ]
+}

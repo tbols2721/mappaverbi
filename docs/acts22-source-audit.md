@@ -1,0 +1,9 @@
+# Acts 22 source intake (source checked, independent review pending)
+
+30 original guides, 150 exact populated native rows. No runtime or registry changes.
+- [WEB Acts 22](https://ebible.org/engwebp/ACT22.htm), actual bundled native rows. Exact difference 22:9 hear/understand, KJV/WEB fear present, earlier 9:7 hearing but seeing no person: leave tension explicit. Native tests for zeal law/God, Nazarene, receive sight, appointment, invocation, witness/martyr, nations/Gentiles, examination language, citizenship and priests.
+- [NABRE Acts 22](https://bible.usccb.org/bible/acts/22?28=), full official editorial notes checked: 1–21,15,21,22,25. Source-linked original paraphrase, no modern copyrighted prose reused.
+- Earlier narrative [Acts 5:34–39](https://ebible.org/engwebp/ACT05.htm) Gamaliel; [Acts 9:1–19](https://ebible.org/engwebp/ACT09.htm) conversion account including hearing difference; [Acts 7:54–60](https://ebible.org/engwebp/ACT07.htm) Stephen and Saul; [Acts 16:37–39](https://ebible.org/engwebp/ACT16.htm) citizenship parallel. Actual local bundled native sources used.
+- [Galatians 2:7–9](https://ebible.org/engwebp/GAL02.htm) distinct missionary associations; no absolute exclusive remit or blanket conclusion on Jewish law.
+- [Cicero In Verrem 2.5.162,170](https://beta.perseus.tufts.edu/urn%3Acts%3AlatinLit%3Aphi0474.phi005.perseus-eng2%3A2.5/) historic translation primary search-verified (also exact Latin §162); earlier Roman judicial oratory about reported abuse of Roman citizen, not comprehensive imperial statute or proof of every practice in Acts. No specific higher charge, invented documentation or family history.
+- Distinguish reported accusation, detention, unadjudicated status, removal of bonds and eventual council hearing. No operational torture details, medical claims or instructions about visions, collective guilt or forced religious observance.
