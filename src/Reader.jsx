@@ -6,6 +6,7 @@ import { RelatedStudy } from './RelatedStudy.jsx'
 import {AnnotatedVerse} from './AnnotatedVerse.jsx'
 import {ReaderText,useReaderAnnotations} from './ReaderAnnotations.jsx'
 import './chapter-reader.css'
+import {adjacentChapterVerse,chapterSwipeDirection} from './chapterNavigation.js'
 import { useApp,ModeSwitch } from './ui.jsx'
 import { guides } from './verseGuides.js'
 import { BookOpenCheck, Compass, Link2 } from 'lucide-react'
@@ -80,12 +81,11 @@ function Actions({chapter=false}) {
     <button key={label} onClick={action} aria-pressed={active}><Icon fill={active?'currentColor':'none'}/>{label}</button>)}</div>
 }
 export function Reader() {
-  const {s,db,row,lang,go,open,interfaceMode,mode,update,tell,listen,speechTarget,stopListening}=useApp()
+  const {s,db,row,lang,go,open,interfaceMode,mode,update,tell,listen,speechTarget,stopListening,readerView,setReaderView}=useApp()
   const start=useRef(null), verse=useRef(null)
   const [namesEnabled,setNamesEnabled]=useState(()=>{try{return localStorage.getItem('mappaverbi:read-notes:1')!=='off'}catch{return true}})
   const toggleNames=()=>{const next=!namesEnabled;setNamesEnabled(next);try{localStorage.setItem('mappaverbi:read-notes:1',next?'on':'off')}catch{}}
-  const [readerView,setReaderView]=useState('verse')
-  const chapterRef=useRef(null), chapterPosition=useRef(null), inPlaceSelection=useRef(null)
+  const chapterRef=useRef(null), chapterPosition=useRef(null), inPlaceSelection=useRef(null), chapterTouch=useRef(null), chapterSwipeTime=useRef(0)
   const chapterMode=mode==='read'&&readerView==='chapter'
   const longRead=mode==='read'&&!chapterMode&&(row[lang].length>180||s.size>1.1)
   const annotations=useReaderAnnotations(mode==='read'&&namesEnabled,lang)
@@ -121,6 +121,40 @@ export function Reader() {
   },[chapterMode,row.id,chapterKey])
   useLayoutEffect(()=>{annotations.close()},[row.id,readerView,mode])
   const prev=db.step(row,lang,-1), next=db.step(row,lang,1)
+  const prevChapter=chapterMode?adjacentChapterVerse(db,row,lang,-1):null,nextChapter=chapterMode?adjacentChapterVerse(db,row,lang,1):null
+  useLayoutEffect(()=>{
+    if(!chapterMode)return
+    const cancelMulti=e=>{if(e.touches.length!==1){chapterTouch.current=null;chapterSwipeTime.current=Date.now()}}
+    document.addEventListener('touchstart',cancelMulti,{capture:true,passive:true})
+    return ()=>document.removeEventListener('touchstart',cancelMulti,true)
+  },[chapterMode])
+  function startChapter(e){
+    if(e.touches.length!==1||annotations.active||window.getSelection()?.toString()||e.target.closest('button,a,input,select,textarea,[contenteditable],[role=button]')){
+      chapterTouch.current=null;return
+    }
+    const t=e.touches[0]
+    chapterTouch.current={id:t.identifier,x:t.clientX,y:t.clientY,maxY:0}
+  }
+  function moveChapter(e){
+    const first=chapterTouch.current,t=e.touches[0]
+    if(!first||e.touches.length!==1||t.identifier!==first.id){chapterTouch.current=null;return}
+    first.maxY=Math.max(first.maxY,Math.abs(t.clientY-first.y))
+  }
+  function endChapter(e){
+    const first=chapterTouch.current
+    chapterTouch.current=null
+    if(!first||e.touches.length||e.changedTouches.length!==1||annotations.active||window.getSelection()?.toString())return
+    const t=e.changedTouches[0]
+    if(t.identifier!==first.id)return
+    const dx=first.x-t.clientX,dy=first.y-t.clientY
+    if(Math.max(Math.abs(dx),Math.abs(dy),first.maxY)>30)chapterSwipeTime.current=Date.now()
+    const direction=chapterSwipeDirection(dx,dy,first.maxY)
+    if(direction){
+      chapterSwipeTime.current=Date.now()
+      const target=direction>0?nextChapter:prevChapter
+      if(target)go(target,lang)
+    }
+  }
   useLayoutEffect(()=>{
     const el=verse.current
     if(!el)return
@@ -161,16 +195,16 @@ export function Reader() {
         <span/>
         <button onClick={()=>open('version')}>{lang.toUpperCase()}<ChevronDown/></button>
       </div>
-      {mode==='read'&&<div className="read-view-switch"><div className="read-view-segments" role="group" aria-label="Reading view">{['verse','chapter'].map(view=><button key={view} aria-pressed={readerView===view} onClick={()=>{if(view!==readerView){stopListening();setReaderView(view)}}}>{view==='verse'?'Verse':'Chapter'}</button>)}</div><button className="read-annotation-toggle" aria-label="Names & places" aria-pressed={namesEnabled} onClick={toggleNames}>✳ Notes</button></div>}
+      {mode==='read'&&<div className="read-view-switch"><div className="read-view-segments" role="group" aria-label="Reading view">{['verse','chapter','book'].map(view=><button key={view} aria-pressed={readerView===view} onClick={()=>{if(view==='book'){open('bookReader',{bookCode:db.books[row.b].code,bookEdition:lang,bookAnchor:row.id});return}if(view!==readerView){stopListening();setReaderView(view)}}}>{view==='verse'?'Verse':view==='chapter'?'Chapter':'Book'}</button>)}</div><button className="read-annotation-toggle" aria-label="Names & places" aria-pressed={namesEnabled} onClick={toggleNames}>✳ Notes</button></div>}
       {chapterMode?<div className="chapter-caption"><span>{db.chapters[row.ci].label}</span><button aria-pressed={chapterSpeaking} onClick={()=>listen(row,{scope:'chapter'})}>{chapterSpeaking?<Square/>:<Volume2/>}{chapterSpeaking?'Stop chapter':'Listen chapter'}</button></div>:null}
-      {chapterMode?<div className="read-chapter-flow" ref={chapterRef} role="region" aria-label={db.chapters[row.ci].label+' · '+lang.toUpperCase()} tabIndex={0} onScroll={e=>rememberChapter(e.currentTarget)} lang={lang==='vul'?'la':'en'}>{chapterRows.map(v=><div key={v.id} data-verse-id={v.id} data-selected={v.id===row.id} className={'read-chapter-row'+(v.id===row.id?' selected':'')} onClick={e=>{if(!e.target.closest('button,a,input,textarea')&&!e.defaultPrevented)selectChapterVerse(v,e.currentTarget.querySelector('[data-verse-select]'))}}><div className="chapter-gutter"><button type="button" data-verse-select aria-label={'Select '+v.ref} aria-describedby={'chapter-text-'+v.id} aria-current={v.id===row.id?'true':undefined} onClick={e=>{e.stopPropagation();selectChapterVerse(v,e.currentTarget)}}>{v.n}</button><button type="button" data-verse-speech aria-label={(verseSpeaking(v)?'Stop listening to ':'Listen to ')+v.ref} aria-pressed={verseSpeaking(v)} onClick={e=>{e.stopPropagation();listen(v,{scope:'verse'})}}>{verseSpeaking(v)?<Square/>:<Volume2/>}</button></div><span id={'chapter-text-'+v.id}><ReaderText row={v} edition={lang} {...annotations}/></span></div>)}</div>:<h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
+      {chapterMode?<div className="read-chapter-flow" ref={chapterRef} role="region" aria-label={db.chapters[row.ci].label+' · '+lang.toUpperCase()} tabIndex={0} aria-description="Scroll vertically to read; swipe horizontally or use the chapter navigation buttons to turn chapters." onScroll={e=>rememberChapter(e.currentTarget)} onTouchStart={startChapter} onTouchMove={moveChapter} onTouchEnd={endChapter} onTouchCancel={()=>{chapterTouch.current=null;chapterSwipeTime.current=Date.now()}} lang={lang==='vul'?'la':'en'}>{chapterRows.map(v=><div key={v.id} data-verse-id={v.id} data-selected={v.id===row.id} className={'read-chapter-row'+(v.id===row.id?' selected':'')} onClick={e=>{if(Date.now()-chapterSwipeTime.current>=350&&!e.target.closest('button,a,input,textarea')&&!e.defaultPrevented)selectChapterVerse(v,e.currentTarget.querySelector('[data-verse-select]'))}}><div className="chapter-gutter"><button type="button" data-verse-select aria-label={'Select '+v.ref} aria-describedby={'chapter-text-'+v.id} aria-current={v.id===row.id?'true':undefined} onClick={e=>{e.stopPropagation();selectChapterVerse(v,e.currentTarget)}}>{v.n}</button><button type="button" data-verse-speech aria-label={(verseSpeaking(v)?'Stop listening to ':'Listen to ')+v.ref} aria-pressed={verseSpeaking(v)} onClick={e=>{e.stopPropagation();listen(v,{scope:'verse'})}}>{verseSpeaking(v)?<Square/>:<Volume2/>}</button></div><span id={'chapter-text-'+v.id}><ReaderText row={v} edition={lang} {...annotations}/></span></div>)}</div>:<h1 ref={verse} className="verse" title="Open verse guide" onClick={()=>{if(!window.getSelection()?.toString())open('study',{verse:row.id,edition:lang})}}
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open('study',{verse:row.id,edition:lang})}}} lang={lang==='vul'?'la':'en'} aria-live="polite">{mode==='read'?<ReaderText row={row} edition={lang} {...annotations}/>:<AnnotatedVerse verseId={row.id} edition={lang} text={row[lang]} enabled={namesEnabled||['study','deep'].includes(mode)}/>}</h1>}
       {chapterMode?<div className="chapter-dock">
         <Actions chapter/>
-        <div className="chapter-pager" role="group" aria-label="Verse navigation and chapter progress">
-          <button disabled={!prev} aria-label="Previous verse" onClick={()=>go(prev)}><ChevronLeft/></button>
+        <div className="chapter-pager" role="group" aria-label="Chapter navigation and reading progress">
+          <button disabled={!prevChapter} aria-label="Previous chapter" title="Previous chapter" onClick={()=>go(prevChapter,lang)}><ChevronLeft/></button>
           <button className="chapter-progress" aria-pressed={s.completed.includes(row.ci)} onClick={()=>{const done=s.completed.includes(row.ci);update({completed:done?s.completed.filter(i=>i!==row.ci):[...s.completed,row.ci]});tell(done?'Chapter marked unread':'Chapter marked read')}}>{s.completed.includes(row.ci)?<Check/>:<BookOpen/>}{s.completed.includes(row.ci)?'Chapter read · Undo':'Mark chapter read'}</button>
-          <button disabled={!next} aria-label="Next verse" onClick={()=>go(next)}><ChevronRight/></button>
+          <button disabled={!nextChapter} aria-label="Next chapter" title="Next chapter" onClick={()=>go(nextChapter,lang)}><ChevronRight/></button>
         </div>
       </div>:<Actions/>}
     </main>

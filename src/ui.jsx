@@ -11,7 +11,7 @@ export function ModeSwitch(){
   const presented=panel?.name==='chapter'?'read':mode==='read'&&panel?.name==='study'?'study':mode
   return <div className="mode-switch" role="group" aria-label="Reading mode">{Object.entries(readingModes).filter(([key])=>key!=='research'||researchAvailable).map(([key,label])=><button key={key} aria-label={key==='deep'?'Deep study':label} title={key==='deep'?'Deep study · perspectives, history and source evidence':undefined} aria-pressed={presented===key} onClick={()=>setReadingMode(key)}>{label}</button>)}</div>
 }
-export function Sheet({title, children, wide=false, workspace=false, interfaceControl=false}) {
+export function Sheet({title, children, wide=false, workspace=false, interfaceControl=false, headerControl=null, footer=null}) {
   const {stack, back, dismiss, interfaceMode, setInterfaceMode,open,panel} = useApp()
   const dialog = useRef(null)
   useLayoutEffect(()=>{
@@ -26,10 +26,12 @@ export function Sheet({title, children, wide=false, workspace=false, interfaceCo
       <div className="sheet-head">
         {stack.length>1 && <button className="icon" aria-label="Back" onClick={back}><ArrowLeft/></button>}
         <h2 id="title">{title}</h2>
+        {headerControl}
         <button className="icon" aria-label="Close" onClick={dismiss}><X/></button>
       </div>
       {interfaceControl&&!workspace&&<div className="sheet-interface">{['study','chapter'].includes(panel?.name)&&<ModeSwitch/>}<button className="pill" onClick={()=>open('appearance')}>Reading appearance</button></div>}
       <div className="scroll">{children}</div>
+      {footer}
     </div>
   if(workspace)return <section ref={dialog} className="workspace-sheet" role="region" aria-labelledby="title">{content}</section>
   return <dialog ref={dialog} className={wide?'wide':''} aria-labelledby="title"

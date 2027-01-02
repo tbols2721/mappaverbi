@@ -208,3 +208,7 @@
 @media(max-height:550px){
   .app[data-mode=read] .reader.reader--chapter:has(.read-chapter-flow) .read-chapter-flow{flex:none;height:220px}
 }
+
+/* Let vertical scrolling and native pinch zoom remain browser-owned. Only a
+ * deliberate, single-finger horizontal gesture on Scripture changes chapter. */
+.app[data-mode=read] .reader.reader--chapter .read-chapter-flow{touch-action:pan-y pinch-zoom}

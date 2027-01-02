@@ -2,20 +2,45 @@
   "schema": 1,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1047,
-    "title": "See what changed",
+    "versionCode": 1048,
+    "title": "Read like a book",
     "changes": [
       {
-        "category": "App",
-        "text": "Open What's new in Settings to see this build and recent updates without an Internet connection."
+        "category": "Reading",
+        "text": "Open Book directly from the current verse or chapter for a distraction-free full reading page. Turn with page controls, edge taps, horizontal swipes or keyboard arrows."
+      },
+      {
+        "category": "Reading",
+        "text": "Swipe horizontally in Chapter to move to the next or previous available chapter in the same edition. Vertical reading scroll, text selection and notes remain independent."
+      },
+      {
+        "category": "Accessibility",
+        "text": "Book page lengths adapt to the screen and reading font size. Longer verses remain complete and scrollable, with the passage and edition visible in the footer."
       },
       {
         "category": "Reliability",
-        "text": "Android release notes and the in-app changelog use the same version-checked source."
+        "text": "Return to the exact selected verse and edition from Book without changing saved notes or marking chapters read."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1047,
+      "source": "3e3861f5c3b74cd75fe2a4630f3e83c94d54d3ec",
+      "sourceDate": "2027-01-01",
+      "publishedAt": "2027-01-02T00:12:02Z",
+      "title": "See what changed",
+      "changes": [
+        {
+          "category": "App",
+          "text": "Open What's new in Settings to see this build and recent updates without an Internet connection."
+        },
+        {
+          "category": "Reliability",
+          "text": "Android release notes and the in-app changelog use the same version-checked source."
+        }
+      ]
+    },
     {
       "versionCode": 1046,
       "source": "6b7055c0a9a469f686f1e025f60c612eec8b434d",

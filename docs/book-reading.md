@@ -1,6 +1,5 @@
 # Optional book reading
-Open Bible → Read a book (or select the reference) → choose a Bible edition and
-book → Open book. The typographic cover is original CSS, not a reproduced
+From Read, select **Book** beside Verse and Chapter. The current exact verse and edition open directly in a distraction-free full reading page. Alternatively, open Bible → Read a book (or select the reference) → choose a Bible edition and book → Open book for the book cover. The typographic cover is original CSS, not a reproduced
 published edition. Choose Begin reading, Resume (if saved), or the optional
 source-backed introduction. Introductions use the existing original bookNotes
 literary summary and explicitly named Catholic reading, with its USCCB source.
@@ -8,12 +7,11 @@ All 73 currently included books have an introduction. They are not Bible text. I
 until the reader explicitly follows its link.
 
 Logical pages ("reading leaves") partition the actual edition-specific book in
-chapter order, up to ten complete verses or roughly 210 words. The longest
+chapter order. A conservative viewport and text-size budget selects up to ten complete verses or roughly 210 words, ordinarily fewer on a phone. The longest
 single verse remains intact on its own scrollable leaf. These are reading
 segments, not the physical pages of a printed edition or identical numbering
 across editions. Text does not shrink or truncate to fit; scroll the leaf as
-needed. Previous/Next, horizontal touch swipes, and Left/Right while the leaf
-has keyboard focus provide equivalent actions. No auto-turn/animation/motion.
+needed. The always-visible previous/next controls, tap on the outer page edge, horizontal touch swipes, and Left/Right while the leaf has keyboard focus provide equivalent actions. Vertical scrolling and selection stay separate. The top Reading controls button reveals the edition, source and appearance actions; a center tap also reveals the controls. Close or Android Back returns to the exact shared anchor. No auto-turn/animation/motion.
 The last page cannot advance past the book. Missing books stay unavailable in
 the chosen edition and edition changes return to the cover; no silent fallback.
 
@@ -23,9 +21,7 @@ exact verse per book/edition in the existing local schema-1 journal backup,
 not a page number or inferred alignment. Legacy backups remain valid. Restore
 rejects unknown/mismatched anchors; the maximum entry count is bounded by the
 existing book/edition catalog. The cover remains available without mutating
-the reading position. Study selected verse opens the ordinary source-backed
-Study view; Back restores the reading leaf. Read selected verse uses the normal
-Reader and current reading mode. Existing direct chapter/verse, journal and
+the reading position. Study selected verse opens the ordinary source-backed Study view; Back restores the reading leaf. Read selected verse and Read selected chapter explicitly enter the corresponding normal Read presentation with the same edition and reference, even when Book was opened from Study, Deep study or Research. On native devices this waits for the existing reading-mode preference save. Ordinary Back restores the prior panel, not a forced mode change. Existing direct chapter/verse, journal and
 Study/Deep/Research controls remain. The data is device-local, in the user's
 existing backup, not encrypted or transmitted by the app.
 

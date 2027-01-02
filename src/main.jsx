@@ -56,6 +56,7 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   const mode=effectiveReadingMode(readingMode,wide,isNative)
   const researchAvailable=wide&&!isNative
   const [presentation,setPresentation]=useState(null)
+  const [readerView,setReaderView]=useState('verse')
   const modeRequest=useRef({sequence:0,pending:false})
   useEffect(()=>{const media=matchMedia('(min-width:1100px)');const changed=()=>setWide(media.matches);media.addEventListener('change',changed);return ()=>media.removeEventListener('change',changed)},[])
 
@@ -98,10 +99,13 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
   },[panel?._viewId])
   const amend=patch=>setStack(old=>amendOriginPanel(old,panel?._viewId,patch))
   const address=addressFor(stack,id,lang)
-  function setReadingMode(value){
+  function setReadingMode(value,bookReturn=null){
     const next=validReadingMode(value)
+    // An explicit Book return is a mode transition, not a Research go()
+    // anchor update. Require the exact current Book selection and edition.
+    if(bookReturn&&(next!=='read'||panel?.name!=='bookReader'||panel.bookAnchor!==bookReturn.verse||panel.bookEdition!==bookReturn.edition||!['verse','chapter'].includes(bookReturn.view)||!db.get(bookReturn.verse)?.[bookReturn.edition]))return
     const owner=modeRequest.current
-    if(!owner.pending&&next===mode&&next===readingMode&&(next==='research'||next==='read'&&(!panel||panel.name==='chapter')||['study','deep'].includes(next)&&panel?.name==='study'))return
+    if(!bookReturn&&!owner.pending&&next===mode&&next===readingMode&&(next==='research'||next==='read'&&(!panel||panel.name==='chapter')||['study','deep'].includes(next)&&panel?.name==='study'))return
     if(next==='research'&&!researchAvailable)return
     const sequence=++owner.sequence
     owner.pending=true
@@ -120,6 +124,15 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
       if(sequence!==owner.sequence)return
       owner.pending=false
       chooseMode(next)
+      if(bookReturn){
+        // Apply only after the existing native reading-mode save succeeds.
+        // Explicitly leave the prior research/study presentation and open
+        // the requested Read view at the exact Book anchor.
+        views.current.clear();setStack([]);setPresentation(null)
+        setReaderView(bookReturn.view)
+        update({id:bookReturn.verse,lang:bookReturn.edition})
+        return
+      }
       // Study depth changes the presentation, not the selected route or panel.
       // Keeping the panel mounted also preserves its scroll, disclosures and Back stack.
       if(['study','deep'].includes(mode)&&['study','deep'].includes(next)&&panel?.name==='study')return
@@ -295,7 +308,12 @@ function App({db,nativeStore,nativeModeStore,initialInterface,initialMode,isNati
     }
     speak(queue[0])
   }
-  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,rememberBookVerse,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss}
+  function returnFromBook(target,edition,view){
+    if(!target?.[edition]||db.get(target.id)!==target||panel?.name!=='bookReader'||panel.bookAnchor!==target.id||panel.bookEdition!==edition||!['verse','chapter'].includes(view))return
+    if(mode==='read'&&readingMode==='read'){setReaderView(view);go(target,edition);return}
+    setReadingMode('read',{verse:target.id,edition,view})
+  }
+  const app={s,db,row,lang,open,amend,stack,panel,dismiss,back,go,rememberBookVerse,returnFromBook,update,tell,listen,speaking,speechTarget,stopListening:stop,interfaceMode,setInterfaceMode,mode,readingMode,setReadingMode,researchAvailable,readerDismiss,readerView,setReaderView}
   return <AppContext.Provider value={app}>
     <div className={'app '+s.theme} data-face={s.face} data-interface={interfaceMode} data-mode={mode} style={{'--reading-size':s.size}}>
       {isResearch?<><div className="reader research-reader-header"><ReaderHeader/></div><Suspense fallback={<p role="status">Opening local research desk…</p>}><ResearchDesk anchor={{id:researchRoot?.verse||id,edition:researchRoot?.edition||lang,from:researchRoot?.from,to:researchRoot?.to,view:researchRoot?.view}} navigate={navigateResearch}/></Suspense></>:<Reader/>}

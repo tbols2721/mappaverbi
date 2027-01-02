@@ -50,3 +50,55 @@ dialog:has(.book-reader) .scroll{flex:1;min-height:0}
  * rather than reserving the verse-number column. The target stays 44px. */
 .book-scripture{container-type:inline-size}
 @container (max-width:13em){.book-reader .book-verse{grid-template-columns:minmax(0,1fr)}.book-verse-number{justify-self:start}.book-verse span{hyphens:auto}}
+
+/* Reading is a full-page surface. The shared Sheet owns modal focus/Back;
+ * book-specific header and footer sit outside the scrolling Scripture. */
+dialog.wide:has(.book-reader){
+ position:fixed;inset:0;width:100%;height:100dvh;max-height:100dvh;max-width:none;margin:0;border-radius:0;
+ --book-safe-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+ --book-safe-right:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px));
+ --book-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));
+ --book-safe-left:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));
+}
+dialog:has(.book-reader)>.sheet{max-height:none;height:100%;border-radius:0;padding-bottom:var(--book-safe-bottom)}
+dialog:has(.book-reader)>.sheet>.sheet-head{flex:none;min-height:calc(56px + var(--book-safe-top));padding:calc(4px + var(--book-safe-top)) calc(12px + var(--book-safe-right)) 4px calc(12px + var(--book-safe-left));gap:6px}
+dialog:has(.book-reader)>.sheet>.sheet-head h2{font:600 clamp(1.05rem,3vw,1.35rem)/1.1 var(--bodytype);overflow-wrap:anywhere;min-width:0}
+dialog:has(.book-reader)>.sheet>.sheet-head>.icon{width:48px;height:48px;min-width:48px;margin:0}
+dialog:has(.book-reader)>.sheet>.scroll{padding:0 var(--book-safe-right) 0 var(--book-safe-left)}
+.book-reader{max-width:740px;gap:0;min-height:100%;padding:0}
+.book-reader-toolbar{padding:12px clamp(12px,4vw,24px);border-bottom:1px solid var(--line)}
+.book-controls-panel[hidden]{display:none}
+.book-reader .book-reader-context{padding:8px clamp(12px,4vw,24px);border-bottom:1px solid var(--line)}
+.book-reader .book-leaf{border:0;border-radius:0;box-shadow:none;background:var(--paper);padding:clamp(20px,5vw,42px) max(28px,5vw);min-height:min(48dvh,420px)}
+.book-reader .book-cover{padding:clamp(14px,4vw,32px)}
+.book-reader .book-chapter-title{padding:0 0 .8rem;border:0}
+.book-reader .book-chapter-title h3{font-size:clamp(1.5rem,4vw,2.35rem)}
+.book-reader .book-scripture{margin:.7rem 0 1.5rem;font-size:calc(1.23rem * var(--reading-size,1));line-height:1.72}
+.book-reader .book-verse{gap:.25rem;margin:.35rem 0 .65rem}
+.book-reader .book-verse-number{min-width:40px;min-height:44px;color:var(--muted);border:0;background:none}
+.book-reader .book-verse-number[aria-current=true]{color:var(--gold);background:none;text-decoration:underline;text-underline-offset:.25em}
+.book-reader .book-verse-number:focus-visible{outline:2px solid currentColor}
+.book-reader .book-page-guide{padding:0 clamp(12px,4vw,24px) 1rem}
+dialog:has(.book-reader)>.sheet>.book-turns{
+ position:static;inset:auto;transform:none;width:100%;max-width:none;flex:none;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+ align-items:center;gap:4px;padding:4px calc(10px + var(--book-safe-right)) 4px calc(10px + var(--book-safe-left));
+ border-top:1px solid var(--line);background:var(--paper);color:var(--ink);
+}
+dialog:has(.book-reader) .book-turns button{flex-direction:row;justify-content:center;gap:4px;padding:0 4px;min-width:48px;min-height:48px;font:650 .8rem system-ui}
+dialog:has(.book-reader) .book-turns svg{width:20px;height:20px;flex:none}
+dialog:has(.book-reader) .book-page-status{grid-row:auto;grid-column:auto;font:600 clamp(12px,.75rem,16px)/1.25 system-ui;overflow-wrap:anywhere}
+@media(max-width:480px){
+ dialog:has(.book-reader) .book-turns button span{display:none}
+ .book-reader .book-scripture{font-size:calc(1.18rem * var(--reading-size,1))}
+ .book-reader .book-verse-number{min-width:44px}
+}
+@media(max-width:360px){
+ .book-reader .book-leaf{padding-inline:28px}
+ .book-reader .book-verse{grid-template-columns:auto minmax(0,1fr)}
+}
+@container (max-width:13em){.book-reader .book-verse{grid-template-columns:minmax(0,1fr)}}
+
+.book-reader .book-controls-help{width:100%;margin:0}
+dialog:has(.book-reader) .book-page-status>span,dialog:has(.book-reader) .book-page-status>small{display:block;line-height:1.2;font-size:inherit}
+dialog:has(.book-reader) .book-page-status>small{font-weight:400;color:var(--muted);margin-top:3px}

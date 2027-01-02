@@ -1,16 +1,28 @@
-import {useLayoutEffect,useMemo,useRef} from 'react'
-import {BookOpen,ChevronLeft,ChevronRight} from 'lucide-react'
+import {useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {BookOpen,ChevronLeft,ChevronRight,SlidersHorizontal} from 'lucide-react'
 import {Sheet,Source,useApp} from './ui.jsx'
 import {versions} from './scripture.js'
 import bookNotes from './bookNotes.js'
-import {bookAvailable,bookLeaves,bookPositionKey,exactBookVerse,leafIndex} from './bookReading.js'
+import {bookAvailable,bookLeaves,bookLeafBudget,bookPositionKey,exactBookVerse,leafIndex} from './bookReading.js'
 import './book-reader.css'
+import {chapterSwipeDirection} from './chapterNavigation.js'
 
 export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
-  const {db,s,lang,open,go,amend,rememberBookVerse}=useApp()
+  const {db,s,lang,open,amend,rememberBookVerse,returnFromBook}=useApp()
   const book=db.books.find(b=>b.code===bookCode)
   const edition=Object.hasOwn(versions,bookEdition)?bookEdition:lang
-  const leaves=useMemo(()=>bookLeaves(book,edition),[book,edition])
+  const measure=()=>bookLeafBudget(window.innerWidth,window.innerHeight,Number.parseFloat(getComputedStyle(document.documentElement).fontSize)*(window.innerWidth<=480?1.18:1.23)*s.size)
+  const [budget,setBudget]=useState(measure)
+  useLayoutEffect(()=>{
+    const resize=()=>{const next=measure();setBudget(old=>old.maxWords===next.maxWords&&old.maxVerses===next.maxVerses?old:next)}
+    resize()
+    window.addEventListener('resize',resize)
+    // Actual system/browser text-size changes may not resize the viewport.
+    const observer=new MutationObserver(resize)
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['style','class']})
+    return ()=>{window.removeEventListener('resize',resize);observer.disconnect()}
+  },[s.size])
+  const leaves=useMemo(()=>bookLeaves(book,edition,budget),[book,edition,budget])
   const index=leafIndex(leaves,bookAnchor),leaf=leaves[index]
   const cover=bookAnchor==='cover'||(!leaf&&bookAnchor!=='intro')
   const intro=!cover&&!leaf
@@ -18,12 +30,41 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
   const current=leaf&&exactBookVerse(db,bookCode,edition,bookAnchor)
   const resume=book&&exactBookVerse(db,bookCode,edition,s.bookPositions?.[bookPositionKey(bookCode,edition)])
   useLayoutEffect(()=>{if(current&&(s.id!==current.id||s.lang!==edition||s.bookPositions?.[bookPositionKey(bookCode,edition)]!==current.id))rememberBookVerse(current,edition)},[current,edition,bookCode,s.id,s.lang,s.bookPositions,rememberBookVerse])
-  const pageRef=useRef(null),touch=useRef(null)
-  const pageIdentity=leaf?.anchor||(intro?'intro':'cover')
+  const pageRef=useRef(null),touch=useRef(null),lastSwipe=useRef(0),menuScroll=useRef(null)
+  const [controls,setControls]=useState(false)
+  const pageIdentity=edition+':'+(leaf?.anchor||(intro?'intro':'cover'))
   // Reset scroll only on an explicit new leaf, not when moving the verse
   // anchor within a leaf or returning from a nested Study panel.
-  const lastPage=useRef(pageIdentity)
-  useLayoutEffect(()=>{if(lastPage.current!==pageIdentity){lastPage.current=pageIdentity;pageRef.current?.closest('.scroll')?.scrollTo({top:0,behavior:'instant'});pageRef.current?.focus({preventScroll:true})}},[pageIdentity])
+  const lastPage=useRef(null)
+  useLayoutEffect(()=>{
+    if(lastPage.current===pageIdentity)return
+    const initial=lastPage.current===null
+    lastPage.current=pageIdentity
+    menuScroll.current=null
+    if(leaf)setControls(false)
+    const page=pageRef.current,sc=page?.closest('.scroll')
+    if(!sc)return
+    sc.scrollTo({top:0,behavior:'instant'})
+    // Direct entry into a middle verse retains its exact position, rather
+    // than silently jumping the visible reading to the beginning of the leaf.
+    if(current&&leaf?.rows[0]?.id!==current.id){
+      const selected=Array.from(page.querySelectorAll('[data-verse]')).find(el=>el.dataset.verse===current.id)
+      if(selected)sc.scrollTop+=selected.getBoundingClientRect().top-sc.getBoundingClientRect().top-12
+    }
+    if(!initial)page.focus({preventScroll:true})
+  },[pageIdentity])
+  useLayoutEffect(()=>{
+    if(menuScroll.current===null)return
+    const sc=pageRef.current?.closest('.scroll')
+    if(!sc)return
+    if(controls)sc.scrollTo({top:0,behavior:'instant'})
+    else{sc.scrollTo({top:menuScroll.current,behavior:'instant'});menuScroll.current=null}
+  },[controls])
+  function toggleControls(){
+    if(!leaf)return
+    if(!controls)menuScroll.current=pageRef.current?.closest('.scroll')?.scrollTop??0
+    setControls(value=>!value)
+  }
   function anchor(row){
     if(!row?.[edition]||!exactBookVerse(db,bookCode,edition,row.id))return
     rememberBookVerse(row,edition)
@@ -38,25 +79,62 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target!==pageRef.current)return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
   }
+  function cancelTouch(){touch.current=null;lastSwipe.current=Date.now()}
+  // A second finger may land outside the article (e.g. over the header).
+  // Capture document touchstart only while this Book panel is mounted.
+  useLayoutEffect(()=>{
+    const cancelMulti=e=>{if(e.touches.length!==1)cancelTouch()}
+    document.addEventListener('touchstart',cancelMulti,{capture:true,passive:true})
+    return ()=>document.removeEventListener('touchstart',cancelMulti,true)
+  },[])
   function start(e){
-    touch.current=e.touches.length===1&&!e.target.closest('button,a,input,select,textarea,[contenteditable]')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null
+    if(e.touches.length!==1||e.target.closest('button,a,input,select,textarea,[contenteditable],[role=button]')||window.getSelection()?.toString()){
+      touch.current=null;return
+    }
+    const t=e.touches[0]
+    touch.current={id:t.identifier,x:t.clientX,y:t.clientY,maxY:0}
+  }
+  function track(e){
+    const a=touch.current,t=e.touches[0]
+    if(!a)return
+    if(e.touches.length!==1||t.identifier!==a.id){cancelTouch();return}
+    a.maxY=Math.max(a.maxY,Math.abs(t.clientY-a.y))
   }
   function finish(e){
-    const a=touch.current,b=e.changedTouches[0];touch.current=null
-    if(!a||!b||window.getSelection()?.toString())return
+    const a=touch.current,b=e.changedTouches[0]
+    touch.current=null
+    if(!a||!b||e.touches.length||e.changedTouches.length!==1||b.identifier!==a.id||window.getSelection()?.toString())return
     const dx=a.x-b.clientX,dy=a.y-b.clientY
-    if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.7)move(dx>0?1:-1)
+    if(Math.max(Math.abs(dx),Math.abs(dy),a.maxY)>30)lastSwipe.current=Date.now()
+    const direction=chapterSwipeDirection(dx,dy,a.maxY)
+    if(direction)move(direction)
+  }
+  function pageTap(e){
+    if(!leaf||Date.now()-lastSwipe.current<350||e.defaultPrevented||e.target.closest('button,a,input,textarea,select')||window.getSelection()?.toString())return
+    const rect=pageRef.current.getBoundingClientRect(),edge=Math.min(28,rect.width*.1)
+    const x=e.clientX-rect.left
+    if(x<edge)move(-1)
+    else if(x>rect.width-edge)move(1)
+    else if(e.target===pageRef.current||e.target.closest('.book-chapter-title,.book-scripture'))toggleControls()
   }
   const title=book?.name||'Book'
   const pageLabel=leaf?leaf.rows[0].ref+(leaf.rows.length>1?'–'+leaf.rows.at(-1).n:''):null
-  return <Sheet title="Book reading" wide>
+  const toolbarVisible=!leaf||controls
+  const turns=<nav className="book-turns" aria-label="Turn book pages">
+    <button className="pill" aria-label="Previous page" disabled={cover} onClick={()=>move(-1)}><ChevronLeft/><span>Previous</span></button>
+    <div className="book-page-status" role="status">{cover?'Cover':intro?'Introduction':<><span>{current?.ref} · {edition.toUpperCase()}</span><small>Page {index+1} of {leaves.length}</small></>}</div>
+    <button className="pill" aria-label="Next page" disabled={!leaves.length||index===leaves.length-1} onClick={()=>move(1)}><span>Next</span><ChevronRight/></button>
+  </nav>
+  return <Sheet title="Book reading" wide headerControl={leaf?<button className="icon book-controls-toggle" type="button" aria-label="Reading controls" aria-expanded={controls} aria-controls="book-controls" onClick={toggleControls}><SlidersHorizontal/></button>:null} footer={turns}>
     <section className="book-reader" aria-label={title+' book reading'}>
-      <header className="book-reader-toolbar">
+      <div className="book-controls-panel" id="book-controls" hidden={!toolbarVisible}><header className="book-reader-toolbar">
         <button className="pill" onClick={()=>open('picker',{pickBook:bookCode,pickEdition:edition,pickVerse:null,pickChapter:leaf?.chapter??1})}>Choose book or passage</button>
         <label>Bible edition<select value={edition} onChange={e=>amend({bookEdition:e.target.value,bookAnchor:'cover'})}>{Object.entries(versions).map(([id,label])=><option key={id} value={id}>{id.toUpperCase()} · {label}{!bookAvailable(book,id)?' (unavailable)':''}</option>)}</select></label>
         <button className="pill" onClick={()=>open('appearance')}>Reading appearance</button>
       </header>
-      <article className={'book-leaf '+(cover?'book-cover':intro?'book-intro':'book-text-leaf')} ref={pageRef} tabIndex={0} onKeyDown={keydown} onTouchStart={start} onTouchEnd={finish} onTouchCancel={()=>{touch.current=null}} aria-label={cover?title+' cover':intro?title+' introduction':pageLabel}>
+      {leaf&&controls&&<div className="book-reader-context"><p className="small"><strong>Selected:</strong> {current?.ref} · {edition.toUpperCase()}</p><div className="actions"><button className="pill" onClick={()=>returnFromBook(current,edition,'verse')}>Read selected verse</button><button className="pill" onClick={()=>returnFromBook(current,edition,'chapter')}>Read selected chapter</button><button className="pill" onClick={()=>open('study',{verse:current.id,edition})}>Study selected verse</button></div><p className="small book-controls-help">Pages keep complete verses. Use arrows, swipe or tap the edges. Scroll if a long verse needs more space.</p></div>}
+      </div>
+      <article className={'book-leaf '+(cover?'book-cover':intro?'book-intro':'book-text-leaf')} ref={pageRef} tabIndex={0} onKeyDown={keydown} onTouchStart={start} onTouchMove={track} onTouchEnd={finish} onClick={pageTap} onTouchCancel={cancelTouch} aria-label={cover?title+' cover':intro?title+' introduction':pageLabel}>
         {cover?<><div className="book-cover-border"><span className="book-cover-kicker">Mappa Verbi · Scripture</span><BookOpen className="book-cover-emblem" aria-hidden="true"/><h3>{title}</h3><div className="book-cover-divider" aria-hidden="true"/><p>{versions[edition]}</p><span>{leaves.length?book.chapters.filter(c=>c.rows.some(r=>r[edition])).length+' chapters · '+leaves.length+' reading pages':'Not present in this edition'}</span></div>
             <div className="book-cover-actions">
               {leaves.length?<><button className="primary" onClick={()=>anchor(leaves[0].rows[0])}>Begin reading <ChevronRight/></button>{resume&&<button className="pill" onClick={()=>anchor(resume)}>Resume at {resume.ref}</button>}</>:<p role="status">This book is unavailable in {edition.toUpperCase()}. Choose another edition.</p>}
@@ -69,13 +147,7 @@ export default function BookReader({bookCode,bookEdition,bookAnchor='cover'}){
           </div>
         </>}
       </article>
-      {leaf&&<div className="book-reader-context"><p className="small"><strong>Selected:</strong> {current?.ref} · {edition.toUpperCase()}</p><div className="actions"><button className="pill" onClick={()=>go(current,edition)}>Read selected verse</button><button className="pill" onClick={()=>open('study',{verse:current.id,edition})}>Study selected verse</button></div></div>}
-      <nav className="book-turns" aria-label="Turn book pages">
-        <button className="pill" disabled={cover} onClick={()=>move(-1)}><ChevronLeft/>Previous page</button>
-        <div className="book-page-status" role="status">{cover?'Cover':intro?'Introduction':'Page '+(index+1)+' of '+leaves.length}</div>
-        <button className="pill" disabled={!leaves.length||index===leaves.length-1} onClick={()=>move(1)}>Next page<ChevronRight/></button>
-      </nav>
-      {leaf&&<p className="book-page-guide small">{pageLabel} · Logical reading leaves keep complete verses. Scroll for all text, swipe horizontally or use the page buttons. Focus the leaf for Left/Right arrows. {index===leaves.length-1?'End of book.':''}</p>}
+      {leaf&&index===leaves.length-1&&<p className="book-page-guide small">End of book.</p>}
     </section>
   </Sheet>
 }

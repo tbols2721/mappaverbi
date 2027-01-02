@@ -12,7 +12,7 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
       await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption('John')
       await b('Open book',picker).click();await book.getByRole('heading',{name:'John',exact:true}).waitFor()
       assert.match(p.url(),/#book\/John\/drc\/cover$/)
-      const layout=await book.locator('.book-reader').evaluate(e=>{const a=e.querySelector('.book-reader-toolbar').getBoundingClientRect(),b=e.querySelector('.book-leaf').getBoundingClientRect(),c=e.querySelector('.book-turns').getBoundingClientRect();return [a.bottom,b.top,b.bottom,c.top]})
+      const layout=await book.locator('.book-reader').evaluate(e=>{const a=e.querySelector('.book-reader-toolbar').getBoundingClientRect(),b=e.querySelector('.book-leaf').getBoundingClientRect(),c=e.closest('.sheet').querySelector('.book-turns').getBoundingClientRect(),sc=e.closest('.scroll').getBoundingClientRect();return [a.bottom,b.top,sc.bottom,c.top]})
       assert.ok(layout[0]<=layout[1]&&layout[2]<=layout[3],JSON.stringify(layout))
       if(screenshots)await p.screenshot({path:'test-results/book-cover-'+width+'.png'})
       await b('Optional introduction',book).click()
@@ -24,6 +24,7 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
       const first=await book.locator('[data-verse]').last().getAttribute('data-verse')
       const lastRef='John 1:'+first.split('.').at(-1)
       await b('Select '+lastRef,book).click();assert.match(p.url(),new RegExp(first.replaceAll('.','\\.')+'$'))
+      await b('Reading controls',book).click()
       await b('Study selected verse',book).click()
       const study=p.getByRole('dialog',{name:'Bible study',exact:true});await study.waitFor();assert.match(p.url(),/#study\/John\.1\./)
       await b('Back',study).click();await book.locator('[aria-current=true]').waitFor();assert.equal(await book.locator('[aria-current=true]').getAttribute('aria-label'),'Select '+lastRef)
@@ -42,6 +43,7 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
       assert.match(p.url(),new RegExp('#'+saved.replaceAll('.','\\.')+'/drc$'))
       await b('John '+saved.split('.')[1]+':'+saved.split('.')[2]).click();await b('Open book',picker).click()
       await b('Resume at John '+saved.split('.')[1]+':'+saved.split('.')[2],book).click();assert.match(p.url(),new RegExp(saved.replaceAll('.','\\.')+'$'))
+      await b('Reading controls',book).click()
       const edition=book.getByRole('combobox',{name:'Bible edition',exact:true})
       await edition.selectOption('vul');await book.getByRole('heading',{name:'John',exact:true}).waitFor();assert.match(p.url(),/#book\/John\/vul\/cover$/)
       await b('Begin reading',book).click();assert.equal(await book.locator('.book-scripture').getAttribute('lang'),'la')
@@ -72,7 +74,7 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
       return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),alpha:bg[3],image:css.backgroundImage}
     })
     for(const theme of ['Valley','Paper','Night']){
-      await d.getByRole('button',{name:'Reading appearance',exact:true}).click();const a=v.getByRole('dialog',{name:'Reading appearance',exact:true});await a.getByRole('button',{name:theme,exact:true}).click();await a.getByRole('button',{name:'Back',exact:true}).click()
+      await d.getByRole('button',{name:'Reading controls',exact:true}).click();await d.getByRole('button',{name:'Reading appearance',exact:true}).click();const a=v.getByRole('dialog',{name:'Reading appearance',exact:true});await a.getByRole('button',{name:theme,exact:true}).click();await a.getByRole('button',{name:'Back',exact:true}).click()
       await verse.waitFor();const metric=await measure();assert.ok(metric.ratio>=4.5&&metric.alpha===255&&metric.image==='none',JSON.stringify({theme,metric}));console.log('Book opaque Scripture contrast',theme,metric.ratio.toFixed(2))
     }
     await v.goto(url+'#book/Acts/cpdv/Acts.20.7')
@@ -90,4 +92,155 @@ export async function checkBookReading(browser,url,{screenshots=false}={}){
     await long.scrollIntoViewIfNeeded();if(screenshots)await v.screenshot({path:'test-results/book-long-320-200.png'})
     console.log('Exact long CPDV verse, 200% reflow and real vertical touch scroll without page turn passed')
   }finally{await contrast.close()}
+}
+
+export async function checkDirectBookReading(browser,url,{screenshots=false}={}){
+ for(const [width,height] of [[393,852],[320,640],[844,390]]){
+  const c=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce'}),p=await c.newPage()
+  try{
+   await p.goto(url+'#Gen.34.7/cpdv')
+   const reader=p.getByRole('group',{name:'Reading view',exact:true}),d=p.getByRole('dialog',{name:'Book reading',exact:true})
+   await reader.getByRole('button',{name:'Book',exact:true}).click()
+   await d.locator('[aria-current=true]').waitFor()
+   assert.match(p.url(),/#book\/Gen\/cpdv\/Gen\.34\.7$/)
+   assert.equal(await d.locator('[aria-current=true]').getAttribute('aria-label'),'Select Genesis 34:7')
+   assert.equal(await d.locator('[data-verse="Gen.34.7"] span').textContent(),db.get('Gen.34.7').cpdv)
+   assert.equal(await d.getByRole('button',{name:'Reading controls',exact:true}).getAttribute('aria-expanded'),'false')
+   const metrics=await d.evaluate(el=>{const r=el.getBoundingClientRect(),s=el.querySelector('.scroll').getBoundingClientRect(),f=el.querySelector('.book-turns').getBoundingClientRect(),h=el.querySelector('.sheet-head').getBoundingClientRect();return {r:[r.x,r.y,r.width,r.height],headBottom:h.bottom,scrollTop:s.top,scrollBottom:s.bottom,footerTop:f.top,footerBottom:f.bottom}})
+   assert.ok(metrics.r[2]>=width-2&&metrics.r[3]>=height-2,JSON.stringify(metrics))
+   assert.ok(metrics.headBottom<=metrics.scrollTop+1&&metrics.scrollBottom<=metrics.footerTop+1&&metrics.footerBottom<=height+1,JSON.stringify(metrics))
+   if(screenshots)await p.screenshot({path:'test-results/book-direct-'+width+'x'+height+'.png'})
+   const before=await d.locator('.scroll').evaluate(e=>e.scrollTop)
+   await d.getByRole('button',{name:'Reading controls',exact:true}).click()
+   await d.getByRole('button',{name:'Read selected chapter',exact:true}).waitFor()
+   await d.getByRole('button',{name:'Reading controls',exact:true}).click()
+   assert.ok(Math.abs(await d.locator('.scroll').evaluate(e=>e.scrollTop)-before)<3)
+   await d.getByRole('button',{name:'Next page',exact:true}).click()
+   const first=await d.locator('[data-verse]').first().getAttribute('data-verse')
+   assert.notEqual(first,'Gen.34.7')
+   // Left edge (inside safe reading area, away from buttons) moves exactly one leaf.
+   const leaf=d.locator('.book-leaf'),box=await leaf.boundingBox(),sc=await d.locator('.scroll').boundingBox()
+   const y=Math.min(sc.y+sc.height-10,Math.max(sc.y+10,box.y+12))
+   await p.touchscreen.tap(box.x+5,y)
+   await d.locator('[data-verse="Gen.34.7"]').waitFor()
+   const right=await leaf.boundingBox(),view=await d.locator('.scroll').boundingBox()
+   await p.touchscreen.tap(right.x+right.width-5,Math.min(view.y+view.height-10,Math.max(view.y+10,right.y+12)))
+   assert.equal(await d.locator('[data-verse]').first().getAttribute('data-verse'),first)
+   await d.getByRole('button',{name:'Previous page',exact:true}).click()
+   await d.getByRole('button',{name:'Select Genesis 34:7',exact:true}).click()
+   await d.getByRole('button',{name:'Reading controls',exact:true}).click()
+   await d.getByRole('button',{name:'Read selected chapter',exact:true}).click()
+   await p.locator('.reader--chapter [data-selected=true]').waitFor()
+   assert.equal(await p.locator('.reader--chapter [data-selected=true]').getAttribute('data-verse-id'),'Gen.34.7')
+   assert.match(p.url(),/#Gen\.34\.7\/cpdv$/)
+   await reader.getByRole('button',{name:'Book',exact:true}).click()
+   await d.locator('[aria-current=true]').waitFor()
+   if(width===320){
+    await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+    assert.ok(await d.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+2))
+    for(const label of ['Close','Reading controls','Previous page','Next page']){
+      const b=await d.getByRole('button',{name:label,exact:true}).boundingBox()
+      assert.ok(b.width>=44&&b.height>=44&&b.x>=0&&b.y>=0&&b.x+b.width<=width+1&&b.y+b.height<=height+1,JSON.stringify({label,b}))
+    }
+    const exact=d.locator('[data-verse="Gen.34.7"] span')
+    assert.equal(await exact.textContent(),db.get('Gen.34.7').cpdv)
+    await exact.scrollIntoViewIfNeeded()
+    if(screenshots)await p.screenshot({path:'test-results/book-direct-320-200.png'})
+   }
+   await d.getByRole('button',{name:'Reading controls',exact:true}).click()
+   await d.getByRole('button',{name:'Read selected verse',exact:true}).click()
+   await p.locator('.reader:not(.reader--chapter) .verse').waitFor()
+   assert.match(p.url(),/#Gen\.34\.7\/cpdv$/)
+   if(width===393){
+    await reader.getByRole('button',{name:'Book',exact:true}).click()
+    await d.locator('[aria-current=true]').waitFor()
+    const session=await c.newCDPSession(p)
+    try{
+     const leaf=d.locator('.book-leaf'),r=await leaf.boundingBox(),sc=await d.locator('.scroll').boundingBox()
+     const x=r.x+r.width*.78,y=Math.max(sc.y+110,Math.min(sc.y+sc.height-80,r.y+180))
+     const initial=await p.evaluate(()=>location.hash)
+     // Second finger explicitly begins in the header, outside the article.
+     // The first touch must never navigate when the multi-touch gesture ends.
+     await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]})
+     await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1},{x:40,y:22,id:2}]})
+     await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-125,y,id:1},{x:60,y:25,id:2}]})
+     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+     assert.equal(await p.evaluate(()=>location.hash),initial)
+     // A trajectory with a substantial vertical excursion cannot become a
+     // horizontal page turn merely by ending at the original Y coordinate.
+     await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:3}]})
+     for(const [dx,dy] of [[-20,-20],[-50,-75],[-100,-40],[-130,0]])await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx,y:y+dy,id:3}]})
+     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+     assert.equal(await p.evaluate(()=>location.hash),initial)
+    }finally{await session.detach()}
+   }
+  }finally{await c.close()}
+  console.log('Direct Book, fixed page controls, edge turn and exact cross-view return passed',width,height)
+ }
+}
+
+export async function checkBookModeReturn(browser,url){
+ for(const mode of ['study','deep','research']){
+  const c=await browser.newContext({viewport:{width:1440,height:920},reducedMotion:'reduce'}),p=await c.newPage()
+  try{
+   await p.goto(url+'#John.3.16/drc')
+   const modeLabel={study:'Study',deep:'Deep study',research:'Research'}[mode]
+   await p.getByRole('group',{name:'Reading mode',exact:true}).getByRole('button',{name:modeLabel,exact:true}).click()
+   await p.waitForFunction(m=>document.querySelector('.app')?.dataset.mode===m,mode)
+   if(mode==='research'){
+    const original=await p.evaluate(()=>location.hash)
+    const current=p.locator('.research-desk .choose-reference')
+    await current.waitFor();const originalRef=await current.textContent()
+    // Actual nested legacy library entry from Research. Ordinary Back must
+    // restore the Research root, not switch modes or replace its anchor.
+    await p.getByRole('button',{name:'Bible',exact:true}).click()
+    const library=p.getByRole('dialog',{name:'Sacred Scripture',exact:true})
+    await library.getByRole('button',{name:/Read a book Cover/}).click()
+    const picker=p.getByRole('dialog',{name:'Choose a passage',exact:true})
+    await picker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption('cpdv')
+    await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption('Gen')
+    await picker.getByRole('button',{name:'Open book',exact:true}).click()
+    const nested=p.getByRole('dialog',{name:'Book reading',exact:true})
+    await nested.getByRole('button',{name:'Begin reading',exact:true}).click()
+    assert.match(p.url(),/#book\/Gen\/cpdv\/Gen\.1\.1$/)
+    await nested.getByRole('button',{name:'Back',exact:true}).click()
+    await picker.getByRole('button',{name:'Back',exact:true}).click()
+    await library.getByRole('button',{name:'Back',exact:true}).click()
+    await current.waitFor()
+    assert.equal(await p.locator('.app').getAttribute('data-mode'),'research')
+    assert.equal(await p.evaluate(()=>location.hash),original)
+    assert.equal(await current.textContent(),originalRef)
+   }
+   // This legacy deep-link is valid independent of the currently selected reading mode.
+   await p.evaluate(()=>location.hash='#book/Gen/cpdv/Gen.34.7')
+   const book=p.getByRole('dialog',{name:'Book reading',exact:true})
+   await book.locator('[aria-current=true]').waitFor()
+   assert.equal(await p.locator('.app').getAttribute('data-mode'),mode)
+   assert.equal(await book.locator('[aria-current=true]').getAttribute('aria-label'),'Select Genesis 34:7')
+   await book.getByRole('button',{name:'Reading controls',exact:true}).click()
+   await book.getByRole('button',{name:'Read selected chapter',exact:true}).click()
+   await p.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='read')
+   await p.locator('.reader--chapter [data-selected=true]').waitFor()
+   assert.equal(await p.locator('.reader--chapter [data-selected=true]').getAttribute('data-verse-id'),'Gen.34.7')
+   assert.match(p.url(),/#Gen\.34\.7\/cpdv$/)
+   // Opening and closing Book again preserves the ordinary Read anchor and view.
+   await p.getByRole('group',{name:'Reading view',exact:true}).getByRole('button',{name:'Book',exact:true}).click()
+   await book.getByRole('button',{name:'Close',exact:true}).click()
+   await p.locator('.reader--chapter [data-selected=true]').waitFor()
+   assert.equal(await p.locator('.reader--chapter [data-selected=true]').getAttribute('data-verse-id'),'Gen.34.7')
+   assert.match(p.url(),/#Gen\.34\.7\/cpdv$/)
+   // Repeat explicit Verse action from the legacy non-Read origin.
+   await p.getByRole('group',{name:'Reading mode',exact:true}).getByRole('button',{name:modeLabel,exact:true}).click()
+   await p.waitForFunction(m=>document.querySelector('.app')?.dataset.mode===m,mode)
+   await p.evaluate(()=>location.hash='#book/Gen/cpdv/Gen.34.7')
+   await book.locator('[aria-current=true]').waitFor()
+   await book.getByRole('button',{name:'Reading controls',exact:true}).click()
+   await book.getByRole('button',{name:'Read selected verse',exact:true}).click()
+   await p.waitForFunction(()=>document.querySelector('.app')?.dataset.mode==='read')
+   await p.locator('.reader:not(.reader--chapter) .verse').waitFor()
+   assert.match(p.url(),/#Gen\.34\.7\/cpdv$/)
+   assert.equal(await p.locator('h1.verse').textContent(),db.get('Gen.34.7').cpdv)
+  }finally{await c.close()}
+  console.log('Explicit Book return from '+mode+' enters exact Read Chapter/Verse, ordinary Close preserves position')
+ }
 }
