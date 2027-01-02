@@ -37,12 +37,16 @@ test('history is unique, dated, descending, exact repository notes',()=>{
 })
 
 test('every unpublished version is unique, explained, and never represented as a release',()=>{
- const entry=config.skippedVersions[0]
+ const [latest,entry]=config.skippedVersions
+ assert.equal(config.skippedVersions.length,2)
+ assert.equal(latest.versionCode,1050);assert.equal(latest.source,'ad44b45e5cc01c59a49373d0da1477c064233d1f')
  assert.equal(entry.versionCode,1049);assert.equal(entry.source,'55325e1702dd60885a141d5d0579195ce794bd72')
- assert.ok(config.history.every(e=>e.versionCode!==1049))
+ assert.ok(config.history.every(e=>![1049,1050].includes(e.versionCode)))
  const badCases=[
   d=>delete d.skippedVersions,d=>d.skippedVersions=[],d=>d.skippedVersions.push({...entry}),
-  d=>d.skippedVersions[0].versionCode=1048,d=>d.skippedVersions[0].versionCode=1050,
+  d=>d.skippedVersions[0].versionCode=1048,d=>d.skippedVersions[0].versionCode=d.current.versionCode,
+  d=>d.skippedVersions.shift(),d=>d.skippedVersions.pop(),d=>d.skippedVersions.reverse(),
+  d=>d.skippedVersions[0].versionCode=1049,d=>d.skippedVersions[0].source=entry.source,
   d=>d.skippedVersions[0].versionCode=1049.5,d=>d.skippedVersions[0].versionCode='1049',
   d=>d.skippedVersions[0].source=[entry.source],d=>d.skippedVersions[0].source=d.history[0].source,
   d=>d.skippedVersions[0].source='not-a-commit',d=>d.skippedVersions[0].reason='https://example.test',
@@ -52,10 +56,13 @@ test('every unpublished version is unique, explained, and never represented as a
  for(const change of badCases){const d=structuredClone(config);change(d);assert.throws(()=>validateChangelog(d))}
  const prior=structuredClone(config)
  prior.schema=1;delete prior.skippedVersions
- prior.current={...prior.current,versionCode:1048};prior.history.shift()
+ const historic=prior.history.find(e=>e.versionCode===1048)
+ prior.current={versionCode:historic.versionCode,title:historic.title,changes:historic.changes};prior.history=prior.history.filter(e=>e.versionCode<1048)
  assert.doesNotThrow(()=>validateChangelog(prior))
- assert.throws(()=>buildChangelog(config,{...env,MAPPAVERBI_BUILD_SOURCE:entry.source},git),/skipped source/)
  const markdown=renderRepository(config)
- assert.ok(markdown.includes('1.0.1049 — Not published.'))
- assert.ok(!markdown.includes('/releases/tag/android-v1.0.1049'))
+ for(const skip of config.skippedVersions){
+  assert.throws(()=>buildChangelog(config,{...env,MAPPAVERBI_BUILD_SOURCE:skip.source},git),/skipped source/)
+  assert.ok(markdown.includes('1.0.'+skip.versionCode+' — Not published.'))
+  assert.ok(!markdown.includes('/releases/tag/android-v1.0.'+skip.versionCode))
+ }
 })

@@ -2,7 +2,7 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1050,
+    "versionCode": 1051,
     "title": "Read the Jewish Bible",
     "changes": [
       {
@@ -19,7 +19,7 @@
       },
       {
         "category": "Reliability",
-        "text": "The release acceptance test now verifies that the Tanakh note save control is reachable on the native reader."
+        "text": "The native Android acceptance test now handles fractional WebView layout rounding while requiring the same visible save action, trusted touch and persisted note verification."
       }
     ]
   },
@@ -137,6 +137,11 @@
     }
   ],
   "skippedVersions": [
+    {
+      "versionCode": 1050,
+      "source": "ad44b45e5cc01c59a49373d0da1477c064233d1f",
+      "reason": "The native Android acceptance check stopped before the note action because fractional layout rounding exceeded its strict edge check. No Android release was published."
+    },
     {
       "versionCode": 1049,
       "source": "55325e1702dd60885a141d5d0579195ce794bd72",
