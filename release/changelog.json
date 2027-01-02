@@ -2,28 +2,49 @@
   "schema": 1,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1048,
-    "title": "Read like a book",
+    "versionCode": 1049,
+    "title": "Read the Jewish Bible",
     "changes": [
       {
         "category": "Reading",
-        "text": "Open Book directly from the current verse or chapter for a distraction-free full reading page. Turn with page controls, edge taps, horizontal swipes or keyboard arrows."
+        "text": "Open the public-domain JPS 1917 Jewish Bible, with native verse numbers, 24 traditional books in 39 component sections, and offline search."
       },
       {
-        "category": "Reading",
-        "text": "Swipe horizontally in Chapter to move to the next or previous available chapter in the same edition. Vertical reading scroll, text selection and notes remain independent."
-      },
-      {
-        "category": "Accessibility",
-        "text": "Book page lengths adapt to the screen and reading font size. Longer verses remain complete and scrollable, with the passage and edition visible in the footer."
+        "category": "Sources",
+        "text": "Explore six selected source-cited Tanakh notes and seven reviewed native-to-KJV reference links. Other alignments remain explicitly unavailable."
       },
       {
         "category": "Reliability",
-        "text": "Return to the exact selected verse and edition from Book without changing saved notes or marking chapters read."
+        "text": "Keep Tanakh notes, bookmarks, reading position and backups separate from the existing five-edition journal. Failed saves retain unsaved text for export or explicit discard."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1048,
+      "source": "a9ee2ab09a24ec02749726d663f9e5bd899341ae",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T01:00:56Z",
+      "title": "Read like a book",
+      "changes": [
+        {
+          "category": "Reading",
+          "text": "Open Book directly from the current verse or chapter for a distraction-free full reading page. Turn with page controls, edge taps, horizontal swipes or keyboard arrows."
+        },
+        {
+          "category": "Reading",
+          "text": "Swipe horizontally in Chapter to move to the next or previous available chapter in the same edition. Vertical reading scroll, text selection and notes remain independent."
+        },
+        {
+          "category": "Accessibility",
+          "text": "Book page lengths adapt to the screen and reading font size. Longer verses remain complete and scrollable, with the passage and edition visible in the footer."
+        },
+        {
+          "category": "Reliability",
+          "text": "Return to the exact selected verse and edition from Book without changing saved notes or marking chapters read."
+        }
+      ]
+    },
     {
       "versionCode": 1047,
       "source": "3e3861f5c3b74cd75fe2a4630f3e83c94d54d3ec",

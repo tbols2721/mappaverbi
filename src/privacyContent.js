@@ -17,7 +17,7 @@ export const privacyContent=[
     'External citation and support links open only when you select them. Their destinations have separate privacy practices. Shared study links can identify the verse, topic or document you choose.'
   ]},
   {title:'Managing, keeping and removing your records',body:[
-    'Use Settings to export or import your journal and reading backup. Study Along completion and interface preferences are separate local records, not included in the journal backup. When present, mode and research workspace preferences are also separate; a user-selected research export may include the note for the current passage. Importing replaces the current journal data only after you confirm. Notes and bookmarks can be removed in the app.',
+    'Use Settings to export or import your journal and reading backup. Study Along completion and interface preferences are separate local records, not included in the journal backup. When present, the JPS 1917 Tanakh reader has a separate edition-native journal with reading position, notes and bookmarks. Export or import that journal from the Tanakh reader itself; it is not part of the legacy backup. Native Tanakh records use fixed app-private files to retain the last verified save. When present, mode and research workspace preferences are also separate; a user-selected research export may include the note for the current passage. Importing replaces the current journal data only after you confirm. Notes and bookmarks can be removed in the app.',
     'Local records remain until you remove or replace them, clear app/site data, or your platform removes them. For a full device-local reset, use your browser’s site-data controls or your device’s app-data controls. Export anything you want to keep first. Clearing browser data for the same origin can affect other pages or apps, and uninstalling may not remove copies that your platform or recipients kept.',
     'Android disables the app’s standard Android backup setting. Platform or device transfer behavior can differ; the developer cannot guarantee that every device copy or external backup is erased. The app cannot erase previously shared or exported files outside its storage.'
   ]},
@@ -27,7 +27,7 @@ export const privacyContent=[
 ]
 export const supportContent=[
   {title:'Getting help',body:[
-    'Mappa Verbi is a personal study application. For a problem, first update to the current release, or reload the web edition when connected. Export your local journal backup before clearing site or app data; it is not an encrypted backup and does not contain all separate preferences.',
+    'Mappa Verbi is a personal study application. For a problem, first update to the current release, or reload the web edition when connected. Export your local journal backup (and separate Tanakh backup, if used) before clearing site or app data; it is not an encrypted backup and does not contain all separate preferences.',
     'The public GitHub issue tracker is the designated route for bug reports and feature suggestions. Issues and comments are public. Report the app version, operating system or browser, the steps to reproduce the problem and the behavior you expected. Use a synthetic example. Do not post personal notes, religious information, backups, contact details, device identifiers or sensitive screenshots.'
   ],links:[['Public GitHub issue tracker','https://github.com/tbols2721/mappaverbi/issues'],['Project releases','https://github.com/tbols2721/mappaverbi/releases']]},
   {title:'Rights, sources and corrections',body:[
