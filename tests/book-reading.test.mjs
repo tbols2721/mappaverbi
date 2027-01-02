@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {loadCorpus} from '../cli/reader.mjs'
 import {versions} from '../src/scripture.js'
-import {bookAvailable,bookLeaves,leafIndex,exactBookVerse,validBookPositions} from '../src/bookReading.js'
+import {bookAvailable,bookLeaves,bookLeafBudget,leafIndex,exactBookVerse,validBookPositions} from '../src/bookReading.js'
 import {defaults,restore} from '../src/storage.js'
 import {inPage,addressFor} from '../src/routes.js'
 const db=loadCorpus()
@@ -53,4 +53,21 @@ test('resume exact book/edition and route anchor, old backups accepted, malforme
   }
   assert.deepEqual(inPage(db,'#book/Ps/kjv/Tob.1.1'),{name:'bookReader',bookCode:'Ps',bookEdition:'kjv',bookAnchor:'cover'})
   assert.equal(inPage(db,'#book/__proto__/kjv/cover'),null)
+})
+
+test('Phone, landscape and large-font budgets conserve every exact edition row',()=>{
+ for(const [w,h,font] of [[393,852,18.88],[320,640,18.88],[844,390,20],[320,640,38]]){
+  const budget=bookLeafBudget(w,h,font)
+  assert.ok(budget.maxWords<=210&&budget.maxVerses<=10)
+  for(const book of db.books)for(const edition of Object.keys(versions)){
+   const expected=book.chapters.flatMap(c=>c.rows).filter(r=>r[edition])
+   const leaves=bookLeaves(book,edition,budget)
+   assert.deepEqual(leaves.flatMap(p=>p.rows),expected)
+   for(const page of leaves){
+    assert.ok(page.rows.length<=budget.maxVerses)
+    assert.ok(page.rows.length===1||page.rows.reduce((n,r)=>n+r[edition].trim().split(/\s+/u).length,0)<=budget.maxWords)
+   }
+  }
+ }
+ assert.ok(bookLeafBudget(320,640,38).maxWords<bookLeafBudget(393,852,18.88).maxWords)
 })

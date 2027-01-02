@@ -1,6 +1,6 @@
 # Read mode: chapter and source notes
 
-The scenic Read screen has a local Verse / Chapter choice beneath the passage and edition picker. Chapter mode scrolls the selected edition's actual chapter and highlights the current native verse. Select a verse number to change the anchor; switch back to Verse without changing the edition or reference. The existing Read chapter footer and study navigation remain available. The selected Verse/Chapter layout is a session preference; the small Notes on/off preference persists separately in local storage. Neither changes journal data.
+The scenic Read screen has a local Verse / Chapter / Book choice beneath the passage and edition picker. Chapter mode scrolls the selected edition's actual chapter and highlights the current native verse. Select a verse number to change the anchor; switch back to Verse or open Book without changing the edition or reference. In Chapter, swipe left/right on Scripture or use the chapter arrows to move to the first native verse of the next/previous available chapter. Vertical scrolling, note taps, text selection and pinch zoom stay separate. Turning chapters never marks them read; use the explicit chapter progress control. The existing Read chapter footer and study navigation remain available. The selected Verse/Chapter layout is a session preference; the small Notes on/off preference persists separately in local storage. Neither changes journal data.
 
 ## Source notes
 

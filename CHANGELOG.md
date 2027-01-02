@@ -4,12 +4,23 @@ Generated from release/changelog.json. Update the canonical JSON, then run node 
 
 Current entry is an unpublished candidate until the matching protected-main release succeeds. Historic dates are confirmed Android publication dates (UTC). Web and iPhone distribution are separately verified.
 
-## 1.0.1047 — Unpublished candidate
+## 1.0.1048 — Unpublished candidate
+
+Read like a book
+
+- **Reading:** Open Book directly from the current verse or chapter for a distraction-free full reading page. Turn with page controls, edge taps, horizontal swipes or keyboard arrows.
+- **Reading:** Swipe horizontally in Chapter to move to the next or previous available chapter in the same edition. Vertical reading scroll, text selection and notes remain independent.
+- **Accessibility:** Book page lengths adapt to the screen and reading font size. Longer verses remain complete and scrollable, with the passage and edition visible in the footer.
+- **Reliability:** Return to the exact selected verse and edition from Book without changing saved notes or marking chapters read.
+
+## 1.0.1047 — 2027-01-02
 
 See what changed
 
 - **App:** Open What's new in Settings to see this build and recent updates without an Internet connection.
 - **Reliability:** Android release notes and the in-app changelog use the same version-checked source.
+
+[Android release](https://github.com/tbols2721/mappaverbi/releases/tag/android-v1.0.1047) · [Source](https://github.com/tbols2721/mappaverbi/commit/3e3861f5c3b74cd75fe2a4630f3e83c94d54d3ec)
 
 ## 1.0.1046 — 2027-01-01
 

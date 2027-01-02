@@ -10,9 +10,23 @@ export async function checkReadingSize(browser,url){
  const button=(scope,name)=>scope.getByRole('button',{name,exact:true}),modes=scope=>scope.getByRole('group',{name:'Reading mode'})
  const px=async loc=>loc.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
  const size=async(scope,label,close)=>{await button(scope,'Reading appearance').click();const a=page.getByRole('dialog',{name:'Reading appearance',exact:true});await button(a.getByRole('group',{name:'Size'}),label).click();await button(a,close).click()}
- const meaningText=scope=>scope.locator('.meaning-summary p,.verse-meaning>p').filter({visible:true}).first()
- const meaningHeading=scope=>scope.locator('.meaning-heading h3,.verse-meaning>h3').filter({visible:true}).first()
- const studyMetrics=async(scope)=>[await px(scope.locator('.study-verse')),await px(meaningText(scope)),await px(meaningHeading(scope)),await px(scope.getByRole('group',{name:'Bible study section'}).getByRole('button').first())]
+ // Two independent lazy panels are present for this exact reference. The
+ // previous union locator could change identities during a Back transition:
+ // legacy Source-choice TL;DR at 19px vs expanded guide at 16px. Wait for and
+ // measure both exact identities instead of accepting whichever loads first.
+ const expanded=scope=>scope.locator('[data-verse-guide="john3-16"]').filter({visible:true}).first()
+ const meaningText=scope=>expanded(scope).locator(':scope>p:first-of-type')
+ const meaningHeading=scope=>expanded(scope).locator(':scope>h3')
+ const studyMetrics=async(scope)=>{
+  const text=meaningText(scope),heading=meaningHeading(scope)
+  const legacy=scope.locator('.meaning-summary p').filter({visible:true}).first()
+  const legacyHeading=scope.locator('.meaning-heading h3').filter({visible:true}).first()
+  for(const el of [text,heading,legacy,legacyHeading])await el.waitFor({state:'visible'})
+  assert.equal(await heading.textContent(),'What this verse means')
+  assert.match(await text.textContent(),/\S/)
+  assert.match(await legacy.textContent(),/\S/)
+  return [await px(scope.locator('.study-verse')),await px(text),await px(heading),await px(legacy),await px(legacyHeading),await px(scope.getByRole('group',{name:'Bible study section'}).getByRole('button').first())]
+ }
  const factor=(a,b,f)=>{for(let i=0;i<a.length-1;i++)assert.ok(Math.abs(b[i]-a[i]*f)<.2,`size ${a[i]} × ${f} != ${b[i]}`);assert.equal(a.at(-1),b.at(-1),'navigation control should retain default size')}
  const fit=async scope=>{assert.ok(await scope.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'horizontal overflow in reading area')}
  const body=()=>dialog.locator('.scroll')

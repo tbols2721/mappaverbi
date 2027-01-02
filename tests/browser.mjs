@@ -9,7 +9,7 @@ import {checkParchment} from './parchment-browser.mjs'
 import {checkReadAnnotations} from './read-annotations-browser.mjs'
 import {checkEntityProfileUI} from './entity-profile-ui.browser.mjs'
 import {checkEntityDossier} from './entity-dossier-browser.mjs'
-import {checkChapterReader} from './chapter-reader-browser.mjs'
+import {checkChapterReader,checkChapterSwipes} from './chapter-reader-browser.mjs'
 import {checkMeaningPilot} from './meaning-pilot-browser.mjs'
 import {checkVerseMeaning} from './verse-meaning-browser.mjs'
 import {checkReadingModes} from './reading-modes-browser.mjs'
@@ -27,7 +27,7 @@ import {checkBaptistAtlas} from './baptist-atlas-browser.mjs'
 import {checkPlaceReferences} from './place-references-browser.mjs'
 import {checkRomanContext} from './roman-context-browser.mjs'
 import {checkCompareOrder} from './compare-order-browser.mjs'
-import {checkBookReading} from './book-reading-browser.mjs'
+import {checkBookReading,checkDirectBookReading,checkBookModeReturn} from './book-reading-browser.mjs'
 import {checkAtlasSafeArea} from './atlas-safe-area-browser.mjs'
 import {checkRoadAtlas} from './road-atlas-browser.mjs'
 import { checkDictionaryInline,checkMaccabeanDiplomacy } from './dictionary-inline-browser.mjs'
@@ -537,6 +537,8 @@ try{
   await checkDictionary(browser,url)
   await checkCompareOrder(browser,url)
   await checkBookReading(browser,url)
+  await checkDirectBookReading(browser,url)
+  await checkBookModeReturn(browser,url)
   await checkAtlasSafeArea(browser,url)
   await checkRoadAtlas(browser,url)
   await checkParchment(browser,url)
@@ -544,6 +546,7 @@ try{
   await checkEntityProfileUI(browser,url)
   await checkEntityDossier(browser,url)
   if(!published)await checkChapterReader(browser,url)
+  await checkChapterSwipes(browser,url)
   await checkDictionaryInline(browser,url)
   await checkMaccabeanDiplomacy(browser,url)
   await checkRomanContext(browser,url)
