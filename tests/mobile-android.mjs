@@ -951,6 +951,31 @@ async function run(){
     await pick('Leviticus 26:46','cpdv','John','11','John.11.57','John 11:57')
     assert.deepEqual(externalRequests,[],'Leviticus expanded guides stay local')
   })
+  await stage('Numbers cross-chapter native offset, unavailable picker and Android Back offline',45000,async()=>{
+    async function pick(current,edition,book,chapter,ref,label){
+      await btn(current).click();const picker=page.getByRole('dialog',{name:'Choose a passage',exact:true})
+      await picker.getByRole('combobox',{name:'Bible edition',exact:true}).selectOption(edition)
+      await picker.getByRole('combobox',{name:'Book',exact:true}).selectOption(book)
+      await picker.getByRole('combobox',{name:'Chapter',exact:true}).selectOption(chapter)
+      const verse=picker.getByRole('combobox',{name:'Verse',exact:true})
+      if(edition==='drc'&&book==='Num'&&chapter==='11')assert.ok(await verse.locator('option[value="Num.11.35"]').evaluate(option=>option.disabled))
+      await verse.selectOption(ref);await btn('Read selected verse',picker).click()
+      await btn(label).waitFor();assert.equal(new URL(page.url()).hash,'#'+ref+'/'+edition)
+    }
+    await pick('John 11:57','drc','Num','11','Num.11.34','Numbers 11:34')
+    await pick('Numbers 11:34','drc','Num','13','Num.13.1','Numbers 13:1')
+    for(const [edition,ref,label] of [['drc','Num.13.1','Numbers 13:1'],['kjv','Num.12.16','Numbers 12:16']]){
+      if(edition==='kjv')await pick('Numbers 13:1','kjv','Num','12',ref,label)
+      await btn('Study').click();const study=page.getByRole('dialog',{name:'Bible study',exact:true})
+      const guide=study.getByRole('region',{name:'What this verse means'})
+      await guide.waitFor();assert.equal(await guide.getAttribute('data-verse-guide'),'numbers13-1')
+      assert.match(await guide.textContent(),new RegExp(label+' · '+edition.toUpperCase()))
+      await shell('input keyevent 4');await study.waitFor({state:'hidden'})
+      assert.equal(new URL(page.url()).hash,'#'+ref+'/'+edition)
+    }
+    await pick('Numbers 12:16','cpdv','John','11','John.11.57','John 11:57')
+    assert.deepEqual(externalRequests,[],'Numbers expanded guides stay local')
+  })
   await stage('Direct distraction-free Book reading, edition anchor and Android Back offline',45000,async()=>{
     if(await page.locator('.app').getAttribute('data-mode')!=='read'){
       await btn('Read',page.getByRole('group',{name:'Reading mode',exact:true})).click()

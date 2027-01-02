@@ -2,24 +2,45 @@
   "schema": 2,
   "introducedVersionCode": 1047,
   "current": {
-    "versionCode": 1055,
-    "title": "More reliable offline preparation",
+    "versionCode": 1056,
+    "title": "Study every verse of Numbers",
     "changes": [
       {
-        "category": "Reliability",
-        "text": "Prepare offline files in bounded groups and retry temporary server limits within a finite budget."
+        "category": "Study",
+        "text": "Explore 1,290 original source-reviewed guides across all 36 chapters of Numbers, with historical context, named interpretations where available and clear interpretive limits."
       },
       {
-        "category": "Reliability",
-        "text": "Keep the prior offline edition if the new edition cannot be completely verified. No partial update is marked ready."
+        "category": "Sources",
+        "text": "Preserve 6,440 exact selectable native edition references, including split and combined verses and cross-chapter offsets. Ten unavailable guide-edition combinations remain unmapped."
       },
       {
-        "category": "Distribution",
-        "text": "Separate online-only browser checks from offline preparation checks. The previous Android 1054 release was signed and its published web files matched, but its full published browser audit did not complete."
+        "category": "Reading",
+        "text": "Use the existing offline Study and Research views. Ordinary reading, Book, the Jewish Bible and saved journal stay separate."
       }
     ]
   },
   "history": [
+    {
+      "versionCode": 1055,
+      "source": "677e398da7f16caa927d732a14e874258cede701",
+      "sourceDate": "2027-01-02",
+      "publishedAt": "2027-01-02T06:48:24Z",
+      "title": "More reliable offline preparation",
+      "changes": [
+        {
+          "category": "Reliability",
+          "text": "Prepare offline files in bounded groups and retry temporary server limits within a finite budget."
+        },
+        {
+          "category": "Reliability",
+          "text": "Keep the prior offline edition if the new edition cannot be completely verified. No partial update is marked ready."
+        },
+        {
+          "category": "Distribution",
+          "text": "Separate online-only browser checks from offline preparation checks. The previous Android 1054 release was signed and its published web files matched, but its full published browser audit did not complete."
+        }
+      ]
+    },
     {
       "versionCode": 1054,
       "source": "df89b646b0efe8411e84438eddcfddfddac5cde1",

@@ -147,6 +147,35 @@ const leviticusChapter=(chapter,length)=>{
    status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed,publication:null}
  })
 }
+// Numbers compact native crosswalk, exhaustively checked against the independent
+// full ledger: no guessed alignment. English = KJV/WEB for these boundaries.
+const numbersLengths=[54,34,51,49,31,27,89,26,23,36,35,15,34,45,41,50,13,32,22,30,35,41,30,25,18,65,23,31,39,17,54,42,56,29,34,13]
+const numbersReviewArtifacts=[
+ ...Array(8).fill('0cab53fef778926ee400fc3b0d7527469d6fe832'),
+ '035dfa4a936003940b7f35dc52349aac01c0f568','f928991fa2182e7324aa10809b50bb90618cd1ae',
+ ...Array(4).fill('5e731172fae562b69551fac728a366346e398da0'),
+ ...Array(5).fill('0cab53fef778926ee400fc3b0d7527469d6fe832'),
+ ...Array(3).fill('5c61edb16a479490816c3ec87f148732f96ef600'),
+ ...Array(2).fill('19cbb662efb8d0423753c1fb7944b5303f3b1365'),
+ ...Array(3).fill('e1173469aee859afb9b6eb43478d0d50b2678f95'),
+ '4c53f93354b2c3f011e3a2d0f9197b3ec18995f9','5f5017ceabbda66d4746358e50301a014bfab348','4c53f93354b2c3f011e3a2d0f9197b3ec18995f9',
+ ...Array(6).fill('f4b6228d4a928b254b38dd75f869a087759b5fdb')
+]
+const numbersChapter=(chapter,length)=>{
+ const reviewed={date:'2027-01-02',artifact:numbersReviewArtifacts[chapter-1],scope:'Numbers '+chapter+' exact source receipt and native crosswalk review, including independently reviewed corrective postimages. Independent agent, not human scholarly or owner review.'}
+ const suffixes=Array.from({length},(_,i)=>i+1)
+ if(chapter===27)suffixes.splice(7,0,'8a')
+ return suffixes.map(n=>({id:'numbers'+chapter+'-'+n,book:'Num',shard:'numbers'+chapter,
+  refs:Object.fromEntries(meaningEditions.map(e=>{
+   const latin=latinEditions.has(e)
+   if(chapter===11&&n===35&&latin||chapter===20&&n===29&&!latin||chapter===27&&n===4&&latin)return [e,null]
+   if(chapter===27&&n==='8a')return [e,latin?'Num.27.7':null]
+   if(!latin&&chapter===13)return [e,n===1?'Num.12.16':'Num.13.'+(n-1)]
+   if(!latin&&chapter===30)return [e,n===1?'Num.29.40':'Num.30.'+(n-1)]
+   const v=!latin&&chapter===20&&n===30||latin&&chapter===27&&n>=5&&n<=7?n-1:n
+   return [e,'Num.'+chapter+'.'+v]
+  })),status:'independently-reviewed',revision:'1',checked:'2027-01-02',reviewed,publication:null}))
+}
 export const verseMeaningManifest=frozen([
  ...[14,15,16].map(ps).map(reviewedEntry),
  ...Array.from({length:17},(_,i)=>mt(i+1)).map(genealogyEntry),
@@ -164,7 +193,8 @@ export const verseMeaningManifest=frozen([
  ...lukeLengths.flatMap((length,i)=>lukeChapter(i+1,length)),
  ...johnLengths.flatMap((length,i)=>johnChapter(i+1,length)),
  ...actsLengths.flatMap((length,i)=>actsChapter(i+1,length)),
- ...leviticusLengths.flatMap((length,i)=>leviticusChapter(i+1,length))
+ ...leviticusLengths.flatMap((length,i)=>leviticusChapter(i+1,length)),
+ ...numbersLengths.flatMap((length,i)=>numbersChapter(i+1,length))
 ])
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const artifact=x=>typeof x==='string'&&/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(x)
@@ -234,7 +264,16 @@ const loaders={psalm25:()=>import('./verseMeaning/psalms.js'),matthew1:()=>impor
  leviticus13:()=>import('./verseMeaning/leviticus13.js'),leviticus14:()=>import('./verseMeaning/leviticus14.js'),leviticus15:()=>import('./verseMeaning/leviticus15.js'),leviticus16:()=>import('./verseMeaning/leviticus16.js'),
  leviticus17:()=>import('./verseMeaning/leviticus17.js'),leviticus18:()=>import('./verseMeaning/leviticus18.js'),leviticus19:()=>import('./verseMeaning/leviticus19.js'),leviticus20:()=>import('./verseMeaning/leviticus20.js'),
  leviticus21:()=>import('./verseMeaning/leviticus21.js'),leviticus22:()=>import('./verseMeaning/leviticus22.js'),leviticus23:()=>import('./verseMeaning/leviticus23.js'),leviticus24:()=>import('./verseMeaning/leviticus24.js'),
- leviticus25:()=>import('./verseMeaning/leviticus25.js'),leviticus26:()=>import('./verseMeaning/leviticus26.js'),leviticus27:()=>import('./verseMeaning/leviticus27.js')}
+ leviticus25:()=>import('./verseMeaning/leviticus25.js'),leviticus26:()=>import('./verseMeaning/leviticus26.js'),leviticus27:()=>import('./verseMeaning/leviticus27.js'),
+ numbers1:()=>import('./verseMeaning/numbers1.js'),numbers2:()=>import('./verseMeaning/numbers2.js'),numbers3:()=>import('./verseMeaning/numbers3.js'),numbers4:()=>import('./verseMeaning/numbers4.js'),
+ numbers5:()=>import('./verseMeaning/numbers5.js'),numbers6:()=>import('./verseMeaning/numbers6.js'),numbers7:()=>import('./verseMeaning/numbers7.js'),numbers8:()=>import('./verseMeaning/numbers8.js'),
+ numbers9:()=>import('./verseMeaning/numbers9.js'),numbers10:()=>import('./verseMeaning/numbers10.js'),numbers11:()=>import('./verseMeaning/numbers11.js'),numbers12:()=>import('./verseMeaning/numbers12.js'),
+ numbers13:()=>import('./verseMeaning/numbers13.js'),numbers14:()=>import('./verseMeaning/numbers14.js'),numbers15:()=>import('./verseMeaning/numbers15.js'),numbers16:()=>import('./verseMeaning/numbers16.js'),
+ numbers17:()=>import('./verseMeaning/numbers17.js'),numbers18:()=>import('./verseMeaning/numbers18.js'),numbers19:()=>import('./verseMeaning/numbers19.js'),numbers20:()=>import('./verseMeaning/numbers20.js'),
+ numbers21:()=>import('./verseMeaning/numbers21.js'),numbers22:()=>import('./verseMeaning/numbers22.js'),numbers23:()=>import('./verseMeaning/numbers23.js'),numbers24:()=>import('./verseMeaning/numbers24.js'),
+ numbers25:()=>import('./verseMeaning/numbers25.js'),numbers26:()=>import('./verseMeaning/numbers26.js'),numbers27:()=>import('./verseMeaning/numbers27.js'),numbers28:()=>import('./verseMeaning/numbers28.js'),
+ numbers29:()=>import('./verseMeaning/numbers29.js'),numbers30:()=>import('./verseMeaning/numbers30.js'),numbers31:()=>import('./verseMeaning/numbers31.js'),numbers32:()=>import('./verseMeaning/numbers32.js'),
+ numbers33:()=>import('./verseMeaning/numbers33.js'),numbers34:()=>import('./verseMeaning/numbers34.js'),numbers35:()=>import('./verseMeaning/numbers35.js'),numbers36:()=>import('./verseMeaning/numbers36.js')}
 // The static source packs contain original editorial text only. Validate the
 // actual local shape before handing any source URL to the UI.
 const plain=(x,max=1200)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\p{Cc}\p{Cf}\p{Cs}]/u.test(x)

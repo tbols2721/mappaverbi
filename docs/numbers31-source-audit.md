@@ -1,0 +1,10 @@
+# Numbers 31 source intake (editorial draft)
+
+54 exact semantic guides, 270 populated native anchors, no numbering gaps or cross-edition substitution. Plain language paraphrases distinguish the narrative's attribution of ancient conflict, morally troubling lethal violence against captives, coercion and inventory language from historical corroboration or modern permission. Captive people retain dignity; neither collective guilt nor practical military, ritual or medical instructions are asserted.
+
+- [USCCB NABRE Numbers 31](https://bible.usccb.org/bible/numbers/31?1=), directly checked text and notes 1–3 (chapter25 continuity), 8 (Joshua13:21), 17 (later Midian references, editor's localized interpretation without excusing violence), 23 (Numbers19:9), 27 (1 Samuel30:24 and differing contributions), 50 (ornament uncertainty), 53 (tentative editorial inference). Modern source link only; no original text copied.
+- [Numbers 31 Hebrew Torah and Rashi commentary](https://www.chabad.org/library/bible_cdo/aid/9959/jewish/Chapter-31.htm), directly checked Rashi 2 (two attributed explanations), 20 (goat products), 21 (anger interpretation), 49 (lexical comparison). Not historical verification, not current Jewish legal guidance; bilingual modern presentation link only.
+- Checked actual five-edition clauses: 6 tribal clause, 7 victory vs commanded, 10 lexical place terms, 12 Latin separate articles, 14 Latin rendering of officer titles not historical Romans, 19 Latin omits captives clause vs Hebrew/English, 22 metal order, 23 Latin differentiation vs Hebrew/English additional purification water, 27 equality expressed in Latin, 29 firstfruits/heave or wave, 32 inventory wording, 48–49 speech boundary, 50 intercession vs atonement, 51 manufactured/varied forms. No native verse-ID remap needed.
+- Earlier Numbers29:35 Rashi wording refined per reviewer: distinct work restriction vs overnight in Jerusalem, and separately an Aggadah connecting festival cattle to seventy nations and the concluding small feast. Same native anchors and citation.
+
+Run `node --test tests/numbers31-source-intake.test.mjs`. Draft only, no runtime registration or new release.
